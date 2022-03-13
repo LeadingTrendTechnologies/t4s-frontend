@@ -25,6 +25,7 @@ export const PATH_PAGE = {
   pricing: '/pricing',
   payment: '/payment',
   about: '/about-us',
+  inventory: '/inventory',
   contact: '/contact-us',
   faqs: '/faqs',
   page404: '/404',

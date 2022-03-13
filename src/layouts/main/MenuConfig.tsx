@@ -21,7 +21,7 @@ const menuConfig = [
   {
     title: 'Inventory',
     icon: <Iconify icon={'clarity:list-solid'} {...ICON_SIZE} />,
-    path: PATH_PAGE.about,
+    path: PATH_PAGE.inventory,
   },
   {
     title: 'Reservation',
