@@ -26,12 +26,12 @@ const menuConfig = [
   {
     title: 'Reservation',
     icon: <Iconify icon={'ant-design:calendar-filled'} {...ICON_SIZE} />,
-    path: PATH_PAGE.maintenance,
+    path: PATH_PAGE.reservation,
   },
   {
     title: 'Contact',
     icon: <Iconify icon={'fluent:contact-card-32-filled'} {...ICON_SIZE} />,
-    path: PATH_DOCS,
+    path: PATH_PAGE.contact,
   },
 
   {

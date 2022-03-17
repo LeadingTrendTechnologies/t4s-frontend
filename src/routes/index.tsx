@@ -165,6 +165,7 @@ export default function Router() {
         { element: <HomePage />, index: true },
         { path: 'about-us', element: <About /> },
         { path: 'inventory', element: <Inventory /> },
+        { path: 'reservation', element: <Reservation /> },
         { path: 'contact-us', element: <Contact /> },
         { path: 'faqs', element: <Faqs /> },
       ],
@@ -229,6 +230,7 @@ const Kanban = Loadable(lazy(() => import('../pages/dashboard/Kanban')));
 const HomePage = Loadable(lazy(() => import('../pages/Home')));
 const About = Loadable(lazy(() => import('../pages/About')));
 const Contact = Loadable(lazy(() => import('../pages/Contact')));
+const Reservation = Loadable(lazy(() => import('../pages/Reservation')));
 const Faqs = Loadable(lazy(() => import('../pages/Faqs')));
 const ComingSoon = Loadable(lazy(() => import('../pages/ComingSoon')));
 const Maintenance = Loadable(lazy(() => import('../pages/Maintenance')));

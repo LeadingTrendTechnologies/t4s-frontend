@@ -1,0 +1,62 @@
+import { m } from 'framer-motion';
+// @mui
+import { styled } from '@mui/material/styles';
+import { Box, Container, Typography } from '@mui/material';
+// components
+import { MotionContainer, TextAnimate, varFade } from '../components/animate';
+
+// ----------------------------------------------------------------------
+
+const RootStyle = styled('div')(({ theme }) => ({
+  backgroundSize: 'cover',
+  backgroundPosition: 'center',
+  backgroundImage:
+    'url(https://minimal-assets-api.vercel.app/assets/overlay.svg), url(https://minimal-assets-api.vercel.app/assets/images/about/hero.jpg)',
+  padding: theme.spacing(10, 0),
+  [theme.breakpoints.up('md')]: {
+    height: 460,
+    padding: 0,
+  },
+}));
+
+const ContentStyle = styled('div')(({ theme }) => ({
+  textAlign: 'center',
+  [theme.breakpoints.up('md')]: {
+    textAlign: 'left',
+    position: 'absolute',
+    bottom: theme.spacing(10),
+  },
+}));
+
+// ----------------------------------------------------------------------
+
+interface HeaderProps {
+  title: string;
+  subtitle: string;
+}
+
+export const Header: React.FC<HeaderProps> = (props) => {
+  const { title, subtitle } = props;
+  return (
+    <RootStyle>
+      <Container component={MotionContainer} sx={{ position: 'relative', height: '100%' }}>
+        <ContentStyle>
+          <TextAnimate text={title} sx={{ mr: 2, color: 'common.white' }} />
+
+          <m.div variants={varFade().inRight}>
+            <Typography
+              variant="h4"
+              sx={{
+                mt: 5,
+                color: 'common.white',
+                fontWeight: 'fontWeightMedium',
+              }}
+            >
+              {subtitle}
+            </Typography>
+          </m.div>
+        </ContentStyle>
+      </Container>
+    </RootStyle>
+  );
+};

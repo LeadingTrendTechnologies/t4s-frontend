@@ -7,6 +7,7 @@ import Page from '../components/Page';
 import { AboutHero, AboutWhat, AboutTeam, AboutVision, AboutTestimonials } from '../sections/about';
 import InventoryHeader from 'src/sections/inventory/InventoryHeader';
 import InventoryTable from 'src/sections/inventory/InventoryTable';
+import { Header } from 'src/components/Header';
 
 // ----------------------------------------------------------------------
 
@@ -21,16 +22,13 @@ const RootStyle = styled('div')(({ theme }) => ({
 
 export default function Inventory() {
   return (
-    <Page title="About us">
+    <Page title="Inventory">
       <RootStyle>
-        {/* <AboutHero /> */}
-        <InventoryHeader />
+        <Header
+          title="Inventory"
+          subtitle="Below is a current list of inventory we have in stock."
+        />
         <InventoryTable />
-        {/* <AboutWhat />
-        <AboutVision />
-        <Divider orientation="vertical" sx={{ my: 10, mx: 'auto', width: 2, height: 40 }} />
-        <AboutTeam />
-        <AboutTestimonials /> */}
       </RootStyle>
     </Page>
   );
