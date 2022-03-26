@@ -42,7 +42,7 @@ const menuConfig = [
   {
     title: 'Login',
     icon: <Iconify icon={'clarity:login-solid'} {...ICON_SIZE} />,
-    path: PATH_PAGE.pricing,
+    path: PATH_AUTH.login,
   },
   // {
   //   title: 'Pages',

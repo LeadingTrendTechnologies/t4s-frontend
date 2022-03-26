@@ -88,14 +88,14 @@ function AuthProvider({ children }: AuthProviderProps) {
         if (accessToken && isValidToken(accessToken)) {
           setSession(accessToken);
 
-          const response = await axios.get('/api/account/my-account');
-          const { user } = response.data;
+          // const response = await axios.get('/api/account/my-account');
+          // const { user } = response.data;
 
           dispatch({
             type: Types.Initial,
             payload: {
               isAuthenticated: true,
-              user,
+              user: null,
             },
           });
         } else {
@@ -122,18 +122,19 @@ function AuthProvider({ children }: AuthProviderProps) {
     initialize();
   }, []);
 
-  const login = async (email: string, password: string) => {
-    const response = await axios.post('/api/account/login', {
-      email,
+  const login = async (username: string, password: string) => {
+    const response = await axios.post('/auth/login', {
+      username,
       password,
     });
-    const { accessToken, user } = response.data;
 
-    setSession(accessToken);
+    const { access_token } = response.data;
+
+    setSession(access_token);
     dispatch({
       type: Types.Login,
       payload: {
-        user,
+        user: null,
       },
     });
   };

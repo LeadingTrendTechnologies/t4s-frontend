@@ -2,7 +2,8 @@
 // Fix map on production
 import '../../utils/mapboxgl';
 
-import MapGL from 'react-map-gl';
+import Map from 'react-map-gl';
+// import MapGL from 'react-map-gl';
 import { useState } from 'react';
 // @mui
 import { useTheme, styled } from '@mui/material/styles';
@@ -53,10 +54,11 @@ export default function ContactMap() {
 
   return (
     <RootStyle>
-      <MapGL
+      {/* <MapGL
         {...viewport}
         onViewportChange={setViewport}
-        mapStyle={`mapbox://styles/mapbox/${isLight ? 'light' : 'dark'}-v10`}
+        // mapStyle={`mapbox://styles/mapbox/${isLight ? 'light' : 'dark'}-v10`}
+        mapStyle={`mapbox://styles/mapbox/streets-v9`}
         mapboxApiAccessToken={MAPBOX_API}
         width="100%"
         height="100%"
@@ -101,7 +103,12 @@ export default function ContactMap() {
             </Typography>
           </MapControlPopup>
         )}
-      </MapGL>
+      </MapGL> */}
+      <Map
+        onViewportChange={setViewport}
+        style={{ width: 600, height: 400 }}
+        mapStyle="mapbox://styles/mapbox/streets-v9"
+      />
     </RootStyle>
   );
 }

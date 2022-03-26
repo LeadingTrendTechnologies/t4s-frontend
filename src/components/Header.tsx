@@ -26,6 +26,11 @@ const ContentStyle = styled('div')(({ theme }) => ({
     position: 'absolute',
     bottom: theme.spacing(10),
   },
+  [theme.breakpoints.down('md')]: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+  },
 }));
 
 const Div = styled(m.div)(({ theme }) => ({

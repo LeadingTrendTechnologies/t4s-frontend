@@ -56,10 +56,12 @@ export default function NavbarAccount({ isCollapse }: Props) {
           }}
         >
           <Typography variant="subtitle2" noWrap>
-            {user?.displayName}
+            {/* {user?.displayName} */}
+            Tools-4-Schools
           </Typography>
           <Typography variant="body2" noWrap sx={{ color: 'text.secondary' }}>
-            {user?.role}
+            {/* {user?.role} */}
+            Admin
           </Typography>
         </Box>
       </RootStyle>

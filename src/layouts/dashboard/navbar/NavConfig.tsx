@@ -32,11 +32,11 @@ const navConfig = [
   {
     subheader: 'general',
     items: [
-      { title: 'app', path: PATH_DASHBOARD.general.app, icon: ICONS.dashboard },
-      { title: 'e-commerce', path: PATH_DASHBOARD.general.ecommerce, icon: ICONS.ecommerce },
-      { title: 'analytics', path: PATH_DASHBOARD.general.analytics, icon: ICONS.analytics },
-      { title: 'banking', path: PATH_DASHBOARD.general.banking, icon: ICONS.banking },
-      { title: 'booking', path: PATH_DASHBOARD.general.booking, icon: ICONS.booking },
+      { title: 'Dashboard', path: PATH_DASHBOARD.general.app, icon: ICONS.dashboard },
+      // { title: 'e-commerce', path: PATH_DASHBOARD.general.ecommerce, icon: ICONS.ecommerce },
+      // { title: 'analytics', path: PATH_DASHBOARD.general.analytics, icon: ICONS.analytics },
+      // { title: 'banking', path: PATH_DASHBOARD.general.banking, icon: ICONS.banking },
+      // { title: 'booking', path: PATH_DASHBOARD.general.booking, icon: ICONS.booking },
     ],
   },
 
@@ -47,7 +47,7 @@ const navConfig = [
     items: [
       // USER
       {
-        title: 'user',
+        title: 'users',
         path: PATH_DASHBOARD.user.root,
         icon: ICONS.user,
         children: [
@@ -62,7 +62,7 @@ const navConfig = [
 
       // E-COMMERCE
       {
-        title: 'e-commerce',
+        title: 'inventory',
         path: PATH_DASHBOARD.eCommerce.root,
         icon: ICONS.cart,
         children: [
@@ -77,7 +77,7 @@ const navConfig = [
 
       // INVOICE
       {
-        title: 'invoice',
+        title: 'transactions',
         path: PATH_DASHBOARD.invoice.root,
         icon: ICONS.invoice,
         children: [
@@ -90,7 +90,7 @@ const navConfig = [
 
       // BLOG
       {
-        title: 'blog',
+        title: 'reservations',
         path: PATH_DASHBOARD.blog.root,
         icon: ICONS.blog,
         children: [
@@ -107,19 +107,19 @@ const navConfig = [
   {
     subheader: 'app',
     items: [
-      {
-        title: 'mail',
-        path: PATH_DASHBOARD.mail.root,
-        icon: ICONS.mail,
-        info: (
-          <Label variant="outlined" color="error">
-            +32
-          </Label>
-        ),
-      },
-      { title: 'chat', path: PATH_DASHBOARD.chat.root, icon: ICONS.chat },
+      // {
+      //   title: 'mail',
+      //   path: PATH_DASHBOARD.mail.root,
+      //   icon: ICONS.mail,
+      //   info: (
+      //     <Label variant="outlined" color="error">
+      //       +32
+      //     </Label>
+      //   ),
+      // },
+      // { title: 'chat', path: PATH_DASHBOARD.chat.root, icon: ICONS.chat },
       { title: 'calendar', path: PATH_DASHBOARD.calendar, icon: ICONS.calendar },
-      { title: 'kanban', path: PATH_DASHBOARD.kanban, icon: ICONS.kanban },
+      // { title: 'kanban', path: PATH_DASHBOARD.kanban, icon: ICONS.kanban },
     ],
   },
 ];

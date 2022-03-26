@@ -39,14 +39,14 @@ export default function Router() {
     {
       path: 'auth',
       children: [
-        {
-          path: 'login',
-          element: (
-            <GuestGuard>
-              <Login />
-            </GuestGuard>
-          ),
-        },
+        // {
+        //   path: 'login',
+        //   element: (
+        //     <GuestGuard>
+        //       <Login />
+        //     </GuestGuard>
+        //   ),
+        // },
         {
           path: 'register',
           element: (
@@ -168,6 +168,14 @@ export default function Router() {
         { path: 'reservation', element: <Reservation /> },
         { path: 'contact-us', element: <Contact /> },
         { path: 'faqs', element: <Faqs /> },
+        {
+          path: 'login',
+          element: (
+            <GuestGuard>
+              <Login />
+            </GuestGuard>
+          ),
+        },
       ],
     },
     { path: '*', element: <Navigate to="/404" replace /> },

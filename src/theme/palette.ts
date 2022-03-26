@@ -64,8 +64,10 @@ declare module '@mui/material' {
 const PRIMARY = {
   lighter: '#C8FACD',
   light: '#5BE584',
-  main: '#00AB55',
-  dark: '#007B55',
+  // main: '#00AB55',
+  main: '#E3642C',
+  dark: '#E3642C',
+  // dark: '#007B55',
   darker: '#005249',
 };
 const SECONDARY = {

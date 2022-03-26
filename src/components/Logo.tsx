@@ -2,7 +2,7 @@ import { Link as RouterLink } from 'react-router-dom';
 // @mui
 import { Box, BoxProps } from '@mui/material';
 
-import LogoTest from '../assets/compressed-logo.png';
+import LogoImage from '../assets/compressed-logo.png';
 // ----------------------------------------------------------------------
 
 interface Props extends BoxProps {
@@ -12,7 +12,7 @@ interface Props extends BoxProps {
 export default function Logo({ disabledLink = false, sx }: Props) {
   const logo = (
     <Box sx={{ width: 50, height: 50, ...sx }}>
-      <img src={LogoTest} />
+      <img src={LogoImage} />
     </Box>
   );
 
