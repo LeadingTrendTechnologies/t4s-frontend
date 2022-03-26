@@ -28,6 +28,10 @@ const ContentStyle = styled('div')(({ theme }) => ({
   },
 }));
 
+const Div = styled(m.div)(({ theme }) => ({
+  width: '80%',
+}));
+
 // ----------------------------------------------------------------------
 
 interface HeaderProps {
@@ -43,7 +47,7 @@ export const Header: React.FC<HeaderProps> = (props) => {
         <ContentStyle>
           <TextAnimate text={title} sx={{ mr: 2, color: 'common.white' }} />
 
-          <m.div variants={varFade().inRight}>
+          <Div variants={varFade().inRight}>
             <Typography
               variant="h4"
               sx={{
@@ -54,7 +58,7 @@ export const Header: React.FC<HeaderProps> = (props) => {
             >
               {subtitle}
             </Typography>
-          </m.div>
+          </Div>
         </ContentStyle>
       </Container>
     </RootStyle>

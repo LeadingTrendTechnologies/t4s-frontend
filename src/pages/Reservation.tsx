@@ -23,7 +23,7 @@ export default function Reservation() {
       <RootStyle>
         <Header
           title="Reservation"
-          subtitle="Currently we are only allowing 10 people every 30 minutes,"
+          subtitle="Currently we are only allowing 10 people every 30 minutes, so make sure to reserve a spot!"
         />
         <DesktopCalendar />
       </RootStyle>
