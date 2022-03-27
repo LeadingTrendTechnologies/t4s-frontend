@@ -7,6 +7,7 @@ import { PATH_PAGE } from '../../routes/paths';
 // components
 import Logo from '../../components/Logo';
 import SocialsButton from '../../components/SocialsButton';
+import { email, address } from 'src/utils/getBaseInfo';
 
 // ----------------------------------------------------------------------
 
@@ -29,8 +30,8 @@ const LINKS = [
   {
     headline: 'Contact',
     children: [
-      { name: 'tool4schools@yahoo.com', href: '#' },
-      { name: '902 South Main Street Goshen, IN 46526', href: '#' },
+      { name: email, href: '#' },
+      { name: address, href: '#' },
     ],
   },
 ];

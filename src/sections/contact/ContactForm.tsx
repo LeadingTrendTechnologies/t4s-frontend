@@ -13,6 +13,7 @@ import axios from '../../utils/axios';
 import { useEffect, useState } from 'react';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
 import { getSchools } from 'src/api/schools';
+import { formatPhoneNumber } from 'src/utils/formatString';
 
 // ----------------------------------------------------------------------
 type ContactValuesProps = {
@@ -78,8 +79,7 @@ export const ContactForm: React.FC<ContactFormProps> = (props) => {
   };
 
   const onPhoneChange = (e: any) => {
-    let x = e.target.value.replace(/\D/g, '').match(/(\d{0,3})(\d{0,3})(\d{0,4})/);
-    setValue('phone', !x[2] ? x[1] : '(' + x[1] + ') ' + x[2] + (x[3] ? '-' + x[3] : ''));
+    setValue('phone', formatPhoneNumber(e.target.value));
   };
 
   const handleClose = (event: React.SyntheticEvent | Event, reason?: string) => {

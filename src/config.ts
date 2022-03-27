@@ -28,7 +28,7 @@ export const AUTH0_API = {
   domain: process.env.REACT_APP_AUTH0_DOMAIN,
 };
 
-export const MAPBOX_API = process.env.REACT_APP_MAPBOX;
+export const GOOGLE_MAPS = process.env.REACT_APP_GOOGLE_MAPS;
 
 // ROOT PATH AFTER LOGIN SUCCESSFUL
 export const PATH_AFTER_LOGIN = PATH_DASHBOARD.general.app; // as '/dashboard/app'

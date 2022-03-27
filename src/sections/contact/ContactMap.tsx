@@ -1,25 +1,13 @@
-// mapboxgl
-// Fix map on production
-import '../../utils/mapboxgl';
-
-import Map from 'react-map-gl';
-// import MapGL from 'react-map-gl';
-import { useState } from 'react';
 // @mui
-import { useTheme, styled } from '@mui/material/styles';
-import { Typography } from '@mui/material';
-// _mock
-import { _mapContact } from '../../_mock';
+import { styled } from '@mui/material/styles';
+
 // config
-import { MAPBOX_API } from '../../config';
+import { GOOGLE_MAPS } from '../../config';
+import { latlng } from 'src/utils/getBaseInfo';
+
 // components
-import Iconify from '../../components/Iconify';
-import {
-  MapControlPopup,
-  MapControlMarker,
-  MapControlScale,
-  MapControlNavigation,
-} from '../../components/map';
+import GoogleMapReact from 'google-map-react';
+import LogoImage from 'src/assets/compressed-logo.png';
 
 // ----------------------------------------------------------------------
 
@@ -36,79 +24,40 @@ const RootStyle = styled('div')(({ theme }) => ({
 
 // ----------------------------------------------------------------------
 
-type CountryData = {
-  latlng: number[];
-  address: string;
-  phoneNumber: string;
-};
+const Wrapper = styled('div')(({ theme }) => ({
+  position: 'absolute',
+  top: '100%',
+  left: '100%',
+  width: '40px',
+  height: '40px',
+  backgroundImage: `url(${LogoImage})`,
+  backgroundSize: 'cover',
+  userSelect: 'none',
+  transform: 'translate(-50%, -50%)',
+  '&:hover': {
+    zIndex: 1,
+  },
+}));
+
+const Marker = () => <Wrapper />;
 
 export default function ContactMap() {
-  const theme = useTheme();
-  const isLight = theme.palette.mode === 'light';
-  const [tooltip, setTooltip] = useState<CountryData | null>(null);
-  const [viewport, setViewport] = useState({
-    latitude: 12,
-    longitude: 42,
-    zoom: 2,
-  });
+  const defaultProps = {
+    center: latlng,
+    zoom: 15,
+  };
 
   return (
     <RootStyle>
-      {/* <MapGL
-        {...viewport}
-        onViewportChange={setViewport}
-        // mapStyle={`mapbox://styles/mapbox/${isLight ? 'light' : 'dark'}-v10`}
-        mapStyle={`mapbox://styles/mapbox/streets-v9`}
-        mapboxApiAccessToken={MAPBOX_API}
-        width="100%"
-        height="100%"
+      <GoogleMapReact
+        bootstrapURLKeys={{ key: GOOGLE_MAPS || '' }}
+        defaultCenter={defaultProps.center}
+        defaultZoom={defaultProps.zoom}
+        yesIWantToUseGoogleMapApiInternals
       >
-        <MapControlScale />
-        <MapControlNavigation />
-
-        {_mapContact.map((country) => (
-          <MapControlMarker
-            key={country.phoneNumber}
-            latitude={country.latlng[0]}
-            longitude={country.latlng[1]}
-            onClick={() => setTooltip(country)}
-          />
-        ))}
-
-        {tooltip && (
-          <MapControlPopup
-            longitude={tooltip.latlng[1]}
-            latitude={tooltip.latlng[0]}
-            onClose={() => setTooltip(null)}
-            sx={{
-              '& .mapboxgl-popup-content': { bgcolor: 'common.white' },
-              '&.mapboxgl-popup-anchor-bottom .mapboxgl-popup-tip': { borderTopColor: '#FFF' },
-              '&.mapboxgl-popup-anchor-top .mapboxgl-popup-tip': { borderBottomColor: '#FFF' },
-            }}
-          >
-            <Typography variant="subtitle2" sx={{ mb: 0.5 }}>
-              Address
-            </Typography>
-            <Typography component="p" variant="caption">
-              {tooltip.address}
-            </Typography>
-
-            <Typography
-              component="p"
-              variant="caption"
-              sx={{ mt: 1, display: 'flex', alignItems: 'center' }}
-            >
-              <Iconify icon={'eva:phone-fill'} sx={{ mr: 0.5, width: 14, height: 14 }} />
-              {tooltip.phoneNumber}
-            </Typography>
-          </MapControlPopup>
-        )}
-      </MapGL> */}
-      <Map
-        onViewportChange={setViewport}
-        style={{ width: 600, height: 400 }}
-        mapStyle="mapbox://styles/mapbox/streets-v9"
-      />
+        {/* @ts-ignore */}
+        <Marker lat={defaultProps.center.lat} lng={defaultProps.center.lng} />
+      </GoogleMapReact>
     </RootStyle>
   );
 }
