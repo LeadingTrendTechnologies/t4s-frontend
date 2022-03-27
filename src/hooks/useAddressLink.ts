@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { latlng } from 'src/utils/getBaseInfo';
 
 const useAddressLinks = () => {
   const [addressLink, setAddressLink] = useState('');
@@ -10,13 +11,9 @@ const useAddressLinks = () => {
       navigator.platform.indexOf('iPad') != -1 ||
       navigator.userAgent.includes('iPhone')
     )
-      setAddressLink(
-        'maps://maps.google.com/maps?daddr=41.57554492186497,-85.83140454459877&amp;ll='
-      );
+      setAddressLink(`maps://maps.google.com/maps?daddr=${latlng.lat},${latlng.lng}&amp;ll=`);
     else {
-      setAddressLink(
-        'https://maps.google.com/maps?daddr=41.57554492186497,-85.83140454459877&amp;ll='
-      );
+      setAddressLink(`https://maps.google.com/maps?daddr=${latlng.lat},${latlng.lng}&amp;ll=`);
     }
   }, []);
 

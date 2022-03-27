@@ -5,14 +5,14 @@ import { Box, Container, Typography, Grid } from '@mui/material';
 //
 import { TextAnimate, MotionContainer, varFade } from '../../components/animate';
 import useAddressLinks from 'src/hooks/useAddressLink';
+import { address, email } from 'src/utils/getBaseInfo';
 
 // ----------------------------------------------------------------------
 
 const CONTACTS = [
   {
-    country: 'Bali',
-    address: '902 South Main Street Goshen, IN 46526',
-    phoneNumber: 'tool4schools@yahoo.com',
+    address,
+    email,
   },
 ];
 
@@ -62,7 +62,7 @@ export default function ContactHero() {
 
           <AddressContainer container spacing={5} sx={{ mt: 1, color: 'common.white' }}>
             {CONTACTS.map((contact) => (
-              <Grid key={contact.country} item>
+              <Grid key={contact.address} item>
                 <m.div variants={varFade().inRight}>
                   <Typography variant="body1">
                     <a
@@ -72,7 +72,7 @@ export default function ContactHero() {
                     >
                       {contact.address}
                     </a>
-                    <br /> {contact.phoneNumber}
+                    <br /> {contact.email}
                   </Typography>
                 </m.div>
               </Grid>
