@@ -11,6 +11,8 @@ import { useForm } from 'react-hook-form';
 import { LoadingButton } from '@mui/lab';
 import axios from '../../utils/axios';
 import { useEffect, useState } from 'react';
+import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
+import { getSchools } from 'src/api/schools';
 
 // ----------------------------------------------------------------------
 type ContactValuesProps = {
@@ -46,6 +48,7 @@ export const ContactForm: React.FC<ContactFormProps> = (props) => {
   const isMountedRef = useIsMountedRef();
 
   const [open, setOpen] = useState(false);
+  const [schools, setSchools] = useState([]);
 
   const methods = useForm<ContactValuesProps>({
     resolver: yupResolver(ContactSchema),
@@ -87,6 +90,14 @@ export const ContactForm: React.FC<ContactFormProps> = (props) => {
     setOpen(false);
   };
 
+  const { data } = useGetData(QueryKey.schools, getSchools);
+
+  useEffect(() => {
+    if (data) {
+      setSchools(data);
+    }
+  }, [data]);
+
   return (
     <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
       <Stack component={MotionViewport} spacing={5}>
@@ -111,9 +122,13 @@ export const ContactForm: React.FC<ContactFormProps> = (props) => {
 
           <m.div variants={varFade().inUp}>
             <RHFTextField select name="school" fullWidth label="School">
-              <MenuItem value="Bethany">Bethany</MenuItem>
-              <MenuItem value="Brenneman Daycare">Brenneman Daycare</MenuItem>
-              <MenuItem value="CCYC at Arbor Ridge">CCYC at Arbor Ridge</MenuItem>
+              {schools.map((school: string) => {
+                return (
+                  <MenuItem key={school} value={school}>
+                    {school}
+                  </MenuItem>
+                );
+              })}
               <MenuItem value="Other">Other</MenuItem>
             </RHFTextField>
           </m.div>
