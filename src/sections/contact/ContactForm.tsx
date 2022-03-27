@@ -1,44 +1,156 @@
+import * as Yup from 'yup';
 import { m } from 'framer-motion';
 // @mui
-import { Button, Typography, TextField, Stack } from '@mui/material';
+import { Typography, Stack, MenuItem, Alert, Snackbar } from '@mui/material';
 // components
 import { MotionViewport, varFade } from '../../components/animate';
+import { yupResolver } from '@hookform/resolvers/yup';
+import useIsMountedRef from 'src/hooks/useIsMountedRef';
+import { FormProvider, RHFTextField } from '../../components/hook-form';
+import { useForm } from 'react-hook-form';
+import { LoadingButton } from '@mui/lab';
+import axios from '../../utils/axios';
+import { useEffect, useState } from 'react';
 
 // ----------------------------------------------------------------------
+type ContactValuesProps = {
+  name: string;
+  email: string;
+  school: string;
+  phone: string;
+  message: string;
+  afterSubmit?: string;
+};
 
-export default function ContactForm() {
+const ContactSchema = Yup.object().shape({
+  name: Yup.string().trim().required('Name is required'),
+  email: Yup.string().trim().email().required('Email is required'),
+  school: Yup.string().required('School is required'),
+  phone: Yup.string(),
+  message: Yup.string().trim().required('Message is required'),
+});
+
+const defaultValues = {
+  name: '',
+  email: '',
+  school: '',
+  phone: '',
+  message: '',
+};
+
+interface ContactFormProps {
+  title: string | React.ReactNode;
+}
+
+export const ContactForm: React.FC<ContactFormProps> = (props) => {
+  const isMountedRef = useIsMountedRef();
+
+  const [open, setOpen] = useState(false);
+
+  const methods = useForm<ContactValuesProps>({
+    resolver: yupResolver(ContactSchema),
+    defaultValues,
+  });
+
+  const {
+    reset,
+    setError,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+    setValue,
+  } = methods;
+
+  const onSubmit = async (data: ContactValuesProps) => {
+    await axios
+      .post('/contact', data)
+      .then((data) => {
+        reset();
+        setOpen(true);
+      })
+      .catch((error) => {
+        if (isMountedRef.current) {
+          setError('afterSubmit', { ...error, message: error.message });
+        }
+      });
+  };
+
+  const onPhoneChange = (e: any) => {
+    let x = e.target.value.replace(/\D/g, '').match(/(\d{0,3})(\d{0,3})(\d{0,4})/);
+    setValue('phone', !x[2] ? x[1] : '(' + x[1] + ') ' + x[2] + (x[3] ? '-' + x[3] : ''));
+  };
+
+  const handleClose = (event: React.SyntheticEvent | Event, reason?: string) => {
+    if (reason === 'clickaway') {
+      return;
+    }
+
+    setOpen(false);
+  };
+
   return (
-    <Stack component={MotionViewport} spacing={5}>
-      <m.div variants={varFade().inUp}>
-        <Typography variant="h3">
-          Feel free to contact us. <br />
-          We'll be glad to hear from you, buddy.
-        </Typography>
-      </m.div>
-
-      <Stack spacing={3}>
+    <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
+      <Stack component={MotionViewport} spacing={5}>
         <m.div variants={varFade().inUp}>
-          <TextField fullWidth label="Name" />
+          {typeof props.title === 'string' ? (
+            <Typography variant="h3">{props.title}</Typography>
+          ) : (
+            props.title
+          )}
         </m.div>
 
-        <m.div variants={varFade().inUp}>
-          <TextField fullWidth label="Email" />
-        </m.div>
+        <Stack spacing={3}>
+          {!!errors.afterSubmit && <Alert severity="error">{errors.afterSubmit.message}</Alert>}
+
+          <m.div variants={varFade().inUp}>
+            <RHFTextField fullWidth name="name" label="Name" />
+          </m.div>
+
+          <m.div variants={varFade().inUp}>
+            <RHFTextField fullWidth name="email" label="Email" />
+          </m.div>
+
+          <m.div variants={varFade().inUp}>
+            <RHFTextField select name="school" fullWidth label="School">
+              <MenuItem value="Bethany">Bethany</MenuItem>
+              <MenuItem value="Brenneman Daycare">Brenneman Daycare</MenuItem>
+              <MenuItem value="CCYC at Arbor Ridge">CCYC at Arbor Ridge</MenuItem>
+              <MenuItem value="Other">Other</MenuItem>
+            </RHFTextField>
+          </m.div>
+
+          <m.div variants={varFade().inUp}>
+            <RHFTextField
+              fullWidth
+              name="phone"
+              label="Phone Number (Optional)"
+              onChange={onPhoneChange}
+            />
+          </m.div>
+
+          <m.div variants={varFade().inUp}>
+            <RHFTextField
+              fullWidth
+              name="message"
+              label="Enter your message here."
+              multiline
+              rows={4}
+            />
+          </m.div>
+        </Stack>
 
         <m.div variants={varFade().inUp}>
-          <TextField fullWidth label="Subject" />
-        </m.div>
-
-        <m.div variants={varFade().inUp}>
-          <TextField fullWidth label="Enter your message here." multiline rows={4} />
+          <LoadingButton size="large" type="submit" variant="contained" loading={isSubmitting}>
+            Submit Now
+          </LoadingButton>
         </m.div>
       </Stack>
-
-      <m.div variants={varFade().inUp}>
-        <Button size="large" variant="contained">
-          Submit Now
-        </Button>
-      </m.div>
-    </Stack>
+      <Snackbar
+        open={open}
+        autoHideDuration={5000}
+        onClose={handleClose}
+        message="Information has been sent"
+        anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+      />
+    </FormProvider>
   );
-}
+};

@@ -5,6 +5,7 @@ import Page from '../components/Page';
 // sections
 import { Header } from 'src/components/Header';
 import { DesktopCalendar } from 'src/sections/reservation/DesktopCalendar';
+import { Typography } from '@mui/material';
 
 // ----------------------------------------------------------------------
 
@@ -23,7 +24,19 @@ export default function Reservation() {
       <RootStyle>
         <Header
           title="Reservation"
-          subtitle="Currently we are only allowing 10 people every 30 minutes, so make sure to reserve a spot!"
+          subtitle={
+            <Typography
+              variant="h4"
+              sx={{
+                mt: 5,
+                color: 'common.white',
+                fontWeight: 'fontWeightMedium',
+              }}
+            >
+              Currently we are only allowing 10 people every 30 minutes, <br /> so make sure to
+              reserve a spot!
+            </Typography>
+          }
         />
         <DesktopCalendar />
       </RootStyle>

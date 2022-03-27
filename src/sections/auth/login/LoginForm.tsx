@@ -1,14 +1,11 @@
 import * as Yup from 'yup';
 import { useState } from 'react';
-import { Link as RouterLink } from 'react-router-dom';
 // form
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 // @mui
-import { Link, Stack, Alert, IconButton, InputAdornment } from '@mui/material';
+import { Stack, Alert, IconButton, InputAdornment } from '@mui/material';
 import { LoadingButton } from '@mui/lab';
-// routes
-import { PATH_AUTH } from '../../../routes/paths';
 // hooks
 import useAuth from '../../../hooks/useAuth';
 import useIsMountedRef from '../../../hooks/useIsMountedRef';
@@ -24,22 +21,22 @@ type FormValuesProps = {
   afterSubmit?: string;
 };
 
+const LoginSchema = Yup.object().shape({
+  username: Yup.string().required('Email is required'),
+  password: Yup.string().required('Password is required'),
+});
+
+const defaultValues = {
+  username: '',
+  password: '',
+};
+
 export default function LoginForm() {
   const { login } = useAuth();
 
   const isMountedRef = useIsMountedRef();
 
   const [showPassword, setShowPassword] = useState(false);
-
-  const LoginSchema = Yup.object().shape({
-    username: Yup.string().required('Email is required'),
-    password: Yup.string().required('Password is required'),
-  });
-
-  const defaultValues = {
-    username: '',
-    password: '',
-  };
 
   const methods = useForm<FormValuesProps>({
     resolver: yupResolver(LoginSchema),

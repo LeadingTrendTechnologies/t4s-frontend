@@ -33,15 +33,11 @@ const ContentStyle = styled('div')(({ theme }) => ({
   },
 }));
 
-const Div = styled(m.div)(({ theme }) => ({
-  width: '80%',
-}));
-
 // ----------------------------------------------------------------------
 
 interface HeaderProps {
-  title: string;
-  subtitle: string;
+  title: string | React.ReactNode;
+  subtitle: string | React.ReactNode;
 }
 
 export const Header: React.FC<HeaderProps> = (props) => {
@@ -50,20 +46,28 @@ export const Header: React.FC<HeaderProps> = (props) => {
     <RootStyle>
       <Container component={MotionContainer} sx={{ position: 'relative', height: '100%' }}>
         <ContentStyle>
-          <TextAnimate text={title} sx={{ mr: 2, color: 'common.white' }} />
+          {typeof title === 'string' ? (
+            <TextAnimate text={title} sx={{ mr: 2, color: 'common.white' }} />
+          ) : (
+            title
+          )}
 
-          <Div variants={varFade().inRight}>
-            <Typography
-              variant="h4"
-              sx={{
-                mt: 5,
-                color: 'common.white',
-                fontWeight: 'fontWeightMedium',
-              }}
-            >
-              {subtitle}
-            </Typography>
-          </Div>
+          <m.div variants={varFade().inRight}>
+            {typeof subtitle === 'string' ? (
+              <Typography
+                variant="h4"
+                sx={{
+                  mt: 5,
+                  color: 'common.white',
+                  fontWeight: 'fontWeightMedium',
+                }}
+              >
+                {subtitle}
+              </Typography>
+            ) : (
+              subtitle
+            )}
+          </m.div>
         </ContentStyle>
       </Container>
     </RootStyle>

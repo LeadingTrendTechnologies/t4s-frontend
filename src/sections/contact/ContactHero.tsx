@@ -4,6 +4,7 @@ import { styled } from '@mui/material/styles';
 import { Box, Container, Typography, Grid } from '@mui/material';
 //
 import { TextAnimate, MotionContainer, varFade } from '../../components/animate';
+import useAddressLinks from 'src/hooks/useAddressLink';
 
 // ----------------------------------------------------------------------
 
@@ -22,7 +23,7 @@ const RootStyle = styled('div')(({ theme }) => ({
     'url(https://minimal-assets-api.vercel.app/assets/overlay.svg), url(https://minimal-assets-api.vercel.app/assets/images/contact/hero.jpg)',
   padding: theme.spacing(10, 0),
   [theme.breakpoints.up('md')]: {
-    height: 560,
+    height: 460,
     padding: 0,
   },
 }));
@@ -36,9 +37,17 @@ const ContentStyle = styled('div')(({ theme }) => ({
   },
 }));
 
+const AddressContainer = styled(Grid)(({ theme }) => ({
+  [theme.breakpoints.down('md')]: {
+    justifyContent: 'center',
+  },
+}));
+
 // ----------------------------------------------------------------------
 
 export default function ContactHero() {
+  const addressLink = useAddressLinks();
+
   return (
     <RootStyle>
       <Container component={MotionContainer} sx={{ position: 'relative', height: '100%' }}>
@@ -51,18 +60,24 @@ export default function ContactHero() {
             <TextAnimate text="us?" />
           </Box>
 
-          <Grid container spacing={5} sx={{ mt: 5, color: 'common.white' }}>
+          <AddressContainer container spacing={5} sx={{ mt: 1, color: 'common.white' }}>
             {CONTACTS.map((contact) => (
               <Grid key={contact.country} item>
                 <m.div variants={varFade().inRight}>
-                  <Typography variant="body2">
-                    {contact.address}
+                  <Typography variant="body1">
+                    <a
+                      onClick={() => window.open(addressLink)}
+                      style={{ textDecoration: 'underline' }}
+                      target="_blank"
+                    >
+                      {contact.address}
+                    </a>
                     <br /> {contact.phoneNumber}
                   </Typography>
                 </m.div>
               </Grid>
             ))}
-          </Grid>
+          </AddressContainer>
         </ContentStyle>
       </Container>
     </RootStyle>

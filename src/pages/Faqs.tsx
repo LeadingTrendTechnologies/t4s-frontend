@@ -5,6 +5,7 @@ import { Grid, Container, Typography } from '@mui/material';
 import Page from '../components/Page';
 // sections
 import { FaqsHero, FaqsCategory, FaqsList, FaqsForm } from '../sections/faqs';
+import { ContactForm } from 'src/sections/contact';
 
 // ----------------------------------------------------------------------
 
@@ -33,7 +34,7 @@ export default function Faqs() {
               <FaqsList />
             </Grid>
             <Grid item xs={12} md={6}>
-              <FaqsForm />
+              <ContactForm title="Haven't found the right help?" />
             </Grid>
           </Grid>
         </Container>
