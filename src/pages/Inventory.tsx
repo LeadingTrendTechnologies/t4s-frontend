@@ -1,11 +1,8 @@
 // @mui
 import { styled } from '@mui/material/styles';
-import { Divider } from '@mui/material';
 // components
 import Page from '../components/Page';
 // sections
-import { AboutHero, AboutWhat, AboutTeam, AboutVision, AboutTestimonials } from '../sections/about';
-import InventoryHeader from 'src/sections/inventory/InventoryHeader';
 import InventoryTable from 'src/sections/inventory/InventoryTable';
 import { Header } from 'src/components/Header';
 
