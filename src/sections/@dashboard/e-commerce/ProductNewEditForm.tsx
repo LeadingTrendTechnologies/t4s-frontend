@@ -1,11 +1,11 @@
 import * as Yup from 'yup';
 import { useSnackbar } from 'notistack';
 import { useNavigate } from 'react-router-dom';
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 // form
 import { useForm, Controller } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-// @mui
+import { Icon } from '@iconify/react';
 import { styled } from '@mui/material/styles';
 import { LoadingButton } from '@mui/lab';
 import {
@@ -17,6 +17,14 @@ import {
   Typography,
   Autocomplete,
   InputAdornment,
+  Button,
+  Divider,
+  ButtonGroup,
+  DialogTitle,
+  Drawer,
+  DialogContent,
+  DialogActions,
+  Tooltip,
 } from '@mui/material';
 // routes
 import { PATH_DASHBOARD } from '../../../routes/paths';
@@ -32,6 +40,7 @@ import {
   RHFRadioGroup,
   RHFUploadMultiFile,
 } from '../../../components/hook-form';
+import { DialogAnimate } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
 
@@ -80,13 +89,19 @@ type Props = {
 export default function ProductNewEditForm({ isEdit, currentProduct }: Props) {
   const navigate = useNavigate();
 
+  const [openModal, setOpenModal] = useState(true);
+  const [editAmount, setEditAmount] = useState({
+    open: false,
+    editType: 'sub',
+  });
+
   const { enqueueSnackbar } = useSnackbar();
 
   const NewProductSchema = Yup.object().shape({
     name: Yup.string().required('Name is required'),
-    description: Yup.string().required('Description is required'),
-    images: Yup.array().min(1, 'Images is required'),
-    price: Yup.number().moreThan(0, 'Price should not be $0.00'),
+    description: Yup.string(),
+    limit: Yup.number().moreThan(0, 'Limit should not be 0'),
+    retail: Yup.number().moreThan(0, 'Retail price should not be $0.00'),
   });
 
   const defaultValues = useMemo(
@@ -120,7 +135,7 @@ export default function ProductNewEditForm({ isEdit, currentProduct }: Props) {
     setValue,
     getValues,
     handleSubmit,
-    formState: { isSubmitting },
+    formState: { isSubmitting, isDirty },
   } = methods;
 
   const values = watch();
@@ -169,29 +184,35 @@ export default function ProductNewEditForm({ isEdit, currentProduct }: Props) {
     setValue('images', filteredItems);
   };
 
+  const locations: { [key: string]: number } = {
+    A5: 34,
+    A7: 50,
+  };
+
+  const onDelete = (location: string) => {
+    // let test = locations;
+    // delete test[location];
+    // this.selectedItem.locations = {};
+    // this.selectedItem.locations = test;
+    // delete locations[location];
+  };
+
   return (
     <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
       <Grid container spacing={3}>
         <Grid item xs={12} md={8}>
           <Card sx={{ p: 3 }}>
             <Stack spacing={3}>
-              <RHFTextField name="name" label="Product Name" />
+              <RHFTextField name="name" label="Item Name" />
 
               <div>
                 <LabelStyle>Description</LabelStyle>
-                <RHFEditor simple name="description" />
-              </div>
-
-              <div>
-                <LabelStyle>Images</LabelStyle>
-                <RHFUploadMultiFile
-                  name="images"
-                  showPreview
-                  accept="image/*"
-                  maxSize={3145728}
-                  onDrop={handleDrop}
-                  onRemove={handleRemove}
-                  onRemoveAll={handleRemoveAll}
+                <RHFTextField
+                  fullWidth
+                  name="description"
+                  placeholder="Enter your message here."
+                  multiline
+                  rows={4}
                 />
               </div>
             </Stack>
@@ -201,80 +222,75 @@ export default function ProductNewEditForm({ isEdit, currentProduct }: Props) {
         <Grid item xs={12} md={4}>
           <Stack spacing={3}>
             <Card sx={{ p: 3 }}>
-              <RHFSwitch name="inStock" label="In stock" />
+              <Stack direction="row" justifyContent="space-between" alignItems="center">
+                <Typography variant="h6" gutterBottom>
+                  Location (s)
+                </Typography>
 
-              <Stack spacing={3} mt={2}>
-                <RHFTextField name="code" label="Product Code" />
-                <RHFTextField name="sku" label="Product SKU" />
-
-                <div>
-                  <LabelStyle>Gender</LabelStyle>
-                  <RHFRadioGroup
-                    name="gender"
-                    options={GENDER_OPTION}
-                    sx={{
-                      '& .MuiFormControlLabel-root': { mr: 4 },
-                    }}
-                  />
-                </div>
-
-                <RHFSelect name="category" label="Category">
-                  {CATEGORY_OPTION.map((category) => (
-                    <optgroup key={category.group} label={category.group}>
-                      {category.classify.map((classify) => (
-                        <option key={classify} value={classify}>
-                          {classify}
-                        </option>
-                      ))}
-                    </optgroup>
-                  ))}
-                </RHFSelect>
-
-                <Controller
-                  name="tags"
-                  control={control}
-                  render={({ field }) => (
-                    <Autocomplete
-                      {...field}
-                      multiple
-                      freeSolo
-                      onChange={(event, newValue) => field.onChange(newValue)}
-                      options={TAGS_OPTION.map((option) => option)}
-                      renderTags={(value, getTagProps) =>
-                        value.map((option, index) => (
-                          <Chip
-                            {...getTagProps({ index })}
-                            key={option}
-                            size="small"
-                            label={option}
-                          />
-                        ))
-                      }
-                      renderInput={(params) => <TextField label="Tags" {...params} />}
-                    />
-                  )}
-                />
+                <Tooltip title="Add Location">
+                  <Button fullWidth={false}>
+                    <Icon icon="carbon:add-alt" width={30} height={30} />
+                  </Button>
+                </Tooltip>
               </Stack>
+
+              {/* <LabelStyle>No locations found</LabelStyle> */}
+              {locations && Object.entries(locations).length ? (
+                <Stack spacing={2}>
+                  {Object.entries(locations).map((location) => (
+                    <Stack
+                      spacing={1}
+                      mt={1}
+                      direction="row"
+                      justifyContent="space-between"
+                      alignItems="center"
+                      key={location[0]}
+                    >
+                      <Stack spacing={1} mt={1} direction="row" alignItems="center">
+                        <Typography>{`${location[0]} (${location[1]})`}</Typography>
+                        <ButtonGroup>
+                          <Tooltip title="Add Amount">
+                            <Button fullWidth={false}>
+                              <Icon icon="akar-icons:plus" width="15" />
+                            </Button>
+                          </Tooltip>
+                          <Tooltip title="Subtract Amount">
+                            <Button fullWidth={false}>
+                              <Icon icon="akar-icons:minus" width="15" />
+                            </Button>
+                          </Tooltip>
+                        </ButtonGroup>
+                      </Stack>
+                      <Tooltip title="Delete Location">
+                        <Button
+                          fullWidth={false}
+                          sx={{ color: 'black' }}
+                          onClick={() => onDelete(location[0])}
+                        >
+                          <Icon icon="bi:trash" width="20" />
+                        </Button>
+                      </Tooltip>
+                    </Stack>
+                  ))}
+                </Stack>
+              ) : (
+                <LabelStyle>No locations found</LabelStyle>
+              )}
             </Card>
 
             <Card sx={{ p: 3 }}>
               <Stack spacing={3} mb={2}>
                 <RHFTextField
-                  name="price"
-                  label="Regular Price"
-                  placeholder="0.00"
+                  name="limit"
+                  label="Limit"
+                  type="number"
                   value={getValues('price') === 0 ? '' : getValues('price')}
                   onChange={(event) => setValue('price', Number(event.target.value))}
-                  InputLabelProps={{ shrink: true }}
-                  InputProps={{
-                    startAdornment: <InputAdornment position="start">$</InputAdornment>,
-                    type: 'number',
-                  }}
                 />
 
                 <RHFTextField
-                  name="priceSale"
-                  label="Sale Price"
+                  name="retail"
+                  label="Retail"
                   placeholder="0.00"
                   value={getValues('priceSale') === 0 ? '' : getValues('priceSale')}
                   onChange={(event) => setValue('price', Number(event.target.value))}
@@ -285,16 +301,33 @@ export default function ProductNewEditForm({ isEdit, currentProduct }: Props) {
                   }}
                 />
               </Stack>
-
-              <RHFSwitch name="taxes" label="Price includes taxes" />
             </Card>
 
             <LoadingButton type="submit" variant="contained" size="large" loading={isSubmitting}>
-              {!isEdit ? 'Create Product' : 'Save Changes'}
+              {!isEdit ? 'Create Item' : 'Save Changes'}
             </LoadingButton>
+            {isDirty && (
+              <Button variant="contained" size="large" color="secondary" onClick={() => reset()}>
+                Cancel
+              </Button>
+            )}
           </Stack>
         </Grid>
       </Grid>
+      {/* <DialogAnimate open={openModal}>
+        <DialogTitle>Edit Event</DialogTitle>
+        <DialogContent>
+          <Typography>A5 (34)</Typography>
+        </DialogContent>
+        <DialogActions>
+          <LoadingButton type="submit" variant="contained" fullWidth={false} loading={isSubmitting}>
+            {!isEdit ? 'Create Item' : 'Save Changes'}
+          </LoadingButton>
+        </DialogActions>
+      </DialogAnimate> */}
+      {/* <Drawer anchor="right" open={openModal}>
+        <DialogTitle>Edit Event</DialogTitle>
+      </Drawer> */}
     </FormProvider>
   );
 }

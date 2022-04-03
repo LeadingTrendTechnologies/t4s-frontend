@@ -73,8 +73,8 @@ const PRIMARY = {
 const SECONDARY = {
   lighter: '#D6E4FF',
   light: '#84A9FF',
-  main: '#3366FF',
-  dark: '#1939B7',
+  main: '#193363',
+  dark: '#193363',
   darker: '#091A7A',
 };
 const INFO = {

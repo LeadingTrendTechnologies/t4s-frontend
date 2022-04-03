@@ -221,28 +221,37 @@ export default function UserNewEditForm({ isEdit, currentUser }: Props) {
                 display: 'grid',
                 columnGap: 2,
                 rowGap: 3,
-                gridTemplateColumns: { xs: 'repeat(1, 1fr)', sm: 'repeat(2, 1fr)' },
+                // gridTemplateColumns: { xs: 'repeat(1, 1fr)', sm: 'repeat(2, 1fr)' },
               }}
             >
-              <RHFTextField name="name" label="Full Name" />
+              <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+                <RHFTextField name="name" label="First Name" />
+                <RHFTextField name="name" label="Last Name" />
+              </Stack>
+
               <RHFTextField name="email" label="Email Address" />
-              <RHFTextField name="phoneNumber" label="Phone Number" />
 
-              <RHFSelect name="country" label="Country" placeholder="Country">
-                <option value="" />
-                {countries.map((option) => (
-                  <option key={option.code} value={option.label}>
-                    {option.label}
-                  </option>
-                ))}
-              </RHFSelect>
+              <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+                <RHFSelect name="country" label="Grade" placeholder="Grade">
+                  <option value="" />
+                  {countries.map((option) => (
+                    <option key={option.code} value={option.label}>
+                      {option.label}
+                    </option>
+                  ))}
+                </RHFSelect>
 
-              <RHFTextField name="state" label="State/Region" />
-              <RHFTextField name="city" label="City" />
-              <RHFTextField name="address" label="Address" />
-              <RHFTextField name="zipCode" label="Zip/Code" />
-              <RHFTextField name="company" label="Company" />
-              <RHFTextField name="role" label="Role" />
+                <RHFSelect name="country" label="School" placeholder="School">
+                  <option value="" />
+                  {countries.map((option) => (
+                    <option key={option.code} value={option.label}>
+                      {option.label}
+                    </option>
+                  ))}
+                </RHFSelect>
+              </Stack>
+
+              <RHFTextField name="classLoad" label="Class Load" />
             </Box>
 
             <Stack alignItems="flex-end" sx={{ mt: 3 }}>
