@@ -5,11 +5,12 @@ import {
   TableContainer,
   TablePagination,
   TableRow,
+  Skeleton,
+  Grid,
 } from '@mui/material';
 import React, { useState } from 'react';
-import useTable, { emptyRows, getComparator } from 'src/hooks/useTable';
+import useTable, { getComparator } from 'src/hooks/useTable';
 import { ResponsiveTableProps, Row } from './ResponsiveTable';
-import TableEmptyRows from './TableEmptyRows';
 import TableHeadCustom from './TableHeadCustom';
 
 function applySortFilter({
@@ -42,26 +43,11 @@ function applySortFilter({
 }
 
 export const DesktopTable: React.FC<ResponsiveTableProps> = (props) => {
-  const {
-    dense,
-    page,
-    order,
-    orderBy,
-    rowsPerPage,
-    setPage,
-    //
-    selected,
-    setSelected,
-    onSelectRow,
-    onSelectAllRows,
-    //
-    onSort,
-    onChangeDense,
-    onChangePage,
-    onChangeRowsPerPage,
-  } = useTable({
-    defaultOrderBy: 'name',
-  });
+  const { isLoading } = props;
+  const { page, order, orderBy, rowsPerPage, selected, onSort, onChangePage, onChangeRowsPerPage } =
+    useTable({
+      defaultOrderBy: 'name',
+    });
 
   const [filterName, setFilterName] = useState('');
 
@@ -74,29 +60,40 @@ export const DesktopTable: React.FC<ResponsiveTableProps> = (props) => {
   return (
     <>
       <TableContainer>
-        <Table>
-          <TableHeadCustom
-            order={order}
-            orderBy={orderBy}
-            headLabel={props.columns}
-            rowCount={props.rows.length}
-            numSelected={selected.length}
-            onSort={onSort}
-          />
-          <TableBody>
-            {dataFiltered
-              .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-              .map((row, idx) => {
-                return (
-                  <TableRow key={idx}>
-                    {props.columns.map((column) => (
-                      <TableCell key={column.key}>{row[column.key]}</TableCell>
-                    ))}
-                  </TableRow>
-                );
-              })}
-          </TableBody>
-        </Table>
+        {isLoading ? (
+          <Grid sx={{ px: 2 }}>
+            <Skeleton
+              animation="pulse"
+              variant="rectangular"
+              height={450}
+              sx={{ borderRadius: '6px' }}
+            />
+          </Grid>
+        ) : (
+          <Table>
+            <TableHeadCustom
+              order={order}
+              orderBy={orderBy}
+              headLabel={props.columns}
+              rowCount={props.rows.length}
+              numSelected={selected.length}
+              onSort={onSort}
+            />
+            <TableBody>
+              {dataFiltered
+                .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                .map((row, idx) => {
+                  return (
+                    <TableRow key={idx}>
+                      {props.columns.map((column) => (
+                        <TableCell key={column.key}>{row[column.key]}</TableCell>
+                      ))}
+                    </TableRow>
+                  );
+                })}
+            </TableBody>
+          </Table>
+        )}
       </TableContainer>
       <TablePagination
         rowsPerPageOptions={[5, 10, 25]}

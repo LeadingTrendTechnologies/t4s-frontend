@@ -5,12 +5,13 @@ import {
   TableContainer,
   TablePagination,
   TableRow,
+  Skeleton,
 } from '@mui/material';
 import React, { useState } from 'react';
 import { ResponsiveTableProps } from './ResponsiveTable';
 
 export const MobileTable: React.FC<ResponsiveTableProps> = (props) => {
-  const { rows, columns } = props;
+  const { rows, columns, isLoading } = props;
 
   const [rowsPerPage, setRowsPerPage] = useState(5);
   const [page, setPage] = useState(0);
@@ -27,28 +28,39 @@ export const MobileTable: React.FC<ResponsiveTableProps> = (props) => {
   return (
     <>
       <TableContainer>
-        <Table aria-label="simple table">
-          <TableBody>
-            {rows.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage).map((row, rowIdx) => {
-              return columns.map((column, columnIdx) => (
-                <TableRow
-                  key={column.key}
-                  sx={{
-                    borderBottom:
-                      columnIdx === columns.length - 1 && rowIdx !== rows.length - 1
-                        ? 'thin solid rgba(0, 0, 0, 0.12)'
-                        : '',
-                  }}
-                >
-                  <TableCell component="th" scope="row">
-                    <b>{column.name}</b>
-                  </TableCell>
-                  <TableCell align="right">{row[column.key]}</TableCell>
-                </TableRow>
-              ));
-            })}
-          </TableBody>
-        </Table>
+        {isLoading ? (
+          <Skeleton
+            animation="pulse"
+            variant="rectangular"
+            height={450}
+            sx={{ borderRadius: '6px' }}
+          />
+        ) : (
+          <Table aria-label="simple table">
+            <TableBody>
+              {rows
+                .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                .map((row, rowIdx) => {
+                  return columns.map((column, columnIdx) => (
+                    <TableRow
+                      key={column.key}
+                      sx={{
+                        borderBottom:
+                          columnIdx === columns.length - 1 && rowIdx !== rows.length - 1
+                            ? 'thin solid rgba(0, 0, 0, 0.12)'
+                            : '',
+                      }}
+                    >
+                      <TableCell component="th" scope="row">
+                        <b>{column.name}</b>
+                      </TableCell>
+                      <TableCell align="right">{row[column.key]}</TableCell>
+                    </TableRow>
+                  ));
+                })}
+            </TableBody>
+          </Table>
+        )}
       </TableContainer>
       <TablePagination
         rowsPerPageOptions={[5, 10, 25]}

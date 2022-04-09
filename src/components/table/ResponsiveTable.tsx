@@ -15,6 +15,7 @@ export interface Row {
 export interface ResponsiveTableProps {
   columns: Column[];
   rows: Row[];
+  isLoading: boolean;
 }
 
 export const ResponsiveTable: React.FC<ResponsiveTableProps> = (props) => {

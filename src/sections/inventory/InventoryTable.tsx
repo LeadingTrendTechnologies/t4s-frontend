@@ -32,8 +32,14 @@ const InventoryTable: React.FC<ResponsiveTableProps> = (props) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.only('xs'));
 
-  const [data, setData] = useState<Row[]>(props.rows);
+  const [data, setData] = useState<Row[]>([]);
   const [searchText, setSearchText] = useState<string>('');
+
+  useEffect(() => {
+    if (props.rows) {
+      setData(props.rows);
+    }
+  }, [props.rows]);
 
   useEffect(() => {
     if (searchText) {
@@ -63,12 +69,12 @@ const InventoryTable: React.FC<ResponsiveTableProps> = (props) => {
             sx={{
               mt: 3,
               px: 3,
-              mb: 3,
+              pb: 3,
               borderBottom: isMobile ? 'thin solid rgba(0, 0, 0, 0.12)' : '',
             }}
             justifyContent="flex-start"
           >
-            {!!data.length ? (
+            {!props.isLoading ? (
               <TextField
                 fullWidth={isMobile}
                 label="Search"
@@ -93,7 +99,7 @@ const InventoryTable: React.FC<ResponsiveTableProps> = (props) => {
               />
             ) : (
               <Skeleton
-                animation="wave"
+                animation="pulse"
                 variant="rectangular"
                 width={isMobile ? '100%' : '400px'}
                 height={55}
