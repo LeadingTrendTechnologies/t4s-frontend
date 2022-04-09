@@ -1,4 +1,4 @@
-import { QueryClient, useQuery, useQueryClient } from 'react-query';
+import { useQuery } from 'react-query';
 
 export enum QueryKey {
   schools = 'schools',
@@ -6,9 +6,8 @@ export enum QueryKey {
   adminInventory = 'admin-Inventory',
 }
 
-export const useGetData = (key: QueryKey, api: (params?: any) => any) => {
-  return useQuery(key, api, {
+export const useGetData = (key: QueryKey, api: (params?: any) => any) =>
+  useQuery(key, api, {
     refetchOnWindowFocus: false,
     refetchOnMount: false,
   });
-};

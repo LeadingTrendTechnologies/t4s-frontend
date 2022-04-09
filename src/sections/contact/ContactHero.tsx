@@ -70,7 +70,7 @@ export default function ContactHero() {
                       style={{ textDecoration: 'underline' }}
                       target="_blank"
                     >
-                      {contact.address}
+                      {contact.address} (Click for directions)
                     </a>
                     <br /> {contact.email}
                   </Typography>

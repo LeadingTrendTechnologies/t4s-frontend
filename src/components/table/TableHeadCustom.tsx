@@ -1,14 +1,6 @@
 // @mui
 import { Theme } from '@mui/material/styles';
-import {
-  Box,
-  SxProps,
-  Checkbox,
-  TableRow,
-  TableCell,
-  TableHead,
-  TableSortLabel,
-} from '@mui/material';
+import { Box, SxProps, TableRow, TableCell, TableHead, TableSortLabel } from '@mui/material';
 
 // ----------------------------------------------------------------------
 

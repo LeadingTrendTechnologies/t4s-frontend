@@ -58,6 +58,7 @@ const InventoryTable: React.FC<ResponsiveTableProps> = (props) => {
     } else {
       setData(props.rows);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchText]);
 
   return (

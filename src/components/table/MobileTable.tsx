@@ -38,26 +38,24 @@ export const MobileTable: React.FC<ResponsiveTableProps> = (props) => {
         ) : (
           <Table aria-label="simple table">
             <TableBody>
-              {rows
-                .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                .map((row, rowIdx) => {
-                  return columns.map((column, columnIdx) => (
-                    <TableRow
-                      key={column.key}
-                      sx={{
-                        borderBottom:
-                          columnIdx === columns.length - 1 && rowIdx !== rows.length - 1
-                            ? 'thin solid rgba(0, 0, 0, 0.12)'
-                            : '',
-                      }}
-                    >
-                      <TableCell component="th" scope="row">
-                        <b>{column.name}</b>
-                      </TableCell>
-                      <TableCell align="right">{row[column.key]}</TableCell>
-                    </TableRow>
-                  ));
-                })}
+              {rows.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage).map((row, rowIdx) =>
+                columns.map((column, columnIdx) => (
+                  <TableRow
+                    key={column.key}
+                    sx={{
+                      borderBottom:
+                        columnIdx === columns.length - 1 && rowIdx !== rows.length - 1
+                          ? 'thin solid rgba(0, 0, 0, 0.12)'
+                          : '',
+                    }}
+                  >
+                    <TableCell component="th" scope="row">
+                      <b>{column.name}</b>
+                    </TableCell>
+                    <TableCell align="right">{row[column.key]}</TableCell>
+                  </TableRow>
+                ))
+              )}
             </TableBody>
           </Table>
         )}

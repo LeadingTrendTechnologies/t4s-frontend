@@ -49,7 +49,7 @@ export const DesktopTable: React.FC<ResponsiveTableProps> = (props) => {
       defaultOrderBy: 'name',
     });
 
-  const [filterName, setFilterName] = useState('');
+  const [filterName] = useState('');
 
   const dataFiltered = applySortFilter({
     tableData: props.rows,
@@ -82,15 +82,13 @@ export const DesktopTable: React.FC<ResponsiveTableProps> = (props) => {
             <TableBody>
               {dataFiltered
                 .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                .map((row, idx) => {
-                  return (
-                    <TableRow key={idx}>
-                      {props.columns.map((column) => (
-                        <TableCell key={column.key}>{row[column.key]}</TableCell>
-                      ))}
-                    </TableRow>
-                  );
-                })}
+                .map((row, idx) => (
+                  <TableRow key={idx}>
+                    {props.columns.map((column) => (
+                      <TableCell key={column.key}>{row[column.key]}</TableCell>
+                    ))}
+                  </TableRow>
+                ))}
             </TableBody>
           </Table>
         )}
