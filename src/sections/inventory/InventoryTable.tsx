@@ -10,6 +10,7 @@ import {
   InputAdornment,
   useTheme,
   useMediaQuery,
+  Skeleton,
 } from '@mui/material';
 import { ResponsiveTable, ResponsiveTableProps, Row } from 'src/components/table/ResponsiveTable';
 import { Icon } from '@iconify/react';
@@ -31,7 +32,7 @@ const InventoryTable: React.FC<ResponsiveTableProps> = (props) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.only('xs'));
 
-  const [data, setData] = useState<Row[]>([]);
+  const [data, setData] = useState<Row[]>(props.rows);
   const [searchText, setSearchText] = useState<string>('');
 
   useEffect(() => {
@@ -62,32 +63,43 @@ const InventoryTable: React.FC<ResponsiveTableProps> = (props) => {
             sx={{
               mt: 3,
               px: 3,
+              mb: 3,
               borderBottom: isMobile ? 'thin solid rgba(0, 0, 0, 0.12)' : '',
             }}
             justifyContent="flex-start"
           >
-            <TextField
-              fullWidth={isMobile}
-              label="Search"
-              sx={{ mb: 3, width: isMobile ? '100%' : '400px' }}
-              onChange={(e) => setSearchText(e.target.value)}
-              value={searchText}
-              InputProps={{
-                endAdornment: (
-                  <InputAdornment position="end">
-                    {searchText && (
-                      <Icon
-                        icon="bi:x-lg"
-                        width={20}
-                        style={{ marginRight: '0.5rem' }}
-                        onClick={() => setSearchText('')}
-                      />
-                    )}
-                    <Icon icon="ant-design:search-outlined" width={25} />
-                  </InputAdornment>
-                ),
-              }}
-            />
+            {!!data.length ? (
+              <TextField
+                fullWidth={isMobile}
+                label="Search"
+                sx={{ width: isMobile ? '100%' : '400px' }}
+                onChange={(e) => setSearchText(e.target.value)}
+                value={searchText}
+                InputProps={{
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      {searchText && (
+                        <Icon
+                          icon="bi:x-lg"
+                          width={20}
+                          style={{ marginRight: '0.5rem' }}
+                          onClick={() => setSearchText('')}
+                        />
+                      )}
+                      <Icon icon="ant-design:search-outlined" width={25} />
+                    </InputAdornment>
+                  ),
+                }}
+              />
+            ) : (
+              <Skeleton
+                animation="wave"
+                variant="rectangular"
+                width={isMobile ? '100%' : '400px'}
+                height={55}
+                sx={{ borderRadius: '6px' }}
+              />
+            )}
           </Grid>
 
           <ResponsiveTable {...props} rows={data} />

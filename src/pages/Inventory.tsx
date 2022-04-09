@@ -5,6 +5,9 @@ import Page from '../components/Page';
 // sections
 import InventoryTable from 'src/sections/inventory/InventoryTable';
 import { Header } from 'src/components/Header';
+import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
+import { getUserInventory } from 'src/api/inventory';
+import { useEffect, useState } from 'react';
 
 // ----------------------------------------------------------------------
 
@@ -110,6 +113,18 @@ const rows = [
 // ----------------------------------------------------------------------
 
 export default function Inventory() {
+  const [inventory, setInventory] = useState([]);
+
+  const { data } = useGetData(QueryKey.userInventory, getUserInventory);
+
+  useEffect(() => {
+    console.log(data);
+    if (data) {
+      console.log(data);
+      setInventory(data);
+    }
+  }, [data]);
+
   return (
     <Page title="Inventory">
       <RootStyle>
@@ -117,7 +132,7 @@ export default function Inventory() {
           title="Inventory"
           subtitle="Below is a current list of inventory we have in stock."
         />
-        <InventoryTable columns={columns} rows={rows} />
+        <InventoryTable columns={columns} rows={inventory} />
       </RootStyle>
     </Page>
   );
