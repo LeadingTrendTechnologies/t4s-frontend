@@ -5,6 +5,8 @@ import Page from '../components/Page';
 // sections
 import InventoryTable from 'src/sections/inventory/InventoryTable';
 import { Header } from 'src/components/Header';
+import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
+import { getUserInventory } from 'src/api/inventory';
 
 // ----------------------------------------------------------------------
 
@@ -15,9 +17,34 @@ const RootStyle = styled('div')(({ theme }) => ({
   },
 }));
 
+const columns = [
+  {
+    name: 'Item Name',
+    key: 'name',
+  },
+  {
+    name: 'In Stock',
+    key: 'amount',
+  },
+  {
+    name: 'Limit',
+    key: 'limit',
+  },
+  {
+    name: 'Location(s)',
+    key: 'locationString',
+  },
+  {
+    name: 'Description',
+    key: 'description',
+  },
+];
+
 // ----------------------------------------------------------------------
 
 export default function Inventory() {
+  const { data, status } = useGetData(QueryKey.userInventory, getUserInventory);
+
   return (
     <Page title="Inventory">
       <RootStyle>
@@ -25,7 +52,7 @@ export default function Inventory() {
           title="Inventory"
           subtitle="Below is a current list of inventory we have in stock."
         />
-        <InventoryTable />
+        <InventoryTable isLoading={status === 'loading'} columns={columns} rows={data || []} />
       </RootStyle>
     </Page>
   );
