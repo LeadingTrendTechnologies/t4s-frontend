@@ -1,73 +1,100 @@
 import * as React from 'react';
-import Table from '@mui/material/Table';
-import TableBody from '@mui/material/TableBody';
-import TableCell from '@mui/material/TableCell';
-import TableContainer from '@mui/material/TableContainer';
-import TableHead from '@mui/material/TableHead';
-import TableRow from '@mui/material/TableRow';
-import Paper from '@mui/material/Paper';
 import { styled } from '@mui/material/styles';
-import { Container, StackProps, Stack, Card } from '@mui/material';
-
-function createData(name: string, calories: number, fat: number, carbs: number, protein: number) {
-  return { name, calories, fat, carbs, protein };
-}
-
-const rows = [
-  createData('Frozen yoghurt', 159, 6.0, 24, 4.0),
-  createData('Ice cream sandwich', 237, 9.0, 37, 4.3),
-  createData('Eclair', 262, 16.0, 24, 6.0),
-  createData('Cupcake', 305, 3.7, 67, 4.3),
-  createData('Gingerbread', 356, 16.0, 49, 3.9),
-];
+import {
+  Container,
+  StackProps,
+  Stack,
+  Card,
+  TextField,
+  Grid,
+  InputAdornment,
+  useTheme,
+  useMediaQuery,
+} from '@mui/material';
+import { ResponsiveTable, ResponsiveTableProps, Row } from 'src/components/table/ResponsiveTable';
+import { Icon } from '@iconify/react';
+import { useEffect, useState } from 'react';
 
 const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props} />)(
   ({ theme }) => ({
     zIndex: 10,
     margin: 'auto',
-    textAlign: 'center',
     position: 'relative',
-    paddingTop: theme.spacing(10),
-    paddingBottom: theme.spacing(15),
+    [theme.breakpoints.up('sm')]: {
+      paddingTop: theme.spacing(10),
+      paddingBottom: theme.spacing(15),
+    },
   })
 );
 
-export default function InventoryTable() {
+const InventoryTable: React.FC<ResponsiveTableProps> = (props) => {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.only('xs'));
+
+  const [data, setData] = useState<Row[]>([]);
+  const [searchText, setSearchText] = useState<string>('');
+
+  useEffect(() => {
+    if (searchText) {
+      setData(
+        props.rows.filter((row) => {
+          const rowValues = Object.values(row);
+          for (let index = 0; index < rowValues.length; index++) {
+            if (JSON.stringify(rowValues[index]).toLowerCase().includes(searchText.toLowerCase())) {
+              return true;
+            }
+          }
+
+          return false;
+        })
+      );
+    } else {
+      setData(props.rows);
+    }
+  }, [searchText]);
+
   return (
-    <Container>
+    <Container disableGutters={isMobile}>
       <ContentStyle>
-        <Card variant="outlined" sx={{ border: '1px solid black' }}>
-          <TableContainer component={Paper}>
-            <Table sx={{ minWidth: 650 }} aria-label="simple table">
-              <TableHead>
-                <TableRow>
-                  <TableCell>Dessert (100g serving)</TableCell>
-                  <TableCell align="right">Calories</TableCell>
-                  <TableCell align="right">Fat&nbsp;(g)</TableCell>
-                  <TableCell align="right">Carbs&nbsp;(g)</TableCell>
-                  <TableCell align="right">Protein&nbsp;(g)</TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {rows.map((row) => (
-                  <TableRow
-                    key={row.name}
-                    sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
-                  >
-                    <TableCell component="th" scope="row">
-                      {row.name}
-                    </TableCell>
-                    <TableCell align="right">{row.calories}</TableCell>
-                    <TableCell align="right">{row.fat}</TableCell>
-                    <TableCell align="right">{row.carbs}</TableCell>
-                    <TableCell align="right">{row.protein}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </TableContainer>
+        <Card variant="outlined" sx={{ borderRadius: isMobile ? 0 : '6px' }}>
+          <Grid
+            container
+            sx={{
+              mt: 3,
+              px: 3,
+              borderBottom: isMobile ? 'thin solid rgba(0, 0, 0, 0.12)' : '',
+            }}
+            justifyContent="flex-start"
+          >
+            <TextField
+              fullWidth={isMobile}
+              label="Search"
+              sx={{ mb: 3, width: isMobile ? '100%' : '400px' }}
+              onChange={(e) => setSearchText(e.target.value)}
+              value={searchText}
+              InputProps={{
+                endAdornment: (
+                  <InputAdornment position="end">
+                    {searchText && (
+                      <Icon
+                        icon="bi:x-lg"
+                        width={20}
+                        style={{ marginRight: '0.5rem' }}
+                        onClick={() => setSearchText('')}
+                      />
+                    )}
+                    <Icon icon="ant-design:search-outlined" width={25} />
+                  </InputAdornment>
+                ),
+              }}
+            />
+          </Grid>
+
+          <ResponsiveTable {...props} rows={data} />
         </Card>
       </ContentStyle>
     </Container>
   );
-}
+};
+
+export default InventoryTable;

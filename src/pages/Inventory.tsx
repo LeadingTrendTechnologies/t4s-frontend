@@ -15,6 +15,98 @@ const RootStyle = styled('div')(({ theme }) => ({
   },
 }));
 
+const columns = [
+  {
+    name: 'Item Name',
+    key: 'name',
+  },
+  {
+    name: 'In Stock',
+    key: 'amount',
+  },
+  {
+    name: 'Limit',
+    key: 'limit',
+  },
+  {
+    name: 'Location(s)',
+    key: 'locationString',
+  },
+  {
+    name: 'Description',
+    key: 'description',
+  },
+];
+
+const rows = [
+  {
+    description: 'This is a test description to make everything looks good',
+    limit: 6,
+    locations: {
+      A2: 33,
+    },
+    name: 'Backpacks',
+    minimum: 21,
+    amount: 33,
+    locationString: 'A2',
+  },
+  {
+    description: '',
+    limit: 5,
+    locations: {
+      A1: 184,
+    },
+    name: 'test',
+    minimum: 20,
+    amount: 184,
+    locationString: 'A1',
+  },
+  {
+    description: '',
+    limit: 5,
+    locations: {
+      A1: 193,
+    },
+    name: 'test',
+    minimum: 20,
+    amount: 193,
+    locationString: 'A1',
+  },
+  {
+    description: '',
+    limit: 5,
+    locations: {
+      A1: 194,
+    },
+    name: 'test',
+    minimum: 20,
+    amount: 194,
+    locationString: 'A1',
+  },
+  {
+    description: '',
+    limit: 5,
+    locations: {
+      A1: 193,
+    },
+    name: 'test',
+    minimum: 20,
+    amount: 193,
+    locationString: 'A1',
+  },
+  {
+    description: '',
+    limit: 5,
+    locations: {
+      A1: 194,
+    },
+    name: 'test',
+    minimum: 20,
+    amount: 194,
+    locationString: 'A1',
+  },
+];
+
 // ----------------------------------------------------------------------
 
 export default function Inventory() {
@@ -25,7 +117,7 @@ export default function Inventory() {
           title="Inventory"
           subtitle="Below is a current list of inventory we have in stock."
         />
-        <InventoryTable />
+        <InventoryTable columns={columns} rows={rows} />
       </RootStyle>
     </Page>
   );

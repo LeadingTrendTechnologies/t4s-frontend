@@ -50,43 +50,30 @@ export default function TableHeadCustom({
   return (
     <TableHead sx={sx}>
       <TableRow>
-        {onSelectAllRows && (
-          <TableCell padding="checkbox">
-            <Checkbox
-              indeterminate={numSelected > 0 && numSelected < rowCount}
-              checked={rowCount > 0 && numSelected === rowCount}
-              onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
-                onSelectAllRows(event.target.checked)
-              }
-            />
-          </TableCell>
-        )}
-
         {headLabel.map((headCell) => (
           <TableCell
-            key={headCell.id}
-            align={headCell.align || 'left'}
-            sortDirection={orderBy === headCell.id ? order : false}
-            sx={{ width: headCell.width, minWidth: headCell.minWidth }}
+            key={headCell.key}
+            align={'left'}
+            sortDirection={orderBy === headCell.key ? order : false}
+            sx={{ width: '10px' }}
           >
             {onSort ? (
               <TableSortLabel
                 hideSortIcon
-                active={orderBy === headCell.id}
-                direction={orderBy === headCell.id ? order : 'asc'}
-                onClick={() => onSort(headCell.id)}
-                sx={{ textTransform: 'capitalize' }}
+                active={orderBy === headCell.key}
+                direction={orderBy === headCell.key ? order : 'asc'}
+                onClick={() => onSort(headCell.key)}
               >
-                {headCell.label}
+                {headCell.name}
 
-                {orderBy === headCell.id ? (
+                {orderBy === headCell.key ? (
                   <Box sx={{ ...visuallyHidden }}>
                     {order === 'desc' ? 'sorted descending' : 'sorted ascending'}
                   </Box>
                 ) : null}
               </TableSortLabel>
             ) : (
-              headCell.label
+              headCell.name
             )}
           </TableCell>
         ))}
