@@ -14,7 +14,6 @@ import AuthGuard from '../guards/AuthGuard';
 import { PATH_AFTER_LOGIN } from '../config';
 // components
 import LoadingScreen from '../components/LoadingScreen';
-import Inventory from 'src/pages/Inventory';
 
 // ----------------------------------------------------------------------
 
@@ -166,6 +165,7 @@ export default function Router() {
         { path: 'about-us', element: <About /> },
         { path: 'inventory', element: <Inventory /> },
         { path: 'reservation', element: <Reservation /> },
+        { path: 'shop', element: <Shopping /> },
         { path: 'contact-us', element: <Contact /> },
         { path: 'faqs', element: <Faqs /> },
         {
@@ -239,6 +239,8 @@ const HomePage = Loadable(lazy(() => import('../pages/Home')));
 const About = Loadable(lazy(() => import('../pages/About')));
 const Contact = Loadable(lazy(() => import('../pages/Contact')));
 const Reservation = Loadable(lazy(() => import('../pages/Reservation')));
+const Inventory = Loadable(lazy(() => import('../pages/Inventory')));
+const Shopping = Loadable(lazy(() => import('../pages/Shopping')));
 const Faqs = Loadable(lazy(() => import('../pages/Faqs')));
 const ComingSoon = Loadable(lazy(() => import('../pages/ComingSoon')));
 const Maintenance = Loadable(lazy(() => import('../pages/Maintenance')));

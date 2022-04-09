@@ -15,7 +15,7 @@ import Label from '../../components/Label';
 //
 import MenuDesktop from './MenuDesktop';
 import MenuMobile from './MenuMobile';
-import navConfig from './MenuConfig';
+import useNavMenu from './MenuConfig';
 
 // ----------------------------------------------------------------------
 
@@ -56,6 +56,8 @@ export default function MainHeader() {
 
   const isHome = pathname === '/';
 
+  const navConfig = useNavMenu();
+
   return (
     <AppBar sx={{ boxShadow: 0, bgcolor: 'transparent' }}>
       <ToolbarStyle
@@ -78,9 +80,13 @@ export default function MainHeader() {
 
           {isDesktop && <Box sx={{ flexGrow: 1 }} />}
 
-          {isDesktop && <MenuDesktop isOffset={isOffset} isHome={isHome} navConfig={navConfig} />}
+          {isDesktop && (
+            <MenuDesktop isOffset={isOffset} isHome={isHome} navConfig={navConfig || []} />
+          )}
 
-          {!isDesktop && <MenuMobile isOffset={isOffset} isHome={isHome} navConfig={navConfig} />}
+          {!isDesktop && (
+            <MenuMobile isOffset={isOffset} isHome={isHome} navConfig={navConfig || []} />
+          )}
         </Container>
       </ToolbarStyle>
 
