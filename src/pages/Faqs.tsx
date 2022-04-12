@@ -1,11 +1,13 @@
 // @mui
 import { styled } from '@mui/material/styles';
-import { Grid, Container, Typography } from '@mui/material';
+import { Grid, Container, Typography, Box } from '@mui/material';
 // components
 import Page from '../components/Page';
 // sections
-import { FaqsHero, FaqsCategory, FaqsList, FaqsForm } from '../sections/faqs';
+import { FaqsList } from '../sections/faqs';
 import { ContactForm } from 'src/sections/contact';
+import { Header } from 'src/components/Header';
+import { TextAnimate, varFade } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
 
@@ -16,13 +18,32 @@ const RootStyle = styled('div')(({ theme }) => ({
   },
 }));
 
+const BoxContainer = styled(Box)(({ theme }) => ({
+  display: 'inline-flex',
+  color: 'common.white',
+  flexWrap: 'wrap',
+  justifyContent: 'center',
+}));
 // ----------------------------------------------------------------------
 
 export default function Faqs() {
   return (
     <Page title="Faqs">
       <RootStyle>
-        <FaqsHero />
+        <Header
+          title={
+            <div>
+              <TextAnimate text="How" sx={{ color: 'primary.main' }} variants={varFade().inRight} />
+              <br />
+              <BoxContainer sx={{ display: 'inline-flex', color: 'common.white' }}>
+                <TextAnimate text="can" sx={{ mr: 2 }} />
+                <TextAnimate text="we" sx={{ mr: 2 }} />
+                <TextAnimate text="help" sx={{ mr: 2 }} />
+                <TextAnimate text="you?" />
+              </BoxContainer>
+            </div>
+          }
+        />
 
         <Container sx={{ mt: 15, mb: 10, position: 'relative' }}>
           <Typography variant="h3" sx={{ mb: 5 }}>

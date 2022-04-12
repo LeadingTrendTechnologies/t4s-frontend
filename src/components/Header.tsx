@@ -11,7 +11,7 @@ const RootStyle = styled('div')(({ theme }) => ({
   backgroundSize: 'cover',
   backgroundPosition: 'center',
   backgroundImage:
-    'url(https://minimal-assets-api.vercel.app/assets/overlay.svg), url(https://minimal-assets-api.vercel.app/assets/images/about/hero.jpg)',
+    'url(/assets/overlay.svg), url(https://minimal-assets-api.vercel.app/assets/images/about/hero.jpg)',
   padding: theme.spacing(10, 0),
   [theme.breakpoints.up('md')]: {
     height: 460,
@@ -37,7 +37,7 @@ const ContentStyle = styled('div')(({ theme }) => ({
 
 interface HeaderProps {
   title: string | React.ReactNode;
-  subtitle: string | React.ReactNode;
+  subtitle?: string | React.ReactNode;
 }
 
 export const Header: React.FC<HeaderProps> = (props) => {

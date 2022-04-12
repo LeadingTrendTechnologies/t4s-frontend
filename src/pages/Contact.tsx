@@ -1,10 +1,15 @@
 // @mui
 import { styled } from '@mui/material/styles';
-import { Grid, Container, Typography } from '@mui/material';
+import { Grid, Container, Typography, Box } from '@mui/material';
 // components
 import Page from '../components/Page';
 // sections
-import { ContactHero, ContactForm, ContactMap } from '../sections/contact';
+import { ContactForm, ContactMap } from '../sections/contact';
+import { Header } from 'src/components/Header';
+import { TextAnimate, varFade } from 'src/components/animate';
+import { address, email } from 'src/utils/getBaseInfo';
+import { m } from 'framer-motion';
+import useAddressLinks from 'src/hooks/useAddressLink';
 
 // ----------------------------------------------------------------------
 
@@ -18,10 +23,44 @@ const RootStyle = styled('div')(({ theme }) => ({
 // ----------------------------------------------------------------------
 
 export default function Contact() {
+  const addressLink = useAddressLinks();
+
   return (
     <Page title="Contact us">
       <RootStyle>
-        <ContactHero />
+        <Header
+          title={
+            <>
+              <TextAnimate
+                text="Where"
+                sx={{ color: 'primary.main' }}
+                variants={varFade().inRight}
+              />
+              <br />
+              <Box sx={{ display: 'inline-flex', color: 'common.white' }}>
+                <TextAnimate text="to" sx={{ mr: 2 }} />
+                <TextAnimate text="find" sx={{ mr: 2 }} />
+                <TextAnimate text="us?" />
+              </Box>
+            </>
+          }
+          subtitle={
+            <Grid item sx={{ color: 'common.white' }}>
+              <m.div variants={varFade().inRight}>
+                <Typography variant="body1">
+                  <a
+                    onClick={() => window.open(addressLink)}
+                    style={{ textDecoration: 'underline' }}
+                    target="_blank"
+                  >
+                    {address} (Click for directions)
+                  </a>
+                  <br /> {email}
+                </Typography>
+              </m.div>
+            </Grid>
+          }
+        />
 
         <Container sx={{ my: 10 }}>
           <Grid container spacing={10}>
