@@ -18,11 +18,9 @@ type FormValuesProps = {
   code2: string;
   code3: string;
   code4: string;
-  code5: string;
-  code6: string;
 };
 
-type ValueNames = 'code1' | 'code2' | 'code3' | 'code4' | 'code5' | 'code6';
+type ValueNames = 'code1' | 'code2' | 'code3' | 'code4';
 
 export default function VerifyCodeForm() {
   const navigate = useNavigate();
@@ -34,8 +32,6 @@ export default function VerifyCodeForm() {
     code2: Yup.string().required('Code is required'),
     code3: Yup.string().required('Code is required'),
     code4: Yup.string().required('Code is required'),
-    code5: Yup.string().required('Code is required'),
-    code6: Yup.string().required('Code is required'),
   });
 
   const defaultValues = {
@@ -43,8 +39,6 @@ export default function VerifyCodeForm() {
     code2: '',
     code3: '',
     code4: '',
-    code5: '',
-    code6: '',
   };
 
   const {
@@ -73,7 +67,7 @@ export default function VerifyCodeForm() {
 
       enqueueSnackbar('Verify success!');
 
-      navigate(PATH_DASHBOARD.root, { replace: true });
+      // navigate(PATH_DASHBOARD.root, { replace: true });
     } catch (error) {
       console.error(error);
     }
@@ -101,7 +95,7 @@ export default function VerifyCodeForm() {
     const fieldIntIndex = Number(fieldIndex);
 
     if (value.length >= maxLength) {
-      if (fieldIntIndex < 6) {
+      if (fieldIntIndex < 4) {
         const nextfield = document.querySelector(`input[name=code${fieldIntIndex + 1}]`);
 
         if (nextfield !== null) {
@@ -125,6 +119,7 @@ export default function VerifyCodeForm() {
               <OutlinedInput
                 {...field}
                 id="field-code"
+                type="tel"
                 autoFocus={index === 0}
                 placeholder="-"
                 onChange={(event: React.ChangeEvent<HTMLInputElement>) =>

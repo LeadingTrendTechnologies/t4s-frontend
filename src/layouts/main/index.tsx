@@ -12,6 +12,7 @@ export default function MainLayout() {
   const { pathname } = useLocation();
 
   const isHome = pathname === '/';
+  const isShopping = pathname === '/shop';
 
   return (
     <Stack sx={{ minHeight: 1 }}>
@@ -19,7 +20,7 @@ export default function MainLayout() {
 
       <Outlet />
 
-      {!isHome && <MainFooter />}
+      {!isHome && !isShopping && <MainFooter />}
     </Stack>
   );
 }
