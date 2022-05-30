@@ -5,7 +5,6 @@ import { useState, useEffect } from 'react';
 export default function useLocalStorage<ValueType>(key: string, defaultValue?: ValueType) {
   const [value, setValue] = useState(() => {
     const storedValue = localStorage.getItem(key);
-    console.log(storedValue);
     return storedValue === null ? defaultValue : JSON.parse(storedValue);
   });
 

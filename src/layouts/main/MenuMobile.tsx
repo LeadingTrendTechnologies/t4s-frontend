@@ -13,6 +13,8 @@ import {
   ListItemIcon,
   ListItemButton,
   ListItemButtonProps,
+  Typography,
+  Grid,
 } from '@mui/material';
 // config
 import { NAVBAR } from '../../config';
@@ -24,6 +26,7 @@ import { IconButtonAnimate } from '../../components/animate';
 import { NavSectionVertical } from '../../components/nav-section';
 //
 import { MenuProps, MenuItemProps } from './type';
+import { PATH_PAGE } from 'src/routes/paths';
 
 // ----------------------------------------------------------------------
 
@@ -46,6 +49,8 @@ const ListItemStyle = styled(ListItemButton)<ListItemStyleProps>(({ theme }) => 
 
 export default function MenuMobile({ isOffset, isHome, navConfig }: MenuProps) {
   const { pathname } = useLocation();
+
+  console.log(pathname);
 
   const [open, setOpen] = useState(false);
 
@@ -80,9 +85,13 @@ export default function MenuMobile({ isOffset, isHome, navConfig }: MenuProps) {
           ...(isOffset && { color: 'text.primary' }),
         }}
       >
-        <Iconify icon={'eva:menu-2-fill'} />
+        <Grid container justifyContent="center" alignItems="center">
+          <Iconify icon={'eva:menu-2-fill'} />
+          {pathname === PATH_PAGE.shop && (
+            <Typography sx={{ left: '50vw' }}>Shopping Cart</Typography>
+          )}
+        </Grid>
       </IconButtonAnimate>
-
       <Drawer
         open={drawerOpen}
         onClose={handleDrawerClose}

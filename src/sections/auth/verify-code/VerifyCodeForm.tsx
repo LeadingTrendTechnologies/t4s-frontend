@@ -1,6 +1,5 @@
 import * as Yup from 'yup';
 import { useSnackbar } from 'notistack';
-import { useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
 // form
 import { useForm, Controller } from 'react-hook-form';
@@ -10,6 +9,8 @@ import { OutlinedInput, Stack } from '@mui/material';
 import { LoadingButton } from '@mui/lab';
 // routes
 import { PATH_DASHBOARD } from '../../../routes/paths';
+import axios from 'src/utils/axios';
+import useLocalStorage from 'src/hooks/useLocalStorage';
 
 // ----------------------------------------------------------------------
 
@@ -20,10 +21,15 @@ type FormValuesProps = {
   code4: string;
 };
 
+interface VerifyCodeFormProps {
+  setError: any;
+  setShowInput: any;
+}
+
 type ValueNames = 'code1' | 'code2' | 'code3' | 'code4';
 
-export default function VerifyCodeForm() {
-  const navigate = useNavigate();
+const VerifyCodeForm: React.FC<VerifyCodeFormProps> = (props) => {
+  const [userDetails, setUserDetails] = useLocalStorage('userDetails');
 
   const { enqueueSnackbar } = useSnackbar();
 
@@ -61,16 +67,17 @@ export default function VerifyCodeForm() {
   }, []);
 
   const onSubmit = async (data: FormValuesProps) => {
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 500));
-      console.log('code:', Object.values(data).join(''));
-
-      enqueueSnackbar('Verify success!');
-
-      // navigate(PATH_DASHBOARD.root, { replace: true });
-    } catch (error) {
-      console.error(error);
-    }
+    props.setError('');
+    await axios
+      .get(`/reservation/${Object.values(data).join('')}`)
+      .then((data) => {
+        setUserDetails(data.data);
+        enqueueSnackbar(`Welcome ${data.data.firstName}!`);
+        props.setShowInput(false);
+      })
+      .catch((error) => {
+        props.setError(error.message);
+      });
   };
 
   const handlePasteClipboard = (event: ClipboardEvent) => {
@@ -108,7 +115,10 @@ export default function VerifyCodeForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)}>
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}
+    >
       <Stack direction="row" spacing={2} justifyContent="center">
         {Object.keys(values).map((name, index) => (
           <Controller
@@ -147,10 +157,11 @@ export default function VerifyCodeForm() {
         variant="contained"
         loading={isSubmitting}
         disabled={!isValid}
-        sx={{ mt: 3 }}
+        sx={{ mt: 3, width: '10rem' }}
       >
         Verify
       </LoadingButton>
     </form>
   );
-}
+};
+export default VerifyCodeForm;
