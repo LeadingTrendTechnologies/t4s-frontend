@@ -13,6 +13,9 @@ import Page from '../../components/Page';
 import HeaderBreadcrumbs from '../../components/HeaderBreadcrumbs';
 // sections
 import UserNewEditForm from '../../sections/@dashboard/user/UserNewEditForm';
+import { useEffect, useState } from 'react';
+import { User } from 'src/@types/user';
+import { getUser } from 'src/api/user';
 
 // ----------------------------------------------------------------------
 
@@ -21,11 +24,52 @@ export default function UserCreate() {
 
   const { pathname } = useLocation();
 
-  const { name = '' } = useParams();
+  const { userId = '' } = useParams();
 
   const isEdit = pathname.includes('edit');
 
-  const currentUser = _userList.find((user) => paramCase(user.name) === name);
+  const [user, setUser] = useState<User>({
+    _id: '',
+    userId: '',
+    firstName: '',
+    lastName: '',
+    grade: '',
+    classLoad: undefined,
+    school: '',
+    email: '',
+    createdAt: '',
+    updatedAt: '',
+    __v: '',
+  });
+
+  const [name, setName] = useState<string>('');
+
+  useEffect(() => {
+    if (userId) {
+      getUser(userId)
+        .then((userResponse: User) => {
+          setName(`${userResponse.firstName} ${userResponse.lastName}`);
+          setUser(userResponse);
+        })
+        .catch((err: any) => {
+          console.log(err);
+        });
+    } else {
+      setUser({
+        _id: '',
+        userId: '',
+        firstName: '',
+        lastName: '',
+        grade: '',
+        classLoad: undefined,
+        school: '',
+        email: '',
+        createdAt: '',
+        updatedAt: '',
+        __v: '',
+      });
+    }
+  }, [userId]);
 
   return (
     <Page title="User: Create a new user">
@@ -39,7 +83,7 @@ export default function UserCreate() {
           ]}
         />
 
-        <UserNewEditForm isEdit={isEdit} currentUser={currentUser} />
+        <UserNewEditForm isEdit={isEdit} currentUser={user} />
       </Container>
     </Page>
   );

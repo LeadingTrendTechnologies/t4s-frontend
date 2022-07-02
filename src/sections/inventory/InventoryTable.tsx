@@ -12,9 +12,10 @@ import {
   useMediaQuery,
   Skeleton,
 } from '@mui/material';
-import { ResponsiveTable, ResponsiveTableProps, Row } from 'src/components/table/ResponsiveTable';
+import { ResponsiveTable } from 'src/components/table/ResponsiveTable';
 import { Icon } from '@iconify/react';
 import { useEffect, useState } from 'react';
+import { TableProps, Row, ResponsiveTableProps } from 'src/@types/table';
 
 const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props} />)(
   ({ theme }) => ({

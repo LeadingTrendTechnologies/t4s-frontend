@@ -1,11 +1,11 @@
 // ----------------------------------------------------------------------
 
-function path(root: string, sublink: string) {
+export function path(root: string, sublink: string) {
   return `${root}${sublink}`;
 }
 
-const ROOTS_AUTH = '/auth';
-const ROOTS_DASHBOARD = '/dashboard';
+export const ROOTS_AUTH = '/auth';
+export const ROOTS_DASHBOARD = '/dashboard';
 
 // ----------------------------------------------------------------------
 
@@ -62,7 +62,7 @@ export const PATH_DASHBOARD = {
     cards: path(ROOTS_DASHBOARD, '/user/cards'),
     profile: path(ROOTS_DASHBOARD, '/user/profile'),
     account: path(ROOTS_DASHBOARD, '/user/account'),
-    edit: (name: string) => path(ROOTS_DASHBOARD, `/user/${name}/edit`),
+    edit: (userId: string) => path(ROOTS_DASHBOARD, `/user/${userId}/edit`),
     demoEdit: path(ROOTS_DASHBOARD, `/user/reece-chung/edit`),
   },
   eCommerce: {

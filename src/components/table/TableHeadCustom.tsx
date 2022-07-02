@@ -29,16 +29,7 @@ type Props = {
   sx?: SxProps<Theme>;
 };
 
-export default function TableHeadCustom({
-  order,
-  orderBy,
-  rowCount = 0,
-  headLabel,
-  numSelected = 0,
-  onSort,
-  onSelectAllRows,
-  sx,
-}: Props) {
+export default function TableHeadCustom({ order, orderBy, headLabel, onSort, sx }: Props) {
   return (
     <TableHead sx={sx}>
       <TableRow>
@@ -69,6 +60,7 @@ export default function TableHeadCustom({
             )}
           </TableCell>
         ))}
+        <TableCell align={'left'} sx={{ width: '10px' }}></TableCell>
       </TableRow>
     </TableHead>
   );

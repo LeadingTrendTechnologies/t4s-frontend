@@ -8,10 +8,11 @@ import {
   Skeleton,
 } from '@mui/material';
 import React, { useState } from 'react';
-import { ResponsiveTableProps } from './ResponsiveTable';
+import { ModifyType, TableProps } from 'src/@types/table';
+import { ModifyItemTableCell } from './ModifyItemTableCell';
 
-export const MobileTable: React.FC<ResponsiveTableProps> = (props) => {
-  const { rows, columns, isLoading } = props;
+export const MobileTable: React.FC<TableProps> = (props) => {
+  const { rows, columns, isLoading, isEditable = false, onModify } = props;
 
   const [rowsPerPage, setRowsPerPage] = useState(5);
   const [page, setPage] = useState(0);
@@ -38,24 +39,42 @@ export const MobileTable: React.FC<ResponsiveTableProps> = (props) => {
         ) : (
           <Table aria-label="simple table">
             <TableBody>
-              {rows.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage).map((row, rowIdx) =>
-                columns.map((column, columnIdx) => (
-                  <TableRow
-                    key={column.key}
-                    sx={{
-                      borderBottom:
-                        columnIdx === columns.length - 1 && rowIdx !== rows.length - 1
-                          ? 'thin solid rgba(0, 0, 0, 0.12)'
-                          : '',
-                    }}
-                  >
-                    <TableCell component="th" scope="row">
-                      <b>{column.name}</b>
-                    </TableCell>
-                    <TableCell align="right">{row[column.key]}</TableCell>
-                  </TableRow>
-                ))
-              )}
+              {rows
+                .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                .map((row, rowIdx) => {
+                  return (
+                    <>
+                      {columns.map((column, columnIdx) => (
+                        <TableRow
+                          key={column.key}
+                          sx={{
+                            borderBottom:
+                              columnIdx === columns.length - 1 &&
+                              rowIdx !== rows.length - 1 &&
+                              !isEditable
+                                ? 'thin solid rgba(0, 0, 0, 0.12)'
+                                : '',
+                          }}
+                        >
+                          <TableCell component="th" scope="row">
+                            <b>{column.name}</b>
+                          </TableCell>
+                          <TableCell align="right">{row[column.key]}</TableCell>
+                        </TableRow>
+                      ))}
+                      {isEditable && onModify && (
+                        <TableRow
+                          sx={{
+                            borderBottom: 'thin solid rgba(0, 0, 0, 0.12)',
+                          }}
+                        >
+                          <TableCell component="th" scope="row"></TableCell>
+                          <ModifyItemTableCell index={rowIdx} onModify={onModify} />
+                        </TableRow>
+                      )}
+                    </>
+                  );
+                })}
             </TableBody>
           </Table>
         )}

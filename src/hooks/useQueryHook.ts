@@ -1,9 +1,10 @@
-import { useQuery } from 'react-query';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
 
 export enum QueryKey {
   schools = 'schools',
   userInventory = 'user-Inventory',
   adminInventory = 'admin-Inventory',
+  users = 'users',
 }
 
 export const useGetData = (key: QueryKey, api: (params?: any) => any) =>
@@ -11,3 +12,30 @@ export const useGetData = (key: QueryKey, api: (params?: any) => any) =>
     refetchOnWindowFocus: false,
     refetchOnMount: false,
   });
+
+interface MutateDataProps<T extends object> {
+  id?: string;
+  data?: T;
+}
+
+export const useMutateData = <T extends object>(
+  api: (param0?: any, param1?: any) => any,
+  invalidateKey?: QueryKey[]
+) => {
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    async (data: MutateDataProps<T>) => {
+      if (data.id) {
+        return api(data.id, data.data);
+      }
+      return api(data.data);
+    },
+    {
+      onSuccess: () => {
+        queryClient.removeQueries(invalidateKey);
+        queryClient.invalidateQueries(invalidateKey);
+      },
+    }
+  );
+};
