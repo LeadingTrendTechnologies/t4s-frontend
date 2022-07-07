@@ -19,7 +19,7 @@ export const ShoppingContainer = () => {
       alignContent="center"
       sx={{ p: 3, flexGrow: 1, height: 'calc(100vh - 64px)', width: '100%' }}
     >
-      <Stack spacing={3} sx={{ display: 'flex', flexDirection: 'column', width: '70%' }}>
+      <Stack spacing={3} sx={{ display: 'flex', flexDirection: 'column', width: '100%' }}>
         {showScanner ? <ScanBin /> : <ShoppingCart />}
       </Stack>
     </Grid>

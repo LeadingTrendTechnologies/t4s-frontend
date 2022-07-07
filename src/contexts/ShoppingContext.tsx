@@ -139,6 +139,7 @@ const ShoppingProvider: FC<ShoppingProviderProps> = ({ children }) => {
   };
 
   const endTimer = () => {
+    setTimerInfo(null);
     dispatch({
       type: Types.SET_TIME,
       payload: {
