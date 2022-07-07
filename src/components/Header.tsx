@@ -1,7 +1,7 @@
 import { m } from 'framer-motion';
 // @mui
 import { styled } from '@mui/material/styles';
-import { Box, Container, Typography } from '@mui/material';
+import { Container, Typography } from '@mui/material';
 // components
 import { MotionContainer, TextAnimate, varFade } from '../components/animate';
 

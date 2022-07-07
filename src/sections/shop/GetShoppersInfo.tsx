@@ -5,11 +5,7 @@ import { ShopperInfoForm } from './ShopperInfoForm';
 import Image from '../../components/Image';
 import Logo from '../../assets/compressed-logo.png';
 
-interface GetShoppersInfoProps {
-  setShowInput: React.Dispatch<React.SetStateAction<boolean>>;
-}
-
-export const GetShoppersInfo: React.FC<GetShoppersInfoProps> = (props) => {
+export const GetShoppersInfo = () => {
   const [showReservationCode, setShowReservationCode] = useState<boolean>(true);
   const [error, setError] = useState<string>('');
 
@@ -26,7 +22,12 @@ export const GetShoppersInfo: React.FC<GetShoppersInfoProps> = (props) => {
       alignContent="center"
       sx={{ p: 3, height: '100%', width: '100%', mt: showReservationCode ? 0 : 5 }}
     >
-      <Stack direction="row" alignItems="center" justifyContent="center" sx={{ width: '100%' }}>
+      <Stack
+        direction="row"
+        alignItems="center"
+        justifyContent={showReservationCode ? 'center' : 'space-between'}
+        sx={{ width: '100%' }}
+      >
         <Box>
           <Typography variant="h4" gutterBottom>
             Welcome!
@@ -38,11 +39,7 @@ export const GetShoppersInfo: React.FC<GetShoppersInfoProps> = (props) => {
         <Image disabledEffect src={Logo} sx={{ width: 50, height: 50 }} />
       </Stack>
       <Grid sx={{ width: '100%', mt: 4 }}>
-        {showReservationCode ? (
-          <InputReservationNumber setShowInput={props.setShowInput} setError={setError} />
-        ) : (
-          <ShopperInfoForm setShowInput={props.setShowInput} />
-        )}
+        {showReservationCode ? <InputReservationNumber setError={setError} /> : <ShopperInfoForm />}
       </Grid>
 
       <Grid container justifyContent="center" sx={{ width: '100%' }}>

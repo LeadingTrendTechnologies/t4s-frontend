@@ -1,6 +1,6 @@
 import * as Yup from 'yup';
 import { useSnackbar } from 'notistack';
-import { useEffect } from 'react';
+import { useContext, useEffect } from 'react';
 // form
 import { useForm, Controller } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -11,6 +11,7 @@ import { LoadingButton } from '@mui/lab';
 import { PATH_DASHBOARD } from '../../../routes/paths';
 import axios from 'src/utils/axios';
 import useLocalStorage from 'src/hooks/useLocalStorage';
+import { ShoppingContext } from 'src/contexts/ShoppingContext';
 
 // ----------------------------------------------------------------------
 
@@ -23,13 +24,12 @@ type FormValuesProps = {
 
 interface VerifyCodeFormProps {
   setError: any;
-  setShowInput: any;
 }
 
 type ValueNames = 'code1' | 'code2' | 'code3' | 'code4';
 
 const VerifyCodeForm: React.FC<VerifyCodeFormProps> = (props) => {
-  const [userDetails, setUserDetails] = useLocalStorage('userDetails');
+  const { setShopper } = useContext(ShoppingContext);
 
   const { enqueueSnackbar } = useSnackbar();
 
@@ -69,11 +69,10 @@ const VerifyCodeForm: React.FC<VerifyCodeFormProps> = (props) => {
   const onSubmit = async (data: FormValuesProps) => {
     props.setError('');
     await axios
-      .get(`/reservation/${Object.values(data).join('')}`)
+      .get(`/user/${Object.values(data).join('')}`)
       .then((data) => {
-        setUserDetails(data.data);
+        setShopper(data.data);
         enqueueSnackbar(`Welcome ${data.data.firstName}!`);
-        props.setShowInput(false);
       })
       .catch((error) => {
         props.setError(error.message);

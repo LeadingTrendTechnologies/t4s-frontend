@@ -73,6 +73,17 @@ export type UserManager = {
   role: string;
 };
 
+export type User = {
+  classLoad: number;
+  email: string;
+  firstName: string;
+  grade: string;
+  _id: string;
+  lastName: string;
+  school: string;
+  userId: string;
+};
+
 export type UserData = {
   id: string;
   avatarUrl: string;

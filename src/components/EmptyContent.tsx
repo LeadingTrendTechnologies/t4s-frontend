@@ -13,7 +13,6 @@ const RootStyle = styled(Box)(({ theme }) => ({
   alignItems: 'center',
   flexDirection: 'column',
   justifyContent: 'center',
-  padding: theme.spacing(8, 2),
 }));
 
 // ----------------------------------------------------------------------
@@ -31,11 +30,8 @@ export default function EmptyContent({ title, description, img, ...other }: Prop
         disabledEffect
         visibleByDefault
         alt="empty content"
-        src={
-          img ||
-          'https://minimal-assets-api.vercel.app/assets/illustrations/illustration_empty_content.svg'
-        }
-        sx={{ height: 240, mb: 3 }}
+        src={img}
+        sx={{ height: 'auto', mb: 3 }}
       />
 
       <Typography variant="h5" gutterBottom>

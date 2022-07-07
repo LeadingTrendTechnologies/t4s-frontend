@@ -12,6 +12,7 @@ import ThemeColorPresets from './components/ThemeColorPresets';
 import ThemeLocalization from './components/ThemeLocalization';
 import MotionLazyContainer from './components/animate/MotionLazyContainer';
 import { QueryClient, QueryClientProvider } from 'react-query';
+import { ShoppingProvider } from './contexts/ShoppingContext';
 
 // ----------------------------------------------------------------------
 const queryClient = new QueryClient();
@@ -28,7 +29,9 @@ export default function App() {
                   <ProgressBarStyle />
                   <ChartStyle />
                   <ScrollToTop />
-                  <Router />
+                  <ShoppingProvider>
+                    <Router />
+                  </ShoppingProvider>
                 </MotionLazyContainer>
               </NotistackProvider>
             </RtlLayout>

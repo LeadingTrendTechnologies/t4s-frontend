@@ -2,26 +2,23 @@ import { LoadingButton } from '@mui/lab';
 import { Grid, MenuItem, Stack, styled } from '@mui/material';
 import { m } from 'framer-motion';
 import { useSnackbar } from 'notistack';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import { getSchools } from 'src/api/schools';
 import { varFade } from 'src/components/animate';
 import { FormProvider, RHFTextField } from 'src/components/hook-form';
-import useLocalStorage from 'src/hooks/useLocalStorage';
+import { ShoppingContext } from 'src/contexts/ShoppingContext';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
 import { useUserInfoInput } from 'src/hooks/useUserInfoInput';
 import { grades } from 'src/models/userFormModels';
-
-interface ShopperInfoFormProps {
-  setShowInput: React.Dispatch<React.SetStateAction<boolean>>;
-}
 
 const ContainerGrid = styled(Grid)(({ theme }) => ({
   width: '100%',
 }));
 
-export const ShopperInfoForm: React.FC<ShopperInfoFormProps> = (props) => {
+export const ShopperInfoForm = () => {
+  const { setShopper } = useContext(ShoppingContext);
+
   const { methods } = useUserInfoInput();
-  const [userDetails, setUserDetails] = useLocalStorage('userDetails');
   const { data } = useGetData(QueryKey.schools, getSchools);
   const { enqueueSnackbar } = useSnackbar();
 
@@ -36,13 +33,13 @@ export const ShopperInfoForm: React.FC<ShopperInfoFormProps> = (props) => {
 
   const onSave = () => {
     setIsSaving(true);
-    let values = methods.getValues();
-    if (values.classLoad) {
-      values.classLoad = +values.classLoad;
-    }
-    setUserDetails(values);
+    const { classLoad: classLoadNumber, ...values } = methods.getValues();
+
+    setShopper({
+      ...values,
+      classLoad: classLoadNumber === '' ? 0 : +classLoadNumber,
+    });
     enqueueSnackbar(`Welcome ${values.firstName}!`);
-    props.setShowInput(false);
     setIsSaving(false);
   };
 
@@ -61,32 +58,28 @@ export const ShopperInfoForm: React.FC<ShopperInfoFormProps> = (props) => {
           </m.div>
           <m.div variants={varFade().inUp}>
             <RHFTextField select name="school" fullWidth label="School">
-              {schools.map((school: string) => {
-                return (
-                  <MenuItem key={school} value={school}>
-                    {school}
-                  </MenuItem>
-                );
-              })}
+              {schools.map((school: string) => (
+                <MenuItem key={school} value={school}>
+                  {school}
+                </MenuItem>
+              ))}
             </RHFTextField>
           </m.div>
           <m.div variants={varFade().inUp}>
             <RHFTextField select name="grade" fullWidth label="Grade">
-              {grades.map((grade: string) => {
-                return (
-                  <MenuItem key={grade} value={grade}>
-                    {grade}
-                  </MenuItem>
-                );
-              })}
+              {grades.map((grade: string) => (
+                <MenuItem key={grade} value={grade}>
+                  {grade}
+                </MenuItem>
+              ))}
               <MenuItem value="Other">Other</MenuItem>
             </RHFTextField>
           </m.div>
           <m.div variants={varFade().inUp}>
             <RHFTextField
               inputProps={{ inputMode: 'numeric' }}
-              type="number"
               fullWidth
+              type="number"
               name="classLoad"
               label="Class Load"
             />

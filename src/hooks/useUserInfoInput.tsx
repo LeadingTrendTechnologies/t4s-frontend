@@ -1,18 +1,11 @@
 import { yupResolver } from '@hookform/resolvers/yup';
-import axios from 'axios';
-import React from 'react';
 import { useForm } from 'react-hook-form';
+import { Shopper } from 'src/@types/shopping';
 import * as Yup from 'yup';
 
-type ShopperInfoProps = {
-  id: '';
-  firstName: string;
-  lastName: string;
-  email: string;
-  school: string;
-  grade: string;
-  classLoad: number | undefined;
-};
+interface ShopperInfoProps extends Omit<Shopper, 'classLoad'> {
+  classLoad: string;
+}
 
 const ShopperInfoSchema = Yup.object().shape({
   firstName: Yup.string().trim().required('First name is required'),
@@ -24,13 +17,14 @@ const ShopperInfoSchema = Yup.object().shape({
 });
 
 const defaultValues: ShopperInfoProps = {
-  id: '',
+  _id: '',
   firstName: '',
   lastName: '',
   email: '',
   school: '',
   grade: '',
-  classLoad: undefined,
+  classLoad: '',
+  userId: '',
 };
 
 export const useUserInfoInput = () => {
