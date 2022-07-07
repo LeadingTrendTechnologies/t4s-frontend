@@ -9,8 +9,6 @@ export const ScanBin = () => {
         onResult={(result, error) => {
           console.log(result);
         }}
-        // videoContainerStyle={{ width: '100%' }}
-        // containerStyle={{ width: '100%' }}
         constraints={{ facingMode: 'user' }}
       />
       <p>{data}</p>
