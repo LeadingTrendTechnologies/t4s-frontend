@@ -1,7 +1,6 @@
 import * as Yup from 'yup';
 import { useSnackbar } from 'notistack';
-import { useNavigate } from 'react-router-dom';
-import { useEffect } from 'react';
+import { useContext, useEffect } from 'react';
 // form
 import { useForm, Controller } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -10,6 +9,9 @@ import { OutlinedInput, Stack } from '@mui/material';
 import { LoadingButton } from '@mui/lab';
 // routes
 import { PATH_DASHBOARD } from '../../../routes/paths';
+import axios from 'src/utils/axios';
+import useLocalStorage from 'src/hooks/useLocalStorage';
+import { ShoppingContext } from 'src/contexts/ShoppingContext';
 
 // ----------------------------------------------------------------------
 
@@ -18,14 +20,16 @@ type FormValuesProps = {
   code2: string;
   code3: string;
   code4: string;
-  code5: string;
-  code6: string;
 };
 
-type ValueNames = 'code1' | 'code2' | 'code3' | 'code4' | 'code5' | 'code6';
+interface VerifyCodeFormProps {
+  setError: any;
+}
 
-export default function VerifyCodeForm() {
-  const navigate = useNavigate();
+type ValueNames = 'code1' | 'code2' | 'code3' | 'code4';
+
+const VerifyCodeForm: React.FC<VerifyCodeFormProps> = (props) => {
+  const { setShopper } = useContext(ShoppingContext);
 
   const { enqueueSnackbar } = useSnackbar();
 
@@ -34,8 +38,6 @@ export default function VerifyCodeForm() {
     code2: Yup.string().required('Code is required'),
     code3: Yup.string().required('Code is required'),
     code4: Yup.string().required('Code is required'),
-    code5: Yup.string().required('Code is required'),
-    code6: Yup.string().required('Code is required'),
   });
 
   const defaultValues = {
@@ -43,8 +45,6 @@ export default function VerifyCodeForm() {
     code2: '',
     code3: '',
     code4: '',
-    code5: '',
-    code6: '',
   };
 
   const {
@@ -67,16 +67,16 @@ export default function VerifyCodeForm() {
   }, []);
 
   const onSubmit = async (data: FormValuesProps) => {
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 500));
-      console.log('code:', Object.values(data).join(''));
-
-      enqueueSnackbar('Verify success!');
-
-      navigate(PATH_DASHBOARD.root, { replace: true });
-    } catch (error) {
-      console.error(error);
-    }
+    props.setError('');
+    await axios
+      .get(`/user/${Object.values(data).join('')}`)
+      .then((data) => {
+        setShopper(data.data);
+        enqueueSnackbar(`Welcome ${data.data.firstName}!`);
+      })
+      .catch((error) => {
+        props.setError(error.message);
+      });
   };
 
   const handlePasteClipboard = (event: ClipboardEvent) => {
@@ -101,7 +101,7 @@ export default function VerifyCodeForm() {
     const fieldIntIndex = Number(fieldIndex);
 
     if (value.length >= maxLength) {
-      if (fieldIntIndex < 6) {
+      if (fieldIntIndex < 4) {
         const nextfield = document.querySelector(`input[name=code${fieldIntIndex + 1}]`);
 
         if (nextfield !== null) {
@@ -114,7 +114,10 @@ export default function VerifyCodeForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)}>
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}
+    >
       <Stack direction="row" spacing={2} justifyContent="center">
         {Object.keys(values).map((name, index) => (
           <Controller
@@ -125,6 +128,7 @@ export default function VerifyCodeForm() {
               <OutlinedInput
                 {...field}
                 id="field-code"
+                type="tel"
                 autoFocus={index === 0}
                 placeholder="-"
                 onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
@@ -152,10 +156,11 @@ export default function VerifyCodeForm() {
         variant="contained"
         loading={isSubmitting}
         disabled={!isValid}
-        sx={{ mt: 3 }}
+        sx={{ mt: 3, width: '10rem' }}
       >
         Verify
       </LoadingButton>
     </form>
   );
-}
+};
+export default VerifyCodeForm;

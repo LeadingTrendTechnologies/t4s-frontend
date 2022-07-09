@@ -77,13 +77,10 @@ export default function MainHeader() {
           }}
         >
           {isDesktop && !isHome && <Logo />}
-
           {isDesktop && <Box sx={{ flexGrow: 1 }} />}
-
           {isDesktop && (
             <MenuDesktop isOffset={isOffset} isHome={isHome} navConfig={navConfig || []} />
           )}
-
           {!isDesktop && (
             <MenuMobile isOffset={isOffset} isHome={isHome} navConfig={navConfig || []} />
           )}

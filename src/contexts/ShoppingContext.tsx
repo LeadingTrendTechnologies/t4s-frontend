@@ -1,0 +1,175 @@
+import React, { createContext, FC, ReactNode, useEffect, useReducer } from 'react';
+import {
+  Item,
+  Shopper,
+  ShoppingActions,
+  ShoppingContextType,
+  ShoppingState,
+  Types,
+} from 'src/@types/shopping';
+import useLocalStorage from 'src/hooks/useLocalStorage';
+
+const initialState: ShoppingState = {
+  cart: [],
+  timer: null,
+  shopper: null,
+  showScanner: false,
+};
+
+const ShoppingContext = createContext<ShoppingContextType>({
+  ...initialState,
+  setShopper: (shopper: Shopper) => {},
+  updateCart: (items: Item[]) => {},
+  toggleScanner: (showScanner: boolean) => {},
+  startTimer: () => {},
+  endTimer: () => {},
+});
+
+const reducer = (state: ShoppingState, action: ShoppingActions) => {
+  switch (action.type) {
+    case Types.SET_SHOPPER:
+      const { shopper } = action.payload;
+      return {
+        ...state,
+        shopper,
+      };
+    case Types.SET_TIME:
+      const { timer } = action.payload;
+      return {
+        ...state,
+        timer,
+      };
+    case Types.SET_CART:
+      const { cart } = action.payload;
+      return {
+        ...state,
+        cart,
+      };
+    case Types.TOGGLE_SCANNER:
+      const { showScanner } = action.payload;
+      return {
+        ...state,
+        showScanner,
+      };
+    default:
+      return state;
+  }
+};
+
+type ShoppingProviderProps = {
+  children: ReactNode;
+};
+
+const ShoppingProvider: FC<ShoppingProviderProps> = ({ children }) => {
+  const [state, dispatch] = useReducer(reducer, initialState);
+
+  const [cart, setCart] = useLocalStorage<Item[]>('cart', []);
+  const [shopperDetails, setShopperDetails] = useLocalStorage<Shopper | null>('shopper', null);
+  const [timerInfo, setTimerInfo] = useLocalStorage<string | null>('timer', null);
+
+  const setShopper = (shopper: Shopper) => {
+    dispatch({
+      type: Types.SET_SHOPPER,
+      payload: {
+        shopper,
+      },
+    });
+    setShopperDetails(shopper);
+  };
+
+  const updateCart = (items: Item[]) => {
+    const updatedCart = JSON.parse(JSON.stringify(state.cart));
+    items.forEach((item) => {
+      const idx = updatedCart.findIndex((cartItem: Item) => cartItem.id === item.id);
+      if (idx >= 0) {
+        if (item.amount > 0) {
+          updatedCart.splice(idx, 1, item);
+        } else {
+          updatedCart.splice(idx, 1);
+        }
+      } else {
+        updatedCart.unshift(item);
+      }
+    });
+
+    dispatch({
+      type: Types.SET_CART,
+      payload: {
+        cart: updatedCart,
+      },
+    });
+
+    setCart(updatedCart);
+  };
+
+  const toggleScanner = (showScanner: boolean) => {
+    dispatch({
+      type: Types.TOGGLE_SCANNER,
+      payload: {
+        showScanner,
+      },
+    });
+  };
+
+  const startTimer = () => {
+    const timer = {
+      minutes: 30,
+      seconds: 0,
+    };
+
+    if (timerInfo) {
+      const timerDate = new Date(timerInfo);
+      const now = new Date();
+      var seconds = Math.floor((timerDate.getTime() - now.getTime()) / 1000);
+      var minutes = Math.floor(seconds / 60);
+      timer.minutes = minutes;
+      timer.seconds = seconds % 60;
+    } else {
+      var date = new Date();
+      date.setMinutes(date.getMinutes() + 30);
+      setTimerInfo(date);
+    }
+
+    dispatch({
+      type: Types.SET_TIME,
+      payload: {
+        timer,
+      },
+    });
+  };
+
+  const endTimer = () => {
+    dispatch({
+      type: Types.SET_TIME,
+      payload: {
+        timer: null,
+      },
+    });
+  };
+
+  useEffect(() => {
+    dispatch({
+      type: Types.SET_CART,
+      payload: {
+        cart,
+      },
+    });
+    setShopper(shopperDetails);
+  }, []);
+
+  const value = {
+    cart: state.cart,
+    shopper: state.shopper,
+    timer: state.timer,
+    showScanner: state.showScanner,
+    setShopper,
+    updateCart,
+    toggleScanner,
+    startTimer,
+    endTimer,
+  };
+
+  return <ShoppingContext.Provider value={value}>{children}</ShoppingContext.Provider>;
+};
+
+export { ShoppingContext, ShoppingProvider };

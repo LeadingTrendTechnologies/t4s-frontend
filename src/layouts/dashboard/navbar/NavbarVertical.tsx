@@ -74,7 +74,6 @@ export default function NavbarVertical({ isOpenSidebar, onCloseSidebar }: Props)
       >
         <Stack direction="row" alignItems="center" justifyContent="space-between">
           <Logo />
-
           {isDesktop && !isCollapse && (
             <CollapseButton onToggleCollapse={onToggleCollapse} collapseClick={collapseClick} />
           )}
@@ -82,9 +81,7 @@ export default function NavbarVertical({ isOpenSidebar, onCloseSidebar }: Props)
 
         <NavbarAccount isCollapse={isCollapse} />
       </Stack>
-
       <NavSectionVertical navConfig={navConfig} isCollapse={isCollapse} />
-
       <Box sx={{ flexGrow: 1 }} />
     </Scrollbar>
   );

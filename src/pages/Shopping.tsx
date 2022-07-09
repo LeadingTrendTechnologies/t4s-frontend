@@ -1,14 +1,17 @@
 // @mui
 import { styled } from '@mui/material/styles';
-import { Grid, Container, Typography } from '@mui/material';
 // components
 import Page from '../components/Page';
+import { GetShoppersInfo } from 'src/sections/shop/GetShoppersInfo';
+import { useContext, useEffect } from 'react';
+import { ShoppingContainer } from 'src/sections/shop/ShoppingContainer';
+import { ShoppingContext } from 'src/contexts/ShoppingContext';
 // sections
 
 // ----------------------------------------------------------------------
 
 const RootStyle = styled('div')(({ theme }) => ({
-  paddingTop: theme.spacing(8),
+  height: '100vh',
   [theme.breakpoints.up('md')]: {
     paddingTop: theme.spacing(11),
   },
@@ -17,9 +20,11 @@ const RootStyle = styled('div')(({ theme }) => ({
 // ----------------------------------------------------------------------
 
 export default function Shopping() {
+  const { shopper } = useContext(ShoppingContext);
+
   return (
     <Page title="Shop">
-      <RootStyle>Shop Page</RootStyle>
+      <RootStyle>{!shopper ? <GetShoppersInfo /> : <ShoppingContainer />}</RootStyle>
     </Page>
   );
 }

@@ -49,9 +49,7 @@ export default function VerifyCode() {
               below box to verify your email.
             </Typography>
 
-            <Box sx={{ mt: 5, mb: 3 }}>
-              <VerifyCodeForm />
-            </Box>
+            <Box sx={{ mt: 5, mb: 3 }}>{/* <VerifyCodeForm /> */}</Box>
 
             <Typography variant="body2" align="center">
               Don’t have a code? &nbsp;

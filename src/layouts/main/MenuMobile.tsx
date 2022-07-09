@@ -1,4 +1,4 @@
-import { useState, useEffect, ReactNode } from 'react';
+import { useState, useEffect, ReactNode, useContext } from 'react';
 import { NavLink as RouterLink, useLocation } from 'react-router-dom';
 // @mui
 import { alpha, styled } from '@mui/material/styles';
@@ -13,6 +13,7 @@ import {
   ListItemIcon,
   ListItemButton,
   ListItemButtonProps,
+  Grid,
 } from '@mui/material';
 // config
 import { NAVBAR } from '../../config';
@@ -24,6 +25,9 @@ import { IconButtonAnimate } from '../../components/animate';
 import { NavSectionVertical } from '../../components/nav-section';
 //
 import { MenuProps, MenuItemProps } from './type';
+import { PATH_PAGE } from 'src/routes/paths';
+import { ShoppingContext } from 'src/contexts/ShoppingContext';
+import Timer from 'src/components/Timer';
 
 // ----------------------------------------------------------------------
 
@@ -42,10 +46,16 @@ const ListItemStyle = styled(ListItemButton)<ListItemStyleProps>(({ theme }) => 
   color: theme.palette.text.secondary,
 }));
 
+const TimerStyle = styled(Timer)(({ theme }) => ({
+  fontSize: '1.25rem',
+}));
+
 // ----------------------------------------------------------------------
 
 export default function MenuMobile({ isOffset, isHome, navConfig }: MenuProps) {
   const { pathname } = useLocation();
+
+  const { timer, toggleScanner } = useContext(ShoppingContext);
 
   const [open, setOpen] = useState(false);
 
@@ -80,8 +90,38 @@ export default function MenuMobile({ isOffset, isHome, navConfig }: MenuProps) {
           ...(isOffset && { color: 'text.primary' }),
         }}
       >
-        <Iconify icon={'eva:menu-2-fill'} />
+        <Grid container justifyContent="center" alignItems="center">
+          <Iconify icon={'eva:menu-2-fill'} />
+        </Grid>
       </IconButtonAnimate>
+
+      {pathname === PATH_PAGE.shop && timer && (
+        <>
+          <IconButtonAnimate
+            size="large"
+            sx={{
+              ...(isHome && { color: 'common.white' }),
+              ...(isOffset && { color: 'text.primary' }),
+            }}
+          >
+            <Grid container justifyContent="center" alignItems="center">
+              <TimerStyle initialMinute={timer.minutes} initialSeconds={timer.seconds} />
+            </Grid>
+          </IconButtonAnimate>
+
+          <IconButtonAnimate
+            onClick={() => toggleScanner(true)}
+            size="large"
+            sx={{
+              ...(isHome && { color: 'common.white' }),
+              ...(isOffset && { color: 'text.primary' }),
+            }}
+            color="primary"
+          >
+            <Iconify icon={'bx:qr-scan'} />
+          </IconButtonAnimate>
+        </>
+      )}
 
       <Drawer
         open={drawerOpen}
