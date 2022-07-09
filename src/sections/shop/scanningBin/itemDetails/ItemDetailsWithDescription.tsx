@@ -49,7 +49,7 @@ export const ItemDetailsWithDescription: FC<ItemDetailsWithDescriptionProps> = (
           onClick={decreaseAmount}
           icon={'akar-icons:minus'}
           height={25}
-          width={20}
+          width={25}
           sx={{
             mb: error ? 6 : 0,
           }}
@@ -73,7 +73,7 @@ export const ItemDetailsWithDescription: FC<ItemDetailsWithDescriptionProps> = (
           onClick={increaseAmount}
           icon={'akar-icons:plus'}
           height={25}
-          width={20}
+          width={25}
           sx={{
             mb: error ? 6 : 0,
           }}

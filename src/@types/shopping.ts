@@ -1,11 +1,5 @@
 import { ActionMap } from './auth';
-
-export interface Item {
-  amount: number;
-  id: string;
-  name: string;
-  bin: string;
-}
+import { BinItem } from './item';
 
 export type Shopper = {
   classLoad: number;
@@ -19,7 +13,7 @@ export type Shopper = {
 };
 
 export interface ShoppingState {
-  cart: Item[];
+  cart: BinItem[];
   timer: TimerState | null;
   shopper: Shopper | null;
   showScanner: boolean;
@@ -32,7 +26,7 @@ export interface TimerState {
 
 export interface ShoppingContextType extends ShoppingState {
   setShopper: (shopper: Shopper) => void;
-  updateCart: (items: Item[]) => void;
+  updateCart: (items: BinItem[]) => void;
   toggleScanner: (showScanner: boolean) => void;
   startTimer: () => void;
   endTimer: () => void;
@@ -53,7 +47,7 @@ export type ShoppingPayload = {
     timer: TimerState | null;
   };
   [Types.SET_CART]: {
-    cart: Item[];
+    cart: BinItem[];
   };
   [Types.TOGGLE_SCANNER]: {
     showScanner: boolean;

@@ -1,6 +1,6 @@
 import React, { createContext, FC, ReactNode, useEffect, useReducer } from 'react';
+import { BinItem } from 'src/@types/item';
 import {
-  Item,
   Shopper,
   ShoppingActions,
   ShoppingContextType,
@@ -19,7 +19,7 @@ const initialState: ShoppingState = {
 const ShoppingContext = createContext<ShoppingContextType>({
   ...initialState,
   setShopper: (shopper: Shopper) => {},
-  updateCart: (items: Item[]) => {},
+  updateCart: (items: BinItem[]) => {},
   toggleScanner: (showScanner: boolean) => {},
   startTimer: () => {},
   endTimer: () => {},
@@ -63,7 +63,7 @@ type ShoppingProviderProps = {
 const ShoppingProvider: FC<ShoppingProviderProps> = ({ children }) => {
   const [state, dispatch] = useReducer(reducer, initialState);
 
-  const [cart, setCart] = useLocalStorage<Item[]>('cart', []);
+  const [cart, setCart] = useLocalStorage<BinItem[]>('cart', []);
   const [shopperDetails, setShopperDetails] = useLocalStorage<Shopper | null>('shopper', null);
   const [timerInfo, setTimerInfo] = useLocalStorage<string | null>('timer', null);
 
@@ -77,12 +77,12 @@ const ShoppingProvider: FC<ShoppingProviderProps> = ({ children }) => {
     setShopperDetails(shopper);
   };
 
-  const updateCart = (items: Item[]) => {
+  const updateCart = (items: BinItem[]) => {
     const updatedCart = JSON.parse(JSON.stringify(state.cart));
     items.forEach((item) => {
-      const idx = updatedCart.findIndex((cartItem: Item) => cartItem.id === item.id);
+      const idx = updatedCart.findIndex((cartItem: BinItem) => cartItem._id === item._id);
       if (idx >= 0) {
-        if (item.amount > 0) {
+        if (item.takeAmount > 0) {
           updatedCart.splice(idx, 1, item);
         } else {
           updatedCart.splice(idx, 1);

@@ -9,9 +9,10 @@ import {
   Slide,
 } from '@mui/material';
 import { TransitionProps } from '@mui/material/transitions';
-import React, { FC } from 'react';
+import React, { FC, useContext } from 'react';
 import { BinItem } from 'src/@types/item';
 import Iconify from 'src/components/Iconify';
+import { ShoppingContext } from 'src/contexts/ShoppingContext';
 import { ItemDetails } from './itemDetails';
 
 interface ItemDisplayProps {
@@ -32,8 +33,11 @@ const Transition = React.forwardRef(function Transition(
 export const ItemDisplay: FC<ItemDisplayProps> = (props) => {
   const { open, onClose, items } = props;
 
+  const { updateCart } = useContext(ShoppingContext);
+
   const onSave = () => {
-    console.log(items);
+    updateCart(items.filter((item) => item.takeAmount > 0));
+    onClose();
   };
 
   return (

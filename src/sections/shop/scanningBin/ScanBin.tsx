@@ -13,7 +13,7 @@ export const ScanBin = () => {
   const [items, setItems] = useState<BinItem[]>([]);
 
   const { enqueueSnackbar } = useSnackbar();
-  const { toggleScanner } = useContext(ShoppingContext);
+  const { toggleScanner, cart } = useContext(ShoppingContext);
 
   const closeDisplay = () => {
     toggleScanner(false);
@@ -24,7 +24,14 @@ export const ScanBin = () => {
     if (result) {
       getItemsInCart(result)
         .then((res) => {
-          setItems(res.data);
+          const binItems = res.data.map((item: BinItem) => {
+            const itemInCart = cart.find((cartItem: BinItem) => cartItem._id === item._id);
+            if (itemInCart) {
+              return itemInCart;
+            }
+            return item;
+          });
+          setItems(binItems);
         })
         .catch((err: any) => {
           enqueueSnackbar(err.message, { variant: 'error' });
