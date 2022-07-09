@@ -120,10 +120,16 @@ const ShoppingProvider: FC<ShoppingProviderProps> = ({ children }) => {
     if (timerInfo) {
       const timerDate = new Date(timerInfo);
       const now = new Date();
-      var seconds = Math.floor((timerDate.getTime() - now.getTime()) / 1000);
-      var minutes = Math.floor(seconds / 60);
-      timer.minutes = minutes;
-      timer.seconds = seconds % 60;
+      const milliSeconds = timerDate.getTime() - now.getTime();
+      if (milliSeconds < 0) {
+        timer.minutes = 0;
+        timer.seconds = 0;
+      } else {
+        var seconds = Math.floor(milliSeconds / 1000);
+        var minutes = Math.floor(seconds / 60);
+        timer.minutes = minutes;
+        timer.seconds = seconds % 60;
+      }
     } else {
       var date = new Date();
       date.setMinutes(date.getMinutes() + 30);

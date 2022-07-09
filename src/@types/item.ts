@@ -3,9 +3,14 @@ export interface Locations {
 }
 
 export interface Item {
-  name: string;
+  _id: string;
+  description: string;
   limit: number;
+  name: string;
   retail: number;
   locations: Locations;
-  description: string;
+}
+
+export interface BinItem extends Omit<Item, 'retail' | 'locations'> {
+  takeAmount: number;
 }

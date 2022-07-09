@@ -55,7 +55,7 @@ const TimerStyle = styled(Timer)(({ theme }) => ({
 export default function MenuMobile({ isOffset, isHome, navConfig }: MenuProps) {
   const { pathname } = useLocation();
 
-  const { timer, toggleScanner } = useContext(ShoppingContext);
+  const { timer, toggleScanner, showScanner } = useContext(ShoppingContext);
 
   const [open, setOpen] = useState(false);
 
@@ -108,18 +108,11 @@ export default function MenuMobile({ isOffset, isHome, navConfig }: MenuProps) {
               <TimerStyle initialMinute={timer.minutes} initialSeconds={timer.seconds} />
             </Grid>
           </IconButtonAnimate>
-
-          <IconButtonAnimate
-            onClick={() => toggleScanner(true)}
-            size="large"
-            sx={{
-              ...(isHome && { color: 'common.white' }),
-              ...(isOffset && { color: 'text.primary' }),
-            }}
-            color="primary"
-          >
-            <Iconify icon={'bx:qr-scan'} />
-          </IconButtonAnimate>
+          {!showScanner && (
+            <IconButtonAnimate onClick={() => toggleScanner(true)} size="large" color="secondary">
+              <Iconify icon={'bx:qr-scan'} />
+            </IconButtonAnimate>
+          )}
         </>
       )}
 
