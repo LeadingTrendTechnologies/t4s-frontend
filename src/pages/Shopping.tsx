@@ -11,7 +11,8 @@ import { ShoppingContext } from 'src/contexts/ShoppingContext';
 // ----------------------------------------------------------------------
 
 const RootStyle = styled('div')(({ theme }) => ({
-  height: '100vh',
+  height: 'calc(100vh - 64px)',
+  paddingTop: '64px',
   [theme.breakpoints.up('md')]: {
     paddingTop: theme.spacing(11),
   },

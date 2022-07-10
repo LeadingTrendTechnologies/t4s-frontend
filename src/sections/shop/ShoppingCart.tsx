@@ -1,3 +1,4 @@
+import { Grid } from '@mui/material';
 import React, { useContext } from 'react';
 import EmptyContent from 'src/components/EmptyContent';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
@@ -10,10 +11,12 @@ export const ShoppingCart = () => {
   return cart.length ? (
     <CartDisplay />
   ) : (
-    <EmptyContent
-      title="Cart is empty"
-      description="Looks like you have no items in your shopping cart."
-      img={EmptyCart}
-    />
+    <Grid sx={{ marginTop: '5rem' }}>
+      <EmptyContent
+        title="Cart is empty"
+        description="Looks like you have no items in your shopping cart."
+        img={EmptyCart}
+      />
+    </Grid>
   );
 };

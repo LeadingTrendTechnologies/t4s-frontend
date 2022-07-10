@@ -16,6 +16,7 @@ import Label from '../../components/Label';
 import MenuDesktop from './MenuDesktop';
 import MenuMobile from './MenuMobile';
 import useNavMenu from './MenuConfig';
+import { PATH_PAGE } from 'src/routes/paths';
 
 // ----------------------------------------------------------------------
 
@@ -55,11 +56,19 @@ export default function MainHeader() {
   const isDesktop = useResponsive('up', 'md');
 
   const isHome = pathname === '/';
+  const isShopping = pathname === PATH_PAGE.shop;
 
   const navConfig = useNavMenu();
 
   return (
-    <AppBar sx={{ boxShadow: 0, bgcolor: 'transparent' }}>
+    <AppBar
+      sx={{
+        boxShadow: isShopping
+          ? '0px 2px 4px -1pxrgba(145, 158, 171, 0.2),0px 4px 5px 0pxrgba(145, 158, 171, 0.14),0px 1px 10px 0pxrgba(145, 158, 171, 0.12)'
+          : 0,
+        bgcolor: 'transparent',
+      }}
+    >
       <ToolbarStyle
         disableGutters
         sx={{

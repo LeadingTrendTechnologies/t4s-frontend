@@ -20,6 +20,7 @@ const ShoppingContext = createContext<ShoppingContextType>({
   ...initialState,
   setShopper: (shopper: Shopper) => {},
   updateCart: (items: BinItem[]) => {},
+  deleteItem: (id: string) => {},
   toggleScanner: (showScanner: boolean) => {},
   startTimer: () => {},
   endTimer: () => {},
@@ -102,6 +103,19 @@ const ShoppingProvider: FC<ShoppingProviderProps> = ({ children }) => {
     setCart(updatedCart);
   };
 
+  const deleteItem = (id: string) => {
+    const cart = state.cart;
+    const idx = cart.findIndex((item) => item._id === id);
+    cart.splice(idx, 1);
+
+    dispatch({
+      type: Types.SET_CART,
+      payload: {
+        cart,
+      },
+    });
+  };
+
   const toggleScanner = (showScanner: boolean) => {
     dispatch({
       type: Types.TOGGLE_SCANNER,
@@ -174,6 +188,7 @@ const ShoppingProvider: FC<ShoppingProviderProps> = ({ children }) => {
     toggleScanner,
     startTimer,
     endTimer,
+    deleteItem,
   };
 
   return <ShoppingContext.Provider value={value}>{children}</ShoppingContext.Provider>;

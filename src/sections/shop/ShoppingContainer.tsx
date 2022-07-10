@@ -18,22 +18,12 @@ export const ShoppingContainer = () => {
       alignItems="center"
       alignContent="center"
       sx={{
-        paddingTop: '64px',
         px: 3,
         pb: 3,
-        flexGrow: 1,
-        height: 'calc(100vh - 64px)',
         width: '100%',
-        position: 'fixed',
-        bottom: '0',
       }}
     >
-      <Stack
-        spacing={3}
-        sx={{ display: 'flex', flexDirection: 'column', width: '100%', height: '100%' }}
-      >
-        {showScanner ? <ScanBin /> : <ShoppingCart />}
-      </Stack>
+      {showScanner ? <ScanBin /> : <ShoppingCart />}
     </Grid>
   );
 };
