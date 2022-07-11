@@ -29,8 +29,16 @@ export const CartItemDisplay: FC<CartItemDisplayProps> = (props) => {
           </Typography>
         </Grid>
         <Grid display="flex" alignItems="center" sx={{ pl: 3 }}>
-          <Chip color="primary" label={item.takeAmount} sx={{ mr: 1, px: 1 }} />
-          <Iconify icon={'bxs:trash'} height={25} width={25} onClick={() => deleteItem(item._id)} />
+          <Chip
+            label={item.takeAmount}
+            sx={{ mr: 1, borderRadius: '5px', backgroundColor: '#D7AB4E', color: 'white' }}
+          />
+          <Iconify
+            icon={'bxs:trash-alt'}
+            height={25}
+            width={25}
+            onClick={() => deleteItem(item._id)}
+          />
         </Grid>
       </Grid>
       <hr
