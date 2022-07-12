@@ -1,28 +1,50 @@
 import { Backdrop, Button, CircularProgress, Grid, Paper, Typography } from '@mui/material';
-import React, { useContext, useState } from 'react';
+import { useSnackbar } from 'notistack';
+import React, { useContext, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router';
+import { QueryStatus } from 'src/@types/QueryStatus';
+import { UserRequestBody } from 'src/@types/user';
+import { checkout, CheckoutBody, Transaction } from 'src/api/shopping';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
+import useLocalStorage from 'src/hooks/useLocalStorage';
+import { useMutateData } from 'src/hooks/useQueryHook';
+import { PATH_PAGE } from 'src/routes/paths';
 import { CartItemDisplay } from './CartItemDisplay';
 import { ConfirmCheckoutDialog } from './ConfirmCheckoutDialog';
 
 export const CartDisplay = () => {
   const { cart, shopper } = useContext(ShoppingContext);
+  const { mutateAsync, isLoading, status } = useMutateData<CheckoutBody>(checkout);
+  const { enqueueSnackbar } = useSnackbar();
+  const navigate = useNavigate();
+  const [checkoutInfo, setCheckoutInfo] = useLocalStorage<Transaction | null>('checkoutInfo', null);
 
-  const [first, setFirst] = useState(false);
   const [confirmSave, setConfirmSave] = useState(false);
 
-  const onSave = (save: boolean) => {
+  const onSave = async (save: boolean) => {
     setConfirmSave(false);
 
     if (save) {
-      console.log(cart, shopper);
+      const result = await mutateAsync({
+        data: {
+          user: shopper as UserRequestBody,
+          items: cart,
+        },
+      });
 
-      setFirst(true);
-
-      setTimeout(() => {
-        setFirst(false);
-      }, 5000);
+      localStorage.setItem('checkoutInfo', JSON.stringify(result));
     }
   };
+
+  useEffect(() => {
+    if (status === QueryStatus.success) {
+      navigate(PATH_PAGE.checkoutSuccess, { replace: true });
+    }
+
+    if (status === QueryStatus.error) {
+      enqueueSnackbar('Error when checking out, please try again', { variant: 'error' });
+    }
+  }, [status]);
 
   return (
     <>
@@ -31,7 +53,7 @@ export const CartDisplay = () => {
           color: '#fff',
           zIndex: (theme) => theme.zIndex.drawer + 1,
         }}
-        open={first}
+        open={isLoading}
       >
         <Grid container direction="column" justifyContent="center" alignItems="center">
           <CircularProgress color="inherit" />
