@@ -2,7 +2,7 @@ import { Grid } from '@mui/material';
 import React, { useContext } from 'react';
 import EmptyContent from 'src/components/EmptyContent';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
-import EmptyCart from '../../assets/illustration_empty_cart.svg';
+import EmptyCart from '../../assets/illustration_empty_cart-min.png';
 import { CartDisplay } from './cart/CartDisplay';
 
 export const ShoppingCart = () => {

@@ -25,12 +25,13 @@ export interface TimerState {
 }
 
 export interface ShoppingContextType extends ShoppingState {
-  setShopper: (shopper: Shopper) => void;
+  setShopper: (shopper: Shopper | null) => void;
   updateCart: (items: BinItem[]) => void;
   deleteItem: (id: string) => void;
   toggleScanner: (showScanner: boolean) => void;
   startTimer: () => void;
   endTimer: () => void;
+  clearShoppingData: () => void;
 }
 
 export enum Types {

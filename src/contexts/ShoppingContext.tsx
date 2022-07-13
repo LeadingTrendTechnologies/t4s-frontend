@@ -18,12 +18,13 @@ const initialState: ShoppingState = {
 
 const ShoppingContext = createContext<ShoppingContextType>({
   ...initialState,
-  setShopper: (shopper: Shopper) => {},
+  setShopper: (shopper: Shopper | null) => {},
   updateCart: (items: BinItem[]) => {},
   deleteItem: (id: string) => {},
   toggleScanner: (showScanner: boolean) => {},
   startTimer: () => {},
   endTimer: () => {},
+  clearShoppingData: () => {},
 });
 
 const reducer = (state: ShoppingState, action: ShoppingActions) => {
@@ -68,7 +69,7 @@ const ShoppingProvider: FC<ShoppingProviderProps> = ({ children }) => {
   const [shopperDetails, setShopperDetails] = useLocalStorage<Shopper | null>('shopper', null);
   const [timerInfo, setTimerInfo] = useLocalStorage<string | null>('timer', null);
 
-  const setShopper = (shopper: Shopper) => {
+  const setShopper = (shopper: Shopper | null) => {
     dispatch({
       type: Types.SET_SHOPPER,
       payload: {
@@ -101,6 +102,18 @@ const ShoppingProvider: FC<ShoppingProviderProps> = ({ children }) => {
     });
 
     setCart(updatedCart);
+  };
+
+  const clearShoppingData = () => {
+    dispatch({
+      type: Types.SET_CART,
+      payload: {
+        cart: [],
+      },
+    });
+    setCart([]);
+    setShopper(null);
+    endTimer();
   };
 
   const deleteItem = (id: string) => {
@@ -189,6 +202,7 @@ const ShoppingProvider: FC<ShoppingProviderProps> = ({ children }) => {
     startTimer,
     endTimer,
     deleteItem,
+    clearShoppingData,
   };
 
   return <ShoppingContext.Provider value={value}>{children}</ShoppingContext.Provider>;

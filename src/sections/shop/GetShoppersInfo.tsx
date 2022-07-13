@@ -20,7 +20,7 @@ export const GetShoppersInfo = () => {
       justifyContent="center"
       alignItems="center"
       alignContent="center"
-      sx={{ p: 3, height: '100%', width: '100%', mt: showReservationCode ? 0 : 5 }}
+      sx={{ p: 3, height: '100%', width: '100%', mt: showReservationCode ? 0 : 12 }}
     >
       <Stack
         direction="row"

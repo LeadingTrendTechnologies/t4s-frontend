@@ -1,6 +1,5 @@
 import { Card, Grid, Typography, CardContent, Paper, Button } from '@mui/material';
 import { styled } from '@mui/material/styles';
-import { first } from 'lodash';
 import React, { useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Transaction } from 'src/api/shopping';
@@ -8,6 +7,7 @@ import Page from 'src/components/Page';
 import { CheckoutCartItems } from 'src/sections/checkoutSuccess/CheckoutCartItems';
 import { Feedback } from 'src/sections/checkoutSuccess/Feedback';
 import { PATH_PAGE } from 'src/routes/paths';
+import { ShoppingContext } from 'src/contexts/ShoppingContext';
 
 const RootStyle = styled('div')(({ theme }) => ({
   height: 'calc(100vh - 64px)',
@@ -19,11 +19,17 @@ const RootStyle = styled('div')(({ theme }) => ({
 
 const CheckoutSuccess = () => {
   const navigate = useNavigate();
+  const { clearShoppingData } = useContext(ShoppingContext);
 
   const [checkoutInfo, setCheckoutInfo] = useState<Transaction | undefined>(undefined);
 
   useEffect(() => {
-    setCheckoutInfo(JSON.parse(localStorage.getItem('checkoutInfo') || 'null'));
+    const info = localStorage.getItem('checkoutInfo');
+
+    if (info) {
+      setCheckoutInfo(JSON.parse(info));
+      clearShoppingData();
+    }
   }, []);
 
   return (
@@ -37,12 +43,7 @@ const CheckoutSuccess = () => {
             </Typography>
             <Card square sx={{ width: '90%', borderRadius: '0', mt: 3 }}>
               <CardContent>
-                <Grid
-                  display="flex"
-                  direction="row"
-                  alignItems="center"
-                  justifyContent="space-between"
-                >
+                <Grid container direction="row" alignItems="center" justifyContent="space-between">
                   <Typography variant="h5">Receipt</Typography>
                   <Typography variant="body1">Total Items: {checkoutInfo?.totalCount}</Typography>
                 </Grid>

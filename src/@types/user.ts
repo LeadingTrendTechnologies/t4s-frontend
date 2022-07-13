@@ -89,6 +89,8 @@ export type User = {
 
 export type UserRequestBody = Omit<User, '_id' | 'userId' | 'createdAt' | 'updatedAt' | '__v'>;
 
+export type CheckoutUserBody = Omit<User, '_id' | 'createdAt' | 'updatedAt' | '__v'>;
+
 export type UserData = {
   id: string;
   avatarUrl: string;

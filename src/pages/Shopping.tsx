@@ -23,6 +23,14 @@ const RootStyle = styled('div')(({ theme }) => ({
 export default function Shopping() {
   const { shopper } = useContext(ShoppingContext);
 
+  useEffect(() => {
+    const info = localStorage.getItem('checkoutInfo');
+
+    if (info) {
+      localStorage.removeItem('checkoutInfo');
+    }
+  }, []);
+
   return (
     <Page title="Shop">
       <RootStyle>{!shopper ? <GetShoppersInfo /> : <ShoppingContainer />}</RootStyle>

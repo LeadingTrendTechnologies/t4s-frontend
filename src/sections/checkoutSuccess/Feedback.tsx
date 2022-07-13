@@ -72,9 +72,9 @@ export const Feedback: FC<FeedbackProps> = (props) => {
       },
     });
 
-    enqueueSnackbar('Feedback sent! Thank you!');
+    enqueueSnackbar('Thank you for your feedback!');
 
-    setOpenDialog(false);
+    onCancel();
   };
 
   return (

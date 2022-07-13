@@ -3,7 +3,6 @@ import { useSnackbar } from 'notistack';
 import React, { useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { QueryStatus } from 'src/@types/QueryStatus';
-import { UserRequestBody } from 'src/@types/user';
 import { checkout, CheckoutBody } from 'src/api/shopping';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
 import { useMutateData } from 'src/hooks/useQueryHook';
@@ -22,25 +21,30 @@ export const CartDisplay = () => {
   const onSave = async (save: boolean) => {
     setConfirmSave(false);
 
-    if (save) {
-      const result = await mutateAsync({
+    if (save && shopper) {
+      await mutateAsync({
         data: {
-          user: shopper as UserRequestBody,
+          user: {
+            classLoad: shopper.classLoad,
+            email: shopper.email,
+            firstName: shopper.firstName,
+            grade: shopper.grade,
+            lastName: shopper.lastName,
+            school: shopper.school,
+            userId: shopper.userId,
+          },
           items: cart,
         },
+      }).then((result) => {
+        localStorage.setItem('checkoutInfo', JSON.stringify(result));
+        navigate(PATH_PAGE.checkoutSuccess, { replace: true });
       });
-
-      localStorage.setItem('checkoutInfo', JSON.stringify(result));
     }
   };
 
   useEffect(() => {
-    if (status === QueryStatus.success) {
-      navigate(PATH_PAGE.checkoutSuccess, { replace: true });
-    }
-
     if (status === QueryStatus.error) {
-      enqueueSnackbar('Error when checking out, please try again', { variant: 'error' });
+      enqueueSnackbar('Error when checking out', { variant: 'error' });
     }
   }, [status]);
 

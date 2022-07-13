@@ -1,9 +1,9 @@
 import axiosInstance from 'src/utils/axios';
 import { BinItem } from 'src/@types/item';
-import { UserRequestBody } from 'src/@types/user';
+import { CheckoutUserBody } from 'src/@types/user';
 
 export interface CheckoutBody {
-  user: UserRequestBody;
+  user: CheckoutUserBody;
   items: BinItem[];
 }
 
