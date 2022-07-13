@@ -4,9 +4,8 @@ import React, { useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { QueryStatus } from 'src/@types/QueryStatus';
 import { UserRequestBody } from 'src/@types/user';
-import { checkout, CheckoutBody, Transaction } from 'src/api/shopping';
+import { checkout, CheckoutBody } from 'src/api/shopping';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
-import useLocalStorage from 'src/hooks/useLocalStorage';
 import { useMutateData } from 'src/hooks/useQueryHook';
 import { PATH_PAGE } from 'src/routes/paths';
 import { CartItemDisplay } from './CartItemDisplay';
@@ -17,7 +16,6 @@ export const CartDisplay = () => {
   const { mutateAsync, isLoading, status } = useMutateData<CheckoutBody>(checkout);
   const { enqueueSnackbar } = useSnackbar();
   const navigate = useNavigate();
-  const [checkoutInfo, setCheckoutInfo] = useLocalStorage<Transaction | null>('checkoutInfo', null);
 
   const [confirmSave, setConfirmSave] = useState(false);
 

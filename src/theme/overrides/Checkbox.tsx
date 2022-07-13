@@ -20,12 +20,12 @@ export default function Checkbox(theme: Theme) {
             color: theme.palette.action.disabled,
           },
           '& .MuiSvgIcon-fontSizeMedium': {
-            width: 24,
-            height: 24,
+            width: 32,
+            height: 32,
           },
           '& .MuiSvgIcon-fontSizeSmall': {
-            width: 20,
-            height: 20,
+            width: 28,
+            height: 28,
           },
           svg: {
             fontSize: 24,

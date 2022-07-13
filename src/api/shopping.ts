@@ -14,6 +14,7 @@ export interface Transaction {
   school: string;
   classLoad: number;
   totalCount: number;
+  userId: string;
   items: BinItem[];
 }
 

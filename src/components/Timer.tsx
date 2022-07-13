@@ -1,4 +1,5 @@
 import { Typography } from '@mui/material';
+import { useSnackbar } from 'notistack';
 import { useEffect, useState } from 'react';
 
 interface TimerProps {
@@ -16,6 +17,9 @@ const Timer = (props: TimerProps) => {
   const { initialMinute = 0, initialSeconds = 0, classes, className } = props;
   const [minutes, setMinutes] = useState(initialMinute);
   const [seconds, setSeconds] = useState(initialSeconds);
+
+  const { enqueueSnackbar } = useSnackbar();
+
   useEffect(() => {
     let myInterval = setInterval(() => {
       if (seconds > 0) {
@@ -34,6 +38,12 @@ const Timer = (props: TimerProps) => {
       clearInterval(myInterval);
     };
   });
+
+  useEffect(() => {
+    if (minutes === 5 && seconds === 0) {
+      enqueueSnackbar('Five minutes remaining to shop!', { variant: 'info' });
+    }
+  }, [minutes]);
 
   return (
     <div className={classes?.container}>

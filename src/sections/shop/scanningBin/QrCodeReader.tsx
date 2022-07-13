@@ -1,6 +1,6 @@
 import { Button, Stack, Typography } from '@mui/material';
 import React, { FC, useContext } from 'react';
-import { QrReader } from 'react-qr-reader';
+import QrReader from 'react-qr-reader';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
 
 interface QrCodeReader {
@@ -22,25 +22,25 @@ export const QrCodeReader: FC<QrCodeReader> = (props) => {
     showReader(false);
   };
 
+  const handleError = (err: any) => {
+    console.error(err);
+  };
+
+  const handleScan = (scanData: string | null) => {
+    console.log(scanData);
+  };
+
   return (
     <>
       <Typography align="center" variant="h3">
         Scan QR Code
       </Typography>
       <QrReader
-        onResult={(result: any, error: Error | null | undefined) => {
-          if (!!result) {
-            setData(result?.text);
-          }
-
-          if (!!error) {
-            if (error.message === 'Requested device not found' || error.name === 'TypeError') {
-              showReader(false);
-            }
-          }
-        }}
-        constraints={{ facingMode: 'environment' }}
-        containerStyle={{ marginTop: '0' }}
+        facingMode="user"
+        delay={1000}
+        onError={handleError}
+        onScan={handleScan}
+        style={{ width: '100%' }}
       />
       <Stack direction="row" justifyContent="space-evenly" sx={{ width: '100%' }}>
         <Button

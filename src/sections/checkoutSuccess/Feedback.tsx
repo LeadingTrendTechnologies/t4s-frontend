@@ -1,7 +1,18 @@
-import { Button, Dialog, Grid, Rating, Slide, TextField, Typography } from '@mui/material';
-import React, { useState } from 'react';
+import {
+  Button,
+  Checkbox,
+  Dialog,
+  Grid,
+  Rating,
+  Slide,
+  TextField,
+  Typography,
+} from '@mui/material';
+import { useSnackbar } from 'notistack';
+import React, { FC, useState } from 'react';
 import { TransitionProps } from 'react-transition-group/Transition';
 import Iconify from 'src/components/Iconify';
+import axiosInstance from 'src/utils/axios';
 
 const Transition = React.forwardRef(function Transition(
   props: TransitionProps & {
@@ -12,10 +23,22 @@ const Transition = React.forwardRef(function Transition(
   return <Slide direction="up" ref={ref} {...props} />;
 });
 
-export const Feedback = () => {
+interface FeedbackProps {
+  email: string;
+  name: string;
+  school: string;
+  id: string;
+}
+
+export const Feedback: FC<FeedbackProps> = (props) => {
+  const { email, name, school, id } = props;
+
   const [openDialog, setOpenDialog] = useState<boolean>(false);
   const [rating, setRating] = useState<number | null>(0);
   const [feedbackText, setFeedbackText] = useState<string>('');
+  const [checkboxState, setCheckboxState] = useState<boolean>(true);
+
+  const { enqueueSnackbar } = useSnackbar();
 
   const onclick = () => {
     setOpenDialog((oldState) => !oldState);
@@ -29,6 +52,29 @@ export const Feedback = () => {
     setOpenDialog(false);
     setRating(0);
     setFeedbackText('');
+  };
+
+  const onSubmit = () => {
+    const user = checkboxState
+      ? undefined
+      : {
+          email,
+          name,
+          school,
+          id,
+        };
+
+    axiosInstance.post('/shopping/feedback', {
+      user,
+      feedback: {
+        rating,
+        response: feedbackText,
+      },
+    });
+
+    enqueueSnackbar('Feedback sent! Thank you!');
+
+    setOpenDialog(false);
   };
 
   return (
@@ -58,12 +104,21 @@ export const Feedback = () => {
               value={feedbackText}
               onChange={handleChange}
             />
+            <Grid container alignItems="center" sx={{ mt: 1 }}>
+              <Checkbox
+                checked={checkboxState}
+                onChange={() => setCheckboxState((currentState) => !currentState)}
+              />
+              <Typography>Make feedback anonymous</Typography>
+            </Grid>
           </Grid>
           <Grid container justifyContent="center" sx={{ mt: 2 }}>
             <Button size="large" onClick={onCancel}>
               Cancel
             </Button>
-            <Button size="large">Submit</Button>
+            <Button size="large" onClick={onSubmit}>
+              Submit
+            </Button>
           </Grid>
         </Grid>
       </Dialog>
