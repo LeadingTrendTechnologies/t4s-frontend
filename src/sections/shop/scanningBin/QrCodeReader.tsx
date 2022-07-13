@@ -1,4 +1,4 @@
-import { Button, Stack, Typography } from '@mui/material';
+import { Button, Stack, Typography, Grid } from '@mui/material';
 import React, { FC, useContext } from 'react';
 import QrReader from 'react-qr-reader';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
@@ -6,12 +6,6 @@ import { ShoppingContext } from 'src/contexts/ShoppingContext';
 interface QrCodeReader {
   setData: React.Dispatch<React.SetStateAction<string | null>>;
   showReader: React.Dispatch<React.SetStateAction<boolean>>;
-}
-
-interface Error {
-  name: string;
-  message: string;
-  stack?: string;
 }
 
 export const QrCodeReader: FC<QrCodeReader> = (props) => {
@@ -23,26 +17,26 @@ export const QrCodeReader: FC<QrCodeReader> = (props) => {
   };
 
   const handleError = (err: any) => {
-    console.error(err);
+    cantScan();
   };
 
   const handleScan = (scanData: string | null) => {
-    console.log(scanData);
+    setData(scanData);
   };
 
   return (
-    <>
-      <Typography align="center" variant="h3">
+    <Grid container justifyContent="center" sx={{ mt: 3 }}>
+      <Typography align="center" variant="h3" sx={{ mb: 2 }}>
         Scan QR Code
       </Typography>
       <QrReader
-        facingMode="user"
+        facingMode="environment"
         delay={1000}
         onError={handleError}
         onScan={handleScan}
         style={{ width: '100%' }}
       />
-      <Stack direction="row" justifyContent="space-evenly" sx={{ width: '100%' }}>
+      <Stack direction="row" justifyContent="space-evenly" sx={{ width: '100%', mt: 3 }}>
         <Button
           variant="contained"
           sx={{ minWidth: '40%', p: 2 }}
@@ -54,6 +48,6 @@ export const QrCodeReader: FC<QrCodeReader> = (props) => {
           Can't Scan Code
         </Button>
       </Stack>
-    </>
+    </Grid>
   );
 };
