@@ -92,7 +92,7 @@ export const ShopperInfoForm = () => {
               variant="contained"
               loading={isSaving}
             >
-              Submit Now
+              Start Shopping
             </LoadingButton>
           </m.div>
         </Stack>
