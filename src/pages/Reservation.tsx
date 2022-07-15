@@ -1,4 +1,5 @@
 // @mui
+import 'react-calendar/dist/Calendar.css';
 import { styled } from '@mui/material/styles';
 // components
 import Page from '../components/Page';
@@ -6,6 +7,9 @@ import Page from '../components/Page';
 import { Header } from 'src/components/Header';
 import { DesktopCalendar } from 'src/sections/reservation/DesktopCalendar';
 import { Typography } from '@mui/material';
+import Calendar from 'react-calendar';
+import { useState } from 'react';
+import { EventCalendar } from 'src/components/calendar';
 
 // ----------------------------------------------------------------------
 
@@ -19,6 +23,7 @@ const RootStyle = styled('div')(({ theme }) => ({
 // ----------------------------------------------------------------------
 
 export default function Reservation() {
+  const [value, onChange] = useState(new Date());
   return (
     <Page title="Reservation">
       <RootStyle>
@@ -38,7 +43,7 @@ export default function Reservation() {
             </Typography>
           }
         />
-        <DesktopCalendar />
+        <EventCalendar />
       </RootStyle>
     </Page>
   );
