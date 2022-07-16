@@ -27,7 +27,7 @@ type ContactValuesProps = {
 
 const ContactSchema = Yup.object().shape({
   name: Yup.string().trim().required('Name is required'),
-  email: Yup.string().trim().email().required('Email is required'),
+  email: Yup.string().trim().email('Email must be a valid email').required('Email is required'),
   school: Yup.string().required('School is required'),
   phone: Yup.string(),
   message: Yup.string().trim().required('Message is required'),

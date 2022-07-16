@@ -5,11 +5,11 @@ import { styled } from '@mui/material/styles';
 import Page from '../components/Page';
 // sections
 import { Header } from 'src/components/Header';
-import { DesktopCalendar } from 'src/sections/reservation/DesktopCalendar';
 import { Typography } from '@mui/material';
-import Calendar from 'react-calendar';
-import { useState } from 'react';
 import { EventCalendar } from 'src/components/calendar';
+import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
+import { getEvents } from 'src/api/calendar';
+import { Event } from 'src/@types/calendar';
 
 // ----------------------------------------------------------------------
 
@@ -23,7 +23,8 @@ const RootStyle = styled('div')(({ theme }) => ({
 // ----------------------------------------------------------------------
 
 export default function Reservation() {
-  const [value, onChange] = useState(new Date());
+  const { data } = useGetData(QueryKey.events, getEvents);
+
   return (
     <Page title="Reservation">
       <RootStyle>
@@ -43,7 +44,7 @@ export default function Reservation() {
             </Typography>
           }
         />
-        <EventCalendar />
+        <EventCalendar events={(data as Event[]) || []} />
       </RootStyle>
     </Page>
   );

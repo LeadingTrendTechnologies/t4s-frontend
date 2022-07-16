@@ -1,61 +1,31 @@
-import * as Yup from 'yup';
-import { useSnackbar } from 'notistack';
-import { useContext, useEffect } from 'react';
+import { useEffect } from 'react';
 // form
-import { useForm, Controller } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
+import { Controller, UseFormReturn } from 'react-hook-form';
 // @mui
 import { OutlinedInput, Stack } from '@mui/material';
-import { LoadingButton } from '@mui/lab';
-// routes
-import axios from 'src/utils/axios';
-import { ShoppingContext } from 'src/contexts/ShoppingContext';
 
 // ----------------------------------------------------------------------
 
-type FormValuesProps = {
-  code1: string;
-  code2: string;
-  code3: string;
-  code4: string;
-};
-
 interface VerifyCodeFormProps {
-  setError: any;
+  methods: UseFormReturn<
+    {
+      code1: string;
+      code2: string;
+      code3: string;
+      code4: string;
+    },
+    any
+  >;
+  onMaxInputHit?: (code: string) => void;
+  disabled?: boolean;
 }
 
 type ValueNames = 'code1' | 'code2' | 'code3' | 'code4';
 
 const VerifyCodeForm: React.FC<VerifyCodeFormProps> = (props) => {
-  const { setShopper } = useContext(ShoppingContext);
+  const { methods, onMaxInputHit, disabled = false } = props;
 
-  const { enqueueSnackbar } = useSnackbar();
-
-  const VerifyCodeSchema = Yup.object().shape({
-    code1: Yup.string().required('Code is required'),
-    code2: Yup.string().required('Code is required'),
-    code3: Yup.string().required('Code is required'),
-    code4: Yup.string().required('Code is required'),
-  });
-
-  const defaultValues = {
-    code1: '',
-    code2: '',
-    code3: '',
-    code4: '',
-  };
-
-  const {
-    watch,
-    control,
-    setValue,
-    handleSubmit,
-    formState: { isSubmitting, isValid },
-  } = useForm({
-    mode: 'onBlur',
-    resolver: yupResolver(VerifyCodeSchema),
-    defaultValues,
-  });
+  const { watch, control, setValue } = methods;
 
   const values = watch();
 
@@ -63,19 +33,6 @@ const VerifyCodeForm: React.FC<VerifyCodeFormProps> = (props) => {
     document.addEventListener('paste', handlePasteClipboard);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  const onSubmit = async (data: FormValuesProps) => {
-    props.setError('');
-    await axios
-      .get(`/user/${Object.values(data).join('')}`)
-      .then((data) => {
-        setShopper(data.data);
-        enqueueSnackbar(`Welcome ${data.data.firstName}!`);
-      })
-      .catch((error) => {
-        props.setError(error.message);
-      });
-  };
 
   const handlePasteClipboard = (event: ClipboardEvent) => {
     let data: string | string[] = event?.clipboardData?.getData('Text') || '';
@@ -98,6 +55,11 @@ const VerifyCodeForm: React.FC<VerifyCodeFormProps> = (props) => {
 
     const fieldIntIndex = Number(fieldIndex);
 
+    if (fieldIntIndex == 4 && value && onMaxInputHit) {
+      const code = methods.getValues();
+      onMaxInputHit(`${Object.values(code).join('')}${value}`);
+    }
+
     if (value.length >= maxLength) {
       if (fieldIntIndex < 4) {
         const nextfield = document.querySelector(`input[name=code${fieldIntIndex + 1}]`);
@@ -112,10 +74,7 @@ const VerifyCodeForm: React.FC<VerifyCodeFormProps> = (props) => {
   };
 
   return (
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-      style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}
-    >
+    <form style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
       <Stack direction="row" spacing={2} justifyContent="center">
         {Object.keys(values).map((name, index) => (
           <Controller
@@ -127,6 +86,7 @@ const VerifyCodeForm: React.FC<VerifyCodeFormProps> = (props) => {
                 {...field}
                 id="field-code"
                 type="tel"
+                disabled={disabled}
                 autoFocus={index === 0}
                 placeholder="-"
                 onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
@@ -137,8 +97,8 @@ const VerifyCodeForm: React.FC<VerifyCodeFormProps> = (props) => {
                   sx: {
                     p: 0,
                     textAlign: 'center',
-                    width: { xs: 36, sm: 56 },
-                    height: { xs: 36, sm: 56 },
+                    width: { xs: 36, sm: 40 },
+                    height: { xs: 36, sm: 40 },
                   },
                 }}
               />
@@ -146,18 +106,6 @@ const VerifyCodeForm: React.FC<VerifyCodeFormProps> = (props) => {
           />
         ))}
       </Stack>
-
-      <LoadingButton
-        fullWidth
-        size="large"
-        type="submit"
-        variant="contained"
-        loading={isSubmitting}
-        disabled={!isValid}
-        sx={{ mt: 3, width: '10rem' }}
-      >
-        Verify
-      </LoadingButton>
     </form>
   );
 };

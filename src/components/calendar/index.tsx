@@ -1,25 +1,20 @@
 import 'react-calendar/dist/Calendar.css';
 
 import { useMediaQuery, useTheme } from '@mui/material';
-import React, { useState } from 'react';
-import Calendar from 'react-calendar';
-import { DesktopCalendar } from 'src/sections/reservation/DesktopCalendar';
+import React, { FC } from 'react';
+import { DesktopCalendar } from 'src/components/calendar/DesktopCalendar';
+import { Event } from 'src/@types/calendar';
+import { MobileCalendar } from './MobileCalendar';
 
-export const EventCalendar = () => {
+interface EventCalendar {
+  events: Event[];
+}
+
+export const EventCalendar: FC<EventCalendar> = (props) => {
+  const { events } = props;
+
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.only('xs'));
 
-  const [value, onChange] = useState(new Date());
-
-  return isMobile ? (
-    <Calendar
-      tileContent={({ activeStartDate, date, view }) =>
-        view === 'month' && date.getDay() === 0 ? <p>It's Sunday!</p> : null
-      }
-      onChange={onChange}
-      value={value}
-    />
-  ) : (
-    <DesktopCalendar />
-  );
+  return isMobile ? <MobileCalendar events={events} /> : <DesktopCalendar events={events} />;
 };

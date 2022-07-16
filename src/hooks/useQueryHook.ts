@@ -5,12 +5,16 @@ export enum QueryKey {
   userInventory = 'user-Inventory',
   adminInventory = 'admin-Inventory',
   users = 'users',
+  events = 'events',
+  event = 'event',
+  spots = 'spots',
 }
 
-export const useGetData = (key: QueryKey, api: (params?: any) => any) =>
+export const useGetData = (key: QueryKey | string, api: (params?: any) => any, settings?: any) =>
   useQuery(key, api, {
     refetchOnWindowFocus: false,
     refetchOnMount: false,
+    ...settings,
   });
 
 interface MutateDataProps<T extends object> {

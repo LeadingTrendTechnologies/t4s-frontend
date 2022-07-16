@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { CSSProperties, ReactNode } from 'react';
 // form
 import { FormProvider as Form, UseFormReturn } from 'react-hook-form';
 
@@ -9,12 +9,13 @@ type Props = {
   methods: UseFormReturn<any>;
   onSubmit?: VoidFunction;
   className?: string;
+  style?: CSSProperties | undefined;
 };
 
-export default function FormProvider({ children, onSubmit, methods, className }: Props) {
+export default function FormProvider({ children, onSubmit, methods, className, style }: Props) {
   return (
     <Form {...methods}>
-      <form onSubmit={onSubmit} className={className}>
+      <form onSubmit={onSubmit} className={className} style={style}>
         {children}
       </form>
     </Form>

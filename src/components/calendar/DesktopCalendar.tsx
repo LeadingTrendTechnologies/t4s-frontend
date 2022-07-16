@@ -1,14 +1,25 @@
-import FullCalendar from '@fullcalendar/react';
+import FullCalendar, { EventClickArg, EventDropArg } from '@fullcalendar/react';
 import { Card, Container, Stack, StackProps, styled } from '@mui/material';
-import React, { useRef, useState } from 'react';
+import React, { FC, useEffect, useRef, useState } from 'react';
 import { CalendarView } from 'src/@types/calendar';
-import { useSelector } from 'src/redux/store';
-import { CalendarStyle, CalendarToolbar } from '../@dashboard/calendar';
+import { CalendarStyle, CalendarToolbar } from '../../sections/@dashboard/calendar';
 import listPlugin from '@fullcalendar/list';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import timelinePlugin from '@fullcalendar/timeline';
-import interactionPlugin, { EventResizeDoneArg } from '@fullcalendar/interaction';
+import interactionPlugin from '@fullcalendar/interaction';
+import { Event } from 'src/@types/calendar';
+import { useNavigate } from 'react-router';
+import { PATH_PAGE } from 'src/routes/paths';
+
+interface DesktopCalendarProps {
+  events: Event[];
+  isAdmin?: boolean;
+}
+
+interface CalendarEvent extends Event {
+  title: string;
+}
 
 const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props} />)(
   ({ theme }) => ({
@@ -16,16 +27,20 @@ const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props}
     margin: 'auto',
     textAlign: 'center',
     position: 'relative',
-    paddingTop: theme.spacing(10),
-    paddingBottom: theme.spacing(15),
+    paddingTop: theme.spacing(5),
+    paddingBottom: theme.spacing(5),
   })
 );
 
-export const DesktopCalendar = () => {
+export const DesktopCalendar: FC<DesktopCalendarProps> = (props) => {
+  const { events, isAdmin = false } = props;
+
+  const navigate = useNavigate();
+
   const [date, setDate] = useState(new Date());
   const [view, setView] = useState<CalendarView>('dayGridMonth');
+  const [eventList, setEventList] = useState<CalendarEvent[]>([]);
 
-  const { events, isOpenModal, selectedRange } = useSelector((state) => state.calendar);
   const calendarRef = useRef<FullCalendar>(null);
 
   const handleClickToday = () => {
@@ -64,6 +79,29 @@ export const DesktopCalendar = () => {
     }
   };
 
+  const handleDrop = (arg: EventDropArg) => {
+    //gets the old data
+    // console.log(arg.oldEvent._def.extendedProps);
+    // gets the date moved too
+    console.log(arg.event.start);
+  };
+
+  const handleSelectEvent = (arg: EventClickArg) => {
+    if (!isAdmin) {
+      navigate(`${PATH_PAGE.reserve}/${arg.event._def.extendedProps._id}`, { replace: true });
+    }
+  };
+
+  useEffect(() => {
+    const formattedList: CalendarEvent[] = events.map((event) => {
+      return {
+        ...event,
+        title: event.name,
+      };
+    });
+    setEventList(formattedList);
+  }, [events]);
+
   return (
     <Container>
       <ContentStyle>
@@ -79,10 +117,10 @@ export const DesktopCalendar = () => {
             />
             <FullCalendar
               weekends
-              // editable
+              editable={isAdmin}
               // droppable
               selectable
-              events={events}
+              events={eventList}
               ref={calendarRef}
               rerenderDelay={10}
               initialDate={date}
@@ -93,8 +131,8 @@ export const DesktopCalendar = () => {
               allDayMaintainDuration
               eventResizableFromStart
               // select={handleSelectRange}
-              // eventDrop={handleDropEvent}
-              // eventClick={handleSelectEvent}
+              eventDrop={handleDrop}
+              eventClick={handleSelectEvent}
               // eventResize={handleResizeEvent}
               height={720}
               plugins={[

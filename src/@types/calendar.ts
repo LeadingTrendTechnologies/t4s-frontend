@@ -12,3 +12,12 @@ export type CalendarState = {
   selectedEventId: null | string;
   selectedRange: null | { start: Date; end: Date };
 };
+
+export interface Event {
+  _id: string;
+  description: string;
+  end: string;
+  name: string;
+  spotId: string;
+  start: string;
+}

@@ -166,6 +166,7 @@ export default function Router() {
         { path: 'inventory', element: <Inventory /> },
         { path: 'reservation', element: <Reservation /> },
         { path: 'shop', element: <Shopping /> },
+        { path: 'reserve/:eventId', element: <ReserveSpot /> },
         { path: 'checkout-success', element: <CheckoutSuccess /> },
         { path: 'contact-us', element: <Contact /> },
         { path: 'faqs', element: <Faqs /> },
@@ -242,6 +243,7 @@ const Contact = Loadable(lazy(() => import('../pages/Contact')));
 const Reservation = Loadable(lazy(() => import('../pages/Reservation')));
 const Inventory = Loadable(lazy(() => import('../pages/Inventory')));
 const Shopping = Loadable(lazy(() => import('../pages/Shopping')));
+const ReserveSpot = Loadable(lazy(() => import('../pages/ReserveSpot')));
 const CheckoutSuccess = Loadable(lazy(() => import('../pages/CheckoutSuccess')));
 const Faqs = Loadable(lazy(() => import('../pages/Faqs')));
 const ComingSoon = Loadable(lazy(() => import('../pages/ComingSoon')));

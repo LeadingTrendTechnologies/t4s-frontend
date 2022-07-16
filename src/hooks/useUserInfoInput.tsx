@@ -13,7 +13,7 @@ const ShopperInfoSchema = Yup.object().shape({
   email: Yup.string().email().required('Email is required'),
   grade: Yup.string().required('Grade is required'),
   school: Yup.string().trim().required('School is required'),
-  classLoad: Yup.number().required('Class load is required'),
+  classLoad: Yup.string().required('Class load is required'),
 });
 
 const defaultValues: ShopperInfoProps = {

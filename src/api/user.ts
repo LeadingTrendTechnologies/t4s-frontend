@@ -22,7 +22,6 @@ export const createUser = async (modifiedUser: UserRequestBody) => {
 };
 
 export const deleteUser = async (userId: string) => {
-  console.log(userId);
   const response = await axiosInstance.delete(`/user/${userId}`);
   return response.data;
 };

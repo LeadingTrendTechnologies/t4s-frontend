@@ -73,8 +73,6 @@ export default function AccountGeneral() {
     formState: { isSubmitting },
   } = methods;
 
-  console.log('values', watch());
-
   const onSubmit = async (data: FormValuesProps) => {
     try {
       await new Promise((resolve) => setTimeout(resolve, 500));

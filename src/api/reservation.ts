@@ -1,0 +1,12 @@
+import { ReservationBody } from 'src/@types/reservation';
+import axiosInstance from 'src/utils/axios';
+
+export const getSpots = async (id: string) => {
+  const response: any = await axiosInstance.get(`/spot/${id}`);
+  return response.data;
+};
+
+export const createReservation = async (reservationBody: ReservationBody) => {
+  const response: any = await axiosInstance.post(`/reservation`, reservationBody);
+  return response.data;
+};

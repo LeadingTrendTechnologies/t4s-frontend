@@ -1,0 +1,30 @@
+import { Grid, Typography } from '@mui/material';
+import React, { FC } from 'react';
+import { Event } from 'src/@types/calendar';
+import { MobileEventItem } from './MobileEventItem';
+
+interface MobileEventListProps {
+  eventsList: Event[];
+}
+
+export const MobileEventList: FC<MobileEventListProps> = (props) => {
+  const { eventsList } = props;
+
+  return (
+    <Grid sx={{ minHeight: '200px' }}>
+      {eventsList.length > 0 ? (
+        <Grid sx={{ p: 2 }}>
+          {eventsList.map((event: Event) => (
+            <MobileEventItem key={event._id} event={event} />
+          ))}
+        </Grid>
+      ) : (
+        <Grid container justifyContent="center">
+          <Typography textAlign="center" variant="h4" sx={{ p: 2 }}>
+            No events For This Date
+          </Typography>
+        </Grid>
+      )}
+    </Grid>
+  );
+};

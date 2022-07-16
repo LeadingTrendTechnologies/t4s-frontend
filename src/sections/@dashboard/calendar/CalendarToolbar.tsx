@@ -53,24 +53,9 @@ export default function CalendarToolbar({
 
   return (
     <RootStyle>
-      {isDesktop && (
-        <Stack direction="row" spacing={0.5}>
-          {VIEW_OPTIONS.map((viewOption) => (
-            <Tooltip key={viewOption.value} title={viewOption.label}>
-              <ToggleButton
-                value={view}
-                selected={viewOption.value === view}
-                onChange={() => onChangeView(viewOption.value)}
-                sx={{ width: 32, height: 32, padding: 0, border: 0 }}
-              >
-                <Iconify icon={viewOption.icon} width={20} height={20} />
-              </ToggleButton>
-            </Tooltip>
-          ))}
-        </Stack>
-      )}
+      {isDesktop && <Stack direction="row" spacing={0.5}></Stack>}
 
-      <Stack direction="row" alignItems="center" spacing={2}>
+      <Stack direction="row" alignItems="center" spacing={2} sx={{ ml: 7 }}>
         <IconButton onClick={onPrevDate}>
           <Iconify icon="eva:arrow-ios-back-fill" width={20} height={20} />
         </IconButton>

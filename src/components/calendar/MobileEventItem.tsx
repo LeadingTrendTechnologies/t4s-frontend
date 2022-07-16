@@ -1,0 +1,44 @@
+import { Button, Grid, Typography } from '@mui/material';
+import React, { FC } from 'react';
+import { useNavigate } from 'react-router';
+import { Event } from 'src/@types/calendar';
+import { PATH_PAGE } from 'src/routes/paths';
+import { formatTime } from 'src/utils/formatTime';
+
+interface MobileEventItemProps {
+  event: Event;
+}
+
+export const MobileEventItem: FC<MobileEventItemProps> = (props) => {
+  const { event } = props;
+
+  const navigate = useNavigate();
+
+  const onEventClick = () => {
+    navigate(`${PATH_PAGE.reserve}/${event._id}`, { replace: true });
+  };
+  return (
+    <Grid>
+      <Grid container sx={{ pb: 2 }} wrap="nowrap" justifyContent="space-between">
+        <Grid sx={{ pr: 2 }}>
+          <Typography variant="body1">{event.name}</Typography>
+          <Typography variant="body2" sx={{ pt: 1 }}>
+            {formatTime(event.start)} - {formatTime(event.end)}
+          </Typography>
+        </Grid>
+        <Button onClick={onEventClick} sx={{ px: 0 }}>
+          Reserve Now
+        </Button>
+      </Grid>
+
+      <hr
+        style={{
+          border: '0',
+          height: '0',
+          borderTop: '2px solid rgba(0, 0, 0, 0.1)',
+          borderBottom: '2px solid rgba(255, 255, 255, 0.3)',
+        }}
+      />
+    </Grid>
+  );
+};
