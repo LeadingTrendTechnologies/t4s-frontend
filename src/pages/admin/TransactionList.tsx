@@ -1,21 +1,50 @@
 import { Button, Container } from '@mui/material';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import HeaderBreadcrumbs from 'src/components/HeaderBreadcrumbs';
 import Iconify from 'src/components/Iconify';
 import Page from 'src/components/Page';
 import useSettings from 'src/hooks/useSettings';
-import { PATH_DASHBOARD } from 'src/routes/paths';
+import { PATH_DASHBOARD, PATH_PAGE } from 'src/routes/paths';
 import { TransactionTable } from 'src/sections/transactions/TransactionTable';
 import { Link as RouterLink } from 'react-router-dom';
+import { Transaction } from 'src/@types/transactions';
+import { getEvents } from 'src/api/calendar';
+import { useGetData, QueryKey } from 'src/hooks/useQueryHook';
+import { Event } from 'src/@types/calendar';
+import { getTransactions } from 'src/api/transactions';
 
 const TransactionList = () => {
   const { themeStretch } = useSettings();
+
+  const { data } = useGetData(QueryKey.events, getEvents);
+
+  const [transactions, setTransactions] = useState<Transaction[]>([]);
+  const [event, setEvent] = useState<Event | null>(null);
+
+  useEffect(() => {
+    if (data) {
+      setEvent(data[0]);
+    }
+  }, [data]);
+
+  useEffect(() => {
+    console.log(event);
+    if (event) {
+      getTransactions(event._id)
+        .then((response) => {
+          setTransactions(response);
+        })
+        .catch((err) => {
+          console.error(err);
+        });
+    }
+  }, [event]);
 
   return (
     <Page title="Transaction: List">
       <Container maxWidth={themeStretch ? false : 'lg'}>
         <HeaderBreadcrumbs
-          heading="User List"
+          heading="Transaction List"
           links={[
             { name: 'Dashboard', href: PATH_DASHBOARD.root },
             { name: 'Transaction' },
@@ -25,14 +54,14 @@ const TransactionList = () => {
             <Button
               variant="contained"
               component={RouterLink}
-              to={PATH_DASHBOARD.user.new}
+              to={PATH_DASHBOARD.transaction.new}
               startIcon={<Iconify icon={'eva:plus-fill'} />}
             >
-              New User
+              New Transaction
             </Button>
           }
         />
-        <TransactionTable />
+        <TransactionTable transactions={transactions} />
       </Container>
     </Page>
   );

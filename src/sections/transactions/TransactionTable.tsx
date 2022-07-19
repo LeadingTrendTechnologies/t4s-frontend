@@ -1,5 +1,10 @@
-import React from 'react';
+import React, { FC } from 'react';
+import { Transaction } from 'src/@types/transactions';
 import { ResponsiveTable } from 'src/components/table/ResponsiveTable';
+
+interface TransactionTableProps {
+  transactions: Transaction[];
+}
 
 const columns = [
   {
@@ -28,6 +33,6 @@ const columns = [
   },
 ];
 
-export const TransactionTable = () => {
-  return <ResponsiveTable columns={columns} rows={[]} isLoading={false} />;
+export const TransactionTable: FC<TransactionTableProps> = ({ transactions }) => {
+  return <ResponsiveTable columns={columns} rows={transactions} isLoading={false} />;
 };

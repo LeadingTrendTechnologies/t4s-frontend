@@ -116,9 +116,8 @@ export default function Router() {
           children: [
             { element: <Navigate to="/dashboard/transaction/list" replace />, index: true },
             { path: 'list', element: <TransactionList /> },
-            { path: ':id', element: <InvoiceDetails /> },
-            { path: ':id/edit', element: <InvoiceEdit /> },
-            { path: 'new', element: <InvoiceCreate /> },
+            { path: ':id', element: <ModifyTransaction /> },
+            { path: 'new', element: <ModifyTransaction /> },
           ],
         },
         {
@@ -230,6 +229,7 @@ const InvoiceEdit = Loadable(lazy(() => import('../pages/dashboard/InvoiceEdit')
 
 // TRANSACTIONS
 const TransactionList = Loadable(lazy(() => import('../pages/admin/TransactionList')));
+const ModifyTransaction = Loadable(lazy(() => import('../pages/admin/ModifyTransaction')));
 
 // BLOG
 const BlogPosts = Loadable(lazy(() => import('../pages/dashboard/BlogPosts')));
