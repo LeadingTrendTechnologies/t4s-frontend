@@ -1,19 +1,25 @@
-import React, { FC } from 'react';
-import { Transaction } from 'src/@types/transactions';
+import { useSnackbar } from 'notistack';
+import React, { FC, useState } from 'react';
+import { useNavigate } from 'react-router';
+import { ModifyType, Row } from 'src/@types/table';
+import { Transaction, TransactionDisplay } from 'src/@types/transactions';
+import { deleteTransaction } from 'src/api/transactions';
 import { ResponsiveTable } from 'src/components/table/ResponsiveTable';
+import { PATH_DASHBOARD } from 'src/routes/paths';
+import { ConfirmDeleteTransaction } from './ConfirmDeleteTransaction';
 
 interface TransactionTableProps {
-  transactions: Transaction[];
+  transactions: TransactionDisplay[];
 }
 
 const columns = [
   {
     name: 'Time',
-    key: 'firstName',
+    key: 'time',
   },
   {
     name: 'Name',
-    key: 'lastName',
+    key: 'name',
   },
   {
     name: 'School',
@@ -29,10 +35,61 @@ const columns = [
   },
   {
     name: 'Total Items',
-    key: 'email',
+    key: 'totalCount',
   },
 ];
 
 export const TransactionTable: FC<TransactionTableProps> = ({ transactions }) => {
-  return <ResponsiveTable columns={columns} rows={transactions} isLoading={false} />;
+  const navigate = useNavigate();
+  const { enqueueSnackbar } = useSnackbar();
+
+  const [confirmDelete, setConfirmDelete] = useState<boolean>(false);
+  const [transactionId, setTransactionId] = useState<string>('');
+
+  const onModify = (type: ModifyType, transaction: Row) => {
+    if (type === ModifyType.Edit) {
+      navigate(`${PATH_DASHBOARD.transaction.root}/${transaction._id}`, {
+        replace: true,
+      });
+    } else {
+      setTransactionId(transaction._id);
+      onToggleConfirmDialog();
+    }
+  };
+
+  const onToggleConfirmDialog = () => {
+    setConfirmDelete((oldState) => !oldState);
+  };
+
+  const onCancel = () => {
+    onToggleConfirmDialog();
+    setTransactionId('');
+  };
+
+  const onDelete = async () => {
+    await deleteTransaction(transactionId)
+      .then(() => {
+        enqueueSnackbar('Transaction successfully delete!');
+      })
+      .catch((error) => {
+        enqueueSnackbar('Error when deleting transaction, please try again.', { variant: 'error' });
+      })
+      .finally(() => {
+        onCancel();
+      });
+  };
+
+  return (
+    <>
+      <ConfirmDeleteTransaction open={confirmDelete} onCancel={onCancel} onDelete={onDelete} />
+      <ResponsiveTable
+        isEditable
+        columns={columns}
+        rows={transactions}
+        isLoading={false}
+        defaultOrderBy="time"
+        onModify={onModify}
+      />
+    </>
+  );
 };

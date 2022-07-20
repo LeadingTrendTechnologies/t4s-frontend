@@ -1,0 +1,221 @@
+import {
+  Dialog,
+  DialogTitle,
+  Slide,
+  Grid,
+  DialogContent,
+  AppBar,
+  Button,
+  Toolbar,
+  Typography,
+  TextField,
+  Divider,
+  styled,
+  Checkbox,
+} from '@mui/material';
+import { TransitionProps } from '@mui/material/transitions';
+import React, { FC, useEffect, useState } from 'react';
+import { AddItem, BinItem, Item } from 'src/@types/item';
+import { getAdminInventory } from 'src/api/inventory';
+import Iconify from 'src/components/Iconify';
+import useResponsive from 'src/hooks/useResponsive';
+
+interface EditItemListDialog {
+  open: boolean;
+  handleClose: () => void;
+  onSave: (checkedItems: BinItem[]) => void;
+  currentList: BinItem[];
+}
+
+const ResponsiveGrid = styled(Grid)(({ theme }) => ({
+  [theme.breakpoints.down('sm')]: {
+    position: 'fixed',
+    width: '100%',
+    backgroundColor: 'white',
+    zIndex: '2',
+  },
+}));
+
+const ResponsiveDialogContent = styled(DialogContent)(({ theme }) => ({
+  height: '500px',
+  [theme.breakpoints.down('sm')]: {
+    height: 'auto',
+    position: 'absolute',
+    marginTop: '88px',
+  },
+}));
+
+const Transition = React.forwardRef(function Transition(
+  props: TransitionProps & {
+    children: React.ReactElement;
+  },
+  ref: React.Ref<unknown>
+) {
+  return <Slide direction="up" ref={ref} {...props} />;
+});
+
+export const EditItemListDialog: FC<EditItemListDialog> = (props) => {
+  const { open, handleClose, onSave, currentList } = props;
+  const isMobile = useResponsive('down', 'sm');
+
+  const [items, setItems] = useState<AddItem[]>([]);
+  const [searchInput, setSearchInput] = useState<string>('');
+
+  useEffect(() => {
+    if (open) {
+      getAdminInventory()
+        .then((response: Item[]) => {
+          const filteredList = response.filter((item) => {
+            const itemAlreadyExists = currentList.find(
+              (currentListItem) => currentListItem._id === item._id
+            );
+            return !itemAlreadyExists;
+          });
+
+          const itemList: AddItem[] = filteredList.map((item) => ({
+            ...item,
+            isChecked: false,
+          }));
+          setItems(itemList);
+        })
+        .catch((error: any) => {
+          console.error(error);
+        });
+    }
+  }, [open]);
+
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchInput(event.target.value);
+  };
+
+  const handleSave = () => {
+    const checkedItems = items
+      .filter((item) => item.isChecked)
+      .map((item) => {
+        const locationsArray = Object.entries(item.locations).sort((a, b) => b[1] - a[1]);
+        return {
+          _id: item._id,
+          description: item.description,
+          limit: item.limit,
+          name: item.name,
+          takeAmount: 0,
+          bin: locationsArray[0][0],
+        };
+      });
+
+    onSave(checkedItems);
+  };
+
+  const handleOnCheck = (idx: number, value: boolean) => {
+    setItems((prevItems) => {
+      let newItems = [...prevItems];
+      newItems[idx].isChecked = value;
+      return newItems;
+    });
+  };
+
+  return (
+    <Dialog
+      fullScreen={isMobile}
+      open={open}
+      onClose={handleClose}
+      TransitionComponent={Transition}
+      scroll="body"
+      sx={{
+        '& .MuiDialog-paper': {
+          margin: 0,
+        },
+      }}
+    >
+      {isMobile && (
+        <AppBar sx={{ py: 1 }}>
+          <Toolbar>
+            <Iconify
+              onClick={handleClose}
+              sx={{ mx: 1 }}
+              icon={'eva:close-outline'}
+              height={30}
+              width={30}
+            />
+            <Typography sx={{ ml: 2, flex: 1 }} variant="h5" component="div">
+              Select Items
+            </Typography>
+            <Button onClick={handleSave} size="large" autoFocus color="inherit">
+              Save
+            </Button>
+          </Toolbar>
+        </AppBar>
+      )}
+
+      <Grid
+        sx={{
+          marginTop: isMobile ? '72px' : '0',
+          width: isMobile ? '100%' : '600px',
+        }}
+      >
+        {!isMobile && (
+          <Grid container alignItems="center" flexWrap="nowrap">
+            <Grid container>
+              <Iconify
+                sx={{ ml: 3, marginTop: '24px' }}
+                icon={'eva:close-outline'}
+                height={30}
+                width={30}
+                onClick={handleClose}
+              />
+              <DialogTitle>Select Items</DialogTitle>
+            </Grid>
+            <Button
+              onClick={handleSave}
+              sx={{ mr: 2, marginTop: '24px' }}
+              size="large"
+              autoFocus
+              color="primary"
+            >
+              Save
+            </Button>
+          </Grid>
+        )}
+        <ResponsiveGrid>
+          <Grid sx={{ p: 2 }}>
+            <TextField
+              fullWidth
+              label="Search Item"
+              value={searchInput}
+              onChange={handleChange}
+              InputProps={{
+                endAdornment: (
+                  <Iconify
+                    icon={'eva:close-outline'}
+                    height={30}
+                    width={30}
+                    onClick={() => setSearchInput('')}
+                  />
+                ),
+              }}
+            />
+          </Grid>
+          <Divider sx={{ borderStyle: 'solid' }} flexItem orientation="horizontal" />
+        </ResponsiveGrid>
+
+        <ResponsiveDialogContent sx={{ pt: 2 }}>
+          <Grid>
+            {items.map((item, idx) => {
+              if (!searchInput || item.name.toLowerCase().includes(searchInput.toLowerCase())) {
+                return (
+                  <Grid container alignItems="center" key={item._id}>
+                    <Checkbox
+                      checked={item.isChecked}
+                      onChange={() => handleOnCheck(idx, !item.isChecked)}
+                    />
+                    <Typography>{item.name}</Typography>
+                  </Grid>
+                );
+              }
+            })}
+          </Grid>
+        </ResponsiveDialogContent>
+      </Grid>
+    </Dialog>
+  );
+};

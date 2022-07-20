@@ -7,18 +7,19 @@ import useSettings from 'src/hooks/useSettings';
 import { PATH_DASHBOARD, PATH_PAGE } from 'src/routes/paths';
 import { TransactionTable } from 'src/sections/transactions/TransactionTable';
 import { Link as RouterLink } from 'react-router-dom';
-import { Transaction } from 'src/@types/transactions';
+import { Transaction, TransactionDisplay } from 'src/@types/transactions';
 import { getEvents } from 'src/api/calendar';
 import { useGetData, QueryKey } from 'src/hooks/useQueryHook';
 import { Event } from 'src/@types/calendar';
 import { getTransactions } from 'src/api/transactions';
+import { formatTime } from 'src/utils/formatTime';
 
 const TransactionList = () => {
   const { themeStretch } = useSettings();
 
   const { data } = useGetData(QueryKey.events, getEvents);
 
-  const [transactions, setTransactions] = useState<Transaction[]>([]);
+  const [transactions, setTransactions] = useState<TransactionDisplay[]>([]);
   const [event, setEvent] = useState<Event | null>(null);
 
   useEffect(() => {
@@ -28,11 +29,17 @@ const TransactionList = () => {
   }, [data]);
 
   useEffect(() => {
-    console.log(event);
     if (event) {
       getTransactions(event._id)
         .then((response) => {
-          setTransactions(response);
+          const formattedTransactions = response.map((transaction: Transaction) => {
+            const { createdAt, ...restTransaction } = transaction;
+            return {
+              ...restTransaction,
+              time: formatTime(createdAt),
+            };
+          });
+          setTransactions(formattedTransactions);
         })
         .catch((err) => {
           console.error(err);

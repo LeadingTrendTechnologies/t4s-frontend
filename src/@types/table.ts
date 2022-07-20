@@ -23,6 +23,7 @@ export interface ResponsiveTableProps {
   isLoading: boolean;
   isEditable?: boolean;
   onModify?: (arg0: ModifyType, arg1: Row) => void;
+  defaultOrderBy?: string;
 }
 
 export interface TableProps extends Omit<ResponsiveTableProps, 'onModify'> {

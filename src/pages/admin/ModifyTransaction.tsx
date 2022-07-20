@@ -1,11 +1,28 @@
 import { Container } from '@mui/material';
 import React from 'react';
 import { useLocation, useParams } from 'react-router';
+import { Transaction } from 'src/@types/transactions';
+import { getTransaction } from 'src/api/transactions';
+import { getUsers } from 'src/api/user';
 import HeaderBreadcrumbs from 'src/components/HeaderBreadcrumbs';
 import Page from 'src/components/Page';
+import { useGetData, QueryKey } from 'src/hooks/useQueryHook';
 import useSettings from 'src/hooks/useSettings';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import { TransactionDetails } from 'src/sections/transactions/TransactionDetails';
+
+const defaultTransaction: Transaction = {
+  _id: '',
+  name: '',
+  email: '',
+  grade: '',
+  school: '',
+  classLoad: 0,
+  totalCount: 0,
+  userId: '',
+  items: [],
+  createdAt: '',
+};
 
 const ModifyTransaction = () => {
   const { pathname } = useLocation();
@@ -13,6 +30,18 @@ const ModifyTransaction = () => {
   const { themeStretch } = useSettings();
 
   const isNew = pathname.includes('new');
+
+  const { data: users } = useGetData(QueryKey.users, getUsers, {
+    enabled: isNew,
+  });
+
+  const { data: transaction } = useGetData(
+    `${QueryKey.transaction}/${id}`,
+    () => getTransaction(id),
+    {
+      enabled: !isNew,
+    }
+  );
 
   return (
     <Page title="User: Create a new user">
@@ -22,10 +51,14 @@ const ModifyTransaction = () => {
           links={[
             { name: 'Dashboard', href: PATH_DASHBOARD.root },
             { name: 'Transaction', href: PATH_DASHBOARD.transaction.list },
-            { name: isNew ? 'New Transaction' : 'Edit Transaction' },
+            { name: isNew ? 'New Transaction' : transaction?.name },
           ]}
         />
-        <TransactionDetails isNew={isNew} transaction={undefined} />
+        <TransactionDetails
+          isNew={isNew}
+          transaction={transaction || defaultTransaction}
+          users={users || []}
+        />
       </Container>
     </Page>
   );

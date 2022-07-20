@@ -12,3 +12,7 @@ export interface Transaction {
   items: BinItem[];
   createdAt: string;
 }
+
+export interface TransactionDisplay extends Omit<Transaction, 'createdAt'> {
+  time: string;
+}
