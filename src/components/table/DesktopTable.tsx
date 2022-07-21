@@ -8,6 +8,7 @@ import {
   Skeleton,
   Grid,
   MenuItem,
+  Typography,
 } from '@mui/material';
 import React, { useState } from 'react';
 import { ModifyType, ResponsiveTableProps, Row, TableProps } from 'src/@types/table';
@@ -96,6 +97,11 @@ export const DesktopTable: React.FC<TableProps> = (props) => {
                     )}
                   </TableRow>
                 ))}
+            </TableBody>
+            <TableBody>
+              <Grid container sx={{ p: 3, width: '100%' }} justifyContent="center">
+                <Typography>No Data Available</Typography>
+              </Grid>
             </TableBody>
           </Table>
         )}

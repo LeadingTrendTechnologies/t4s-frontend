@@ -76,6 +76,7 @@ export const TransactionTable: FC<TransactionTableProps> = ({ transactions }) =>
       })
       .finally(() => {
         onCancel();
+        onToggleConfirmDialog();
       });
   };
 

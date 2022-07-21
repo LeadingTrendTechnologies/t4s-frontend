@@ -6,6 +6,7 @@ import {
   TablePagination,
   TableRow,
   Skeleton,
+  Typography,
 } from '@mui/material';
 import React, { useState } from 'react';
 import { ModifyType, TableProps } from 'src/@types/table';
@@ -79,6 +80,7 @@ export const MobileTable: React.FC<TableProps> = (props) => {
           </Table>
         )}
       </TableContainer>
+
       <TablePagination
         rowsPerPageOptions={[5, 10, 25]}
         component="div"

@@ -4,7 +4,7 @@ import HeaderBreadcrumbs from 'src/components/HeaderBreadcrumbs';
 import Iconify from 'src/components/Iconify';
 import Page from 'src/components/Page';
 import useSettings from 'src/hooks/useSettings';
-import { PATH_DASHBOARD, PATH_PAGE } from 'src/routes/paths';
+import { PATH_DASHBOARD } from 'src/routes/paths';
 import { TransactionTable } from 'src/sections/transactions/TransactionTable';
 import { Link as RouterLink } from 'react-router-dom';
 import { Transaction, TransactionDisplay } from 'src/@types/transactions';
@@ -13,6 +13,8 @@ import { useGetData, QueryKey } from 'src/hooks/useQueryHook';
 import { Event } from 'src/@types/calendar';
 import { getTransactions } from 'src/api/transactions';
 import { formatTime } from 'src/utils/formatTime';
+import { socket } from 'src/socket';
+import socketIO from 'src/models/socketIO';
 
 const TransactionList = () => {
   const { themeStretch } = useSettings();
@@ -27,6 +29,45 @@ const TransactionList = () => {
       setEvent(data[0]);
     }
   }, [data]);
+
+  useEffect(() => {
+    socket.on('transactionUpdate', (data) => {
+      test(data.operationType, data.document);
+    });
+  }, []);
+
+  const test = (operationType: string, document: any) => {
+    if (document) {
+      switch (operationType) {
+        case socketIO.transaction.create:
+          setTransactions((totalTransactions) => {
+            const transactionList = [...totalTransactions];
+            const { createdAt, ...restTransaction } = document;
+            transactionList.push({
+              ...restTransaction,
+              time: formatTime(createdAt),
+            });
+
+            return transactionList;
+          });
+          break;
+
+        case socketIO.transaction.delete:
+          setTransactions((totalTransactions) => {
+            const transactionList = [...totalTransactions];
+            const index = transactionList.findIndex(
+              (transaction) => transaction._id === document._id
+            );
+            transactionList.splice(index, 1);
+
+            return transactionList;
+          });
+          break;
+        default:
+          break;
+      }
+    }
+  };
 
   useEffect(() => {
     if (event) {
