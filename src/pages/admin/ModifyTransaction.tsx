@@ -11,7 +11,7 @@ import useSettings from 'src/hooks/useSettings';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import { TransactionDetails } from 'src/sections/transactions/TransactionDetails';
 
-const defaultTransaction: Transaction = {
+export const defaultTransaction: Transaction = {
   _id: '',
   name: '',
   email: '',

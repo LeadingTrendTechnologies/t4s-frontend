@@ -2,6 +2,7 @@ import { Typography, Button, Divider, Stack, Grid } from '@mui/material';
 import React, { FC, useEffect, useState } from 'react';
 import { BinItem } from 'src/@types/item';
 import Iconify from 'src/components/Iconify';
+import { DisplayItem } from './DisplayItem';
 import { EditItemListDialog } from './EditItemListDialog';
 
 interface TransactionItemDisplayProps {
@@ -34,11 +35,6 @@ export const TransactionItemDisplay: FC<TransactionItemDisplayProps> = (props) =
     toggleAddItems();
   };
 
-  const onCancel = () => {
-    setItemList(items);
-    toggleEdit();
-  };
-
   return (
     <>
       <EditItemListDialog
@@ -66,30 +62,16 @@ export const TransactionItemDisplay: FC<TransactionItemDisplayProps> = (props) =
               <Typography variant="body1">Amount</Typography>
             </Stack>
             {itemList.map((item) => (
-              <Stack key={item._id} sx={{ width: '100%' }}>
-                <Stack direction="row" justifyContent="space-between" alignItems="center">
-                  <Typography variant="body2" sx={{ width: '50%' }}>
-                    {item.name}
-                  </Typography>
-                  <Typography variant="body2">{item.takeAmount}</Typography>
-                </Stack>
-                <Divider sx={{ my: 2, borderStyle: 'dashed' }} flexItem orientation="horizontal" />
-              </Stack>
+              <DisplayItem key={item._id} editItems={editItems} item={item} />
             ))}
           </Stack>
         ) : (
           <Typography sx={{ pb: 3 }}>No Items In Transaction</Typography>
         )}
         {editItems && (
-          <Grid container justifyContent="space-evenly">
-            <Button onClick={onCancel} variant="contained" color="secondary">
-              Cancel
-            </Button>
+          <Grid container justifyContent="center">
             <Button onClick={toggleAddItems} variant="contained" color="secondary">
               Add Items
-            </Button>
-            <Button disabled={!itemList.length} variant="contained" color="secondary">
-              Save
             </Button>
           </Grid>
         )}
