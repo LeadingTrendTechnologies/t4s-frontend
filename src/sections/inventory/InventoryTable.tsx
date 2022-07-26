@@ -23,7 +23,6 @@ const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props}
     margin: 'auto',
     position: 'relative',
     [theme.breakpoints.up('sm')]: {
-      paddingTop: theme.spacing(10),
       paddingBottom: theme.spacing(15),
     },
   })

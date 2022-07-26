@@ -7,6 +7,7 @@ import InventoryTable from 'src/sections/inventory/InventoryTable';
 import { Header } from 'src/components/Header';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
 import { getUserInventory } from 'src/api/inventory';
+import { Grid } from '@mui/material';
 
 // ----------------------------------------------------------------------
 
@@ -52,7 +53,9 @@ export default function Inventory() {
           title="Inventory"
           subtitle="Below is a current list of inventory we have in stock."
         />
-        <InventoryTable isLoading={status === 'loading'} columns={columns} rows={data || []} />
+        <Grid sx={{ mt: 7 }}>
+          <InventoryTable isLoading={status === 'loading'} columns={columns} rows={data || []} />
+        </Grid>
       </RootStyle>
     </Page>
   );
