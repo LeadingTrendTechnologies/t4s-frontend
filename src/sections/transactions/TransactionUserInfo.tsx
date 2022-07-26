@@ -1,29 +1,41 @@
 import { Button, Divider, Stack, Typography } from '@mui/material';
-import React, { FC, useEffect, useState } from 'react';
+import React, { FC, useState } from 'react';
 import { Transaction } from 'src/@types/transactions';
 import { User } from 'src/@types/user';
 import Iconify from 'src/components/Iconify';
 import useResponsive from 'src/hooks/useResponsive';
-import { defaultTransaction } from 'src/pages/admin/ModifyTransaction';
 import { formatTime } from 'src/utils/formatTime';
 import { SelectUserDialog } from './SelectUserDialog';
 
 interface TransactionUserInfosProps {
   isNew: boolean;
-  transaction: Transaction;
   users: User[];
+  transactionInfo: Transaction;
+  setTransactionInfo: React.Dispatch<React.SetStateAction<Transaction>>;
+  showUpdateOptions: boolean;
+  onSave: () => void;
+  onCancel: () => void;
+  onDelete: () => void;
+  selectedUser: string;
+  setSelectedUser: React.Dispatch<React.SetStateAction<string>>;
 }
 
 export const TransactionUserInfo: FC<TransactionUserInfosProps> = (props) => {
-  const { isNew, transaction, users } = props;
+  const {
+    isNew,
+    users,
+    transactionInfo,
+    setTransactionInfo,
+    showUpdateOptions,
+    onSave,
+    onCancel,
+    onDelete,
+    selectedUser,
+    setSelectedUser,
+  } = props;
   const isMobile = useResponsive('down', 'sm');
 
   const [addUser, setAddUser] = useState<boolean>(false);
-  const [transactionInfo, setTransactionInfo] = useState<Transaction>(defaultTransaction);
-
-  useEffect(() => {
-    setTransactionInfo(transaction);
-  }, [transaction]);
 
   const toggleOpen = () => {
     setAddUser((oldState) => !oldState);
@@ -32,6 +44,8 @@ export const TransactionUserInfo: FC<TransactionUserInfosProps> = (props) => {
   const addUserClick = () => {
     if (isNew) {
       toggleOpen();
+    } else {
+      onDelete();
     }
   };
 
@@ -44,6 +58,7 @@ export const TransactionUserInfo: FC<TransactionUserInfosProps> = (props) => {
         school: user.school,
         grade: user.grade,
         userId: user.userId,
+        classLoad: user.classLoad || 0,
       };
     });
     toggleOpen();
@@ -56,6 +71,8 @@ export const TransactionUserInfo: FC<TransactionUserInfosProps> = (props) => {
         handleClose={toggleOpen}
         users={users}
         onUserChange={onUserChange}
+        selectedUser={selectedUser}
+        setSelectedUser={setSelectedUser}
       />
       <Stack
         spacing={{ md: 5 }}
@@ -109,7 +126,18 @@ export const TransactionUserInfo: FC<TransactionUserInfosProps> = (props) => {
             <Typography>No user data</Typography>
           )}
         </Stack>
-        <Stack sx={{ width: '50%' }}></Stack>
+        <Stack sx={{ width: '50%' }} alignItems="flex-end">
+          {showUpdateOptions && !isMobile && (
+            <Stack direction="row">
+              <Button onClick={onCancel} variant="contained" sx={{ mr: 2 }}>
+                Cancel Changes
+              </Button>
+              <Button onClick={onSave} variant="contained">
+                Save Changes
+              </Button>
+            </Stack>
+          )}
+        </Stack>
       </Stack>
     </>
   );

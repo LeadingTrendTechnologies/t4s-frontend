@@ -70,22 +70,20 @@ const TransactionList = () => {
   };
 
   useEffect(() => {
-    if (event) {
-      getTransactions(event._id)
-        .then((response) => {
-          const formattedTransactions = response.map((transaction: Transaction) => {
-            const { createdAt, ...restTransaction } = transaction;
-            return {
-              ...restTransaction,
-              time: formatTime(createdAt),
-            };
-          });
-          setTransactions(formattedTransactions);
-        })
-        .catch((err) => {
-          console.error(err);
+    getTransactions(event?._id || 'needs-event')
+      .then((response) => {
+        const formattedTransactions = response.map((transaction: Transaction) => {
+          const { createdAt, ...restTransaction } = transaction;
+          return {
+            ...restTransaction,
+            time: formatTime(createdAt),
+          };
         });
-    }
+        setTransactions(formattedTransactions);
+      })
+      .catch((err) => {
+        console.error(err);
+      });
   }, [event]);
 
   return (

@@ -1,21 +1,110 @@
-import { Grid, Divider, Typography, Stack } from '@mui/material';
-import React, { FC } from 'react';
+import { Grid, Divider, Typography, Stack, Tooltip, Button } from '@mui/material';
+import React, { FC, useState, useEffect } from 'react';
 import { BinItem } from 'src/@types/item';
+import { Transaction } from 'src/@types/transactions';
+import Iconify from 'src/components/Iconify';
+import useResponsive from 'src/hooks/useResponsive';
+import { UpdateAmount } from './UpdateAmount';
 
 interface DisplayItemProps {
   item: BinItem;
   editItems: boolean;
+  setTransactionInfo: React.Dispatch<React.SetStateAction<Transaction>>;
 }
 
 export const DisplayItem: FC<DisplayItemProps> = (props) => {
-  const { item, editItems } = props;
+  const { item, editItems, setTransactionInfo } = props;
+
+  const [amount, setAmount] = useState<string>('');
+
+  const isMobile = useResponsive('down', 'sm');
+
+  useEffect(() => {
+    if (item.takeAmount > 0) {
+      setAmount(item.takeAmount.toString());
+    }
+  }, []);
+
+  const updateTakeAmount = (amount: number) => {
+    setTransactionInfo((oldState) => {
+      const itemIdx = oldState.items.findIndex((currentItem) => currentItem._id === item._id);
+      const updatedItems = oldState.items;
+      updatedItems[itemIdx].takeAmount = amount;
+
+      return {
+        ...oldState,
+        items: updatedItems,
+      };
+    });
+  };
+
+  const increaseAmount = () => {
+    let numberAmount = +amount;
+    numberAmount += 1;
+    updateTakeAmount(numberAmount);
+    setAmount(numberAmount.toString());
+  };
+
+  const decreaseAmount = () => {
+    let numberAmount = +amount;
+    if (numberAmount !== 0) {
+      numberAmount -= 1;
+      updateTakeAmount(numberAmount);
+      setAmount(numberAmount.toString());
+    }
+  };
+
+  const onChange = (event: any) => {
+    setAmount(event.target.value);
+    if (event.target.value) {
+      const newAmount = +event.target.value;
+      updateTakeAmount(newAmount);
+    }
+  };
+
+  const onDelete = () => {
+    setTransactionInfo((oldState) => {
+      const itemIdx = oldState.items.findIndex((currentItem) => currentItem._id === item._id);
+      const updatedItems = oldState.items;
+      updatedItems.splice(itemIdx, 1);
+
+      return {
+        ...oldState,
+        items: updatedItems,
+      };
+    });
+  };
+
   return (
     <Stack key={item._id} sx={{ width: '100%' }}>
       <Stack direction="row" justifyContent="space-between" alignItems="center">
-        <Typography variant="body2" sx={{ width: '50%' }}>
-          {item.name}
-        </Typography>
-        {editItems ? <Grid>test</Grid> : <Typography variant="body2">{item.takeAmount}</Typography>}
+        <Stack direction="row" alignItems="center" sx={{ pr: 1 }}>
+          {editItems && (
+            <Tooltip title="Delete Item">
+              <Button
+                fullWidth={false}
+                sx={{ color: 'black', mr: 1, minWidth: 'auto', ml: isMobile ? -1 : 0 }}
+                onClick={onDelete}
+              >
+                <Iconify color="red" icon={'eva:trash-2-outline'} height={24} width={24} />
+              </Button>
+            </Tooltip>
+          )}
+          <Typography variant="body2">{item.name}</Typography>
+        </Stack>
+
+        {editItems ? (
+          <Grid sx={{ mr: isMobile ? -2 : 0 }}>
+            <UpdateAmount
+              increaseAmount={increaseAmount}
+              decreaseAmount={decreaseAmount}
+              amount={amount}
+              onChange={onChange}
+            />
+          </Grid>
+        ) : (
+          <Typography variant="body2">{item.takeAmount}</Typography>
+        )}
       </Stack>
       <Divider sx={{ my: 2, borderStyle: 'dashed' }} flexItem orientation="horizontal" />
     </Stack>

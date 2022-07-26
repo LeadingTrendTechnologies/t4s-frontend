@@ -69,7 +69,8 @@ export const TransactionTable: FC<TransactionTableProps> = ({ transactions }) =>
   const onDelete = async () => {
     await deleteTransaction(transactionId)
       .then(() => {
-        enqueueSnackbar('Transaction successfully delete!');
+        enqueueSnackbar('Transaction successfully deleted!');
+        onCancel();
       })
       .catch((error) => {
         enqueueSnackbar('Error when deleting transaction, please try again.', { variant: 'error' });

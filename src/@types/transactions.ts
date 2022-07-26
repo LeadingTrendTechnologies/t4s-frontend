@@ -16,3 +16,13 @@ export interface Transaction {
 export interface TransactionDisplay extends Omit<Transaction, 'createdAt'> {
   time: string;
 }
+
+export interface TransactionBody {
+  name: string;
+  email: string;
+  grade: string;
+  school: string;
+  classLoad: number;
+  userId: string;
+  items: BinItem[];
+}

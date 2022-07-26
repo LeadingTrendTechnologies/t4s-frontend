@@ -27,13 +27,13 @@ interface SelectUserDialogProps {
   handleClose: () => void;
   users: User[];
   onUserChange: (user: User) => void;
+  selectedUser: string;
+  setSelectedUser: React.Dispatch<React.SetStateAction<string>>;
 }
 
 export const SelectUserDialog: FC<SelectUserDialogProps> = (props) => {
-  const { openDialog, handleClose, users, onUserChange } = props;
+  const { openDialog, handleClose, users, onUserChange, selectedUser, setSelectedUser } = props;
   const isMobile = useResponsive('down', 'sm');
-
-  const [selectedUser, setSelectedUser] = useState<string>('');
 
   const onSelect = (e: any) => {
     setSelectedUser(e.target.value);

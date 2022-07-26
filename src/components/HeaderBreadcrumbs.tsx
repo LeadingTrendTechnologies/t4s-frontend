@@ -4,6 +4,7 @@ import isString from 'lodash/isString';
 import { Box, Typography, Link } from '@mui/material';
 //
 import Breadcrumbs, { Props as BreadcrumbsProps } from './Breadcrumbs';
+import useResponsive from 'src/hooks/useResponsive';
 
 // ----------------------------------------------------------------------
 
@@ -21,6 +22,8 @@ export default function HeaderBreadcrumbs({
   sx,
   ...other
 }: Props) {
+  const isMobile = useResponsive('down', 'sm');
+
   return (
     <Box sx={{ mb: 5, ...sx }}>
       <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap' }}>
@@ -30,8 +33,9 @@ export default function HeaderBreadcrumbs({
           </Typography>
           <Breadcrumbs links={links} {...other} />
         </Box>
+        {isMobile && <br />}
 
-        {action && <Box sx={{ flexShrink: 0 }}>{action}</Box>}
+        {action && <Box sx={{ flexShrink: 0, mt: isMobile ? 2 : 0 }}>{action}</Box>}
       </Box>
 
       <Box sx={{ mt: 2 }}>

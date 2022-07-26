@@ -1,16 +1,18 @@
 import { Typography, Button, Divider, Stack, Grid } from '@mui/material';
 import React, { FC, useEffect, useState } from 'react';
 import { BinItem } from 'src/@types/item';
+import { Transaction } from 'src/@types/transactions';
 import Iconify from 'src/components/Iconify';
 import { DisplayItem } from './DisplayItem';
 import { EditItemListDialog } from './EditItemListDialog';
 
 interface TransactionItemDisplayProps {
   items: BinItem[];
+  setTransactionInfo: React.Dispatch<React.SetStateAction<Transaction>>;
 }
 
 export const TransactionItemDisplay: FC<TransactionItemDisplayProps> = (props) => {
-  const { items } = props;
+  const { items, setTransactionInfo } = props;
 
   const [itemList, setItemList] = useState<BinItem[]>([]);
   const [editItems, setEditItems] = useState<boolean>(false);
@@ -29,9 +31,10 @@ export const TransactionItemDisplay: FC<TransactionItemDisplayProps> = (props) =
   };
 
   const onSave = (checkedItems: BinItem[]) => {
-    setItemList((prevItemList) => {
-      return [...prevItemList, ...checkedItems];
-    });
+    setTransactionInfo((oldState) => ({
+      ...oldState,
+      items: [...oldState.items, ...checkedItems],
+    }));
     toggleAddItems();
   };
 
@@ -62,7 +65,12 @@ export const TransactionItemDisplay: FC<TransactionItemDisplayProps> = (props) =
               <Typography variant="body1">Amount</Typography>
             </Stack>
             {itemList.map((item) => (
-              <DisplayItem key={item._id} editItems={editItems} item={item} />
+              <DisplayItem
+                key={item._id}
+                editItems={editItems}
+                item={item}
+                setTransactionInfo={setTransactionInfo}
+              />
             ))}
           </Stack>
         ) : (

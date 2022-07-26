@@ -1,3 +1,4 @@
+import { Transaction, TransactionBody } from 'src/@types/transactions';
 import axiosInstance from 'src/utils/axios';
 
 export const getTransactions = async (eventId: string) => {
@@ -12,4 +13,19 @@ export const getTransaction = async (transactionId: string) => {
 
 export const deleteTransaction = async (transactionId: string) => {
   await axiosInstance.delete(`/transaction/${transactionId}`);
+};
+
+export const createTransaction = async (transactionBody: TransactionBody) => {
+  await axiosInstance.post(`/transaction`, transactionBody);
+};
+
+export const updateTransaction = async (
+  id: string,
+  oldTransaction: Transaction,
+  newTransaction: Transaction
+) => {
+  await axiosInstance.put(`/transaction/${id}`, {
+    oldTransaction,
+    newTransaction,
+  });
 };

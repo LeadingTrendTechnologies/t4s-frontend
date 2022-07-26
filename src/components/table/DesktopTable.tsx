@@ -17,6 +17,7 @@ import Iconify from '../Iconify';
 import { ModifyItemTableCell } from './ModifyItemTableCell';
 import TableHeadCustom from './TableHeadCustom';
 import TableMoreMenu from './TableMoreMenu';
+import NoDataImage from '../../assets/nodata-found.png';
 
 function applySortFilter({
   tableData,
@@ -48,7 +49,7 @@ function applySortFilter({
 }
 
 export const DesktopTable: React.FC<TableProps> = (props) => {
-  const { isLoading, isEditable = false, onModify, defaultOrderBy = '' } = props;
+  const { isLoading, isEditable = false, onModify, defaultOrderBy = '', rows } = props;
   const { page, order, orderBy, rowsPerPage, selected, onSort, onChangePage, onChangeRowsPerPage } =
     useTable({
       defaultOrderBy,
@@ -57,14 +58,14 @@ export const DesktopTable: React.FC<TableProps> = (props) => {
   const [filterName] = useState('');
 
   const dataFiltered = applySortFilter({
-    tableData: props.rows,
+    tableData: rows,
     comparator: getComparator(order, orderBy),
     filterName,
   });
 
   return (
     <>
-      <TableContainer>
+      <TableContainer sx={{ width: '100%' }}>
         {isLoading ? (
           <Grid sx={{ px: 2 }}>
             <Skeleton
@@ -80,36 +81,43 @@ export const DesktopTable: React.FC<TableProps> = (props) => {
               order={order}
               orderBy={orderBy}
               headLabel={props.columns}
-              rowCount={props.rows.length}
+              rowCount={rows.length}
               numSelected={selected.length}
               onSort={onSort}
             />
-            <TableBody>
-              {dataFiltered
-                .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                .map((row, idx) => (
-                  <TableRow key={idx}>
-                    {props.columns.map((column) => (
-                      <TableCell key={column.key}>{row[column.key]}</TableCell>
-                    ))}
-                    {isEditable && onModify && (
-                      <ModifyItemTableCell index={idx} onModify={onModify} />
-                    )}
-                  </TableRow>
-                ))}
-            </TableBody>
-            <TableBody>
-              <Grid container sx={{ p: 3, width: '100%' }} justifyContent="center">
-                <Typography>No Data Available</Typography>
-              </Grid>
-            </TableBody>
+            {rows.length > 0 ? (
+              <TableBody>
+                {dataFiltered
+                  .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                  .map((row, idx) => (
+                    <TableRow key={idx}>
+                      {props.columns.map((column) => (
+                        <TableCell key={column.key}>{row[column.key]}</TableCell>
+                      ))}
+                      {isEditable && onModify && (
+                        <ModifyItemTableCell index={idx} onModify={onModify} />
+                      )}
+                    </TableRow>
+                  ))}
+              </TableBody>
+            ) : (
+              <TableBody>
+                <TableRow>
+                  <TableCell colSpan={7}>
+                    <Grid container justifyContent="center">
+                      <img src={NoDataImage} />
+                    </Grid>
+                  </TableCell>
+                </TableRow>
+              </TableBody>
+            )}
           </Table>
         )}
       </TableContainer>
       <TablePagination
         rowsPerPageOptions={[5, 10, 25]}
         component="div"
-        count={props.rows.length}
+        count={rows.length}
         rowsPerPage={rowsPerPage}
         page={page}
         onPageChange={onChangePage}

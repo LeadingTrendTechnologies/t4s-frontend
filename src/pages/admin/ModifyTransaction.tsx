@@ -1,5 +1,5 @@
 import { Container } from '@mui/material';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLocation, useParams } from 'react-router';
 import { Transaction } from 'src/@types/transactions';
 import { getTransaction } from 'src/api/transactions';
@@ -31,27 +31,27 @@ const ModifyTransaction = () => {
 
   const isNew = pathname.includes('new');
 
+  const [transaction, setTransaction] = useState<Transaction | undefined>();
+
   const { data: users } = useGetData(QueryKey.users, getUsers, {
     enabled: isNew,
   });
 
-  const { data: transaction } = useGetData(
-    `${QueryKey.transaction}/${id}`,
-    () => getTransaction(id),
-    {
-      enabled: !isNew,
-    }
-  );
+  useEffect(() => {
+    getTransaction(id).then((response) => {
+      setTransaction(response);
+    });
+  }, []);
 
   return (
-    <Page title="User: Create a new user">
+    <Page title={`Transaction: ${isNew ? 'Create a transaction' : 'Edit transaction'}`}>
       <Container maxWidth={themeStretch ? false : 'lg'}>
         <HeaderBreadcrumbs
           heading={isNew ? 'Create a new transaction' : 'Edit transaction'}
           links={[
             { name: 'Dashboard', href: PATH_DASHBOARD.root },
             { name: 'Transaction', href: PATH_DASHBOARD.transaction.list },
-            { name: isNew ? 'New Transaction' : transaction?.name },
+            { name: isNew ? 'New Transaction' : transaction?.name || 'Edit Transaction' },
           ]}
         />
         <TransactionDetails
