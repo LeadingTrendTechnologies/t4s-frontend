@@ -51,8 +51,6 @@ export default function EcommerceProductCreate() {
             { name: !isEdit ? 'New item' : name },
           ]}
         />
-
-        <ProductNewEditForm isEdit={isEdit} currentProduct={currentProduct} />
       </Container>
     </Page>
   );

@@ -32,11 +32,11 @@ const TransactionList = () => {
 
   useEffect(() => {
     socket.on('transactionUpdate', (data) => {
-      test(data.operationType, data.document);
+      onTransactionChange(data.operationType, data.document);
     });
   }, []);
 
-  const test = (operationType: string, document: any) => {
+  const onTransactionChange = (operationType: string, document: any) => {
     if (document) {
       switch (operationType) {
         case socketIO.transaction.create:
@@ -60,6 +60,19 @@ const TransactionList = () => {
             );
             transactionList.splice(index, 1);
 
+            return transactionList;
+          });
+          break;
+
+        case socketIO.transaction.update:
+          setTransactions((totalTransactions) => {
+            const transactionList = [...totalTransactions];
+            const index = transactionList.findIndex(
+              (transaction) => transaction._id === document._id
+            );
+            const { createdAt, ...restTransaction } = document;
+
+            transactionList[index] = { ...restTransaction, time: formatTime(createdAt) };
             return transactionList;
           });
           break;

@@ -10,12 +10,20 @@ import {
   Grid,
 } from '@mui/material';
 import React, { useState } from 'react';
-import { ModifyType, TableProps } from 'src/@types/table';
+import { ModifyType, Row, TableProps } from 'src/@types/table';
 import { ModifyItemTableCell } from './ModifyItemTableCell';
 import NoDataImage from '../../assets/nodata-found.png';
 
 export const MobileTable: React.FC<TableProps> = (props) => {
-  const { rows, columns, isLoading, isEditable = false, onModify } = props;
+  const {
+    rows,
+    columns,
+    isLoading,
+    isEditable = false,
+    onModify,
+    openMenu,
+    setOpenMenuActions,
+  } = props;
 
   const [rowsPerPage, setRowsPerPage] = useState(5);
   const [page, setPage] = useState(0);
@@ -45,7 +53,7 @@ export const MobileTable: React.FC<TableProps> = (props) => {
               <TableBody>
                 {rows
                   .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                  .map((row, rowIdx) => {
+                  .map((row: Row, rowIdx) => {
                     return (
                       <>
                         {columns.map((column, columnIdx) => (
@@ -73,7 +81,13 @@ export const MobileTable: React.FC<TableProps> = (props) => {
                             }}
                           >
                             <TableCell component="th" scope="row"></TableCell>
-                            <ModifyItemTableCell index={rowIdx} onModify={onModify} />
+                            <ModifyItemTableCell
+                              index={rowIdx}
+                              onModify={onModify}
+                              openMenu={openMenu}
+                              setOpenMenuActions={setOpenMenuActions}
+                              row={row}
+                            />
                           </TableRow>
                         )}
                       </>

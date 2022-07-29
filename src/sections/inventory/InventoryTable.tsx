@@ -15,7 +15,12 @@ import {
 import { ResponsiveTable } from 'src/components/table/ResponsiveTable';
 import { Icon } from '@iconify/react';
 import { useEffect, useState } from 'react';
-import { TableProps, Row, ResponsiveTableProps } from 'src/@types/table';
+import { Row, ResponsiveTableProps, ModifyType } from 'src/@types/table';
+import { ConfirmDialog } from 'src/components/ConfirmDialog';
+import { deleteItem } from 'src/api/inventory';
+import { useSnackbar } from 'notistack';
+import { useNavigate } from 'react-router';
+import { PATH_DASHBOARD } from 'src/routes/paths';
 
 const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props} />)(
   ({ theme }) => ({
@@ -28,12 +33,21 @@ const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props}
   })
 );
 
-const InventoryTable: React.FC<ResponsiveTableProps> = (props) => {
+interface InventoryTableProps extends ResponsiveTableProps {
+  isAdmin?: boolean;
+}
+
+const InventoryTable: React.FC<InventoryTableProps> = (props) => {
+  const { isAdmin = false, ...restProps } = props;
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.only('xs'));
+  const { enqueueSnackbar } = useSnackbar();
+  const navigate = useNavigate();
 
   const [data, setData] = useState<Row[]>([]);
   const [searchText, setSearchText] = useState<string>('');
+  const [confirmDelete, setConfirmDelete] = useState<boolean>(false);
+  const [deletedItem, setDeletedItem] = useState<Row>();
 
   useEffect(() => {
     if (props.rows) {
@@ -61,58 +75,99 @@ const InventoryTable: React.FC<ResponsiveTableProps> = (props) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchText]);
 
-  return (
-    <Container disableGutters={isMobile}>
-      <ContentStyle>
-        <Card variant="outlined" sx={{ borderRadius: isMobile ? 0 : '6px' }}>
-          <Grid
-            container
-            sx={{
-              mt: 3,
-              px: 3,
-              pb: 3,
-              borderBottom: isMobile ? 'thin solid rgba(0, 0, 0, 0.12)' : '',
-            }}
-            justifyContent="flex-start"
-          >
-            {!props.isLoading ? (
-              <TextField
-                fullWidth={isMobile}
-                label="Search"
-                sx={{ width: isMobile ? '100%' : '400px' }}
-                onChange={(e) => setSearchText(e.target.value)}
-                value={searchText}
-                InputProps={{
-                  endAdornment: (
-                    <InputAdornment position="end">
-                      {searchText && (
-                        <Icon
-                          icon="bi:x-lg"
-                          width={20}
-                          style={{ marginRight: '0.5rem' }}
-                          onClick={() => setSearchText('')}
-                        />
-                      )}
-                      <Icon icon="ant-design:search-outlined" width={25} />
-                    </InputAdornment>
-                  ),
-                }}
-              />
-            ) : (
-              <Skeleton
-                animation="pulse"
-                variant="rectangular"
-                width={isMobile ? '100%' : '400px'}
-                height={55}
-                sx={{ borderRadius: '6px' }}
-              />
-            )}
-          </Grid>
+  const onModify = (modifyType: ModifyType, row: Row) => {
+    if (modifyType === ModifyType.Delete) {
+      setDeletedItem(row);
+      toggleConfirmDialog();
+    } else {
+      navigate(`${PATH_DASHBOARD.inventory.root}/${row._id}`, { replace: true });
+    }
+  };
 
-          <ResponsiveTable {...props} rows={data} />
-        </Card>
-      </ContentStyle>
-    </Container>
+  const onDelete = async () => {
+    if (deletedItem) {
+      await deleteItem(deletedItem?._id)
+        .then(() => {
+          enqueueSnackbar('Item successfully deleted!');
+          onCancel();
+        })
+        .catch(() => {
+          enqueueSnackbar('Error when deleting item, please try again.', { variant: 'error' });
+        });
+    }
+  };
+
+  const onCancel = () => {
+    setDeletedItem(undefined);
+    toggleConfirmDialog();
+  };
+
+  const toggleConfirmDialog = () => {
+    setConfirmDelete((oldState) => !oldState);
+  };
+
+  return (
+    <>
+      <ConfirmDialog
+        open={confirmDelete}
+        title="Delete Item"
+        subtitle="Are you sure you want to delete this item?"
+        onConfirm={onDelete}
+        onCancel={onCancel}
+        confirmButtonText="Delete"
+      />
+      <Container disableGutters={isMobile}>
+        <ContentStyle>
+          <Card variant="outlined" sx={{ borderRadius: isMobile ? 0 : '6px' }}>
+            <Grid
+              container
+              sx={{
+                mt: 3,
+                px: 3,
+                pb: 3,
+                borderBottom: isMobile ? 'thin solid rgba(0, 0, 0, 0.12)' : '',
+              }}
+              justifyContent="flex-start"
+            >
+              {!props.isLoading ? (
+                <TextField
+                  fullWidth={isMobile}
+                  label="Search"
+                  sx={{ width: isMobile ? '100%' : '400px' }}
+                  onChange={(e) => setSearchText(e.target.value)}
+                  value={searchText}
+                  InputProps={{
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        {searchText && (
+                          <Icon
+                            icon="bi:x-lg"
+                            width={20}
+                            style={{ marginRight: '0.5rem' }}
+                            onClick={() => setSearchText('')}
+                          />
+                        )}
+                        <Icon icon="ant-design:search-outlined" width={25} />
+                      </InputAdornment>
+                    ),
+                  }}
+                />
+              ) : (
+                <Skeleton
+                  animation="pulse"
+                  variant="rectangular"
+                  width={isMobile ? '100%' : '400px'}
+                  height={55}
+                  sx={{ borderRadius: '6px' }}
+                />
+              )}
+            </Grid>
+
+            <ResponsiveTable {...restProps} rows={data} onModify={onModify} />
+          </Card>
+        </ContentStyle>
+      </Container>
+    </>
   );
 };
 

@@ -1,17 +1,19 @@
-import { MenuItem, TableCell } from '@mui/material';
+import { MenuItem, TableCell, Typography } from '@mui/material';
 import React, { useState } from 'react';
-import { EditProps, ModifyType } from 'src/@types/table';
+import { EditProps, ModifyType, Row } from 'src/@types/table';
 import Iconify from '../Iconify';
 import TableMoreMenu from './TableMoreMenu';
 
 interface ModifyItemTableCellProps {
   index: number;
-  onModify: (arg0: ModifyType, arg1: number) => void;
+  onModify?: (arg0: ModifyType, arg1: Row) => void;
+  openMenu: HTMLElement | null;
+  setOpenMenuActions: React.Dispatch<React.SetStateAction<HTMLElement | null>>;
+  row: Row;
 }
 
 export const ModifyItemTableCell: React.FC<ModifyItemTableCellProps> = (props) => {
-  const { index, onModify } = props;
-  const [openMenu, setOpenMenuActions] = useState<HTMLElement | null>(null);
+  const { index, onModify, openMenu, setOpenMenuActions, row } = props;
 
   const handleOpenMenu = (event: React.MouseEvent<HTMLElement>) => {
     setOpenMenuActions(event.currentTarget);
@@ -22,7 +24,7 @@ export const ModifyItemTableCell: React.FC<ModifyItemTableCellProps> = (props) =
   };
 
   const onModifyItem = (modifyType: ModifyType) => {
-    onModify(modifyType, index);
+    onModify && onModify(modifyType, row);
   };
 
   return (

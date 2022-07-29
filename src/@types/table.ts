@@ -26,6 +26,7 @@ export interface ResponsiveTableProps {
   defaultOrderBy?: string;
 }
 
-export interface TableProps extends Omit<ResponsiveTableProps, 'onModify'> {
-  onModify: (arg0: ModifyType, arg1: number) => void;
+export interface TableProps extends ResponsiveTableProps {
+  openMenu: HTMLElement | null;
+  setOpenMenuActions: React.Dispatch<React.SetStateAction<HTMLElement | null>>;
 }

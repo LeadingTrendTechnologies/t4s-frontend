@@ -1,5 +1,5 @@
 import { Container, Button } from '@mui/material';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import HeaderBreadcrumbs from 'src/components/HeaderBreadcrumbs';
 import Iconify from 'src/components/Iconify';
 import Page from 'src/components/Page';
@@ -9,6 +9,8 @@ import { Link as RouterLink } from 'react-router-dom';
 import { getAdminInventory } from 'src/api/inventory';
 import { useGetData, QueryKey } from 'src/hooks/useQueryHook';
 import InventoryTable from 'src/sections/inventory/InventoryTable';
+import { socket } from 'src/socket';
+import socketIO from 'src/models/socketIO';
 
 const columns = [
   {
@@ -36,7 +38,59 @@ const columns = [
 const InventoryList = () => {
   const { themeStretch } = useSettings();
 
-  const { data, status } = useGetData(QueryKey.adminInventory, getAdminInventory);
+  const [items, setItems] = useState<any[]>([]);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
+  const onInventoryChange = (operationType: string, document: any) => {
+    if (document) {
+      switch (operationType) {
+        case socketIO.item.create:
+          setItems((totalItems) => {
+            const itemList = [...totalItems];
+            itemList.push(document);
+            return itemList;
+          });
+          break;
+
+        case socketIO.item.delete:
+          setItems((totalItems) => {
+            const itemList = [...totalItems];
+
+            const index = itemList.findIndex((item) => item._id === document._id);
+            itemList.splice(index, 1);
+            return itemList;
+          });
+          break;
+
+        case socketIO.item.update:
+          setItems((totalItems) => {
+            const itemList = [...totalItems];
+
+            const index = itemList.findIndex((item) => item._id === document._id);
+            itemList[index] = document;
+            return itemList;
+          });
+          break;
+        default:
+          break;
+      }
+    }
+  };
+
+  useEffect(() => {
+    getAdminInventory()
+      .then((response) => {
+        setItems(response);
+        setIsLoading(false);
+      })
+      .catch((error) => {
+        setIsLoading(false);
+      });
+
+    socket.on('itemUpdate', (data) => {
+      onInventoryChange(data.operationType, data.document);
+    });
+  }, []);
 
   return (
     <Page title="Inventory: List">
@@ -59,7 +113,7 @@ const InventoryList = () => {
             </Button>
           }
         />
-        <InventoryTable isLoading={status === 'loading'} columns={columns} rows={data || []} />
+        <InventoryTable isEditable isAdmin isLoading={isLoading} columns={columns} rows={items} />
       </Container>
     </Page>
   );

@@ -49,7 +49,15 @@ function applySortFilter({
 }
 
 export const DesktopTable: React.FC<TableProps> = (props) => {
-  const { isLoading, isEditable = false, onModify, defaultOrderBy = '', rows } = props;
+  const {
+    isLoading,
+    isEditable = false,
+    onModify,
+    defaultOrderBy = '',
+    rows,
+    openMenu,
+    setOpenMenuActions,
+  } = props;
   const { page, order, orderBy, rowsPerPage, selected, onSort, onChangePage, onChangeRowsPerPage } =
     useTable({
       defaultOrderBy,
@@ -89,16 +97,24 @@ export const DesktopTable: React.FC<TableProps> = (props) => {
               <TableBody>
                 {dataFiltered
                   .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                  .map((row, idx) => (
-                    <TableRow key={idx}>
-                      {props.columns.map((column) => (
-                        <TableCell key={column.key}>{row[column.key]}</TableCell>
-                      ))}
-                      {isEditable && onModify && (
-                        <ModifyItemTableCell index={idx} onModify={onModify} />
-                      )}
-                    </TableRow>
-                  ))}
+                  .map((row: Row, idx) => {
+                    return (
+                      <TableRow key={idx}>
+                        {props.columns.map((column) => (
+                          <TableCell key={column.key}>{row[column.key]}</TableCell>
+                        ))}
+                        {isEditable && onModify && (
+                          <ModifyItemTableCell
+                            index={idx}
+                            onModify={onModify}
+                            openMenu={openMenu}
+                            setOpenMenuActions={setOpenMenuActions}
+                            row={row}
+                          />
+                        )}
+                      </TableRow>
+                    );
+                  })}
               </TableBody>
             ) : (
               <TableBody>
