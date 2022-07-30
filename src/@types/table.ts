@@ -26,7 +26,4 @@ export interface ResponsiveTableProps {
   defaultOrderBy?: string;
 }
 
-export interface TableProps extends ResponsiveTableProps {
-  openMenu: HTMLElement | null;
-  setOpenMenuActions: React.Dispatch<React.SetStateAction<HTMLElement | null>>;
-}
+export interface TableProps extends ResponsiveTableProps {}

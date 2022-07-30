@@ -14,13 +14,14 @@ import {
 } from '@mui/material';
 import { ResponsiveTable } from 'src/components/table/ResponsiveTable';
 import { Icon } from '@iconify/react';
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { Row, ResponsiveTableProps, ModifyType } from 'src/@types/table';
 import { ConfirmDialog } from 'src/components/ConfirmDialog';
 import { deleteItem } from 'src/api/inventory';
 import { useSnackbar } from 'notistack';
 import { useNavigate } from 'react-router';
 import { PATH_DASHBOARD } from 'src/routes/paths';
+import { ModifyItemProvider } from 'src/contexts/ModifyItemContext';
 
 const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props} />)(
   ({ theme }) => ({
@@ -107,7 +108,7 @@ const InventoryTable: React.FC<InventoryTableProps> = (props) => {
   };
 
   return (
-    <>
+    <ModifyItemProvider>
       <ConfirmDialog
         open={confirmDelete}
         title="Delete Item"
@@ -167,7 +168,7 @@ const InventoryTable: React.FC<InventoryTableProps> = (props) => {
           </Card>
         </ContentStyle>
       </Container>
-    </>
+    </ModifyItemProvider>
   );
 };
 

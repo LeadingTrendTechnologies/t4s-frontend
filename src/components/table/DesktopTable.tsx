@@ -7,16 +7,12 @@ import {
   TableRow,
   Skeleton,
   Grid,
-  MenuItem,
-  Typography,
 } from '@mui/material';
 import React, { useState } from 'react';
-import { ModifyType, ResponsiveTableProps, Row, TableProps } from 'src/@types/table';
+import { Row, TableProps } from 'src/@types/table';
 import useTable, { getComparator } from 'src/hooks/useTable';
-import Iconify from '../Iconify';
 import { ModifyItemTableCell } from './ModifyItemTableCell';
 import TableHeadCustom from './TableHeadCustom';
-import TableMoreMenu from './TableMoreMenu';
 import NoDataImage from '../../assets/nodata-found.png';
 
 function applySortFilter({
@@ -49,15 +45,7 @@ function applySortFilter({
 }
 
 export const DesktopTable: React.FC<TableProps> = (props) => {
-  const {
-    isLoading,
-    isEditable = false,
-    onModify,
-    defaultOrderBy = '',
-    rows,
-    openMenu,
-    setOpenMenuActions,
-  } = props;
+  const { isLoading, isEditable = false, onModify, defaultOrderBy = '', rows } = props;
   const { page, order, orderBy, rowsPerPage, selected, onSort, onChangePage, onChangeRowsPerPage } =
     useTable({
       defaultOrderBy,
@@ -104,13 +92,7 @@ export const DesktopTable: React.FC<TableProps> = (props) => {
                           <TableCell key={column.key}>{row[column.key]}</TableCell>
                         ))}
                         {isEditable && onModify && (
-                          <ModifyItemTableCell
-                            index={idx}
-                            onModify={onModify}
-                            openMenu={openMenu}
-                            setOpenMenuActions={setOpenMenuActions}
-                            row={row}
-                          />
+                          <ModifyItemTableCell index={idx} onModify={onModify} row={row} />
                         )}
                       </TableRow>
                     );

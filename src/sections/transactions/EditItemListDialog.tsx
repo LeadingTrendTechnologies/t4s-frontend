@@ -42,6 +42,7 @@ const ResponsiveDialogContent = styled(DialogContent)(({ theme }) => ({
     height: 'auto',
     position: 'absolute',
     marginTop: '88px',
+    width: '100%',
   },
 }));
 
@@ -60,6 +61,7 @@ export const EditItemListDialog: FC<EditItemListDialog> = (props) => {
 
   const [items, setItems] = useState<AddItem[]>([]);
   const [searchInput, setSearchInput] = useState<string>('');
+  const [disableSaveButton, setDisableSaveButton] = useState<boolean>(true);
 
   useEffect(() => {
     if (open) {
@@ -69,7 +71,7 @@ export const EditItemListDialog: FC<EditItemListDialog> = (props) => {
             const itemAlreadyExists = currentList.find(
               (currentListItem) => currentListItem._id === item._id
             );
-            return !itemAlreadyExists;
+            return !itemAlreadyExists && Object.keys(item.locations).length > 0;
           });
 
           const itemList: AddItem[] = filteredList.map((item) => ({
@@ -83,6 +85,11 @@ export const EditItemListDialog: FC<EditItemListDialog> = (props) => {
         });
     }
   }, [open]);
+
+  useEffect(() => {
+    const itemIndx = items.findIndex((item) => item.isChecked);
+    setDisableSaveButton(itemIndx === -1);
+  }, [items]);
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSearchInput(event.target.value);
@@ -140,7 +147,13 @@ export const EditItemListDialog: FC<EditItemListDialog> = (props) => {
             <Typography sx={{ ml: 2, flex: 1 }} variant="h5" component="div">
               Select Items
             </Typography>
-            <Button onClick={handleSave} size="large" autoFocus color="inherit">
+            <Button
+              disabled={disableSaveButton}
+              onClick={handleSave}
+              size="large"
+              autoFocus
+              color="inherit"
+            >
               Save
             </Button>
           </Toolbar>
@@ -166,6 +179,7 @@ export const EditItemListDialog: FC<EditItemListDialog> = (props) => {
               <DialogTitle>Select Items</DialogTitle>
             </Grid>
             <Button
+              disabled={disableSaveButton}
               onClick={handleSave}
               sx={{ mr: 2, marginTop: '24px' }}
               size="large"
@@ -200,19 +214,25 @@ export const EditItemListDialog: FC<EditItemListDialog> = (props) => {
 
         <ResponsiveDialogContent sx={{ pt: 2 }}>
           <Grid>
-            {items.map((item, idx) => {
-              if (!searchInput || item.name.toLowerCase().includes(searchInput.toLowerCase())) {
-                return (
-                  <Grid container alignItems="center" key={item._id}>
-                    <Checkbox
-                      checked={item.isChecked}
-                      onChange={() => handleOnCheck(idx, !item.isChecked)}
-                    />
-                    <Typography>{item.name}</Typography>
-                  </Grid>
-                );
-              }
-            })}
+            {!!items.length ? (
+              items.map((item, idx) => {
+                if (!searchInput || item.name.toLowerCase().includes(searchInput.toLowerCase())) {
+                  return (
+                    <Grid container alignItems="center" key={item._id}>
+                      <Checkbox
+                        checked={item.isChecked}
+                        onChange={() => handleOnCheck(idx, !item.isChecked)}
+                      />
+                      <Typography>{item.name}</Typography>
+                    </Grid>
+                  );
+                }
+              })
+            ) : (
+              <Grid container justifyContent="center" sx={{ mt: 5 }}>
+                <Typography textAlign="center">No Items Available</Typography>
+              </Grid>
+            )}
           </Grid>
         </ResponsiveDialogContent>
       </Grid>

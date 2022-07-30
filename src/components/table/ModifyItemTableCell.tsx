@@ -1,31 +1,43 @@
-import { MenuItem, TableCell, Typography } from '@mui/material';
-import React, { useState } from 'react';
-import { EditProps, ModifyType, Row } from 'src/@types/table';
+import { MenuItem, TableCell } from '@mui/material';
+import React, { useContext, useEffect, useState } from 'react';
+import { ModifyType, Row } from 'src/@types/table';
+import { ModifyItemContext } from 'src/contexts/ModifyItemContext';
 import Iconify from '../Iconify';
 import TableMoreMenu from './TableMoreMenu';
 
 interface ModifyItemTableCellProps {
   index: number;
   onModify?: (arg0: ModifyType, arg1: Row) => void;
-  openMenu: HTMLElement | null;
-  setOpenMenuActions: React.Dispatch<React.SetStateAction<HTMLElement | null>>;
   row: Row;
 }
 
 export const ModifyItemTableCell: React.FC<ModifyItemTableCellProps> = (props) => {
-  const { index, onModify, openMenu, setOpenMenuActions, row } = props;
+  const { onModify, row } = props;
+
+  const { showModify, setModifyBool } = useContext(ModifyItemContext);
+
+  const [openMenu, setOpenMenuActions] = useState<HTMLElement | null>(null);
 
   const handleOpenMenu = (event: React.MouseEvent<HTMLElement>) => {
     setOpenMenuActions(event.currentTarget);
+    setModifyBool(true);
   };
 
   const handleCloseMenu = () => {
+    setModifyBool(false);
     setOpenMenuActions(null);
   };
 
   const onModifyItem = (modifyType: ModifyType) => {
+    setModifyBool(false);
     onModify && onModify(modifyType, row);
   };
+
+  useEffect(() => {
+    if (!showModify) {
+      handleCloseMenu();
+    }
+  }, [showModify]);
 
   return (
     <TableCell align="right">

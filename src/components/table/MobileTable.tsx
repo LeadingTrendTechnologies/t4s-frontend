@@ -6,24 +6,15 @@ import {
   TablePagination,
   TableRow,
   Skeleton,
-  Typography,
   Grid,
 } from '@mui/material';
 import React, { useState } from 'react';
-import { ModifyType, Row, TableProps } from 'src/@types/table';
+import { Row, TableProps } from 'src/@types/table';
 import { ModifyItemTableCell } from './ModifyItemTableCell';
 import NoDataImage from '../../assets/nodata-found.png';
 
 export const MobileTable: React.FC<TableProps> = (props) => {
-  const {
-    rows,
-    columns,
-    isLoading,
-    isEditable = false,
-    onModify,
-    openMenu,
-    setOpenMenuActions,
-  } = props;
+  const { rows, columns, isLoading, isEditable = false, onModify } = props;
 
   const [rowsPerPage, setRowsPerPage] = useState(5);
   const [page, setPage] = useState(0);
@@ -81,13 +72,7 @@ export const MobileTable: React.FC<TableProps> = (props) => {
                             }}
                           >
                             <TableCell component="th" scope="row"></TableCell>
-                            <ModifyItemTableCell
-                              index={rowIdx}
-                              onModify={onModify}
-                              openMenu={openMenu}
-                              setOpenMenuActions={setOpenMenuActions}
-                              row={row}
-                            />
+                            <ModifyItemTableCell index={rowIdx} onModify={onModify} row={row} />
                           </TableRow>
                         )}
                       </>

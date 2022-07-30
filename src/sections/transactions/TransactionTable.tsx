@@ -1,10 +1,11 @@
 import { useSnackbar } from 'notistack';
-import React, { FC, useState } from 'react';
+import { FC, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { ModifyType, Row } from 'src/@types/table';
-import { Transaction, TransactionDisplay } from 'src/@types/transactions';
+import { TransactionDisplay } from 'src/@types/transactions';
 import { deleteTransaction } from 'src/api/transactions';
 import { ResponsiveTable } from 'src/components/table/ResponsiveTable';
+import { ModifyItemProvider } from 'src/contexts/ModifyItemContext';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import { ConfirmDeleteTransaction } from './ConfirmDeleteTransaction';
 
@@ -82,7 +83,7 @@ export const TransactionTable: FC<TransactionTableProps> = ({ transactions }) =>
   };
 
   return (
-    <>
+    <ModifyItemProvider>
       <ConfirmDeleteTransaction open={confirmDelete} onCancel={onCancel} onDelete={onDelete} />
       <ResponsiveTable
         isEditable
@@ -92,6 +93,6 @@ export const TransactionTable: FC<TransactionTableProps> = ({ transactions }) =>
         defaultOrderBy="time"
         onModify={onModify}
       />
-    </>
+    </ModifyItemProvider>
   );
 };
