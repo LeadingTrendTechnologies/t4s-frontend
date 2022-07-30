@@ -10,7 +10,7 @@ import timelinePlugin from '@fullcalendar/timeline';
 import interactionPlugin from '@fullcalendar/interaction';
 import { Event } from 'src/@types/calendar';
 import { useNavigate } from 'react-router';
-import { PATH_PAGE } from 'src/routes/paths';
+import { PATH_DASHBOARD, PATH_PAGE } from 'src/routes/paths';
 
 interface DesktopCalendarProps {
   events: Event[];
@@ -27,7 +27,6 @@ const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props}
     margin: 'auto',
     textAlign: 'center',
     position: 'relative',
-    paddingTop: theme.spacing(5),
     paddingBottom: theme.spacing(5),
   })
 );
@@ -81,14 +80,22 @@ export const DesktopCalendar: FC<DesktopCalendarProps> = (props) => {
 
   const handleDrop = (arg: EventDropArg) => {
     //gets the old data
-    // console.log(arg.oldEvent._def.extendedProps);
-    // gets the date moved too
-    console.log(arg.event.start);
+    // console.log(arg.event.start?.toISOString());
+    // // gets the date moved too
+    // console.log({
+    //   start: arg.event.start,
+    //   end: arg.event.end,
+    //   ...arg.event._def.extendedProps,
+    // });
   };
 
   const handleSelectEvent = (arg: EventClickArg) => {
     if (!isAdmin) {
       navigate(`${PATH_PAGE.reserve}/${arg.event._def.extendedProps._id}`, { replace: true });
+    } else {
+      navigate(`${PATH_DASHBOARD.calendar.event}/${arg.event._def.extendedProps._id}`, {
+        replace: true,
+      });
     }
   };
 
@@ -117,7 +124,6 @@ export const DesktopCalendar: FC<DesktopCalendarProps> = (props) => {
             />
             <FullCalendar
               weekends
-              editable={isAdmin}
               // droppable
               selectable
               events={eventList}

@@ -21,3 +21,8 @@ export interface Event {
   spotId: string;
   start: string;
 }
+
+export interface ModifyEvent extends Omit<Event, 'start' | 'end'> {
+  start: Date | null;
+  end: Date | null;
+}

@@ -72,23 +72,23 @@ export default function Router() {
       children: [
         { element: <Navigate to={PATH_AFTER_LOGIN} replace />, index: true },
         { path: 'app', element: <GeneralApp /> },
-        { path: 'ecommerce', element: <GeneralEcommerce /> },
-        { path: 'analytics', element: <GeneralAnalytics /> },
-        { path: 'banking', element: <GeneralBanking /> },
-        { path: 'booking', element: <GeneralBooking /> },
+        // { path: 'ecommerce', element: <GeneralEcommerce /> },
+        // { path: 'analytics', element: <GeneralAnalytics /> },
+        // { path: 'banking', element: <GeneralBanking /> },
+        // { path: 'booking', element: <GeneralBooking /> },
 
-        {
-          path: 'e-commerce',
-          children: [
-            { element: <Navigate to="/dashboard/e-commerce/shop" replace />, index: true },
-            { path: 'shop', element: <EcommerceShop /> },
-            { path: 'product/:name', element: <EcommerceProductDetails /> },
-            { path: 'list', element: <EcommerceProductList /> },
-            { path: 'product/new', element: <EcommerceProductCreate /> },
-            { path: 'product/:name/edit', element: <EcommerceProductCreate /> },
-            { path: 'checkout', element: <EcommerceCheckout /> },
-          ],
-        },
+        // {
+        //   path: 'e-commerce',
+        //   children: [
+        //     { element: <Navigate to="/dashboard/e-commerce/shop" replace />, index: true },
+        //     { path: 'shop', element: <EcommerceShop /> },
+        //     { path: 'product/:name', element: <EcommerceProductDetails /> },
+        //     { path: 'list', element: <EcommerceProductList /> },
+        //     { path: 'product/new', element: <EcommerceProductCreate /> },
+        //     { path: 'product/:name/edit', element: <EcommerceProductCreate /> },
+        //     { path: 'checkout', element: <EcommerceCheckout /> },
+        //   ],
+        // },
         {
           path: 'user',
           children: [
@@ -101,16 +101,16 @@ export default function Router() {
             { path: 'account', element: <UserAccount /> },
           ],
         },
-        {
-          path: 'invoice',
-          children: [
-            { element: <Navigate to="/dashboard/invoice/list" replace />, index: true },
-            { path: 'list', element: <InvoiceList /> },
-            { path: ':id', element: <InvoiceDetails /> },
-            { path: ':id/edit', element: <InvoiceEdit /> },
-            { path: 'new', element: <InvoiceCreate /> },
-          ],
-        },
+        // {
+        //   path: 'invoice',
+        //   children: [
+        //     { element: <Navigate to="/dashboard/invoice/list" replace />, index: true },
+        //     { path: 'list', element: <InvoiceList /> },
+        //     { path: ':id', element: <InvoiceDetails /> },
+        //     { path: ':id/edit', element: <InvoiceEdit /> },
+        //     { path: 'new', element: <InvoiceCreate /> },
+        //   ],
+        // },
         {
           path: 'transaction',
           children: [
@@ -129,35 +129,42 @@ export default function Router() {
             { path: 'new', element: <ModifyInventory /> },
           ],
         },
+        // {
+        //   path: 'blog',
+        //   children: [
+        //     { element: <Navigate to="/dashboard/blog/posts" replace />, index: true },
+        //     { path: 'posts', element: <BlogPosts /> },
+        //     { path: 'post/:title', element: <BlogPost /> },
+        //     { path: 'new', element: <BlogNewPost /> },
+        //   ],
+        // },
+        // {
+        //   path: 'mail',
+        //   children: [
+        //     { element: <Navigate to="/dashboard/mail/all" replace />, index: true },
+        //     { path: 'label/:customLabel', element: <Mail /> },
+        //     { path: 'label/:customLabel/:mailId', element: <Mail /> },
+        //     { path: ':systemLabel', element: <Mail /> },
+        //     { path: ':systemLabel/:mailId', element: <Mail /> },
+        //   ],
+        // },
+        // {
+        //   path: 'chat',
+        //   children: [
+        //     { element: <Chat />, index: true },
+        //     { path: 'new', element: <Chat /> },
+        //     { path: ':conversationKey', element: <Chat /> },
+        //   ],
+        // },
         {
-          path: 'blog',
+          path: 'calendar',
           children: [
-            { element: <Navigate to="/dashboard/blog/posts" replace />, index: true },
-            { path: 'posts', element: <BlogPosts /> },
-            { path: 'post/:title', element: <BlogPost /> },
-            { path: 'new', element: <BlogNewPost /> },
+            { element: <Calendar />, index: true },
+            { path: 'event/new', element: <ModifyEvent /> },
+            { path: 'event/:id', element: <ModifyEvent /> },
           ],
         },
-        {
-          path: 'mail',
-          children: [
-            { element: <Navigate to="/dashboard/mail/all" replace />, index: true },
-            { path: 'label/:customLabel', element: <Mail /> },
-            { path: 'label/:customLabel/:mailId', element: <Mail /> },
-            { path: ':systemLabel', element: <Mail /> },
-            { path: ':systemLabel/:mailId', element: <Mail /> },
-          ],
-        },
-        {
-          path: 'chat',
-          children: [
-            { element: <Chat />, index: true },
-            { path: 'new', element: <Chat /> },
-            { path: ':conversationKey', element: <Chat /> },
-          ],
-        },
-        { path: 'calendar', element: <Calendar /> },
-        { path: 'kanban', element: <Kanban /> },
+        // { path: 'kanban', element: <Kanban /> },
       ],
     },
 
@@ -259,7 +266,8 @@ const UserCreate = Loadable(lazy(() => import('../pages/dashboard/UserCreate')))
 // APP
 const Chat = Loadable(lazy(() => import('../pages/dashboard/Chat')));
 const Mail = Loadable(lazy(() => import('../pages/dashboard/Mail')));
-const Calendar = Loadable(lazy(() => import('../pages/dashboard/Calendar')));
+const Calendar = Loadable(lazy(() => import('../pages/admin/Calendar')));
+const ModifyEvent = Loadable(lazy(() => import('../pages/admin/ModifyEvent')));
 const Kanban = Loadable(lazy(() => import('../pages/dashboard/Kanban')));
 
 // MAIN

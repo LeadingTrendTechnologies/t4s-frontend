@@ -1,9 +1,9 @@
 import * as Yup from 'yup';
 import { useSnackbar } from 'notistack';
 import { useNavigate } from 'react-router-dom';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 // form
-import { useForm, Controller } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { Icon } from '@iconify/react';
 import { styled } from '@mui/material/styles';
@@ -12,24 +12,17 @@ import {
   Card,
   Grid,
   Stack,
-  TextField,
   Typography,
-  Autocomplete,
   InputAdornment,
   Button,
-  Divider,
   ButtonGroup,
   Tooltip,
-  useMediaQuery,
-  useTheme,
 } from '@mui/material';
 // routes
 import { PATH_DASHBOARD } from '../../../routes/paths';
 // @types
-import { Product } from '../../../@types/product';
 // components
 import { FormProvider, RHFTextField } from '../../../components/hook-form';
-import { DialogAnimate } from 'src/components/animate';
 import { AdminItem, Locations } from 'src/@types/item';
 import { IncrementAmountDialog } from 'src/sections/inventory/IncrementAmountDialog';
 import { AddNewBinDialog } from 'src/sections/inventory/AddNewBinDialog';

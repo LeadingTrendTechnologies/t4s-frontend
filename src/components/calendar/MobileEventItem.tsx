@@ -2,20 +2,27 @@ import { Button, Grid, Typography } from '@mui/material';
 import React, { FC } from 'react';
 import { useNavigate } from 'react-router';
 import { Event } from 'src/@types/calendar';
-import { PATH_PAGE } from 'src/routes/paths';
+import { PATH_DASHBOARD, PATH_PAGE } from 'src/routes/paths';
 import { formatTime } from 'src/utils/formatTime';
 
 interface MobileEventItemProps {
   event: Event;
+  isAdmin: boolean;
 }
 
 export const MobileEventItem: FC<MobileEventItemProps> = (props) => {
-  const { event } = props;
+  const { event, isAdmin = false } = props;
 
   const navigate = useNavigate();
 
   const onEventClick = () => {
-    navigate(`${PATH_PAGE.reserve}/${event._id}`, { replace: true });
+    if (isAdmin) {
+      navigate(`${PATH_DASHBOARD.calendar.event}/${event._id}`, {
+        replace: true,
+      });
+    } else {
+      navigate(`${PATH_PAGE.reserve}/${event._id}`, { replace: true });
+    }
   };
   return (
     <Grid>
@@ -27,7 +34,7 @@ export const MobileEventItem: FC<MobileEventItemProps> = (props) => {
           </Typography>
         </Grid>
         <Button onClick={onEventClick} sx={{ px: 0 }}>
-          Reserve Now
+          {!isAdmin ? 'Reserve Now' : 'Edit Event'}
         </Button>
       </Grid>
 

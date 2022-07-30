@@ -108,7 +108,7 @@ const navConfig = [
       //   ),
       // },
       // { title: 'chat', path: PATH_DASHBOARD.chat.root, icon: ICONS.chat },
-      { title: 'calendar', path: PATH_DASHBOARD.calendar, icon: ICONS.calendar },
+      { title: 'calendar', path: PATH_DASHBOARD.calendar.root, icon: ICONS.calendar },
       // { title: 'kanban', path: PATH_DASHBOARD.kanban, icon: ICONS.kanban },
     ],
   },

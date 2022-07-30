@@ -55,7 +55,11 @@ export const PATH_DASHBOARD = {
     new: path(ROOTS_DASHBOARD, '/chat/new'),
     view: (name: string) => path(ROOTS_DASHBOARD, `/chat/${name}`),
   },
-  calendar: path(ROOTS_DASHBOARD, '/calendar'),
+  calendar: {
+    root: path(ROOTS_DASHBOARD, '/calendar'),
+    event: path(ROOTS_DASHBOARD, '/calendar/event'),
+    new: path(ROOTS_DASHBOARD, '/calendar/event/new'),
+  },
   kanban: path(ROOTS_DASHBOARD, '/kanban'),
   user: {
     root: path(ROOTS_DASHBOARD, '/user'),

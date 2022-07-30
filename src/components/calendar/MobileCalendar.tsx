@@ -7,6 +7,7 @@ import { MobileEventList } from './MobileEventList';
 
 interface MobileCalendarProps {
   events: Event[];
+  isAdmin?: boolean;
 }
 
 const DotContainer = styled('div')({
@@ -69,7 +70,7 @@ export const getEventAtDate = (firstDate: Date, events: Event[]) => {
 };
 
 export const MobileCalendar: FC<MobileCalendarProps> = (props) => {
-  const { events } = props;
+  const { events, isAdmin = false } = props;
 
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
 
@@ -78,7 +79,7 @@ export const MobileCalendar: FC<MobileCalendarProps> = (props) => {
   useEffect(() => {
     const datesFound = getEventAtDate(selectedDate, events);
     setEventsList(datesFound);
-  }, [selectedDate]);
+  }, [selectedDate, events]);
 
   return (
     <Grid>
@@ -115,7 +116,7 @@ export const MobileCalendar: FC<MobileCalendarProps> = (props) => {
           borderBottom: '2px solid rgba(255, 255, 255, 0.3)',
         }}
       />
-      <MobileEventList eventsList={eventsList} />
+      <MobileEventList eventsList={eventsList} isAdmin={isAdmin} />
     </Grid>
   );
 };

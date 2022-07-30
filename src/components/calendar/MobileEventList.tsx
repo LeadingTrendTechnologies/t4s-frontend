@@ -5,17 +5,18 @@ import { MobileEventItem } from './MobileEventItem';
 
 interface MobileEventListProps {
   eventsList: Event[];
+  isAdmin: boolean;
 }
 
 export const MobileEventList: FC<MobileEventListProps> = (props) => {
-  const { eventsList } = props;
+  const { eventsList, isAdmin = false } = props;
 
   return (
     <Grid sx={{ minHeight: '200px' }}>
       {eventsList.length > 0 ? (
         <Grid sx={{ p: 2 }}>
           {eventsList.map((event: Event) => (
-            <MobileEventItem key={event._id} event={event} />
+            <MobileEventItem key={event._id} event={event} isAdmin={isAdmin} />
           ))}
         </Grid>
       ) : (
