@@ -9,22 +9,19 @@ import { EditItemListDialog } from './EditItemListDialog';
 interface TransactionItemDisplayProps {
   items: BinItem[];
   setTransactionInfo: React.Dispatch<React.SetStateAction<Transaction>>;
+  toggleEdit: () => void;
+  editItems: boolean;
 }
 
 export const TransactionItemDisplay: FC<TransactionItemDisplayProps> = (props) => {
-  const { items, setTransactionInfo } = props;
+  const { items, setTransactionInfo, toggleEdit, editItems } = props;
 
   const [itemList, setItemList] = useState<BinItem[]>([]);
-  const [editItems, setEditItems] = useState<boolean>(false);
   const [addItems, setAddItems] = useState<boolean>(false);
 
   useEffect(() => {
     setItemList(items);
   }, [items]);
-
-  const toggleEdit = () => {
-    setEditItems((oldState) => !oldState);
-  };
 
   const toggleAddItems = () => {
     setAddItems((oldState) => !oldState);

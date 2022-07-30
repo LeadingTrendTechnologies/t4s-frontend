@@ -28,6 +28,7 @@ export const TransactionDetails: FC<TransactionDetailsProps> = (props) => {
   const [showUpdateOptions, setShowUpdateOptions] = useState<boolean>(false);
   const [confirmDelete, setConfirmDelete] = useState<boolean>(false);
   const [selectedUser, setSelectedUser] = useState<string>('');
+  const [editItems, setEditItems] = useState<boolean>(false);
 
   useEffect(() => {
     onReset();
@@ -86,10 +87,15 @@ export const TransactionDetails: FC<TransactionDetailsProps> = (props) => {
     onReset();
     setShowUpdateOptions(false);
     setSelectedUser('');
+    toggleEditItems();
   };
 
   const onToggleConfirmDialog = () => {
     setConfirmDelete((oldState) => !oldState);
+  };
+
+  const toggleEditItems = () => {
+    setEditItems((oldState) => !oldState);
   };
 
   const requestComplete = (message: string) => {
@@ -133,6 +139,8 @@ export const TransactionDetails: FC<TransactionDetailsProps> = (props) => {
         <TransactionItemDisplay
           items={transactionInfo.items}
           setTransactionInfo={setTransactionInfo}
+          toggleEdit={toggleEditItems}
+          editItems={editItems}
         />
         {showUpdateOptions && isMobile && (
           <Stack direction="row" justifyContent="center" sx={{ mb: 3 }}>

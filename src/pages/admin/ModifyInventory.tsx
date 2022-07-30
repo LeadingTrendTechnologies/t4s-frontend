@@ -43,8 +43,19 @@ export default function ModifyInventory() {
       getItem(id).then((response) => {
         setItem(response);
       });
+    } else {
+      setItem({
+        _id: '',
+        description: '',
+        limit: null,
+        name: '',
+        retail: null,
+        locations: {},
+        minimum: null,
+        need: false,
+      });
     }
-  }, []);
+  }, [isNew]);
 
   return (
     <Page title={`Inventory: ${isNew ? 'Create a new item' : 'Edit item'}`}>

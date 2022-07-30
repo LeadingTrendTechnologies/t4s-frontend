@@ -38,10 +38,14 @@ const ModifyTransaction = () => {
   });
 
   useEffect(() => {
-    getTransaction(id).then((response) => {
-      setTransaction(response);
-    });
-  }, []);
+    if (!isNew) {
+      getTransaction(id).then((response) => {
+        setTransaction(response);
+      });
+    } else {
+      setTransaction(defaultTransaction);
+    }
+  }, [isNew]);
 
   return (
     <Page title={`Transaction: ${isNew ? 'Create a transaction' : 'Edit transaction'}`}>

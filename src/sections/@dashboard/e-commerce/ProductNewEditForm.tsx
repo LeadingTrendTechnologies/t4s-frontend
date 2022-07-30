@@ -87,7 +87,7 @@ export default function ProductNewEditForm({ isEdit, currentProduct }: Props) {
       minimum: currentProduct.minimum,
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [currentProduct]
+    [currentProduct, isEdit]
   );
 
   useEffect(() => {
@@ -105,7 +105,6 @@ export default function ProductNewEditForm({ isEdit, currentProduct }: Props) {
 
   const {
     reset,
-    watch,
     handleSubmit,
     formState: { isSubmitting, isDirty },
   } = methods;
