@@ -192,6 +192,7 @@ export default function Router() {
         { path: 'reservation', element: <Reservation /> },
         { path: 'shop', element: <Shopping /> },
         { path: 'reserve/:eventId', element: <ReserveSpot /> },
+        { path: 'user-reservations/:id', element: <ReservationInfo /> },
         { path: 'checkout-success', element: <CheckoutSuccess /> },
         { path: 'contact-us', element: <Contact /> },
         { path: 'faqs', element: <Faqs /> },
@@ -219,29 +220,29 @@ const VerifyCode = Loadable(lazy(() => import('../pages/auth/VerifyCode')));
 
 // GENERAL
 const GeneralApp = Loadable(lazy(() => import('../pages/dashboard/GeneralApp')));
-const GeneralEcommerce = Loadable(lazy(() => import('../pages/dashboard/GeneralEcommerce')));
-const GeneralAnalytics = Loadable(lazy(() => import('../pages/dashboard/GeneralAnalytics')));
-const GeneralBanking = Loadable(lazy(() => import('../pages/dashboard/GeneralBanking')));
-const GeneralBooking = Loadable(lazy(() => import('../pages/dashboard/GeneralBooking')));
+// const GeneralEcommerce = Loadable(lazy(() => import('../pages/dashboard/GeneralEcommerce')));
+// const GeneralAnalytics = Loadable(lazy(() => import('../pages/dashboard/GeneralAnalytics')));
+// const GeneralBanking = Loadable(lazy(() => import('../pages/dashboard/GeneralBanking')));
+// const GeneralBooking = Loadable(lazy(() => import('../pages/dashboard/GeneralBooking')));
 
 // ECOMMERCE
-const EcommerceShop = Loadable(lazy(() => import('../pages/dashboard/EcommerceShop')));
-const EcommerceProductDetails = Loadable(
-  lazy(() => import('../pages/dashboard/EcommerceProductDetails'))
-);
-const EcommerceProductList = Loadable(
-  lazy(() => import('../pages/dashboard/EcommerceProductList'))
-);
-const EcommerceProductCreate = Loadable(
-  lazy(() => import('../pages/dashboard/EcommerceProductCreate'))
-);
-const EcommerceCheckout = Loadable(lazy(() => import('../pages/dashboard/EcommerceCheckout')));
+// const EcommerceShop = Loadable(lazy(() => import('../pages/dashboard/EcommerceShop')));
+// const EcommerceProductDetails = Loadable(
+//   lazy(() => import('../pages/dashboard/EcommerceProductDetails'))
+// );
+// const EcommerceProductList = Loadable(
+//   lazy(() => import('../pages/dashboard/EcommerceProductList'))
+// );
+// const EcommerceProductCreate = Loadable(
+//   lazy(() => import('../pages/dashboard/EcommerceProductCreate'))
+// );
+// const EcommerceCheckout = Loadable(lazy(() => import('../pages/dashboard/EcommerceCheckout')));
 
-// INVOICE
-const InvoiceList = Loadable(lazy(() => import('../pages/dashboard/InvoiceList')));
-const InvoiceDetails = Loadable(lazy(() => import('../pages/dashboard/InvoiceDetails')));
-const InvoiceCreate = Loadable(lazy(() => import('../pages/dashboard/InvoiceCreate')));
-const InvoiceEdit = Loadable(lazy(() => import('../pages/dashboard/InvoiceEdit')));
+// // INVOICE
+// const InvoiceList = Loadable(lazy(() => import('../pages/dashboard/InvoiceList')));
+// const InvoiceDetails = Loadable(lazy(() => import('../pages/dashboard/InvoiceDetails')));
+// const InvoiceCreate = Loadable(lazy(() => import('../pages/dashboard/InvoiceCreate')));
+// const InvoiceEdit = Loadable(lazy(() => import('../pages/dashboard/InvoiceEdit')));
 
 // TRANSACTIONS
 const TransactionList = Loadable(lazy(() => import('../pages/admin/TransactionList')));
@@ -252,9 +253,9 @@ const InventoryList = Loadable(lazy(() => import('../pages/admin/InventoryList')
 const ModifyInventory = Loadable(lazy(() => import('../pages/admin/ModifyInventory')));
 
 // BLOG
-const BlogPosts = Loadable(lazy(() => import('../pages/dashboard/BlogPosts')));
-const BlogPost = Loadable(lazy(() => import('../pages/dashboard/BlogPost')));
-const BlogNewPost = Loadable(lazy(() => import('../pages/dashboard/BlogNewPost')));
+// const BlogPosts = Loadable(lazy(() => import('../pages/dashboard/BlogPosts')));
+// const BlogPost = Loadable(lazy(() => import('../pages/dashboard/BlogPost')));
+// const BlogNewPost = Loadable(lazy(() => import('../pages/dashboard/BlogNewPost')));
 
 // USER
 const UserProfile = Loadable(lazy(() => import('../pages/dashboard/UserProfile')));
@@ -264,11 +265,11 @@ const UserAccount = Loadable(lazy(() => import('../pages/dashboard/UserAccount')
 const UserCreate = Loadable(lazy(() => import('../pages/dashboard/UserCreate')));
 
 // APP
-const Chat = Loadable(lazy(() => import('../pages/dashboard/Chat')));
-const Mail = Loadable(lazy(() => import('../pages/dashboard/Mail')));
+// const Chat = Loadable(lazy(() => import('../pages/dashboard/Chat')));
+// const Mail = Loadable(lazy(() => import('../pages/dashboard/Mail')));
 const Calendar = Loadable(lazy(() => import('../pages/admin/Calendar')));
 const ModifyEvent = Loadable(lazy(() => import('../pages/admin/ModifyEvent')));
-const Kanban = Loadable(lazy(() => import('../pages/dashboard/Kanban')));
+// const Kanban = Loadable(lazy(() => import('../pages/dashboard/Kanban')));
 
 // MAIN
 const HomePage = Loadable(lazy(() => import('../pages/Home')));
@@ -278,6 +279,7 @@ const Reservation = Loadable(lazy(() => import('../pages/Reservation')));
 const Inventory = Loadable(lazy(() => import('../pages/Inventory')));
 const Shopping = Loadable(lazy(() => import('../pages/Shopping')));
 const ReserveSpot = Loadable(lazy(() => import('../pages/ReserveSpot')));
+const ReservationInfo = Loadable(lazy(() => import('../pages/ReservationInfo')));
 const CheckoutSuccess = Loadable(lazy(() => import('../pages/CheckoutSuccess')));
 const Faqs = Loadable(lazy(() => import('../pages/Faqs')));
 const ComingSoon = Loadable(lazy(() => import('../pages/ComingSoon')));

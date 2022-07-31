@@ -10,3 +10,8 @@ export const createReservation = async (reservationBody: ReservationBody) => {
   const response: any = await axiosInstance.post(`/reservation`, reservationBody);
   return response.data;
 };
+
+export const getUserReservations = async (userId: string) => {
+  const response: any = await axiosInstance.get(`/reservation/user/${userId}`);
+  return response.data;
+};
