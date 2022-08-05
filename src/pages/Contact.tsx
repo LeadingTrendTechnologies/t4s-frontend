@@ -53,7 +53,7 @@ export default function Contact() {
                     style={{ textDecoration: 'underline' }}
                     target="_blank"
                   >
-                    {address} (Click for directions)
+                    {address} <span style={{ color: '#E3642C' }}>(Click for directions)</span>
                   </a>
                   <br /> {email}
                 </Typography>

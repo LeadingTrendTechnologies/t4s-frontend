@@ -14,7 +14,7 @@ export type Shopper = {
 
 export interface ShoppingState {
   cart: BinItem[];
-  timer: TimerState | null;
+  timer: string | null;
   shopper: Shopper | null;
   showScanner: boolean;
 }
@@ -46,7 +46,7 @@ export type ShoppingPayload = {
     shopper: Shopper | null;
   };
   [Types.SET_TIME]: {
-    timer: TimerState | null;
+    timer: string | null;
   };
   [Types.SET_CART]: {
     cart: BinItem[];
