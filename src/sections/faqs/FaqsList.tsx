@@ -66,6 +66,13 @@ export default function FaqsList() {
       heading: 'What schools do you provide supplies to?',
       details: data || [],
     },
+    {
+      id: 'question5',
+      heading: "What if you don't carry an item I need in the class?",
+      details: [
+        'We will try our best to honor every request we can fulfill, if you are looking for a specific item, head over to the contact us page and let us know!',
+      ],
+    },
   ];
   return (
     <>
