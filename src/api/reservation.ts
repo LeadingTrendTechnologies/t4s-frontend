@@ -15,3 +15,11 @@ export const getUserReservations = async (userId: string) => {
   const response: any = await axiosInstance.get(`/reservation/user/${userId}`);
   return response.data;
 };
+
+export const downloadReservationList = async (eventId: string) => {
+  const result = await axiosInstance.get(`/generate/reservation-list/${eventId}`, {
+    responseType: 'blob',
+  });
+
+  return result;
+};
