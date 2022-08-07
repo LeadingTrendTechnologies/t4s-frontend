@@ -24,3 +24,15 @@ export const updateEvent = async (event: Event) => {
 export const deleteEvent = async (id: string) => {
   await axiosInstance.delete(`/events/${id}`);
 };
+
+export const pastEvents = async () => {
+  const response: any = await axiosInstance.get(`/events/past`);
+  return response.data;
+};
+
+export const downloadPastEvent = async (eventDate: string) => {
+  const response: any = await axiosInstance.get(`/events/pdf/${eventDate}`, {
+    responseType: 'blob',
+  });
+  return response;
+};

@@ -80,7 +80,7 @@ export default function DownloadReservations() {
                 height={23}
                 sx={{ mb: 0.5, mr: 1 }}
               />
-              Download
+              Download Reservation List
             </LoadingButton>
           </Grid>
         ) : (

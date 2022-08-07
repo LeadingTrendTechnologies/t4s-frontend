@@ -9,6 +9,7 @@ export enum QueryKey {
   event = 'event',
   spots = 'spots',
   transaction = 'transaction',
+  pastEvents = 'past-events',
 }
 
 export const useGetData = (key: QueryKey | string, api: (params?: any) => any, settings?: any) =>

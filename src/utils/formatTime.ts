@@ -24,6 +24,5 @@ export function fToNow(date: Date | string | number) {
   });
 }
 
-export const formatTime = (date: Date | string) => {
-  return new Date(date).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-};
+export const formatTime = (date: Date | string) =>
+  new Date(date).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });

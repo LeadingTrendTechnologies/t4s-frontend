@@ -20,6 +20,7 @@ import {
   AppTopInstalledCountries,
 } from '../../sections/@dashboard/general/app';
 import DownloadReservations from 'src/sections/dashboard/DownloadReservations';
+import DownloadTransactions from 'src/sections/dashboard/DownloadTransactions';
 
 // ----------------------------------------------------------------------
 
@@ -34,6 +35,9 @@ export default function GeneralApp() {
         <Grid container spacing={3}>
           <Grid item xs={12} md={4} lg={3}>
             <DownloadReservations />
+          </Grid>
+          <Grid item xs={12} md={4} lg={3}>
+            <DownloadTransactions />
           </Grid>
           {/* <Grid item xs={12} md={4}>
             <AppWidgetSummary
