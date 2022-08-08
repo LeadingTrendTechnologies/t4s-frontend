@@ -41,3 +41,13 @@ export const updateItem = async (item: AdminItem, locations: Locations) => {
     minimum: item.minimum || 0,
   });
 };
+
+export const generateItemReport = async (startDate: string, endDate: string) => {
+  const response = await axiosInstance.get(
+    `/generate/report?startDate=${startDate}&endDate=${endDate}`,
+    {
+      responseType: 'blob',
+    }
+  );
+  return response;
+};

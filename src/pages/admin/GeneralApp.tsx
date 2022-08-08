@@ -21,6 +21,7 @@ import {
 } from '../../sections/@dashboard/general/app';
 import DownloadReservations from 'src/sections/dashboard/DownloadReservations';
 import DownloadTransactions from 'src/sections/dashboard/DownloadTransactions';
+import DownloadReport from 'src/sections/dashboard/DownloadReport';
 
 // ----------------------------------------------------------------------
 
@@ -34,11 +35,15 @@ export default function GeneralApp() {
       <Container maxWidth={themeStretch ? false : 'xl'}>
         <Grid container spacing={3}>
           <Grid item xs={12} md={4} lg={3}>
+            <DownloadReport />
+          </Grid>
+          <Grid item xs={12} md={4} lg={3}>
             <DownloadReservations />
           </Grid>
           <Grid item xs={12} md={4} lg={3}>
             <DownloadTransactions />
           </Grid>
+
           {/* <Grid item xs={12} md={4}>
             <AppWidgetSummary
               title="Total Active Users"
