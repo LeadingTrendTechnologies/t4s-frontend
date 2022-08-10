@@ -13,7 +13,9 @@ const useAddressLinks = () => {
     )
       setAddressLink(`maps://maps.google.com/maps?daddr=${latlng.lat},${latlng.lng}&amp;ll=`);
     else {
-      setAddressLink(`https://maps.google.com/maps?daddr=${latlng.lat},${latlng.lng}&amp;ll=`);
+      setAddressLink(
+        `https://www.google.com/maps/dir//${latlng.lat},${latlng.lng}/@${latlng.lat},${latlng.lng},12z`
+      );
     }
   }, []);
 

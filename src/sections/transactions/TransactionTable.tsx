@@ -46,6 +46,7 @@ export const TransactionTable: FC<TransactionTableProps> = ({ transactions }) =>
 
   const [confirmDelete, setConfirmDelete] = useState<boolean>(false);
   const [transactionId, setTransactionId] = useState<string>('');
+  const [isDeleting, setIsDeleting] = useState<boolean>(false);
 
   const onModify = (type: ModifyType, transaction: Row) => {
     if (type === ModifyType.Edit) {
@@ -68,12 +69,14 @@ export const TransactionTable: FC<TransactionTableProps> = ({ transactions }) =>
   };
 
   const onDelete = async () => {
+    setIsDeleting(true);
     await deleteTransaction(transactionId)
       .then(() => {
         enqueueSnackbar('Transaction successfully deleted!');
         onCancel();
       })
       .catch((error) => {
+        setIsDeleting(false);
         enqueueSnackbar('Error when deleting transaction, please try again.', { variant: 'error' });
       })
       .finally(() => {
@@ -84,7 +87,12 @@ export const TransactionTable: FC<TransactionTableProps> = ({ transactions }) =>
 
   return (
     <ModifyItemProvider>
-      <ConfirmDeleteTransaction open={confirmDelete} onCancel={onCancel} onDelete={onDelete} />
+      <ConfirmDeleteTransaction
+        open={confirmDelete}
+        onCancel={onCancel}
+        onDelete={onDelete}
+        isDeleting={isDeleting}
+      />
       <ResponsiveTable
         isEditable
         columns={columns}

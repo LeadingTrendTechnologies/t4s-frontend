@@ -29,27 +29,36 @@ export const TransactionDetails: FC<TransactionDetailsProps> = (props) => {
   const [confirmDelete, setConfirmDelete] = useState<boolean>(false);
   const [selectedUser, setSelectedUser] = useState<string>('');
   const [editItems, setEditItems] = useState<boolean>(false);
+  const [disableSaveButton, setDisableSaveButton] = useState<boolean>(true);
+  const [isDeleting, setIsDeleting] = useState<boolean>(false);
 
   useEffect(() => {
     onReset();
   }, [transaction]);
 
   useEffect(() => {
-    const itemWithAmount = transactionInfo.items.find((currentItem) => currentItem.takeAmount > 0);
+    const itemWithAmount: boolean = transactionInfo.items.every(
+      (currentItem) => currentItem.takeAmount && currentItem.takeAmount > 0
+    );
 
     if (isNew) {
-      setShowUpdateOptions(
-        !!itemWithAmount &&
-          !!transactionInfo.userId &&
-          JSON.stringify(transaction.items) !== JSON.stringify(transactionInfo.items)
+      setDisableSaveButton(
+        !itemWithAmount ||
+          JSON.stringify(transaction.items) === JSON.stringify(transactionInfo.items)
       );
     } else {
-      setShowUpdateOptions(
-        !!itemWithAmount &&
-          JSON.stringify(transaction.items) !== JSON.stringify(transactionInfo.items)
+      setDisableSaveButton(
+        !itemWithAmount ||
+          JSON.stringify(transaction.items) === JSON.stringify(transactionInfo.items)
       );
     }
   }, [transactionInfo]);
+
+  useEffect(() => {
+    if (editItems) {
+      setShowUpdateOptions(true);
+    }
+  }, [editItems]);
 
   const onReset = () => {
     setTransactionInfo(JSON.parse(JSON.stringify(transaction)));
@@ -87,7 +96,8 @@ export const TransactionDetails: FC<TransactionDetailsProps> = (props) => {
     onReset();
     setShowUpdateOptions(false);
     setSelectedUser('');
-    toggleEditItems();
+    setEditItems(false);
+    setConfirmDelete(false);
   };
 
   const onToggleConfirmDialog = () => {
@@ -108,6 +118,7 @@ export const TransactionDetails: FC<TransactionDetailsProps> = (props) => {
   };
 
   const onDelete = async () => {
+    setIsDeleting(true);
     await deleteTransaction(transaction._id)
       .then(() => {
         requestComplete('Transaction successfully deleted!');
@@ -116,12 +127,18 @@ export const TransactionDetails: FC<TransactionDetailsProps> = (props) => {
       })
       .catch((error) => {
         requestFailed('Error when deleting transaction, please try again.');
+        setIsDeleting(false);
       });
   };
 
   return (
     <>
-      <ConfirmDeleteTransaction open={confirmDelete} onCancel={onCancel} onDelete={onDelete} />
+      <ConfirmDeleteTransaction
+        open={confirmDelete}
+        onCancel={onCancel}
+        onDelete={onDelete}
+        isDeleting={isDeleting}
+      />
       <Card>
         <TransactionUserInfo
           users={users}
@@ -134,6 +151,7 @@ export const TransactionDetails: FC<TransactionDetailsProps> = (props) => {
           onDelete={onToggleConfirmDialog}
           selectedUser={selectedUser}
           setSelectedUser={setSelectedUser}
+          disableSaveButton={disableSaveButton}
         />
         {!isMobile && <Divider sx={{ mx: 3 }} flexItem orientation="horizontal" />}
         <TransactionItemDisplay
@@ -147,7 +165,7 @@ export const TransactionDetails: FC<TransactionDetailsProps> = (props) => {
             <Button onClick={onCancel} variant="contained" sx={{ mr: 2 }}>
               Cancel Changes
             </Button>
-            <Button onClick={onSave} variant="contained">
+            <Button disabled={disableSaveButton} onClick={onSave} variant="contained">
               Save Changes
             </Button>
           </Stack>

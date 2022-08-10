@@ -1,3 +1,4 @@
+import { LoadingButton } from '@mui/lab';
 import { Button, Dialog, DialogContent, DialogTitle, Grid, Typography } from '@mui/material';
 import React, { FC } from 'react';
 
@@ -5,12 +6,14 @@ interface ConfirmDeleteTransactionProps {
   open: boolean;
   onCancel: () => void;
   onDelete: () => void;
+  isDeleting: boolean;
 }
 
 export const ConfirmDeleteTransaction: FC<ConfirmDeleteTransactionProps> = ({
   open,
   onCancel,
   onDelete,
+  isDeleting,
 }) => {
   return (
     <Dialog onClose={onCancel} open={open}>
@@ -24,9 +27,9 @@ export const ConfirmDeleteTransaction: FC<ConfirmDeleteTransactionProps> = ({
             <Button onClick={onCancel} variant="contained" sx={{ mr: 3 }}>
               Cancel
             </Button>
-            <Button onClick={onDelete} variant="contained">
+            <LoadingButton loading={isDeleting} onClick={onDelete} variant="contained">
               Delete
-            </Button>
+            </LoadingButton>
           </Grid>
         </DialogContent>
       </Grid>

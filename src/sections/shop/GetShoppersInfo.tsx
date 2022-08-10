@@ -33,7 +33,7 @@ export const GetShoppersInfo = () => {
             Welcome!
           </Typography>
           <Typography sx={{ color: 'text.secondary' }}>
-            {showReservationCode ? 'Input reservation code below.' : 'Enter your info below'}
+            {showReservationCode ? 'Input shopping code below.' : 'Enter your info below'}
           </Typography>
         </Box>
         <Image disabledEffect src={Logo} sx={{ width: 50, height: 50 }} />
@@ -50,10 +50,10 @@ export const GetShoppersInfo = () => {
         )}
         <Grid sx={{ mt: 3 }} textAlign="center">
           <Typography>
-            {showReservationCode ? "Don't have a reservation?" : 'Already have a reservation?'}
+            {showReservationCode ? "Don't have a shopping code?" : 'Already have a shopping code?'}
           </Typography>
           <Button onClick={onToggleShowReservation}>
-            {showReservationCode ? 'Start Shopping' : 'Input Code'}
+            {showReservationCode ? 'Create an account' : 'Input Code'}
           </Button>
         </Grid>
       </Grid>

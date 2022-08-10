@@ -67,6 +67,7 @@ export default function MainHeader() {
           ? '0px 2px 4px -1pxrgba(145, 158, 171, 0.2),0px 4px 5px 0pxrgba(145, 158, 171, 0.14),0px 1px 10px 0pxrgba(145, 158, 171, 0.12)'
           : 0,
         bgcolor: isShopping ? 'white' : 'transparent',
+        mt: isHome ? (isDesktop ? 11 : 15) : 0,
       }}
     >
       <ToolbarStyle

@@ -24,13 +24,17 @@ export const ScanBin = () => {
     if (result) {
       getItemsInCart(result)
         .then((res) => {
-          const binItems = res.data.map((item: BinItem) => {
-            const itemInCart = cart.find((cartItem: BinItem) => cartItem._id === item._id);
-            if (itemInCart) {
-              return itemInCart;
-            }
-            return item;
-          });
+          const binItems = res.data
+            .map((item: BinItem) => {
+              const itemInCart = cart.find((cartItem: BinItem) => cartItem._id === item._id);
+              if (itemInCart) {
+                return itemInCart;
+              }
+              return item;
+            })
+            .sort((a: BinItem, b: BinItem) =>
+              a.name.toLowerCase() > b.name.toLowerCase() ? 1 : -1
+            );
           setItems(binItems);
         })
         .catch((err: any) => {

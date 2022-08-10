@@ -13,6 +13,7 @@ interface TransactionUserInfosProps {
   transactionInfo: Transaction;
   setTransactionInfo: React.Dispatch<React.SetStateAction<Transaction>>;
   showUpdateOptions: boolean;
+  disableSaveButton: boolean;
   onSave: () => void;
   onCancel: () => void;
   onDelete: () => void;
@@ -31,6 +32,7 @@ export const TransactionUserInfo: FC<TransactionUserInfosProps> = (props) => {
     onCancel,
     onDelete,
     selectedUser,
+    disableSaveButton,
     setSelectedUser,
   } = props;
   const isMobile = useResponsive('down', 'sm');
@@ -132,7 +134,7 @@ export const TransactionUserInfo: FC<TransactionUserInfosProps> = (props) => {
               <Button onClick={onCancel} variant="contained" sx={{ mr: 2 }}>
                 Cancel Changes
               </Button>
-              <Button onClick={onSave} variant="contained">
+              <Button disabled={disableSaveButton} onClick={onSave} variant="contained">
                 Save Changes
               </Button>
             </Stack>

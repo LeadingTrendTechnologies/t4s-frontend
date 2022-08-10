@@ -74,10 +74,14 @@ export const EditItemListDialog: FC<EditItemListDialog> = (props) => {
             return !itemAlreadyExists && Object.keys(item.locations).length > 0;
           });
 
-          const itemList: AddItem[] = filteredList.map((item) => ({
-            ...item,
-            isChecked: false,
-          }));
+          const itemList: AddItem[] = filteredList
+            .map((item) => ({
+              ...item,
+              isChecked: false,
+            }))
+            .sort((a: AddItem, b: AddItem) =>
+              a.name.toLowerCase() > b.name.toLowerCase() ? 1 : -1
+            );
           setItems(itemList);
         })
         .catch((error: any) => {

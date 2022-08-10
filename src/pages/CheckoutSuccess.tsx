@@ -10,7 +10,6 @@ import { PATH_PAGE } from 'src/routes/paths';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
 
 const RootStyle = styled('div')(({ theme }) => ({
-  height: 'calc(100vh - 64px)',
   paddingTop: '64px',
   [theme.breakpoints.up('md')]: {
     paddingTop: theme.spacing(11),
@@ -34,7 +33,7 @@ const CheckoutSuccess = () => {
 
   return (
     <Page title="Shop">
-      <RootStyle>
+      <RootStyle sx={{ mb: 4 }}>
         {checkoutInfo ? (
           <Grid container justifyContent="center">
             <Typography variant="h3">Thanks for shopping with us!</Typography>

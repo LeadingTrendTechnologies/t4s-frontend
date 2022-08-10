@@ -86,6 +86,7 @@ export default function MenuMobile({ isOffset, isHome, navConfig }: MenuProps) {
         sx={{
           ...(isHome && { color: 'common.white' }),
           ...(isOffset && { color: 'text.primary' }),
+          mt: pathname === '/' ? 5 : 0,
         }}
       >
         <Grid container justifyContent="center" alignItems="center">

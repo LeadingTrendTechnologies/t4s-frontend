@@ -1,22 +1,27 @@
 import { m } from 'framer-motion';
 // @mui
 import { styled } from '@mui/material/styles';
-import { Button, Box, Link, Container, Typography, Stack, StackProps } from '@mui/material';
+import { Link, Container, Typography, Stack, StackProps, Grid } from '@mui/material';
 // routes
-import { PATH_DASHBOARD } from '../../routes/paths';
 // components
 import { MotionContainer, varFade } from '../../components/animate';
 import Background from '../../assets/background.jpg';
 import Logo from 'src/assets/compressed-logo.png';
 import Kids from 'src/assets/compressed-children.png';
+import useAddressLinks from 'src/hooks/useAddressLink';
 
 // ----------------------------------------------------------------------
 
 const RootStyle = styled(m.div)(({ theme }) => ({
-  position: 'relative',
   backgroundColor: theme.palette.grey[400],
+  left: 0,
+  width: '100%',
+  height: '100vh',
+  display: 'flex',
+  position: 'fixed',
+  alignItems: 'center',
   [theme.breakpoints.up('md')]: {
-    top: 0,
+    // top: 50,
     left: 0,
     width: '100%',
     height: '100vh',
@@ -34,6 +39,10 @@ const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props}
     position: 'relative',
     paddingTop: theme.spacing(10),
     paddingBottom: theme.spacing(15),
+
+    [theme.breakpoints.down('md')]: {
+      paddingTop: 0,
+    },
   })
 );
 
@@ -81,8 +90,32 @@ const DescriptionStyle = styled(Typography)(({ theme }) => ({
 // ----------------------------------------------------------------------
 
 export default function HomeHero() {
+  const addressLink = useAddressLinks();
   return (
     <MotionContainer>
+      <Grid>
+        <Grid
+          container
+          justifyContent="center"
+          direction="column"
+          alignItems="center"
+          sx={{ p: 2 }}
+        >
+          <Typography textAlign="center" variant="h6" sx={{ fontSize: '0.9rem' }}>
+            We have exciting news! We have moved to a new location!
+          </Typography>
+          <Link
+            target="_blank"
+            href={addressLink}
+            underline="always"
+            textAlign="center"
+            variant="h6"
+            sx={{ fontSize: '0.9rem' }}
+          >
+            902 South Main Street Goshen, IN 46526 (Basement of Plymouth United Church of Christ)
+          </Link>
+        </Grid>
+      </Grid>
       <RootStyle>
         <SuppliesBackgroundStyle alt="overlay" src={Background} variants={varFade().in} />
 
@@ -102,7 +135,6 @@ export default function HomeHero() {
           </ContentStyle>
         </Container>
       </RootStyle>
-      <Box sx={{ height: { md: '100vh' } }} />
     </MotionContainer>
   );
 }
