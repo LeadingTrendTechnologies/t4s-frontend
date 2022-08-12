@@ -35,11 +35,14 @@ export default function useCountdown(date: Date) {
     const getSeconds = `0${Math.floor((distanceToNow % (1000 * 60)) / 1000)}`.slice(-2);
 
     if (getMinutes === '05' && getSeconds === '00') {
-      enqueueSnackbar('Five minutes remaining to shop!', { variant: 'info' });
+      enqueueSnackbar('Five minutes remaining to shop!', { variant: 'info', persist: true });
     }
 
     if (getMinutes === '00' && getSeconds === '00') {
-      enqueueSnackbar('Time to checkout! Thank you for shopping with us!', { variant: 'error' });
+      enqueueSnackbar('Time to checkout! Thank you for shopping with us!', {
+        variant: 'error',
+        persist: true,
+      });
     }
 
     setCountdown({

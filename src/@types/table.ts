@@ -24,6 +24,7 @@ export interface ResponsiveTableProps {
   isEditable?: boolean;
   onModify?: (arg0: ModifyType, arg1: Row) => void;
   defaultOrderBy?: string;
+  defaultOrder?: 'asc' | 'desc';
 }
 
 export interface TableProps extends ResponsiveTableProps {}

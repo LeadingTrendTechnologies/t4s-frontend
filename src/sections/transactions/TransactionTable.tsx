@@ -11,6 +11,7 @@ import { ConfirmDeleteTransaction } from './ConfirmDeleteTransaction';
 
 interface TransactionTableProps {
   transactions: TransactionDisplay[];
+  isLoading: boolean;
 }
 
 const columns = [
@@ -40,7 +41,7 @@ const columns = [
   },
 ];
 
-export const TransactionTable: FC<TransactionTableProps> = ({ transactions }) => {
+export const TransactionTable: FC<TransactionTableProps> = ({ transactions, isLoading }) => {
   const navigate = useNavigate();
   const { enqueueSnackbar } = useSnackbar();
 
@@ -97,9 +98,10 @@ export const TransactionTable: FC<TransactionTableProps> = ({ transactions }) =>
         isEditable
         columns={columns}
         rows={transactions}
-        isLoading={false}
+        isLoading={isLoading}
         defaultOrderBy="time"
         onModify={onModify}
+        defaultOrder="desc"
       />
     </ModifyItemProvider>
   );

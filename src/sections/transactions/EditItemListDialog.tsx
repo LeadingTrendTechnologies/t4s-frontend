@@ -12,6 +12,7 @@ import {
   Divider,
   styled,
   Checkbox,
+  CircularProgress,
 } from '@mui/material';
 import { TransitionProps } from '@mui/material/transitions';
 import React, { FC, useEffect, useState } from 'react';
@@ -62,9 +63,11 @@ export const EditItemListDialog: FC<EditItemListDialog> = (props) => {
   const [items, setItems] = useState<AddItem[]>([]);
   const [searchInput, setSearchInput] = useState<string>('');
   const [disableSaveButton, setDisableSaveButton] = useState<boolean>(true);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
 
   useEffect(() => {
     if (open) {
+      setIsLoading(true);
       getAdminInventory()
         .then((response: Item[]) => {
           const filteredList = response.filter((item) => {
@@ -86,6 +89,9 @@ export const EditItemListDialog: FC<EditItemListDialog> = (props) => {
         })
         .catch((error: any) => {
           console.error(error);
+        })
+        .finally(() => {
+          setIsLoading(false);
         });
     }
   }, [open]);
@@ -194,51 +200,63 @@ export const EditItemListDialog: FC<EditItemListDialog> = (props) => {
             </Button>
           </Grid>
         )}
-        <ResponsiveGrid>
-          <Grid sx={{ p: 2 }}>
-            <TextField
-              fullWidth
-              label="Search Item"
-              value={searchInput}
-              onChange={handleChange}
-              InputProps={{
-                endAdornment: (
-                  <Iconify
-                    icon={'eva:close-outline'}
-                    height={30}
-                    width={30}
-                    onClick={() => setSearchInput('')}
-                  />
-                ),
-              }}
-            />
-          </Grid>
-          <Divider sx={{ borderStyle: 'solid' }} flexItem orientation="horizontal" />
-        </ResponsiveGrid>
 
-        <ResponsiveDialogContent sx={{ pt: 2 }}>
-          <Grid>
-            {!!items.length ? (
-              items.map((item, idx) => {
-                if (!searchInput || item.name.toLowerCase().includes(searchInput.toLowerCase())) {
-                  return (
-                    <Grid container alignItems="center" key={item._id}>
-                      <Checkbox
-                        checked={item.isChecked}
-                        onChange={() => handleOnCheck(idx, !item.isChecked)}
-                      />
-                      <Typography>{item.name}</Typography>
-                    </Grid>
-                  );
-                }
-              })
-            ) : (
-              <Grid container justifyContent="center" sx={{ mt: 5 }}>
-                <Typography textAlign="center">No Items Available</Typography>
-              </Grid>
-            )}
+        {isLoading ? (
+          <Grid container justifyContent="center" alignItems="center" sx={{ height: '200px' }}>
+            <CircularProgress />
           </Grid>
-        </ResponsiveDialogContent>
+        ) : (
+          <>
+            <ResponsiveGrid>
+              <Grid sx={{ p: 2 }}>
+                <TextField
+                  fullWidth
+                  label="Search Item"
+                  value={searchInput}
+                  onChange={handleChange}
+                  InputProps={{
+                    endAdornment: (
+                      <Iconify
+                        icon={'eva:close-outline'}
+                        height={30}
+                        width={30}
+                        onClick={() => setSearchInput('')}
+                      />
+                    ),
+                  }}
+                />
+              </Grid>
+              <Divider sx={{ borderStyle: 'solid' }} flexItem orientation="horizontal" />
+            </ResponsiveGrid>
+
+            <ResponsiveDialogContent sx={{ pt: 2 }}>
+              <Grid>
+                {!!items.length ? (
+                  items.map((item, idx) => {
+                    if (
+                      !searchInput ||
+                      item.name.toLowerCase().includes(searchInput.toLowerCase())
+                    ) {
+                      return (
+                        <Grid container alignItems="center" key={item._id}>
+                          <Checkbox
+                            checked={item.isChecked}
+                            onChange={() => handleOnCheck(idx, !item.isChecked)}
+                          />
+                          <Typography>{item.name}</Typography>
+                        </Grid>
+                      );
+                    }
+                  })
+                ) : (
+                  <Grid container justifyContent="center" sx={{ mt: 5 }}>
+                    <Typography textAlign="center">No Items Available</Typography>
+                  </Grid>
+                )}
+              </Grid>
+            </ResponsiveDialogContent>
+          </>
+        )}
       </Grid>
     </Dialog>
   );

@@ -45,10 +45,18 @@ function applySortFilter({
 }
 
 export const DesktopTable: React.FC<TableProps> = (props) => {
-  const { isLoading, isEditable = false, onModify, defaultOrderBy = '', rows } = props;
+  const {
+    isLoading,
+    isEditable = false,
+    onModify,
+    defaultOrderBy = '',
+    rows,
+    defaultOrder = 'asc',
+  } = props;
   const { page, order, orderBy, rowsPerPage, selected, onSort, onChangePage, onChangeRowsPerPage } =
     useTable({
       defaultOrderBy,
+      defaultOrder,
     });
 
   const [filterName] = useState('');

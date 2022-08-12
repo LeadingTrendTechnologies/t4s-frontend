@@ -1,3 +1,4 @@
+import { LoadingButton } from '@mui/lab';
 import { Button, Card, Divider, Stack, Typography } from '@mui/material';
 import { useSnackbar } from 'notistack';
 import React, { FC, useEffect, useState } from 'react';
@@ -27,10 +28,12 @@ export const TransactionDetails: FC<TransactionDetailsProps> = (props) => {
   const [transactionInfo, setTransactionInfo] = useState<Transaction>(defaultTransaction);
   const [showUpdateOptions, setShowUpdateOptions] = useState<boolean>(false);
   const [confirmDelete, setConfirmDelete] = useState<boolean>(false);
-  const [selectedUser, setSelectedUser] = useState<string>('');
+  // const [selectedUser, setSelectedUser] = useState<string>('');
+  const [selectedUser, setSelectedUser] = useState<User | null>(null);
   const [editItems, setEditItems] = useState<boolean>(false);
   const [disableSaveButton, setDisableSaveButton] = useState<boolean>(true);
   const [isDeleting, setIsDeleting] = useState<boolean>(false);
+  const [isSaving, setIsSaving] = useState<boolean>(false);
 
   useEffect(() => {
     onReset();
@@ -65,6 +68,7 @@ export const TransactionDetails: FC<TransactionDetailsProps> = (props) => {
   };
 
   const onSave = async () => {
+    setIsSaving(true);
     const { items, ...resetTransaction } = transactionInfo;
 
     const itemsWithAmounts = items.filter((item) => item.takeAmount > 0);
@@ -79,6 +83,9 @@ export const TransactionDetails: FC<TransactionDetailsProps> = (props) => {
         })
         .catch((error) => {
           requestFailed('Error when updating transaction, please try again.');
+        })
+        .finally(() => {
+          setIsSaving(false);
         });
     } else {
       const { _id, totalCount, createdAt, ...resetTransactionBody } = resetTransaction;
@@ -88,6 +95,9 @@ export const TransactionDetails: FC<TransactionDetailsProps> = (props) => {
         })
         .catch((error) => {
           requestFailed('Error when creating transaction, please try again.');
+        })
+        .finally(() => {
+          setIsSaving(false);
         });
     }
   };
@@ -95,7 +105,7 @@ export const TransactionDetails: FC<TransactionDetailsProps> = (props) => {
   const onCancel = () => {
     onReset();
     setShowUpdateOptions(false);
-    setSelectedUser('');
+    setSelectedUser(null);
     setEditItems(false);
     setConfirmDelete(false);
   };
@@ -152,6 +162,7 @@ export const TransactionDetails: FC<TransactionDetailsProps> = (props) => {
           selectedUser={selectedUser}
           setSelectedUser={setSelectedUser}
           disableSaveButton={disableSaveButton}
+          isSaving={isSaving}
         />
         {!isMobile && <Divider sx={{ mx: 3 }} flexItem orientation="horizontal" />}
         <TransactionItemDisplay
@@ -165,9 +176,14 @@ export const TransactionDetails: FC<TransactionDetailsProps> = (props) => {
             <Button onClick={onCancel} variant="contained" sx={{ mr: 2 }}>
               Cancel Changes
             </Button>
-            <Button disabled={disableSaveButton} onClick={onSave} variant="contained">
+            <LoadingButton
+              loading={isSaving}
+              disabled={disableSaveButton}
+              onClick={onSave}
+              variant="contained"
+            >
               Save Changes
-            </Button>
+            </LoadingButton>
           </Stack>
         )}
       </Card>

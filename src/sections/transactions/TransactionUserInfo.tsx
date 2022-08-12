@@ -1,3 +1,4 @@
+import { LoadingButton } from '@mui/lab';
 import { Button, Divider, Stack, Typography } from '@mui/material';
 import React, { FC, useState } from 'react';
 import { Transaction } from 'src/@types/transactions';
@@ -17,8 +18,9 @@ interface TransactionUserInfosProps {
   onSave: () => void;
   onCancel: () => void;
   onDelete: () => void;
-  selectedUser: string;
-  setSelectedUser: React.Dispatch<React.SetStateAction<string>>;
+  selectedUser: User | null;
+  setSelectedUser: React.Dispatch<React.SetStateAction<User | null>>;
+  isSaving: boolean;
 }
 
 export const TransactionUserInfo: FC<TransactionUserInfosProps> = (props) => {
@@ -34,6 +36,7 @@ export const TransactionUserInfo: FC<TransactionUserInfosProps> = (props) => {
     selectedUser,
     disableSaveButton,
     setSelectedUser,
+    isSaving,
   } = props;
   const isMobile = useResponsive('down', 'sm');
 
@@ -134,9 +137,14 @@ export const TransactionUserInfo: FC<TransactionUserInfosProps> = (props) => {
               <Button onClick={onCancel} variant="contained" sx={{ mr: 2 }}>
                 Cancel Changes
               </Button>
-              <Button disabled={disableSaveButton} onClick={onSave} variant="contained">
+              <LoadingButton
+                loading={isSaving}
+                disabled={disableSaveButton}
+                onClick={onSave}
+                variant="contained"
+              >
                 Save Changes
-              </Button>
+              </LoadingButton>
             </Stack>
           )}
         </Stack>

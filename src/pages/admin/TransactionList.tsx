@@ -23,6 +23,7 @@ const TransactionList = () => {
 
   const [transactions, setTransactions] = useState<TransactionDisplay[]>([]);
   const [event, setEvent] = useState<Event | null>(null);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
 
   useEffect(() => {
     if (data) {
@@ -83,6 +84,7 @@ const TransactionList = () => {
   };
 
   useEffect(() => {
+    setIsLoading(true);
     getTransactions(event?._id || 'needs-event')
       .then((response) => {
         const formattedTransactions = response.map((transaction: Transaction) => {
@@ -96,6 +98,9 @@ const TransactionList = () => {
       })
       .catch((err) => {
         console.error(err);
+      })
+      .finally(() => {
+        setIsLoading(false);
       });
   }, [event]);
 
@@ -104,11 +109,7 @@ const TransactionList = () => {
       <Container maxWidth={themeStretch ? false : 'lg'}>
         <HeaderBreadcrumbs
           heading="Transaction List"
-          links={[
-            { name: 'Dashboard', href: PATH_DASHBOARD.root },
-            { name: 'Transaction' },
-            { name: 'List' },
-          ]}
+          links={[{ name: 'Dashboard', href: PATH_DASHBOARD.root }, { name: 'Transaction' }]}
           action={
             <Button
               variant="contained"
@@ -120,7 +121,7 @@ const TransactionList = () => {
             </Button>
           }
         />
-        <TransactionTable transactions={transactions} />
+        <TransactionTable transactions={transactions} isLoading={isLoading} />
       </Container>
     </Page>
   );
