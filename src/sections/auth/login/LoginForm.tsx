@@ -53,10 +53,9 @@ export default function LoginForm() {
   const onSubmit = async (data: FormValuesProps) => {
     try {
       await login(data.username, data.password);
+      reset();
     } catch (error) {
       console.error(error);
-
-      reset();
 
       if (isMountedRef.current) {
         setError('afterSubmit', { ...error, message: error.message });
@@ -69,7 +68,13 @@ export default function LoginForm() {
       <Stack spacing={3} sx={{ marginBottom: '2rem' }}>
         {!!errors.afterSubmit && <Alert severity="error">{errors.afterSubmit.message}</Alert>}
 
-        <RHFTextField name="username" label="Username" />
+        <RHFTextField
+          name="username"
+          label="Username"
+          InputProps={{
+            autoCapitalize: 'none',
+          }}
+        />
 
         <RHFTextField
           name="password"
@@ -83,6 +88,7 @@ export default function LoginForm() {
                 </IconButton>
               </InputAdornment>
             ),
+            autoCapitalize: 'none',
           }}
         />
       </Stack>
