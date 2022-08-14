@@ -90,12 +90,15 @@ export const Feedback: FC<FeedbackProps> = (props) => {
             <Typography variant="h5">How was your experience?</Typography>
             <Rating
               value={rating}
-              sx={{ mt: 2, mb: 3 }}
+              sx={{ mt: 2 }}
               size="large"
               onChange={(event: any, newValue: number | null) => {
                 setRating(newValue);
               }}
             />
+            <Typography sx={{ mb: 3, mt: 1 }} variant="caption">
+              Use the stars to rate the app!
+            </Typography>
             <TextField
               placeholder="Describe your experience here"
               multiline

@@ -127,6 +127,7 @@ const ShoppingProvider: FC<ShoppingProviderProps> = ({ children }) => {
         cart,
       },
     });
+    setCart(cart);
   };
 
   const toggleScanner = (showScanner: boolean) => {

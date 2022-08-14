@@ -1,5 +1,5 @@
 // @mui
-import { IconButton } from '@mui/material';
+import { IconButton, useMediaQuery, useTheme } from '@mui/material';
 //
 import Iconify from '../Iconify';
 import MenuPopover from '../MenuPopover';
@@ -14,6 +14,8 @@ type Props = {
 };
 
 export default function TableMoreMenu({ actions, open, onClose, onOpen }: Props) {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.only('xs'));
   return (
     <>
       <IconButton onClick={onOpen}>
@@ -26,6 +28,7 @@ export default function TableMoreMenu({ actions, open, onClose, onOpen }: Props)
         onClose={onClose}
         anchorOrigin={{ vertical: 'top', horizontal: 'left' }}
         transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+        disabledArrow={isMobile}
         arrow="right-top"
         sx={{
           mt: -1,

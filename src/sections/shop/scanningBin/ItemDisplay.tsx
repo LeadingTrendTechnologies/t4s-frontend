@@ -9,7 +9,7 @@ import {
   Slide,
 } from '@mui/material';
 import { TransitionProps } from '@mui/material/transitions';
-import React, { FC, useContext } from 'react';
+import React, { FC, useContext, useEffect, useState } from 'react';
 import { BinItem } from 'src/@types/item';
 import Iconify from 'src/components/Iconify';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
@@ -35,9 +35,34 @@ export const ItemDisplay: FC<ItemDisplayProps> = (props) => {
 
   const { updateCart } = useContext(ShoppingContext);
 
+  const [itemsList, setItemsList] = useState<BinItem[]>([]);
+  const [disableSave, setDisableSave] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (items) {
+      setItemsList(items);
+    }
+  }, [items]);
+
+  useEffect(() => {
+    setDisableSave(
+      itemsList.some((item) => {
+        return item.takeAmount > item.limit;
+      })
+    );
+  }, [itemsList]);
+
   const onSave = () => {
-    updateCart(items.filter((item) => item.takeAmount > 0));
+    updateCart(itemsList.filter((item) => item.takeAmount > 0));
     onClose();
+  };
+
+  const updateTakeAmount = (amount: number, index: number) => {
+    setItemsList((oldItems) => {
+      const itemsArray = [...oldItems];
+      itemsArray[index].takeAmount = amount;
+      return itemsArray;
+    });
   };
 
   return (
@@ -64,7 +89,7 @@ export const ItemDisplay: FC<ItemDisplayProps> = (props) => {
           <Typography sx={{ ml: 2, flex: 1 }} variant="h5" component="div">
             Select Items
           </Typography>
-          <Button size="large" autoFocus color="inherit" onClick={onSave}>
+          <Button disabled={disableSave} size="large" autoFocus color="inherit" onClick={onSave}>
             Save
           </Button>
         </Toolbar>
@@ -74,8 +99,13 @@ export const ItemDisplay: FC<ItemDisplayProps> = (props) => {
           marginTop: '72px',
         }}
       >
-        {items.map((item: BinItem) => (
-          <ItemDetails key={item._id} item={item} />
+        {itemsList.map((item: BinItem, index: number) => (
+          <ItemDetails
+            key={item._id}
+            item={item}
+            updateTakeAmount={updateTakeAmount}
+            index={index}
+          />
         ))}
       </Grid>
     </Dialog>

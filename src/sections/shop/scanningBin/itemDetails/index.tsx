@@ -5,10 +5,12 @@ import { ItemDetailsWithoutDescription } from './ItemDetailsWithoutDescription';
 
 interface ItemDetailsProps {
   item: BinItem;
+  updateTakeAmount: (amount: number, index: number) => void;
+  index: number;
 }
 
 export const ItemDetails: FC<ItemDetailsProps> = (props) => {
-  const { item } = props;
+  const { item, updateTakeAmount, index } = props;
 
   const [amount, setAmount] = useState<string>('');
   const [error, setError] = useState<string>('');
@@ -23,19 +25,17 @@ export const ItemDetails: FC<ItemDetailsProps> = (props) => {
     setAmount(event.target.value);
     if (event.target.value) {
       const newAmount = +event.target.value;
-      updateTakeAmount(newAmount);
+      updateTakeAmount(newAmount, index);
+    } else {
+      updateTakeAmount(0, index);
     }
-  };
-
-  const updateTakeAmount = (amount: number) => {
-    item.takeAmount = amount;
   };
 
   const increaseAmount = () => {
     let numberAmount = +amount;
     numberAmount += 1;
     if (item.takeAmount < item.limit) {
-      updateTakeAmount(numberAmount);
+      updateTakeAmount(numberAmount, index);
       setAmount(numberAmount.toString());
     }
   };
@@ -45,7 +45,7 @@ export const ItemDetails: FC<ItemDetailsProps> = (props) => {
 
     if (numberAmount !== 0) {
       numberAmount -= 1;
-      updateTakeAmount(numberAmount);
+      updateTakeAmount(numberAmount, index);
       setAmount(numberAmount.toString());
     }
   };
