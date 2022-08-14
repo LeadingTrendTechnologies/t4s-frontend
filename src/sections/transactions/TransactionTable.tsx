@@ -1,5 +1,18 @@
+import {
+  Container,
+  Card,
+  Stack,
+  StackProps,
+  styled,
+  useMediaQuery,
+  useTheme,
+  TextField,
+  Grid,
+  InputAdornment,
+  Skeleton,
+} from '@mui/material';
 import { useSnackbar } from 'notistack';
-import { FC, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { ModifyType, Row } from 'src/@types/table';
 import { TransactionDisplay } from 'src/@types/transactions';
@@ -7,6 +20,7 @@ import { deleteTransaction } from 'src/api/transactions';
 import { ResponsiveTable } from 'src/components/table/ResponsiveTable';
 import { ModifyItemProvider } from 'src/contexts/ModifyItemContext';
 import { PATH_DASHBOARD } from 'src/routes/paths';
+import { Icon } from '@iconify/react';
 import { ConfirmDeleteTransaction } from './ConfirmDeleteTransaction';
 
 interface TransactionTableProps {
@@ -41,13 +55,54 @@ const columns = [
   },
 ];
 
+const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props} />)(
+  ({ theme }) => ({
+    zIndex: 10,
+    margin: 'auto',
+    position: 'relative',
+    [theme.breakpoints.up('sm')]: {
+      paddingBottom: theme.spacing(15),
+    },
+  })
+);
+
 export const TransactionTable: FC<TransactionTableProps> = ({ transactions, isLoading }) => {
   const navigate = useNavigate();
   const { enqueueSnackbar } = useSnackbar();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.only('xs'));
 
   const [confirmDelete, setConfirmDelete] = useState<boolean>(false);
   const [transactionId, setTransactionId] = useState<string>('');
   const [isDeleting, setIsDeleting] = useState<boolean>(false);
+  const [searchText, setSearchText] = useState<string>('');
+  const [data, setData] = useState<Row[]>([]);
+
+  useEffect(() => {
+    if (transactions) {
+      setData(transactions);
+    }
+  }, [transactions]);
+
+  useEffect(() => {
+    if (searchText) {
+      setData(
+        transactions.filter((row) => {
+          const rowValues = Object.values(row);
+          for (let index = 0; index < rowValues.length; index++) {
+            if (JSON.stringify(rowValues[index]).toLowerCase().includes(searchText.toLowerCase())) {
+              return true;
+            }
+          }
+
+          return false;
+        })
+      );
+    } else {
+      setData(transactions);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchText]);
 
   const onModify = (type: ModifyType, transaction: Row) => {
     if (type === ModifyType.Edit) {
@@ -94,15 +149,64 @@ export const TransactionTable: FC<TransactionTableProps> = ({ transactions, isLo
         onDelete={onDelete}
         isDeleting={isDeleting}
       />
-      <ResponsiveTable
-        isEditable
-        columns={columns}
-        rows={transactions}
-        isLoading={isLoading}
-        defaultOrderBy="time"
-        onModify={onModify}
-        defaultOrder="desc"
-      />
+      <Container disableGutters={isMobile}>
+        <ContentStyle>
+          <Card variant="outlined" sx={{ borderRadius: isMobile ? 0 : '6px' }}>
+            <Grid
+              container
+              sx={{
+                mt: 3,
+                px: 3,
+                pb: 3,
+                borderBottom: isMobile ? 'thin solid rgba(0, 0, 0, 0.12)' : '',
+              }}
+              justifyContent="flex-start"
+            >
+              {!isLoading ? (
+                <TextField
+                  fullWidth={isMobile}
+                  label="Search"
+                  sx={{ width: isMobile ? '100%' : '400px', mt: isMobile ? 3 : 0 }}
+                  onChange={(e) => setSearchText(e.target.value)}
+                  value={searchText}
+                  InputProps={{
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        {searchText && (
+                          <Icon
+                            icon="bi:x-lg"
+                            width={20}
+                            style={{ marginRight: '0.5rem' }}
+                            onClick={() => setSearchText('')}
+                          />
+                        )}
+                        <Icon icon="ant-design:search-outlined" width={25} />
+                      </InputAdornment>
+                    ),
+                  }}
+                />
+              ) : (
+                <Skeleton
+                  animation="pulse"
+                  variant="rectangular"
+                  width={isMobile ? '100%' : '400px'}
+                  height={55}
+                  sx={{ borderRadius: '6px' }}
+                />
+              )}
+            </Grid>
+            <ResponsiveTable
+              isEditable
+              columns={columns}
+              rows={data}
+              isLoading={isLoading}
+              defaultOrderBy="time"
+              onModify={onModify}
+              defaultOrder="desc"
+            />
+          </Card>
+        </ContentStyle>
+      </Container>
     </ModifyItemProvider>
   );
 };
