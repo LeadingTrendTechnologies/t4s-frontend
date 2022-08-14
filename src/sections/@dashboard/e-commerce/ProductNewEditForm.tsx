@@ -17,6 +17,7 @@ import {
   Button,
   ButtonGroup,
   Tooltip,
+  Skeleton,
 } from '@mui/material';
 // routes
 import { PATH_DASHBOARD } from '../../../routes/paths';
@@ -39,6 +40,7 @@ const LabelStyle = styled(Typography)(({ theme }) => ({
 type Props = {
   isEdit: boolean;
   currentProduct: AdminItem;
+  isLoading: boolean;
 };
 
 const NewProductSchema = Yup.object().shape({
@@ -64,7 +66,7 @@ const NewProductSchema = Yup.object().shape({
     .nullable(),
 });
 
-export default function ProductNewEditForm({ isEdit, currentProduct }: Props) {
+export default function ProductNewEditForm({ isEdit, currentProduct, isLoading }: Props) {
   const navigate = useNavigate();
   const { enqueueSnackbar } = useSnackbar();
 
@@ -121,7 +123,6 @@ export default function ProductNewEditForm({ isEdit, currentProduct }: Props) {
 
   const requestComplete = (message: string) => {
     enqueueSnackbar(message);
-    navigate(PATH_DASHBOARD.inventory.root);
   };
 
   const requestFailed = (message: string) => {
@@ -133,14 +134,18 @@ export default function ProductNewEditForm({ isEdit, currentProduct }: Props) {
       updateItem(data, locations)
         .then(() => {
           requestComplete('Item successfully saved!');
+          window.location.reload();
         })
         .catch((err: any) => {
           requestFailed('Error when saving item, please try again.');
         });
     } else {
       createItem(data, locations)
-        .then(() => {
+        .then((res) => {
           requestComplete('Item successfully saved!');
+          navigate(`${PATH_DASHBOARD.inventory.root}/${res}`, {
+            replace: true,
+          });
         })
         .catch((err: any) => {
           requestFailed('Error when saving item, please try again.');
@@ -214,116 +219,136 @@ export default function ProductNewEditForm({ isEdit, currentProduct }: Props) {
         <Grid container spacing={3}>
           <Grid item xs={12} md={8}>
             <Card sx={{ p: 3 }}>
-              <Stack spacing={3}>
-                <RHFTextField name="name" label="Item Name*" />
+              {isLoading ? (
+                <Grid sx={{ mt: -11, mb: -9 }}>
+                  <Skeleton sx={{ width: '100%', height: 400 }} />
+                </Grid>
+              ) : (
+                <Stack spacing={3}>
+                  <RHFTextField name="name" label="Item Name*" />
 
-                <div>
-                  <LabelStyle>Description</LabelStyle>
-                  <RHFTextField
-                    fullWidth
-                    name="description"
-                    placeholder="Enter your message here."
-                    multiline
-                    rows={4}
-                  />
-                </div>
-              </Stack>
+                  <div>
+                    <LabelStyle>Description</LabelStyle>
+                    <RHFTextField
+                      fullWidth
+                      name="description"
+                      placeholder="Enter your message here."
+                      multiline
+                      rows={4}
+                    />
+                  </div>
+                </Stack>
+              )}
             </Card>
           </Grid>
 
           <Grid item xs={12} md={4}>
             <Stack spacing={3}>
               <Card sx={{ p: 3 }}>
-                <Stack direction="row" justifyContent="space-between" alignItems="center">
-                  <Typography variant="h6" gutterBottom>
-                    Location (s)
-                  </Typography>
-
-                  <Tooltip title="Add Location">
-                    <Button onClick={onAddBin} fullWidth={false}>
-                      <Icon icon="carbon:add-alt" width={30} height={30} />
-                    </Button>
-                  </Tooltip>
-                </Stack>
-
-                {locations && Object.entries(locations).length ? (
-                  <Stack spacing={2}>
-                    {Object.entries(locations).map((location) => (
-                      <Stack
-                        spacing={1}
-                        mt={1}
-                        direction="row"
-                        justifyContent="space-between"
-                        alignItems="center"
-                        key={location[0]}
-                      >
-                        <Stack spacing={1} mt={1} direction="row" alignItems="center">
-                          <Typography>{`${location[0]} (${location[1]})`}</Typography>
-                          <ButtonGroup>
-                            <Tooltip title="Add Amount">
-                              <Button
-                                onClick={() => onUpdateAmount('add', location[0])}
-                                fullWidth={false}
-                              >
-                                <Icon icon="akar-icons:plus" width="15" />
-                              </Button>
-                            </Tooltip>
-                            <Tooltip title="Subtract Amount">
-                              <Button
-                                onClick={() => onUpdateAmount('subtract', location[0])}
-                                fullWidth={false}
-                              >
-                                <Icon icon="akar-icons:minus" width="15" />
-                              </Button>
-                            </Tooltip>
-                          </ButtonGroup>
-                        </Stack>
-                        <Tooltip title="Delete Location">
-                          <Button
-                            fullWidth={false}
-                            sx={{ color: 'black' }}
-                            onClick={() => onDelete(location[0])}
-                          >
-                            <Icon icon="bi:trash" width="20" />
-                          </Button>
-                        </Tooltip>
-                      </Stack>
-                    ))}
-                  </Stack>
+                {isLoading ? (
+                  <Grid sx={{ mt: -4, mb: -4 }}>
+                    <Skeleton sx={{ width: '100%', height: 150 }} />
+                  </Grid>
                 ) : (
-                  <LabelStyle>No locations found</LabelStyle>
+                  <>
+                    <Stack direction="row" justifyContent="space-between" alignItems="center">
+                      <Typography variant="h6" gutterBottom>
+                        Location (s)
+                      </Typography>
+
+                      <Tooltip title="Add Location">
+                        <Button onClick={onAddBin} fullWidth={false}>
+                          <Icon icon="carbon:add-alt" width={30} height={30} />
+                        </Button>
+                      </Tooltip>
+                    </Stack>
+
+                    {locations && Object.entries(locations).length ? (
+                      <Stack spacing={2}>
+                        {Object.entries(locations).map((location) => (
+                          <Stack
+                            spacing={1}
+                            mt={1}
+                            direction="row"
+                            justifyContent="space-between"
+                            alignItems="center"
+                            key={location[0]}
+                          >
+                            <Stack spacing={1} mt={1} direction="row" alignItems="center">
+                              <Typography>{`${location[0]} (${location[1]})`}</Typography>
+                              <ButtonGroup>
+                                <Tooltip title="Add Amount">
+                                  <Button
+                                    onClick={() => onUpdateAmount('add', location[0])}
+                                    fullWidth={false}
+                                  >
+                                    <Icon icon="akar-icons:plus" width="15" />
+                                  </Button>
+                                </Tooltip>
+                                <Tooltip title="Subtract Amount">
+                                  <Button
+                                    onClick={() => onUpdateAmount('subtract', location[0])}
+                                    fullWidth={false}
+                                  >
+                                    <Icon icon="akar-icons:minus" width="15" />
+                                  </Button>
+                                </Tooltip>
+                              </ButtonGroup>
+                            </Stack>
+                            <Tooltip title="Delete Location">
+                              <Button
+                                fullWidth={false}
+                                sx={{ color: 'black' }}
+                                onClick={() => onDelete(location[0])}
+                              >
+                                <Icon icon="bi:trash" width="20" />
+                              </Button>
+                            </Tooltip>
+                          </Stack>
+                        ))}
+                      </Stack>
+                    ) : (
+                      <LabelStyle>No locations found</LabelStyle>
+                    )}
+                  </>
                 )}
               </Card>
 
               <Card sx={{ p: 3 }}>
-                <Stack spacing={3} mb={2}>
-                  <RHFTextField
-                    name="limit"
-                    InputLabelProps={{ shrink: true }}
-                    placeholder="0"
-                    label="Limit"
-                    type="number"
-                  />
+                {isLoading ? (
+                  <Grid sx={{ mt: -11, mb: -9 }}>
+                    <Skeleton sx={{ width: '100%', height: 400 }} />
+                  </Grid>
+                ) : (
+                  <Stack spacing={3} mb={2}>
+                    <RHFTextField
+                      name="limit"
+                      InputLabelProps={{ shrink: true }}
+                      placeholder="0"
+                      label="Limit"
+                      type="number"
+                    />
 
-                  <RHFTextField
-                    name="retail"
-                    label="Retail"
-                    placeholder="0.00"
-                    InputLabelProps={{ shrink: true }}
-                    InputProps={{
-                      startAdornment: <InputAdornment position="start">$</InputAdornment>,
-                      type: 'number',
-                    }}
-                  />
+                    <RHFTextField
+                      name="retail"
+                      label="Retail"
+                      placeholder="0.00"
+                      InputLabelProps={{ shrink: true }}
+                      InputProps={{
+                        startAdornment: <InputAdornment position="start">$</InputAdornment>,
+                        type: 'number',
+                      }}
+                    />
 
-                  <RHFTextField
-                    name="minimum"
-                    placeholder="0"
-                    InputLabelProps={{ shrink: true }}
-                    label="Minimum Amount in Racks"
-                    type="number"
-                  />
-                </Stack>
+                    <RHFTextField
+                      name="minimum"
+                      placeholder="0"
+                      InputLabelProps={{ shrink: true }}
+                      label="Minimum Amount in Racks"
+                      type="number"
+                    />
+                  </Stack>
+                )}
               </Card>
 
               <LoadingButton

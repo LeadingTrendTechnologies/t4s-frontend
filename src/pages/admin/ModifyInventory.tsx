@@ -27,6 +27,7 @@ export default function ModifyInventory() {
 
   const isNew = pathname.includes('new');
 
+  const [isLoading, setIsLoading] = useState<boolean>(!isNew);
   const [item, setItem] = useState<AdminItem>({
     _id: '',
     description: '',
@@ -42,6 +43,7 @@ export default function ModifyInventory() {
     if (!isNew) {
       getItem(id).then((response) => {
         setItem(response);
+        setIsLoading(false);
       });
     } else {
       setItem({
@@ -72,7 +74,7 @@ export default function ModifyInventory() {
           ]}
         />
 
-        <ProductNewEditForm isEdit={!isNew} currentProduct={item} />
+        <ProductNewEditForm isEdit={!isNew} currentProduct={item} isLoading={isLoading} />
       </Container>
     </Page>
   );

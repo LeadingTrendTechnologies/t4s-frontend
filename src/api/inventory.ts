@@ -21,7 +21,7 @@ export const getItem = async (id: string) => {
 };
 
 export const createItem = async (item: AdminItem, locations: Locations) => {
-  await axiosInstance.post(`/item`, {
+  const response = await axiosInstance.post(`/item`, {
     description: item.description,
     limit: item.limit || 0,
     locations,
@@ -29,6 +29,7 @@ export const createItem = async (item: AdminItem, locations: Locations) => {
     retail: item.retail || 0,
     minimum: item.minimum || 0,
   });
+  return response.data;
 };
 
 export const updateItem = async (item: AdminItem, locations: Locations) => {
