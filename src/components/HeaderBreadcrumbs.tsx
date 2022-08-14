@@ -26,8 +26,14 @@ export default function HeaderBreadcrumbs({
 
   return (
     <Box sx={{ mb: 5, ...sx }}>
-      <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap' }}>
-        <Box sx={{ flexGrow: 1 }}>
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+        }}
+      >
+        <Box sx={{ flexGrow: 1, mr: 3 }}>
           <Typography variant="h4" gutterBottom>
             {heading}
           </Typography>

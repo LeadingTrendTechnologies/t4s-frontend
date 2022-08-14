@@ -14,14 +14,16 @@ import {
 } from '@mui/material';
 import { ResponsiveTable } from 'src/components/table/ResponsiveTable';
 import { Icon } from '@iconify/react';
-import { useContext, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Row, ResponsiveTableProps, ModifyType } from 'src/@types/table';
 import { ConfirmDialog } from 'src/components/ConfirmDialog';
-import { deleteItem } from 'src/api/inventory';
+import { deleteItem, downloadCart } from 'src/api/inventory';
 import { useSnackbar } from 'notistack';
 import { useNavigate } from 'react-router';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import { ModifyItemProvider } from 'src/contexts/ModifyItemContext';
+import { LoadingButton } from '@mui/lab';
+import download from 'downloadjs';
 
 const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props} />)(
   ({ theme }) => ({
@@ -48,6 +50,7 @@ const InventoryTable: React.FC<InventoryTableProps> = (props) => {
   const [data, setData] = useState<Row[]>([]);
   const [searchText, setSearchText] = useState<string>('');
   const [confirmDelete, setConfirmDelete] = useState<boolean>(false);
+  const [downloadingCart, setDownloadingCart] = useState<boolean>(false);
   const [deletedItem, setDeletedItem] = useState<Row>();
 
   useEffect(() => {
@@ -107,6 +110,22 @@ const InventoryTable: React.FC<InventoryTableProps> = (props) => {
     setConfirmDelete((oldState) => !oldState);
   };
 
+  const onDownloadCart = () => {
+    setDownloadingCart(true);
+    downloadCart()
+      .then((res) => {
+        const content = res.headers['content-type'];
+        download(res.data, 'Cart.pdf', content);
+        enqueueSnackbar('Download Complete!');
+      })
+      .catch(() => {
+        enqueueSnackbar('Error when downloading, please try again.', { variant: 'error' });
+      })
+      .finally(() => {
+        setDownloadingCart(false);
+      });
+  };
+
   return (
     <ModifyItemProvider>
       <ConfirmDialog
@@ -131,28 +150,42 @@ const InventoryTable: React.FC<InventoryTableProps> = (props) => {
               justifyContent="flex-start"
             >
               {!props.isLoading ? (
-                <TextField
-                  fullWidth={isMobile}
-                  label="Search"
-                  sx={{ width: isMobile ? '100%' : '400px' }}
-                  onChange={(e) => setSearchText(e.target.value)}
-                  value={searchText}
-                  InputProps={{
-                    endAdornment: (
-                      <InputAdornment position="end">
-                        {searchText && (
-                          <Icon
-                            icon="bi:x-lg"
-                            width={20}
-                            style={{ marginRight: '0.5rem' }}
-                            onClick={() => setSearchText('')}
-                          />
-                        )}
-                        <Icon icon="ant-design:search-outlined" width={25} />
-                      </InputAdornment>
-                    ),
-                  }}
-                />
+                <Grid
+                  container
+                  justifyContent="space-between"
+                  direction={isMobile ? 'column-reverse' : 'row'}
+                >
+                  <TextField
+                    fullWidth={isMobile}
+                    label="Search"
+                    sx={{ width: isMobile ? '100%' : '400px', mt: isMobile ? 3 : 0 }}
+                    onChange={(e) => setSearchText(e.target.value)}
+                    value={searchText}
+                    InputProps={{
+                      endAdornment: (
+                        <InputAdornment position="end">
+                          {searchText && (
+                            <Icon
+                              icon="bi:x-lg"
+                              width={20}
+                              style={{ marginRight: '0.5rem' }}
+                              onClick={() => setSearchText('')}
+                            />
+                          )}
+                          <Icon icon="ant-design:search-outlined" width={25} />
+                        </InputAdornment>
+                      ),
+                    }}
+                  />
+
+                  <LoadingButton
+                    loading={downloadingCart}
+                    onClick={onDownloadCart}
+                    variant="contained"
+                  >
+                    Download Cart
+                  </LoadingButton>
+                </Grid>
               ) : (
                 <Skeleton
                   animation="pulse"

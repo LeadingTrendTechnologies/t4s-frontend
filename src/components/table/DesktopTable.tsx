@@ -121,7 +121,7 @@ export const DesktopTable: React.FC<TableProps> = (props) => {
         )}
       </TableContainer>
       <TablePagination
-        rowsPerPageOptions={[5, 10, 25]}
+        rowsPerPageOptions={[10, 30, { value: rows.length, label: 'All' }]}
         component="div"
         count={rows.length}
         rowsPerPage={rowsPerPage}

@@ -4,10 +4,10 @@ import {
   DialogTitle,
   DialogContent,
   TextField,
-  MenuItem,
   Grid,
   Button,
   Autocomplete,
+  DialogActions,
 } from '@mui/material';
 import React, { FC, useEffect, useState } from 'react';
 import { TransitionProps } from 'react-transition-group/Transition';
@@ -40,7 +40,6 @@ export const SelectUserDialog: FC<SelectUserDialogProps> = (props) => {
   const { openDialog, handleClose, users, onUserChange, selectedUser, setSelectedUser } = props;
   const isMobile = useResponsive('down', 'sm');
 
-  const [inputValue, setInputValue] = useState('');
   const [userSelected, setUserSelected] = useState<DisplayUser | null>(null);
   const [usersList, setUsersList] = useState<DisplayUser[]>([]);
 
@@ -56,14 +55,6 @@ export const SelectUserDialog: FC<SelectUserDialogProps> = (props) => {
   }, [selectedUser]);
 
   useEffect(() => {
-    console.log(
-      users.map((userInfo: User) => {
-        return {
-          ...userInfo,
-          label: `${userInfo.firstName} ${userInfo.lastName}`,
-        };
-      })
-    );
     setUsersList(() => {
       return users
         ? users.map((userInfo: User) => {
@@ -82,55 +73,44 @@ export const SelectUserDialog: FC<SelectUserDialogProps> = (props) => {
   };
 
   const onSave = () => {
-    const user = users.find((user) => user.userId === selectedUser?.userId);
-    if (user) {
-      onUserChange(user);
+    if (userSelected) {
+      const { label, ...restUser } = userSelected;
+      onUserChange(restUser);
     }
   };
 
   return (
-    <Dialog open={openDialog} onClose={onCancel} TransitionComponent={Transition}>
-      <Grid sx={{ width: isMobile ? '90vw' : '500px' }}>
-        <DialogTitle>Select a User</DialogTitle>
-        <DialogContent>
-          {/* <TextField
-            onChange={onSelect}
-            value={selectedUser}
-            select
-            fullWidth
-            label="Select a user"
-            sx={{ mt: 2 }}
-          >
-            {users.map((user: User) => (
-              <MenuItem key={user.userId} value={user.userId}>
-                {user.firstName} {user.lastName} - {user.school}
-              </MenuItem>
-            ))}
-          </TextField> */}
-          <Autocomplete
-            value={userSelected}
-            onChange={(event: any, newValue: User | null) => {
-              setSelectedUser(newValue);
-            }}
-            inputValue={inputValue}
-            onInputChange={(event, newInputValue) => {
-              setInputValue(newInputValue);
-            }}
-            disablePortal
-            options={usersList}
-            sx={{ width: 300, zIndex: 1300 }}
-            renderInput={(params) => <TextField {...params} label="Select a user" />}
-          />
-          <Grid container justifyContent="center" sx={{ mt: 2 }}>
-            <Button onClick={onCancel} sx={{ mr: 4 }} variant="contained">
+    <div>
+      <Dialog
+        open={openDialog}
+        onClose={onCancel}
+        TransitionComponent={Transition}
+        aria-labelledby="form-dialog-title"
+      >
+        <Grid sx={{ width: isMobile ? '90vw' : '500px' }}>
+          <DialogTitle id="form-dialog-title">Select a User</DialogTitle>
+          <DialogContent>
+            <Autocomplete
+              value={userSelected}
+              onChange={(event: any, newValue: DisplayUser | null) => {
+                setUserSelected(newValue);
+              }}
+              options={usersList}
+              renderInput={(params) => (
+                <TextField {...params} label="User" fullWidth sx={{ mt: 2 }} />
+              )}
+            />
+          </DialogContent>
+          <DialogActions sx={{ mt: -2 }}>
+            <Button onClick={onCancel} color="primary">
               Cancel
             </Button>
-            <Button onClick={onSave} variant="contained">
+            <Button onClick={onSave} color="primary">
               Save
             </Button>
-          </Grid>
-        </DialogContent>
-      </Grid>
-    </Dialog>
+          </DialogActions>
+        </Grid>
+      </Dialog>
+    </div>
   );
 };

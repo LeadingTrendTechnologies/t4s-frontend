@@ -51,3 +51,10 @@ export const generateItemReport = async (startDate: string, endDate: string) => 
   );
   return response;
 };
+
+export const downloadCart = async () => {
+  const response = await axiosInstance.get(`/generate/cart`, {
+    responseType: 'blob',
+  });
+  return response;
+};

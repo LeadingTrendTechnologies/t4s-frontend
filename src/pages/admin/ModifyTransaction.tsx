@@ -32,6 +32,7 @@ const ModifyTransaction = () => {
   const isNew = pathname.includes('new');
 
   const [transaction, setTransaction] = useState<Transaction | undefined>();
+  const [isLoading, setIsLoading] = useState<boolean>(!isNew);
 
   const { data: users } = useGetData(QueryKey.users, getUsers, {
     enabled: isNew,
@@ -41,6 +42,7 @@ const ModifyTransaction = () => {
     if (!isNew) {
       getTransaction(id).then((response) => {
         setTransaction(response);
+        setIsLoading(false);
       });
     } else {
       setTransaction(defaultTransaction);
@@ -62,6 +64,7 @@ const ModifyTransaction = () => {
           isNew={isNew}
           transaction={transaction || defaultTransaction}
           users={users || []}
+          isLoading={isLoading}
         />
       </Container>
     </Page>

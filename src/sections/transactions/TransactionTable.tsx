@@ -77,10 +77,10 @@ export const TransactionTable: FC<TransactionTableProps> = ({ transactions, isLo
         onCancel();
       })
       .catch((error) => {
-        setIsDeleting(false);
         enqueueSnackbar('Error when deleting transaction, please try again.', { variant: 'error' });
       })
       .finally(() => {
+        setIsDeleting(false);
         onCancel();
         onToggleConfirmDialog();
       });

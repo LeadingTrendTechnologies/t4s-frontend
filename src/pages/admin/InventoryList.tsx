@@ -97,11 +97,7 @@ const InventoryList = () => {
       <Container maxWidth={themeStretch ? false : 'lg'}>
         <HeaderBreadcrumbs
           heading="Inventory List"
-          links={[
-            { name: 'Dashboard', href: PATH_DASHBOARD.root },
-            { name: 'Inventory' },
-            { name: 'List' },
-          ]}
+          links={[{ name: 'Dashboard', href: PATH_DASHBOARD.root }, { name: 'Inventory' }]}
           action={
             <Button
               variant="contained"

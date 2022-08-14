@@ -16,7 +16,7 @@ import NoDataImage from '../../assets/nodata-found.png';
 export const MobileTable: React.FC<TableProps> = (props) => {
   const { rows, columns, isLoading, isEditable = false, onModify } = props;
 
-  const [rowsPerPage, setRowsPerPage] = useState(5);
+  const [rowsPerPage, setRowsPerPage] = useState(10);
   const [page, setPage] = useState(0);
 
   const handleChangePage = (event: unknown, newPage: number) => {
@@ -95,7 +95,7 @@ export const MobileTable: React.FC<TableProps> = (props) => {
       </TableContainer>
 
       <TablePagination
-        rowsPerPageOptions={[5, 10, 25]}
+        rowsPerPageOptions={[10, 30, { value: rows.length, label: 'All' }]}
         component="div"
         count={rows.length}
         rowsPerPage={rowsPerPage}

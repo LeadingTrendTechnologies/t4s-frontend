@@ -16,7 +16,8 @@ export const deleteTransaction = async (transactionId: string) => {
 };
 
 export const createTransaction = async (transactionBody: TransactionBody) => {
-  await axiosInstance.post(`/transaction`, transactionBody);
+  const response = await axiosInstance.post(`/transaction`, transactionBody);
+  return response.data;
 };
 
 export const updateTransaction = async (
