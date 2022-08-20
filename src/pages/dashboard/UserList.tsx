@@ -16,6 +16,10 @@ import { getUsers } from 'src/api/user';
 
 const columns = [
   {
+    name: 'ID',
+    key: 'userId',
+  },
+  {
     name: 'First Name',
     key: 'firstName',
   },
