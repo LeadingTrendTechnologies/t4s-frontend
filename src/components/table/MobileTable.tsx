@@ -7,14 +7,16 @@ import {
   TableRow,
   Skeleton,
   Grid,
+  Button,
 } from '@mui/material';
 import React, { useState } from 'react';
-import { Row, TableProps } from 'src/@types/table';
+import { ModifyType, Row, TableProps } from 'src/@types/table';
 import { ModifyItemTableCell } from './ModifyItemTableCell';
 import NoDataImage from '../../assets/nodata-found.png';
+import Iconify from '../Iconify';
 
 export const MobileTable: React.FC<TableProps> = (props) => {
-  const { rows, columns, isLoading, isEditable = false, onModify } = props;
+  const { rows, columns, isLoading, isEditable = false, onModify, deleteOnly = false } = props;
 
   const [rowsPerPage, setRowsPerPage] = useState(10);
   const [page, setPage] = useState(0);
@@ -44,47 +46,61 @@ export const MobileTable: React.FC<TableProps> = (props) => {
               <TableBody>
                 {rows
                   .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                  .map((row: Row, rowIdx) => {
-                    return (
-                      <>
-                        {columns.map((column, columnIdx) => (
-                          <TableRow
-                            key={column.key}
-                            sx={{
-                              borderBottom:
-                                columnIdx === columns.length - 1 &&
-                                rowIdx !== rows.length - 1 &&
-                                !isEditable
-                                  ? 'thin solid rgba(0, 0, 0, 0.12)'
-                                  : '',
-                            }}
-                          >
-                            <TableCell component="th" scope="row">
-                              <b>{column.name}</b>
-                            </TableCell>
-                            <TableCell align="right">{row[column.key]}</TableCell>
-                          </TableRow>
-                        ))}
-                        {isEditable && onModify && (
-                          <TableRow
-                            sx={{
-                              borderBottom: 'thin solid rgba(0, 0, 0, 0.12)',
-                            }}
-                          >
-                            <TableCell component="th" scope="row"></TableCell>
-                            <ModifyItemTableCell index={rowIdx} onModify={onModify} row={row} />
-                          </TableRow>
-                        )}
-                      </>
-                    );
-                  })}
+                  .map((row: Row, rowIdx) => (
+                    <>
+                      {columns.map((column, columnIdx) => (
+                        <TableRow
+                          key={column.key}
+                          sx={{
+                            borderBottom:
+                              columnIdx === columns.length - 1 &&
+                              rowIdx !== rows.length - 1 &&
+                              !isEditable
+                                ? 'thin solid rgba(0, 0, 0, 0.12)'
+                                : '',
+                          }}
+                        >
+                          <TableCell component="th" scope="row">
+                            <b>{column.name}</b>
+                          </TableCell>
+                          <TableCell align="right">{row[column.key]}</TableCell>
+                        </TableRow>
+                      ))}
+                      {isEditable && onModify && !deleteOnly && (
+                        <TableRow
+                          sx={{
+                            borderBottom: 'thin solid rgba(0, 0, 0, 0.12)',
+                          }}
+                        >
+                          <TableCell component="th" scope="row" />
+                          <ModifyItemTableCell index={rowIdx} onModify={onModify} row={row} />
+                        </TableRow>
+                      )}
+                      {onModify && deleteOnly && (
+                        <TableRow
+                          sx={{
+                            borderBottom: 'thin solid rgba(0, 0, 0, 0.12)',
+                          }}
+                        >
+                          <TableCell align="right" colSpan={2}>
+                            <Button
+                              sx={{ color: 'error.main' }}
+                              onClick={() => onModify(ModifyType.Delete, row)}
+                            >
+                              <Iconify icon={'eva:trash-2-outline'} height={25} width={25} />
+                            </Button>
+                          </TableCell>
+                        </TableRow>
+                      )}
+                    </>
+                  ))}
               </TableBody>
             ) : (
               <TableBody>
                 <TableRow>
                   <TableCell colSpan={7}>
                     <Grid container justifyContent="center">
-                      <img src={NoDataImage} />
+                      <img alt="No data" src={NoDataImage} />
                     </Grid>
                   </TableCell>
                 </TableRow>

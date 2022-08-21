@@ -101,6 +101,9 @@ export const PATH_DASHBOARD = {
     list: path(ROOTS_DASHBOARD, '/inventory/list'),
     new: path(ROOTS_DASHBOARD, '/inventory/new'),
   },
+  reservation: {
+    root: path(ROOTS_DASHBOARD, '/reservation'),
+  },
   blog: {
     root: path(ROOTS_DASHBOARD, '/blog'),
     posts: path(ROOTS_DASHBOARD, '/blog/posts'),

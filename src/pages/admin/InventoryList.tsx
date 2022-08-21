@@ -7,7 +7,6 @@ import useSettings from 'src/hooks/useSettings';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import { Link as RouterLink } from 'react-router-dom';
 import { getAdminInventory } from 'src/api/inventory';
-import { useGetData, QueryKey } from 'src/hooks/useQueryHook';
 import InventoryTable from 'src/sections/inventory/InventoryTable';
 import { socket } from 'src/socket';
 import socketIO from 'src/models/socketIO';

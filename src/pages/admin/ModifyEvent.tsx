@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Event, ModifyEvent as ModifyEventInterface } from 'src/@types/calendar';
 import { deleteEvent, getEvent } from 'src/api/calendar';
-import { ConfirmDialog } from 'src/components/ConfirmDialog';
+import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
 import HeaderBreadcrumbs from 'src/components/HeaderBreadcrumbs';
 import Iconify from 'src/components/Iconify';
 import Page from 'src/components/Page';
@@ -44,6 +44,7 @@ const ModifyEvent = () => {
   useEffect(() => {
     if (!isNew) {
       getEvent(id).then((response: Event) => {
+        // eslint-disable-next-line
         const { start, end, ...restEvent } = response;
         setEvent({
           ...restEvent,
@@ -52,7 +53,7 @@ const ModifyEvent = () => {
         });
       });
     }
-  }, []);
+  }, [isNew, id]);
 
   const onDelete = () => {
     deleteEvent(event._id)
@@ -74,7 +75,7 @@ const ModifyEvent = () => {
 
   return (
     <>
-      <ConfirmDialog
+      <MemoizedConfirmDialog
         open={confirmDelete}
         title="Delete Item"
         subtitle="Are you sure you want to delete this event?"

@@ -16,7 +16,7 @@ import { ResponsiveTable } from 'src/components/table/ResponsiveTable';
 import { Icon } from '@iconify/react';
 import { useEffect, useState } from 'react';
 import { Row, ResponsiveTableProps, ModifyType } from 'src/@types/table';
-import { ConfirmDialog } from 'src/components/ConfirmDialog';
+import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
 import { deleteItem, downloadCart } from 'src/api/inventory';
 import { useSnackbar } from 'notistack';
 import { useNavigate } from 'react-router';
@@ -41,6 +41,7 @@ interface InventoryTableProps extends ResponsiveTableProps {
 }
 
 const InventoryTable: React.FC<InventoryTableProps> = (props) => {
+  // eslint-disable-next-line
   const { isAdmin = false, ...restProps } = props;
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.only('xs'));
@@ -128,7 +129,7 @@ const InventoryTable: React.FC<InventoryTableProps> = (props) => {
 
   return (
     <ModifyItemProvider>
-      <ConfirmDialog
+      <MemoizedConfirmDialog
         open={confirmDelete}
         title="Delete Item"
         subtitle="Are you sure you want to delete this item?"

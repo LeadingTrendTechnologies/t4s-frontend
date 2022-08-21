@@ -23,3 +23,12 @@ export const downloadReservationList = async (eventId: string) => {
 
   return result;
 };
+
+export const getReservations = async (eventId: string) => {
+  const response: any = await axiosInstance.get(`/reservation/list/${eventId}`);
+  return response.data;
+};
+
+export const deleteReservation = async (reservationId: string) => {
+  await axiosInstance.delete(`/reservation/${reservationId}`);
+};

@@ -7,13 +7,16 @@ import {
   TableRow,
   Skeleton,
   Grid,
+  Button,
+  Tooltip,
 } from '@mui/material';
 import React, { useState } from 'react';
-import { Row, TableProps } from 'src/@types/table';
+import { ModifyType, Row, TableProps } from 'src/@types/table';
 import useTable, { getComparator } from 'src/hooks/useTable';
 import { ModifyItemTableCell } from './ModifyItemTableCell';
 import TableHeadCustom from './TableHeadCustom';
 import NoDataImage from '../../assets/nodata-found.png';
+import Iconify from '../Iconify';
 
 function applySortFilter({
   tableData,
@@ -52,6 +55,7 @@ export const DesktopTable: React.FC<TableProps> = (props) => {
     defaultOrderBy = '',
     rows,
     defaultOrder = 'asc',
+    deleteOnly = false,
   } = props;
   const { page, order, orderBy, rowsPerPage, selected, onSort, onChangePage, onChangeRowsPerPage } =
     useTable({
@@ -93,25 +97,35 @@ export const DesktopTable: React.FC<TableProps> = (props) => {
               <TableBody>
                 {dataFiltered
                   .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                  .map((row: Row, idx) => {
-                    return (
-                      <TableRow key={idx}>
-                        {props.columns.map((column) => (
-                          <TableCell key={column.key}>{row[column.key]}</TableCell>
-                        ))}
-                        {isEditable && onModify && (
-                          <ModifyItemTableCell index={idx} onModify={onModify} row={row} />
-                        )}
-                      </TableRow>
-                    );
-                  })}
+                  .map((row: Row, idx) => (
+                    <TableRow key={idx}>
+                      {props.columns.map((column) => (
+                        <TableCell key={column.key}>{row[column.key]}</TableCell>
+                      ))}
+                      {isEditable && onModify && !deleteOnly && (
+                        <ModifyItemTableCell index={idx} onModify={onModify} row={row} />
+                      )}
+                      {onModify && deleteOnly && (
+                        <TableCell>
+                          <Tooltip title="Delete">
+                            <Button
+                              sx={{ color: 'error.main' }}
+                              onClick={() => onModify(ModifyType.Delete, row)}
+                            >
+                              <Iconify icon={'eva:trash-2-outline'} height={25} width={25} />
+                            </Button>
+                          </Tooltip>
+                        </TableCell>
+                      )}
+                    </TableRow>
+                  ))}
               </TableBody>
             ) : (
               <TableBody>
                 <TableRow>
                   <TableCell colSpan={7}>
                     <Grid container justifyContent="center">
-                      <img src={NoDataImage} />
+                      <img alt="No data" src={NoDataImage} />
                     </Grid>
                   </TableCell>
                 </TableRow>
