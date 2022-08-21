@@ -11,7 +11,7 @@ import { Box, Card, Grid, Stack } from '@mui/material';
 // routes
 import { PATH_DASHBOARD } from '../../../routes/paths';
 // @types
-import { User, UserManager, UserRequestBody } from '../../../@types/user';
+import { User, UserRequestBody } from '../../../@types/user';
 // components
 import { FormProvider, RHFSelect, RHFTextField } from '../../../components/hook-form';
 import { QueryKey, useGetData, useMutateData } from 'src/hooks/useQueryHook';
@@ -130,7 +130,7 @@ export default function UserNewEditForm({ isEdit, currentUser }: Props) {
       };
 
       await makeApiRequest(body, restData.userId);
-      enqueueSnackbar(!isEdit ? 'Create success!' : 'Update success!');
+      enqueueSnackbar(!isEdit ? 'User created successfully!' : 'User updated successfully!');
       navigate(PATH_DASHBOARD.user.list, { replace: true });
     } catch (error) {
       console.log(error);
@@ -164,6 +164,9 @@ export default function UserNewEditForm({ isEdit, currentUser }: Props) {
                       {option}
                     </option>
                   ))}
+                  <option key="Other" value="Other">
+                    Other
+                  </option>
                 </RHFSelect>
 
                 <RHFSelect name="school" label="School*">

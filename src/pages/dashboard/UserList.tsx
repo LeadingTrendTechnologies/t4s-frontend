@@ -9,8 +9,11 @@ import Iconify from '../../components/Iconify';
 import HeaderBreadcrumbs from '../../components/HeaderBreadcrumbs';
 // sections
 import { UserTable } from 'src/sections/user/UserTable';
-import { useGetData, QueryKey } from 'src/hooks/useQueryHook';
 import { getUsers } from 'src/api/user';
+import { useEffect, useState } from 'react';
+import { User } from 'src/@types/user';
+import socketIO from 'src/models/socketIO';
+import { socket } from 'src/socket';
 
 // ----------------------------------------------------------------------
 
@@ -44,18 +47,66 @@ const columns = [
 // ----------------------------------------------------------------------
 
 export default function UserList() {
-  const { data, status } = useGetData(QueryKey.users, getUsers);
+  const [data, setData] = useState<User[]>([]);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+
+  const onUserChange = (operationType: string, document: any) => {
+    if (document) {
+      switch (operationType) {
+        case socketIO.user.create:
+          setData((totalItems) => {
+            const userList = [...totalItems];
+            userList.push(document);
+            return userList;
+          });
+          break;
+
+        case socketIO.user.delete:
+          setData((totalItems) => {
+            const userList = [...totalItems];
+
+            const index = userList.findIndex((item) => item._id === document._id);
+            userList.splice(index, 1);
+            return userList;
+          });
+          break;
+
+        case socketIO.user.update:
+          setData((totalItems) => {
+            const userList = [...totalItems];
+
+            const index = userList.findIndex((item) => item._id === document._id);
+            userList[index] = document;
+            return userList;
+          });
+          break;
+        default:
+          break;
+      }
+    }
+  };
+
+  useEffect(() => {
+    setIsLoading(true);
+    getUsers()
+      .then((res) => {
+        setData(res);
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
+
+    socket.on('userUpdate', (data) => {
+      onUserChange(data.operationType, data.document);
+    });
+  }, []);
 
   return (
     <Page title="User: List">
       <Container>
         <HeaderBreadcrumbs
-          heading="Transaction List"
-          links={[
-            { name: 'Dashboard', href: PATH_DASHBOARD.root },
-            { name: 'User', href: PATH_DASHBOARD.user.root },
-            { name: 'List' },
-          ]}
+          heading="User List"
+          links={[{ name: 'Dashboard', href: PATH_DASHBOARD.root }, { name: 'User' }]}
           action={
             <Button
               variant="contained"
@@ -68,12 +119,7 @@ export default function UserList() {
           }
         />
 
-        <UserTable
-          isLoading={status === 'loading'}
-          columns={columns}
-          rows={data || []}
-          isEditable={true}
-        />
+        <UserTable isLoading={isLoading} columns={columns} rows={data} isEditable={true} />
       </Container>
     </Page>
   );

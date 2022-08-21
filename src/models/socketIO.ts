@@ -29,4 +29,9 @@ export default {
     create: 'INSERT_SCHOOL',
     delete: 'DELETE_SCHOOL',
   },
+  user: {
+    update: 'UPDATE_USER',
+    create: 'INSERT_USER',
+    delete: 'DELETE_USER',
+  },
 };

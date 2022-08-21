@@ -64,6 +64,7 @@ export default function Router() {
       children: [
         { element: <Navigate to={PATH_AFTER_LOGIN} replace />, index: true },
         { path: 'app', element: <GeneralApp /> },
+        { path: 'settings', element: <Settings /> },
         { path: 'reservation', element: <ReservationList /> },
 
         {
@@ -159,6 +160,7 @@ const VerifyCode = Loadable(lazy(() => import('../pages/auth/VerifyCode')));
 
 // GENERAL
 const GeneralApp = Loadable(lazy(() => import('../pages/admin/GeneralApp')));
+const Settings = Loadable(lazy(() => import('../pages/admin/Settings')));
 const ReservationList = Loadable(lazy(() => import('../pages/admin/ReservationList')));
 
 // TRANSACTIONS

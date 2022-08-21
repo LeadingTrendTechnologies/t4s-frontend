@@ -2,8 +2,6 @@ import { Link as RouterLink } from 'react-router-dom';
 // @mui
 import { styled } from '@mui/material/styles';
 import { Box, Link, Typography } from '@mui/material';
-// hooks
-import useAuth from '../../../hooks/useAuth';
 // routes
 import { PATH_DASHBOARD } from '../../../routes/paths';
 // components
@@ -29,10 +27,13 @@ type Props = {
 };
 
 export default function NavbarAccount({ isCollapse }: Props) {
-  const { user } = useAuth();
-
   return (
-    <Link underline="none" color="inherit" component={RouterLink} to={PATH_DASHBOARD.user.account}>
+    <Link
+      underline="none"
+      color="inherit"
+      component={RouterLink}
+      to={PATH_DASHBOARD.general.settings}
+    >
       <RootStyle
         sx={{
           ...(isCollapse && {
@@ -56,11 +57,9 @@ export default function NavbarAccount({ isCollapse }: Props) {
           }}
         >
           <Typography variant="subtitle2" noWrap>
-            {/* {user?.displayName} */}
             Tools-4-Schools
           </Typography>
           <Typography variant="body2" noWrap sx={{ color: 'text.secondary' }}>
-            {/* {user?.role} */}
             Admin
           </Typography>
         </Box>
