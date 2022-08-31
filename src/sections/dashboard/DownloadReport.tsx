@@ -31,7 +31,7 @@ export default function DownloadReport() {
 
   useEffect(() => {
     if (startDate && endDate) {
-      if (startDate < endDate) {
+      if (startDate <= endDate) {
         setError('');
         setDisableButton(false);
       } else {
