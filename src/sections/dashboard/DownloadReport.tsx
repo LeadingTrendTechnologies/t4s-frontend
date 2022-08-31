@@ -74,7 +74,7 @@ export default function DownloadReport() {
           <DesktopDatePicker
             views={['year', 'month']}
             label="Start Date"
-            // inputFormat="MM/dd/yyyy"
+            inputFormat="MM/yyyy"
             value={startDate}
             onChange={(date: Date | null) => handleChange(date, true)}
             renderInput={(params) => <TextField {...params} fullWidth />}
@@ -82,6 +82,7 @@ export default function DownloadReport() {
           <DesktopDatePicker
             views={['year', 'month']}
             label="End Date"
+            inputFormat="MM/yyyy"
             value={endDate}
             onChange={(date: Date | null) => handleChange(date, false)}
             renderInput={(params) => (
