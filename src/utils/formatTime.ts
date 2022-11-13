@@ -10,6 +10,10 @@ export function fDateTime(date: Date | string | number) {
   return format(new Date(date), 'MMM dd yyyy p');
 }
 
+export function fDateTimeWithoutTime(date: Date | string | number) {
+  return format(new Date(date), 'PPPP');
+}
+
 export function fTimestamp(date: Date | string | number) {
   return getTime(new Date(date));
 }

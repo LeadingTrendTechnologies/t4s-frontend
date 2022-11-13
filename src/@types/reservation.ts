@@ -12,3 +12,20 @@ export interface Reservation extends ReservationBody {
   timeSlot: string;
   _id: string;
 }
+
+export interface ReservationDetails {
+  time: string;
+  date: string;
+  id: string;
+  eventId: string;
+  spotId: string;
+}
+
+export interface UpdateReservation {
+  reservationId: string;
+  timeSlot: string;
+  date: string;
+  spotId: string;
+  oldTimeSlot: string;
+  eventId: string;
+}

@@ -1,10 +1,12 @@
 import { Grid, styled, Typography } from '@mui/material';
 import { useEffect, useState } from 'react';
-import { ReservationBody } from 'src/@types/reservation';
+import { useParams } from 'react-router';
+import { ReservationBody, ReservationDetails } from 'src/@types/reservation';
 import { User } from 'src/@types/user';
 import { getUserReservations } from 'src/api/reservation';
 import { Header } from 'src/components/Header';
 import Page from 'src/components/Page';
+import { ReservationDisplay } from 'src/sections/updateReservation/ReservationDisplay';
 
 const RootStyle = styled('div')(({ theme }) => ({
   paddingTop: theme.spacing(8),
@@ -14,19 +16,22 @@ const RootStyle = styled('div')(({ theme }) => ({
 }));
 
 const ReservationInfo = () => {
+  const { id = '' } = useParams();
+
   const [user, setUser] = useState<User | undefined>();
-  const [reservations, setReservations] = useState<ReservationBody[]>([]);
+  const [reservations, setReservations] = useState<ReservationDetails[]>([]);
+  const [error, setError] = useState<string>('');
 
   useEffect(() => {
-    getUserReservations('2942')
+    getUserReservations(id)
       .then((response) => {
         setUser(response.user);
         setReservations(response.reservations);
       })
       .catch((err) => {
-        console.log('error');
+        setError(err.message);
       });
-  }, []);
+  }, [id]);
 
   return (
     <Page title="Reservation">
@@ -39,7 +44,7 @@ const ReservationInfo = () => {
                 color: 'common.white',
               }}
             >
-              {user?.firstName} {user?.lastName}'s Reservations
+              {error ? error : user && `${user.firstName} ${user.lastName}'s Reservations`}
             </Typography>
           }
           subtitle={
@@ -51,13 +56,26 @@ const ReservationInfo = () => {
                 fontWeight: 'fontWeightMedium',
               }}
             >
-              Below is a list of all reservations
+              {error
+                ? 'Make sure that your code is correct in the url above.'
+                : 'Need to change the time or delete a reservation? We can help!'}
             </Typography>
           }
         />
-        <Grid container justifyContent="center" sx={{ p: 3 }}>
-          <Typography>Reservations</Typography>
-        </Grid>
+        {!error && (
+          <Grid
+            container
+            direction="column"
+            alignItems="center"
+            justifyContent="center"
+            sx={{ p: 3, mb: 4 }}
+          >
+            <Typography variant="h3" sx={{ my: 3 }}>
+              Upcoming Reservations
+            </Typography>
+            <ReservationDisplay reservations={reservations} />
+          </Grid>
+        )}
       </RootStyle>
     </Page>
   );
