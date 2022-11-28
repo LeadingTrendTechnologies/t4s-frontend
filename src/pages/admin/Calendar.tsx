@@ -12,6 +12,7 @@ import useSettings from 'src/hooks/useSettings';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import { Link as RouterLink } from 'react-router-dom';
 import { useState, useEffect } from 'react';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -37,7 +38,7 @@ export default function Calendar() {
               variant="contained"
               component={RouterLink}
               to={PATH_DASHBOARD.calendar.new}
-              startIcon={<Iconify icon={'eva:plus-fill'} />}
+              startIcon={<Iconify icon={appIcons.plus} />}
             >
               New Event
             </Button>

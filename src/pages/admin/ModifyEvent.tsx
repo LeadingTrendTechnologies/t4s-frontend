@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Event, ModifyEvent as ModifyEventInterface } from 'src/@types/calendar';
 import { deleteEvent, getEvent } from 'src/api/calendar';
+import appIcons from 'src/appIcons';
 import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
 import HeaderBreadcrumbs from 'src/components/HeaderBreadcrumbs';
 import Iconify from 'src/components/Iconify';
@@ -97,7 +98,7 @@ const ModifyEvent = () => {
                 <Button
                   onClick={toggleConfirmDialog}
                   variant="contained"
-                  startIcon={<Iconify icon={'eva:trash-2-outline'} />}
+                  startIcon={<Iconify icon={appIcons.trash} />}
                 >
                   Delete Item
                 </Button>

@@ -7,6 +7,7 @@ import cssStyles from '../../../utils/cssStyles';
 // components
 import Iconify from '../../../components/Iconify';
 import { IconButtonAnimate } from '../../../components/animate';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -49,7 +50,7 @@ export default function Searchbar() {
       <div>
         {!isOpen && (
           <IconButtonAnimate onClick={handleOpen}>
-            <Iconify icon={'eva:search-fill'} width={20} height={20} />
+            <Iconify icon={appIcons.search} width={20} height={20} />
           </IconButtonAnimate>
         )}
 
@@ -63,7 +64,7 @@ export default function Searchbar() {
               startAdornment={
                 <InputAdornment position="start">
                   <Iconify
-                    icon={'eva:search-fill'}
+                    icon={appIcons.search}
                     sx={{ color: 'text.disabled', width: 20, height: 20 }}
                   />
                 </InputAdornment>

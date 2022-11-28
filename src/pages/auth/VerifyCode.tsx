@@ -9,6 +9,7 @@ import { PATH_AUTH } from '../../routes/paths';
 // components
 import Page from '../../components/Page';
 import Iconify from '../../components/Iconify';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -33,7 +34,7 @@ export default function VerifyCode() {
               size="small"
               component={RouterLink}
               to={PATH_AUTH.login}
-              startIcon={<Iconify icon={'eva:arrow-ios-back-fill'} width={20} height={20} />}
+              startIcon={<Iconify icon={appIcons.arrow.empty.left} width={20} height={20} />}
               sx={{ mb: 3 }}
             >
               Back

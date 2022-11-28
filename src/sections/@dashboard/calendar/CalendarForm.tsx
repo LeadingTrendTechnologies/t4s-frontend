@@ -16,6 +16,7 @@ import { createEvent, updateEvent, deleteEvent } from '../../../redux/slices/cal
 import Iconify from '../../../components/Iconify';
 import { ColorSinglePicker } from '../../../components/color-utils';
 import { FormProvider, RHFTextField, RHFSwitch } from '../../../components/hook-form';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -189,7 +190,7 @@ export default function CalendarForm({ event, range, onCancel }: Props) {
         {!isCreating && (
           <Tooltip title="Delete Event">
             <IconButton onClick={handleDelete}>
-              <Iconify icon="eva:trash-2-outline" width={20} height={20} />
+              <Iconify icon={appIcons.trash} width={20} height={20} />
             </IconButton>
           </Tooltip>
         )}

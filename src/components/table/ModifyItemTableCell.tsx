@@ -1,6 +1,7 @@
 import { MenuItem, TableCell } from '@mui/material';
 import React, { useContext, useEffect, useState } from 'react';
 import { ModifyType, Row } from 'src/@types/table';
+import appIcons from 'src/appIcons';
 import { ModifyItemContext } from 'src/contexts/ModifyItemContext';
 import Iconify from '../Iconify';
 import TableMoreMenu from './TableMoreMenu';
@@ -48,11 +49,11 @@ export const ModifyItemTableCell: React.FC<ModifyItemTableCellProps> = (props) =
         actions={
           <>
             <MenuItem onClick={() => onModifyItem(ModifyType.Delete)} sx={{ color: 'error.main' }}>
-              <Iconify icon={'eva:trash-2-outline'} />
+              <Iconify icon={appIcons.trash} />
               Delete
             </MenuItem>
             <MenuItem onClick={() => onModifyItem(ModifyType.Edit)}>
-              <Iconify icon={'eva:edit-fill'} />
+              <Iconify icon={appIcons.editPencil} />
               View / Edit
             </MenuItem>
           </>

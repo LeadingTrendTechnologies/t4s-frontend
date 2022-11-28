@@ -32,6 +32,7 @@ import { DialogAnimate } from '../../components/animate';
 import HeaderBreadcrumbs from '../../components/HeaderBreadcrumbs';
 // sections
 import { CalendarForm, CalendarStyle, CalendarToolbar } from '../../sections/@dashboard/calendar';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -169,7 +170,7 @@ export default function Calendar() {
           action={
             <Button
               variant="contained"
-              startIcon={<Iconify icon={'eva:plus-fill'} width={20} height={20} />}
+              startIcon={<Iconify icon={appIcons.plus} width={20} height={20} />}
               onClick={handleAddEvent}
             >
               New Event

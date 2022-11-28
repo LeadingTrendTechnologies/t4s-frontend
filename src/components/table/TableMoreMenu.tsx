@@ -1,5 +1,6 @@
 // @mui
 import { IconButton, useMediaQuery, useTheme } from '@mui/material';
+import appIcons from 'src/appIcons';
 //
 import Iconify from '../Iconify';
 import MenuPopover from '../MenuPopover';
@@ -19,7 +20,7 @@ export default function TableMoreMenu({ actions, open, onClose, onOpen }: Props)
   return (
     <>
       <IconButton onClick={onOpen}>
-        <Iconify icon={'eva:more-vertical-fill'} width={20} height={20} />
+        <Iconify icon={appIcons.verticalDots} width={20} height={20} />
       </IconButton>
 
       <MenuPopover

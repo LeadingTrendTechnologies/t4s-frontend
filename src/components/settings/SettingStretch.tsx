@@ -5,6 +5,7 @@ import { CardActionArea, Stack } from '@mui/material';
 import useSettings from '../../hooks/useSettings';
 //
 import Iconify from '../Iconify';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -56,11 +57,11 @@ export default function SettingStretch() {
         }}
       >
         <Iconify
-          icon={themeStretch ? 'eva:arrow-ios-back-fill' : 'eva:arrow-ios-forward-fill'}
+          icon={themeStretch ? appIcons.arrow.empty.left : appIcons.arrow.empty.right}
           {...ICON_SIZE}
         />
         <Iconify
-          icon={themeStretch ? 'eva:arrow-ios-forward-fill' : 'eva:arrow-ios-back-fill'}
+          icon={themeStretch ? appIcons.arrow.empty.right : appIcons.arrow.empty.left}
           {...ICON_SIZE}
         />
       </Stack>

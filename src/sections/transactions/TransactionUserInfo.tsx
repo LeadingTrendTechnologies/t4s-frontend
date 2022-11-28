@@ -3,6 +3,7 @@ import { Button, Divider, Stack, Typography } from '@mui/material';
 import React, { FC, useState } from 'react';
 import { Transaction } from 'src/@types/transactions';
 import { User } from 'src/@types/user';
+import appIcons from 'src/appIcons';
 import Iconify from 'src/components/Iconify';
 import useResponsive from 'src/hooks/useResponsive';
 import { formatTime } from 'src/utils/formatTime';
@@ -99,7 +100,7 @@ export const TransactionUserInfo: FC<TransactionUserInfosProps> = (props) => {
 
             <Button
               size="small"
-              startIcon={<Iconify icon={isNew ? 'eva:edit-fill' : 'eva:trash-2-outline'} />}
+              startIcon={<Iconify icon={isNew ? appIcons.editPencil : appIcons.trash} />}
               onClick={addUserClick}
             >
               {isNew ? 'Select User' : 'Delete Transaction'}

@@ -15,6 +15,7 @@ import { getTransactions } from 'src/api/transactions';
 import { formatTime } from 'src/utils/formatTime';
 import { socket } from 'src/socket';
 import socketIO from 'src/models/socketIO';
+import appIcons from 'src/appIcons';
 
 const TransactionList = () => {
   const { themeStretch } = useSettings();
@@ -115,7 +116,7 @@ const TransactionList = () => {
               variant="contained"
               component={RouterLink}
               to={PATH_DASHBOARD.transaction.new}
-              startIcon={<Iconify icon={'eva:plus-fill'} />}
+              startIcon={<Iconify icon={appIcons.plus} />}
             >
               New Transaction
             </Button>

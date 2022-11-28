@@ -10,6 +10,7 @@ import { getAdminInventory } from 'src/api/inventory';
 import InventoryTable from 'src/sections/inventory/InventoryTable';
 import { socket } from 'src/socket';
 import socketIO from 'src/models/socketIO';
+import appIcons from 'src/appIcons';
 
 const columns = [
   {
@@ -102,7 +103,7 @@ const InventoryList = () => {
               variant="contained"
               component={RouterLink}
               to={PATH_DASHBOARD.inventory.new}
-              startIcon={<Iconify icon={'eva:plus-fill'} />}
+              startIcon={<Iconify icon={appIcons.plus} />}
             >
               New Item
             </Button>

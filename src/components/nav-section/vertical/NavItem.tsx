@@ -7,6 +7,7 @@ import { NavItemProps } from '../type';
 import Iconify from '../../Iconify';
 import { ListItemStyle, ListItemTextStyle, ListItemIconStyle } from './style';
 import { isExternalLink } from '..';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -119,7 +120,7 @@ type ArrowIconProps = {
 export function ArrowIcon({ open }: ArrowIconProps) {
   return (
     <Iconify
-      icon={open ? 'eva:arrow-ios-downward-fill' : 'eva:arrow-ios-forward-fill'}
+      icon={open ? appIcons.arrow.empty.down : appIcons.arrow.empty.right}
       sx={{ width: 16, height: 16, ml: 1 }}
     />
   );

@@ -14,6 +14,7 @@ import { ModifyType, Row, TableProps } from 'src/@types/table';
 import { ModifyItemTableCell } from './ModifyItemTableCell';
 import NoDataImage from '../../assets/nodata-found.png';
 import Iconify from '../Iconify';
+import appIcons from 'src/appIcons';
 
 export const MobileTable: React.FC<TableProps> = (props) => {
   const { rows, columns, isLoading, isEditable = false, onModify, deleteOnly = false } = props;
@@ -87,7 +88,7 @@ export const MobileTable: React.FC<TableProps> = (props) => {
                               sx={{ color: 'error.main' }}
                               onClick={() => onModify(ModifyType.Delete, row)}
                             >
-                              <Iconify icon={'eva:trash-2-outline'} height={25} width={25} />
+                              <Iconify icon={appIcons.trash} height={25} width={25} />
                             </Button>
                           </TableCell>
                         </TableRow>

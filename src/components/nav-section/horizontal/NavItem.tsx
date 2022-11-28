@@ -10,6 +10,7 @@ import { NavItemProps } from '../type';
 import Iconify from '../../Iconify';
 import { ListItemStyle } from './style';
 import { isExternalLink } from '..';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -112,7 +113,7 @@ function NavItemContent({ icon, title, children, subItem }: NavItemContentProps)
       {title}
       {children && (
         <Iconify
-          icon={subItem ? 'eva:chevron-right-fill' : 'eva:chevron-down-fill'}
+          icon={subItem ? appIcons.arrow.empty.right : appIcons.arrow.empty.down}
           sx={{
             ml: 0.5,
             width: ICON.NAVBAR_ITEM_HORIZONTAL,

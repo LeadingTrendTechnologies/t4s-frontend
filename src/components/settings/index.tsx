@@ -21,6 +21,7 @@ import SettingStretch from './SettingStretch';
 import SettingDirection from './SettingDirection';
 import SettingFullscreen from './SettingFullscreen';
 import SettingColorPresets from './SettingColorPresets';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -119,7 +120,7 @@ export default function Settings() {
                     <Iconify icon={'ic:round-refresh'} width={20} height={20} />
                   </IconButtonAnimate>
                   <IconButtonAnimate onClick={handleClose}>
-                    <Iconify icon={'eva:close-fill'} width={20} height={20} />
+                    <Iconify icon={appIcons.close} width={20} height={20} />
                   </IconButtonAnimate>
                 </div>
               </Stack>

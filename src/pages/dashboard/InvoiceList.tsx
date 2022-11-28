@@ -46,6 +46,7 @@ import {
 // sections
 import InvoiceAnalytic from '../../sections/@dashboard/invoice/InvoiceAnalytic';
 import { InvoiceTableRow, InvoiceTableToolbar } from '../../sections/@dashboard/invoice/list';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -191,7 +192,7 @@ export default function InvoiceList() {
               variant="contained"
               component={RouterLink}
               to={PATH_DASHBOARD.invoice.new}
-              startIcon={<Iconify icon={'eva:plus-fill'} />}
+              startIcon={<Iconify icon={appIcons.plus} />}
             >
               New Invoice
             </Button>
@@ -218,7 +219,7 @@ export default function InvoiceList() {
                 total={getLengthByStatus('paid')}
                 percent={getPercentByStatus('paid')}
                 price={getTotalPriceByStatus('paid')}
-                icon="eva:checkmark-circle-2-fill"
+                icon={appIcons.checkCircle}
                 color={theme.palette.success.main}
               />
               <InvoiceAnalytic
@@ -226,7 +227,7 @@ export default function InvoiceList() {
                 total={getLengthByStatus('unpaid')}
                 percent={getPercentByStatus('unpaid')}
                 price={getTotalPriceByStatus('unpaid')}
-                icon="eva:clock-fill"
+                icon={appIcons.clock.filled}
                 color={theme.palette.warning.main}
               />
               <InvoiceAnalytic
@@ -234,7 +235,7 @@ export default function InvoiceList() {
                 total={getLengthByStatus('overdue')}
                 percent={getPercentByStatus('overdue')}
                 price={getTotalPriceByStatus('overdue')}
-                icon="eva:bell-fill"
+                icon={appIcons.bell}
                 color={theme.palette.error.main}
               />
               <InvoiceAnalytic
@@ -242,7 +243,7 @@ export default function InvoiceList() {
                 total={getLengthByStatus('draft')}
                 percent={getPercentByStatus('draft')}
                 price={getTotalPriceByStatus('draft')}
-                icon="eva:file-fill"
+                icon={appIcons.file}
                 color={theme.palette.text.secondary}
               />
             </Stack>
@@ -313,19 +314,19 @@ export default function InvoiceList() {
 
                       <Tooltip title="Download">
                         <IconButton color="primary">
-                          <Iconify icon={'eva:download-outline'} />
+                          <Iconify icon={appIcons.download} />
                         </IconButton>
                       </Tooltip>
 
                       <Tooltip title="Print">
                         <IconButton color="primary">
-                          <Iconify icon={'eva:printer-fill'} />
+                          <Iconify icon={appIcons.printer} />
                         </IconButton>
                       </Tooltip>
 
                       <Tooltip title="Delete">
                         <IconButton color="primary" onClick={() => handleDeleteRows(selected)}>
-                          <Iconify icon={'eva:trash-2-outline'} />
+                          <Iconify icon={appIcons.trash} />
                         </IconButton>
                       </Tooltip>
                     </Stack>

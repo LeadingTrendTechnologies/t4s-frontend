@@ -21,6 +21,7 @@ import ChatAccount from './ChatAccount';
 import ChatSearchResults from './ChatSearchResults';
 import ChatContactSearch from './ChatContactSearch';
 import ChatConversationList from './ChatConversationList';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -155,7 +156,7 @@ export default function ChatSidebar() {
 
           {!isCollapse && (
             <IconButton onClick={() => navigate(PATH_DASHBOARD.chat.new)}>
-              <Iconify icon={'eva:edit-fill'} width={20} height={20} />
+              <Iconify icon={appIcons.editPencil} width={20} height={20} />
             </IconButton>
           )}
         </Stack>

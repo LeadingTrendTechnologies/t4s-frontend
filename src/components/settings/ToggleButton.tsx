@@ -6,6 +6,7 @@ import cssStyles from '../../utils/cssStyles';
 //
 import Iconify from '../Iconify';
 import { IconButtonAnimate } from '../animate';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -61,7 +62,7 @@ export default function ToggleButton({ notDefault, open, onToggle }: Props) {
             },
           }}
         >
-          <Iconify icon="eva:options-2-fill" width={20} height={20} />
+          <Iconify icon={appIcons.filterOptions} width={20} height={20} />
         </IconButtonAnimate>
       </Tooltip>
     </RootStyle>

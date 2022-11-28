@@ -8,6 +8,7 @@ import { UserManager } from '../../../../@types/user';
 import Label from '../../../../components/Label';
 import Iconify from '../../../../components/Iconify';
 import { TableMoreMenu } from '../../../../components/table';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -95,7 +96,7 @@ export default function UserTableRow({
                 }}
                 sx={{ color: 'error.main' }}
               >
-                <Iconify icon={'eva:trash-2-outline'} />
+                <Iconify icon={appIcons.trash} />
                 Delete
               </MenuItem>
               <MenuItem
@@ -104,7 +105,7 @@ export default function UserTableRow({
                   handleCloseMenu();
                 }}
               >
-                <Iconify icon={'eva:edit-fill'} />
+                <Iconify icon={appIcons.editPencil} />
                 Edit
               </MenuItem>
             </>

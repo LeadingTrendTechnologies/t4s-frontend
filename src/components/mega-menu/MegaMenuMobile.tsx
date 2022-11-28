@@ -22,6 +22,7 @@ import { ParentItemProps, MegaMenuItemProps } from './type';
 import Logo from '../Logo';
 import Iconify from '../Iconify';
 import Scrollbar from '../Scrollbar';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -53,7 +54,7 @@ export default function MegaMenuMobile({ navConfig }: Props) {
       <Button
         variant="contained"
         onClick={handleDrawerOpen}
-        startIcon={<Iconify icon={'eva:menu-2-fill'} />}
+        startIcon={<Iconify icon={appIcons.menu} />}
       >
         Menu Mobile
       </Button>
@@ -68,7 +69,7 @@ export default function MegaMenuMobile({ navConfig }: Props) {
           <Logo sx={{ mx: 2.5, my: 3 }} />
 
           <Typography variant="h6" sx={{ px: 2, mb: 2, display: 'flex', alignItems: 'center' }}>
-            <Box component={Iconify} icon={'eva:list-fill'} sx={{ mr: 1, width: 24, height: 24 }} />{' '}
+            <Box component={Iconify} icon={appIcons.list} sx={{ mr: 1, width: 24, height: 24 }} />{' '}
             Categories
           </Typography>
 
@@ -88,7 +89,7 @@ function ParentItem({ icon, title, hasSub, ...other }: ParentItemProps) {
     <ListItemButton sx={{ textTransform: 'capitalize', height: 44 }} {...other}>
       <ListItemIcon sx={{ width: 22, height: 22 }}>{icon}</ListItemIcon>
       <ListItemText primaryTypographyProps={{ typography: 'body2' }}>{title}</ListItemText>
-      {hasSub && <Box component={Iconify} icon={'eva:arrow-ios-forward-fill'} />}
+      {hasSub && <Box component={Iconify} icon={appIcons.arrow.empty.right} />}
     </ListItemButton>
   );
 }
@@ -130,7 +131,7 @@ function SubMenu({ parent, pathname }: SubMenuProps) {
         >
           <Stack direction="row" alignItems="center" px={1} py={1.5}>
             <IconButton onClick={handleClose}>
-              <Iconify icon={'eva:arrow-ios-back-fill'} width={20} height={20} />
+              <Iconify icon={appIcons.arrow.empty.left} width={20} height={20} />
             </IconButton>
             <Typography noWrap variant="subtitle1" sx={{ ml: 1, textTransform: 'capitalize' }}>
               {title}

@@ -19,6 +19,7 @@ import { SkeletonPostItem } from '../../components/skeleton';
 import HeaderBreadcrumbs from '../../components/HeaderBreadcrumbs';
 // sections
 import { BlogPostCard, BlogPostsSort, BlogPostsSearch } from '../../sections/@dashboard/blog';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -91,7 +92,7 @@ export default function BlogPosts() {
               variant="contained"
               component={RouterLink}
               to={PATH_DASHBOARD.blog.new}
-              startIcon={<Iconify icon={'eva:plus-fill'} />}
+              startIcon={<Iconify icon={appIcons.plus} />}
             >
               New Post
             </Button>

@@ -2,6 +2,7 @@ import { Grid, Divider, Typography, Stack, Tooltip, Button } from '@mui/material
 import React, { FC, useState, useEffect } from 'react';
 import { BinItem } from 'src/@types/item';
 import { Transaction } from 'src/@types/transactions';
+import appIcons from 'src/appIcons';
 import Iconify from 'src/components/Iconify';
 import useResponsive from 'src/hooks/useResponsive';
 import { UpdateAmount } from './UpdateAmount';
@@ -86,7 +87,7 @@ export const DisplayItem: FC<DisplayItemProps> = (props) => {
                 sx={{ color: 'black', mr: 1, minWidth: 'auto', ml: isMobile ? -1 : 0 }}
                 onClick={onDelete}
               >
-                <Iconify color="red" icon={'eva:trash-2-outline'} height={24} width={24} />
+                <Iconify color="red" icon={appIcons.trash} height={24} width={24} />
               </Button>
             </Tooltip>
           )}

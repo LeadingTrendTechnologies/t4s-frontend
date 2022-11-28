@@ -1,5 +1,6 @@
 // @mui
 import { Box, Checkbox, BoxProps, CheckboxProps } from '@mui/material';
+import appIcons from 'src/appIcons';
 //
 import Iconify from '../Iconify';
 
@@ -88,7 +89,7 @@ function IconColor({ sx, ...other }: BoxProps) {
       }}
       {...other}
     >
-      <Iconify icon={'eva:checkmark-fill'} />
+      <Iconify icon={appIcons.checkMark} />
     </Box>
   );
 }

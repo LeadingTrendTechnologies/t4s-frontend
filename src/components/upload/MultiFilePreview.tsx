@@ -11,6 +11,7 @@ import { UploadMultiFileProps, CustomFile } from './type';
 import Image from '../Image';
 import Iconify from '../Iconify';
 import { varFade } from '../animate';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -79,7 +80,7 @@ export default function MultiFilePreview({
                       },
                     }}
                   >
-                    <Iconify icon={'eva:close-fill'} />
+                    <Iconify icon={appIcons.close} />
                   </IconButton>
                 </ListItem>
               );
@@ -99,7 +100,7 @@ export default function MultiFilePreview({
                 }}
               >
                 <Iconify
-                  icon={'eva:file-fill'}
+                  icon={appIcons.file}
                   sx={{ width: 28, height: 28, color: 'text.secondary', mr: 2 }}
                 />
 
@@ -111,7 +112,7 @@ export default function MultiFilePreview({
                 />
 
                 <IconButton edge="end" size="small" onClick={() => onRemove(file)}>
-                  <Iconify icon={'eva:close-fill'} />
+                  <Iconify icon={appIcons.close} />
                 </IconButton>
               </ListItem>
             );

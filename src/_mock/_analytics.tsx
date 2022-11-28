@@ -1,4 +1,5 @@
 // components
+import appIcons from 'src/appIcons';
 import Iconify from '../components/Iconify';
 //
 import _mock from './_mock';
@@ -30,21 +31,29 @@ export const _analyticTraffic = [
   {
     name: 'FaceBook',
     value: 323234,
-    icon: <Iconify icon={'eva:facebook-fill'} color="#1877F2" width={32} height={32} />,
+    icon: (
+      <Iconify icon={appIcons.socialMedia.facebook.letter} color="#1877F2" width={32} height={32} />
+    ),
   },
   {
     name: 'Google',
     value: 341212,
-    icon: <Iconify icon={'eva:google-fill'} color="#DF3E30" width={32} height={32} />,
+    icon: (
+      <Iconify icon={appIcons.socialMedia.google.letter} color="#DF3E30" width={32} height={32} />
+    ),
   },
   {
     name: 'Linkedin',
     value: 411213,
-    icon: <Iconify icon={'eva:linkedin-fill'} color="#006097" width={32} height={32} />,
+    icon: (
+      <Iconify icon={appIcons.socialMedia.linkedIn.letter} color="#006097" width={32} height={32} />
+    ),
   },
   {
     name: 'Twitter',
     value: 443232,
-    icon: <Iconify icon={'eva:twitter-fill'} color="#1C9CEA" width={32} height={32} />,
+    icon: (
+      <Iconify icon={appIcons.socialMedia.twitter.logo} color="#1C9CEA" width={32} height={32} />
+    ),
   },
 ];

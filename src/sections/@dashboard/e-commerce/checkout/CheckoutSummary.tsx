@@ -15,6 +15,7 @@ import {
 import { fCurrency } from '../../../../utils/formatNumber';
 // components
 import Iconify from '../../../../components/Iconify';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -47,7 +48,11 @@ export default function CheckoutSummary({
         title="Order Summary"
         action={
           enableEdit && (
-            <Button size="small" onClick={onEdit} startIcon={<Iconify icon={'eva:edit-fill'} />}>
+            <Button
+              size="small"
+              onClick={onEdit}
+              startIcon={<Iconify icon={appIcons.editPencil} />}
+            >
               Edit
             </Button>
           )

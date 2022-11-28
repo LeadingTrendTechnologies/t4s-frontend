@@ -5,6 +5,7 @@ import { CopyToClipboard } from 'react-copy-to-clipboard';
 import { Tooltip, TextField, IconButton, InputAdornment } from '@mui/material';
 //
 import Iconify from './Iconify';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -41,7 +42,7 @@ export default function CopyClipboard({ value, ...other }: Props) {
             <CopyToClipboard text={state.value} onCopy={onCopy}>
               <Tooltip title="Copy">
                 <IconButton>
-                  <Iconify icon={'eva:copy-fill'} width={24} height={24} />
+                  <Iconify icon={appIcons.copyIcon} width={24} height={24} />
                 </IconButton>
               </Tooltip>
             </CopyToClipboard>

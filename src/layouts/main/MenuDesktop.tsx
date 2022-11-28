@@ -19,6 +19,7 @@ import {
 import Iconify from '../../components/Iconify';
 //
 import { MenuProps, MenuItemProps } from './type';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -154,7 +155,7 @@ function MenuDesktopItem({
         >
           {title}
           <Iconify
-            icon={isOpen ? 'eva:arrow-ios-upward-fill' : 'eva:arrow-ios-downward-fill'}
+            icon={isOpen ? appIcons.arrow.empty.up : appIcons.arrow.empty.down}
             sx={{ ml: 0.5, width: 16, height: 16 }}
           />
         </LinkStyle>

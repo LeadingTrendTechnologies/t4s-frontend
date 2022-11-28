@@ -15,6 +15,7 @@ import {
   BankingRecentTransitions,
   BankingExpensesCategories,
 } from '../../sections/@dashboard/general/banking';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -29,7 +30,7 @@ export default function GeneralBanking() {
             <Stack direction={{ xs: 'column', sm: 'row' }} spacing={3}>
               <BankingWidgetSummary
                 title="Income"
-                icon={'eva:diagonal-arrow-left-down-fill'}
+                icon={appIcons.arrow.full.diagonalDownLeft}
                 percent={2.6}
                 total={18765}
                 chartData={[111, 136, 76, 108, 74, 54, 57, 84]}
@@ -37,7 +38,7 @@ export default function GeneralBanking() {
               <BankingWidgetSummary
                 title="Expenses"
                 color="warning"
-                icon={'eva:diagonal-arrow-right-up-fill'}
+                icon={appIcons.arrow.full.diagonalUpRight}
                 percent={-0.5}
                 total={8938}
                 chartData={[111, 136, 76, 108, 74, 54, 57, 84]}

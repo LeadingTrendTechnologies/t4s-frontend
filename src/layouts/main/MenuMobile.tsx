@@ -29,6 +29,7 @@ import { MenuProps, MenuItemProps } from './type';
 import { PATH_PAGE } from 'src/routes/paths';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
 import useCountdown from 'src/hooks/useCountdown';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -90,7 +91,7 @@ export default function MenuMobile({ isOffset, isHome, navConfig }: MenuProps) {
         }}
       >
         <Grid container justifyContent="center" alignItems="center">
-          <Iconify icon={'eva:menu-2-fill'} />
+          <Iconify icon={appIcons.menu} />
         </Grid>
       </IconButtonAnimate>
 
@@ -158,7 +159,7 @@ function MenuMobileItem({ item, isOpen, onOpen }: MenuMobileItemProps) {
           <ListItemIcon>{icon}</ListItemIcon>
           <ListItemText disableTypography primary={title} />
           <Iconify
-            icon={isOpen ? 'eva:arrow-ios-downward-fill' : 'eva:arrow-ios-forward-fill'}
+            icon={isOpen ? appIcons.arrow.empty.down : appIcons.arrow.empty.right}
             sx={{ width: 16, height: 16, ml: 1 }}
           />
         </ListItemStyle>

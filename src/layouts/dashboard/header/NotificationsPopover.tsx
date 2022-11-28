@@ -24,6 +24,7 @@ import Iconify from '../../../components/Iconify';
 import Scrollbar from '../../../components/Scrollbar';
 import MenuPopover from '../../../components/MenuPopover';
 import { IconButtonAnimate } from '../../../components/animate';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -59,7 +60,7 @@ export default function NotificationsPopover() {
         sx={{ width: 40, height: 40 }}
       >
         <Badge badgeContent={totalUnRead} color="error">
-          <Iconify icon="eva:bell-fill" width={20} height={20} />
+          <Iconify icon={appIcons.bell} width={20} height={20} />
         </Badge>
       </IconButtonAnimate>
 
@@ -80,7 +81,7 @@ export default function NotificationsPopover() {
           {totalUnRead > 0 && (
             <Tooltip title=" Mark all as read">
               <IconButtonAnimate color="primary" onClick={handleMarkAllAsRead}>
-                <Iconify icon="eva:done-all-fill" width={20} height={20} />
+                <Iconify icon={appIcons.doubleCheck} width={20} height={20} />
               </IconButtonAnimate>
             </Tooltip>
           )}
@@ -169,7 +170,7 @@ function NotificationItem({ notification }: { notification: NotificationItemProp
               color: 'text.disabled',
             }}
           >
-            <Iconify icon="eva:clock-outline" sx={{ mr: 0.5, width: 16, height: 16 }} />
+            <Iconify icon={appIcons.clock.outline} sx={{ mr: 0.5, width: 16, height: 16 }} />
             {fToNow(notification.createdAt)}
           </Typography>
         }

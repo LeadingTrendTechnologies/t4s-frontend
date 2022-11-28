@@ -4,6 +4,7 @@ import { Card, Button, Typography, CardHeader, CardContent } from '@mui/material
 import { useSelector } from '../../../../redux/store';
 // components
 import Iconify from '../../../../components/Iconify';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -21,7 +22,11 @@ export default function CheckoutBillingInfo({ onBackStep }: Props) {
       <CardHeader
         title="Billing Address"
         action={
-          <Button size="small" startIcon={<Iconify icon={'eva:edit-fill'} />} onClick={onBackStep}>
+          <Button
+            size="small"
+            startIcon={<Iconify icon={appIcons.editPencil} />}
+            onClick={onBackStep}
+          >
             Edit
           </Button>
         }

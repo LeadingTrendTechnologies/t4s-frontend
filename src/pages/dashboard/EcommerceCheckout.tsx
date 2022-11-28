@@ -21,6 +21,7 @@ import {
   CheckoutOrderComplete,
   CheckoutBillingAddress,
 } from '../../sections/@dashboard/e-commerce/checkout';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -56,7 +57,7 @@ function QontoStepIcon({ active, completed }: { active: boolean; completed: bool
     >
       {completed ? (
         <Iconify
-          icon={'eva:checkmark-fill'}
+          icon={appIcons.checkMark}
           sx={{ zIndex: 1, width: 20, height: 20, color: 'primary.main' }}
         />
       ) : (

@@ -11,6 +11,7 @@ import {
 } from '@mui/material';
 //
 import Iconify from './Iconify';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -39,9 +40,27 @@ export default function SocialsButton({
   const SOCIALS = [
     {
       name: 'FaceBook',
-      icon: 'eva:facebook-fill',
+      icon: appIcons.socialMedia.facebook.letter,
       socialColor: '#1877F2',
       path: links.facebook || 'https://www.facebook.com/MapleCityKiwanis',
+    },
+    {
+      name: 'Instagram',
+      icon: appIcons.socialMedia.instagram.logo,
+      socialColor: '#E02D69',
+      path: links.instagram || '#instagram-link',
+    },
+    {
+      name: 'Linkedin',
+      icon: appIcons.socialMedia.linkedIn.letter,
+      socialColor: '#007EBB',
+      path: links.linkedin || '#linkedin-link',
+    },
+    {
+      name: 'Twitter',
+      icon: appIcons.socialMedia.twitter.logo,
+      socialColor: '#00AAEC',
+      path: links.twitter || '#twitter-link',
     },
     // {
     //   name: 'Instagram',

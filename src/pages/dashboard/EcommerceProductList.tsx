@@ -43,6 +43,7 @@ import {
   ProductTableRow,
   ProductTableToolbar,
 } from '../../sections/@dashboard/e-commerce/product-list';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -147,7 +148,7 @@ export default function EcommerceProductList() {
           action={
             <Button
               variant="contained"
-              startIcon={<Iconify icon="eva:plus-fill" />}
+              startIcon={<Iconify icon={appIcons.plus} />}
               component={RouterLink}
               to={PATH_DASHBOARD.eCommerce.new}
             >
@@ -175,7 +176,7 @@ export default function EcommerceProductList() {
                   actions={
                     <Tooltip title="Delete">
                       <IconButton color="primary" onClick={() => handleDeleteRows(selected)}>
-                        <Iconify icon={'eva:trash-2-outline'} />
+                        <Iconify icon={appIcons.trash} />
                       </IconButton>
                     </Tooltip>
                   }

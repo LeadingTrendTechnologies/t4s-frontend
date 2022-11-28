@@ -27,6 +27,7 @@ import {
   ProductDetailsCarousel,
 } from '../../sections/@dashboard/e-commerce/product-details';
 import CartWidget from '../../sections/@dashboard/e-commerce/CartWidget';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -39,7 +40,7 @@ const PRODUCT_DESCRIPTION = [
   {
     title: '10 Day Replacement',
     description: 'Marshmallow biscuit donut dragée fruitcake wafer.',
-    icon: 'eva:clock-fill',
+    icon: appIcons.clock.filled,
   },
   {
     title: 'Year Warranty',

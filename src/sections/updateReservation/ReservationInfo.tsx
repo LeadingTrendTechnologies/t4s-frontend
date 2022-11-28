@@ -19,6 +19,7 @@ import Iconify from 'src/components/Iconify';
 import { fDateTimeWithoutTime } from 'src/utils/formatTime';
 import { SelectTime } from '../reserve/SelectTime';
 import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
+import appIcons from 'src/appIcons';
 
 const ResponsiveGrid = styled(Grid)(({ theme }) => ({
   [theme.breakpoints.down('sm')]: {
@@ -139,14 +140,14 @@ export const ReservationInfo: React.FC<ReservationInfoProps> = ({
               {!open && (
                 <Tooltip title="Edit" placement="top">
                   <IconButton color="inherit" onClick={onEdit}>
-                    <Iconify icon={'eva:edit-fill'} />
+                    <Iconify icon={appIcons.editPencil} />
                   </IconButton>
                 </Tooltip>
               )}
 
               <Tooltip title="Delete" placement="top">
                 <IconButton onClick={() => setConfirmDelete(true)} color="error">
-                  <Iconify icon={'eva:trash-2-outline'} />
+                  <Iconify icon={appIcons.trash} />
                 </IconButton>
               </Tooltip>
             </Grid>

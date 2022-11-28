@@ -12,6 +12,7 @@ import Scrollbar from '../../../components/Scrollbar';
 import MenuPopover from '../../../components/MenuPopover';
 import BadgeStatus from '../../../components/BadgeStatus';
 import { IconButtonAnimate } from '../../../components/animate';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -44,7 +45,7 @@ export default function ContactsPopover() {
           }),
         }}
       >
-        <Iconify icon={'eva:people-fill'} width={20} height={20} />
+        <Iconify icon={appIcons.people} width={20} height={20} />
       </IconButtonAnimate>
 
       <MenuPopover

@@ -4,6 +4,7 @@ import { _megaMenuProducts } from '../../_mock';
 import { MegaMenuItemProps } from './type';
 // components
 import Iconify from '../Iconify';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -24,7 +25,7 @@ const menuConfig: MegaMenuItemProps[] = [
   {
     title: 'Parent 1',
     path: '#',
-    icon: <Iconify icon={'eva:file-fill'} {...ICON_SIZE} />,
+    icon: <Iconify icon={appIcons.file} {...ICON_SIZE} />,
     more: { title: 'More Categories', path: '#' },
     products: _megaMenuProducts,
     tags: TAGS,
@@ -91,7 +92,7 @@ const menuConfig: MegaMenuItemProps[] = [
   {
     title: 'Parent 2',
     path: '#',
-    icon: <Iconify icon={'eva:file-fill'} {...ICON_SIZE} />,
+    icon: <Iconify icon={appIcons.file} {...ICON_SIZE} />,
     more: { title: 'More Categories', path: '#' },
     products: _megaMenuProducts,
     tags: TAGS,
@@ -155,12 +156,12 @@ const menuConfig: MegaMenuItemProps[] = [
   {
     title: 'Parent 3',
     path: '#',
-    icon: <Iconify icon={'eva:file-fill'} {...ICON_SIZE} />,
+    icon: <Iconify icon={appIcons.file} {...ICON_SIZE} />,
   },
   {
     title: 'Parent 4',
     path: '#',
-    icon: <Iconify icon={'eva:file-fill'} {...ICON_SIZE} />,
+    icon: <Iconify icon={appIcons.file} {...ICON_SIZE} />,
   },
 ];
 

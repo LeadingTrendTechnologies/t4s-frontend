@@ -2,6 +2,7 @@ import { Typography, Button, Divider, Stack, Grid } from '@mui/material';
 import React, { FC, useEffect, useState } from 'react';
 import { BinItem } from 'src/@types/item';
 import { Transaction } from 'src/@types/transactions';
+import appIcons from 'src/appIcons';
 import Iconify from 'src/components/Iconify';
 import { DisplayItem } from './DisplayItem';
 import { EditItemListDialog } from './EditItemListDialog';
@@ -50,7 +51,11 @@ export const TransactionItemDisplay: FC<TransactionItemDisplayProps> = (props) =
             Items:
           </Typography>
           {!editItems && (
-            <Button onClick={toggleEdit} size="small" startIcon={<Iconify icon="eva:edit-fill" />}>
+            <Button
+              onClick={toggleEdit}
+              size="small"
+              startIcon={<Iconify icon={appIcons.editPencil} />}
+            >
               {itemList.length ? 'Edit' : 'Add'} Items
             </Button>
           )}

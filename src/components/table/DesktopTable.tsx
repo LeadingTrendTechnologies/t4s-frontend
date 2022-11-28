@@ -17,6 +17,7 @@ import { ModifyItemTableCell } from './ModifyItemTableCell';
 import TableHeadCustom from './TableHeadCustom';
 import NoDataImage from '../../assets/nodata-found.png';
 import Iconify from '../Iconify';
+import appIcons from 'src/appIcons';
 
 function applySortFilter({
   tableData,
@@ -112,7 +113,7 @@ export const DesktopTable: React.FC<TableProps> = (props) => {
                               sx={{ color: 'error.main' }}
                               onClick={() => onModify(ModifyType.Delete, row)}
                             >
-                              <Iconify icon={'eva:trash-2-outline'} height={25} width={25} />
+                              <Iconify icon={appIcons.trash} height={25} width={25} />
                             </Button>
                           </Tooltip>
                         </TableCell>

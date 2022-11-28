@@ -4,6 +4,7 @@ import { alpha, useTheme, styled } from '@mui/material/styles';
 import { Typography, Box, BoxProps, IconButton } from '@mui/material';
 //
 import Iconify from '../Iconify';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -68,7 +69,7 @@ export default function CarouselArrowIndex({
 
 const leftIcon = (customIcon?: IconifyIcon | string, isRTL?: boolean) => (
   <Iconify
-    icon={customIcon ? customIcon : 'eva:arrow-right-fill'}
+    icon={customIcon ? customIcon : appIcons.arrow.filled.right}
     sx={{
       width: 20,
       height: 20,
@@ -80,7 +81,7 @@ const leftIcon = (customIcon?: IconifyIcon | string, isRTL?: boolean) => (
 
 const rightIcon = (customIcon?: IconifyIcon | string, isRTL?: boolean) => (
   <Iconify
-    icon={customIcon ? customIcon : 'eva:arrow-right-fill'}
+    icon={customIcon ? customIcon : appIcons.arrow.filled.right}
     sx={{
       width: 20,
       height: 20,

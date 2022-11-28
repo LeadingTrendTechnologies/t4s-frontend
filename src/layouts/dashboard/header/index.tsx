@@ -18,6 +18,7 @@ import AccountPopover from './AccountPopover';
 import LanguagePopover from './LanguagePopover';
 import ContactsPopover from './ContactsPopover';
 import NotificationsPopover from './NotificationsPopover';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -84,7 +85,7 @@ export default function DashboardHeader({
 
         {!isDesktop && (
           <IconButtonAnimate onClick={onOpenSidebar} sx={{ mr: 1, color: 'text.primary' }}>
-            <Iconify icon="eva:menu-2-fill" />
+            <Iconify icon={appIcons.menu} />
           </IconButtonAnimate>
         )}
 

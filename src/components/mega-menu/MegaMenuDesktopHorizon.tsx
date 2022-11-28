@@ -10,6 +10,7 @@ import Iconify from '../Iconify';
 //
 import MenuHotProducts from './MenuHotProducts';
 import MegaMenuCarousel from './MenuCarousel';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -155,7 +156,7 @@ function ParentItem({ title, path, open, hasSub, ...other }: ParentItemProps) {
       {...other}
     >
       {title}
-      {hasSub && <Iconify icon={'eva:chevron-down-fill'} sx={{ ml: 1, width: 20, height: 20 }} />}
+      {hasSub && <Iconify icon={appIcons.arrow.empty.down} sx={{ ml: 1, width: 20, height: 20 }} />}
     </Link>
   );
 }
