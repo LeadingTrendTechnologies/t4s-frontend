@@ -10,7 +10,7 @@ import { FormProvider, RHFTextField } from '../../components/hook-form';
 import { useForm } from 'react-hook-form';
 import { LoadingButton } from '@mui/lab';
 import axios from '../../utils/axios';
-import { useEffect, useState } from 'react';
+import React, { FC, ReactNode, useEffect, useState } from 'react';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
 import { getSchools } from 'src/api/schools';
 import { formatPhoneNumber } from 'src/utils/formatString';
@@ -42,10 +42,10 @@ const defaultValues = {
 };
 
 interface ContactFormProps {
-  title: string | React.ReactNode;
+  title: string | ReactNode;
 }
 
-export const ContactForm: React.FC<ContactFormProps> = (props) => {
+export const ContactForm: FC<ContactFormProps> = (props) => {
   const isMountedRef = useIsMountedRef();
 
   const [open, setOpen] = useState(false);
@@ -122,13 +122,11 @@ export const ContactForm: React.FC<ContactFormProps> = (props) => {
 
           <m.div variants={varFade().inUp}>
             <RHFTextField select name="school" fullWidth label="School">
-              {schools.map((school: string) => {
-                return (
-                  <MenuItem key={school} value={school}>
-                    {school}
-                  </MenuItem>
-                );
-              })}
+              {schools.map((school: string) => (
+                <MenuItem key={school} value={school}>
+                  {school}
+                </MenuItem>
+              ))}
               <MenuItem value="Other">Other</MenuItem>
             </RHFTextField>
           </m.div>

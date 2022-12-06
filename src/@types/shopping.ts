@@ -2,14 +2,14 @@ import { ActionMap } from './auth';
 import { BinItem } from './item';
 
 export type Shopper = {
-  classLoad: number;
-  email: string;
-  firstName: string;
-  grade: string;
   _id: string;
-  lastName: string;
-  school: string;
   userId: string;
+  firstName: string;
+  lastName: string;
+  grade: string;
+  classLoad: number;
+  school: string;
+  email: string;
 };
 
 export interface ShoppingState {

@@ -103,6 +103,7 @@ export const InputInfoForm: FC<InputInfoFormProps> = ({
             type="number"
             name="classLoad"
             label="Class Load"
+            helperText='This helps us know how many students we are helping!'
           />
         </m.div>
       </Stack>

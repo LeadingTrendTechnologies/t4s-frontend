@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form';
 import { Shopper } from 'src/@types/shopping';
 import * as Yup from 'yup';
 
-interface ShopperInfoProps extends Omit<Shopper, 'classLoad'> {
+export interface ShopperInfoProps extends Omit<Shopper, 'classLoad'> {
   classLoad: string;
 }
 
@@ -16,7 +16,7 @@ const ShopperInfoSchema = Yup.object().shape({
   classLoad: Yup.string().required('Class load is required'),
 });
 
-const defaultValues: ShopperInfoProps = {
+const baseDefaultValues: ShopperInfoProps = {
   _id: '',
   firstName: '',
   lastName: '',
@@ -30,7 +30,7 @@ const defaultValues: ShopperInfoProps = {
 export const useUserInfoInput = () => {
   const methods = useForm<ShopperInfoProps>({
     resolver: yupResolver(ShopperInfoSchema),
-    defaultValues,
+    defaultValues: baseDefaultValues,
   });
 
   // const onSaveUser = async (data: ShopperInfoProps) => {
