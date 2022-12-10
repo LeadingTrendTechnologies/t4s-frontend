@@ -176,7 +176,7 @@ const UserProfile = Loadable(lazy(() => import('../pages/dashboard/UserProfile')
 const UserCards = Loadable(lazy(() => import('../pages/dashboard/UserCards')));
 const UserList = Loadable(lazy(() => import('../pages/dashboard/UserList')));
 const UserAccount = Loadable(lazy(() => import('../pages/dashboard/UserAccount')));
-const UserCreate = Loadable(lazy(() => import('../pages/dashboard/UserCreate')));
+const UserCreate = Loadable(lazy(() => import('../pages/admin/UserCreate')));
 
 // APP
 const Calendar = Loadable(lazy(() => import('../pages/admin/Calendar')));

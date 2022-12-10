@@ -1,4 +1,4 @@
-import { paramCase, capitalCase } from 'change-case';
+import { capitalCase } from 'change-case';
 import { useParams, useLocation } from 'react-router-dom';
 // @mui
 import { Container } from '@mui/material';
@@ -16,6 +16,8 @@ import UserNewEditForm from '../../sections/@dashboard/user/UserNewEditForm';
 import { useEffect, useState } from 'react';
 import { User } from 'src/@types/user';
 import { getUser } from 'src/api/user';
+
+import { UserPastTransactions } from 'src/sections/user/UserPastTransactions';
 
 // ----------------------------------------------------------------------
 
@@ -84,6 +86,7 @@ export default function UserCreate() {
         />
 
         <UserNewEditForm isEdit={isEdit} currentUser={user} />
+        {isEdit && <UserPastTransactions />}
       </Container>
     </Page>
   );
