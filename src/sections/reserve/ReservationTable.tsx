@@ -10,6 +10,7 @@ import {
   InputAdornment,
   Skeleton,
   TextField,
+  Typography,
   MenuItem,
   Tooltip,
 } from '@mui/material';
@@ -105,23 +106,31 @@ export const ReservationTable: FC<ReservationTableProps> = (props) => {
                   disableInteractive={!!props.events}
                   disableFocusListener={!!props.events}
                 >
-                  <TextField
-                    value={props.selectedEvent}
-                    select
-                    sx={{ width: isMobile ? '100%' : '400px', mt: isMobile ? 3 : 0 }}
-                    onChange={handleChange}
-                    disabled={!props.events}
-                  >
-                    {props.events.map((event: Event) => (
-                      <MenuItem key={event._id} value={event._id}>
-                        {new Date(event.start).toLocaleDateString(undefined, {
-                          year: 'numeric',
-                          month: 'long',
-                          day: 'numeric',
-                        })}
-                      </MenuItem>
-                    ))}
-                  </TextField>
+                  {props.events.length ? (
+                    <TextField
+                      value={props.selectedEvent}
+                      select
+                      sx={{ width: isMobile ? '100%' : '400px', mt: isMobile ? 3 : 0 }}
+                      onChange={handleChange}
+                      disabled={!props.events}
+                    >
+                      {props.events.map((event: Event) => (
+                        <MenuItem key={event._id} value={event._id}>
+                          {new Date(event.start).toLocaleDateString(undefined, {
+                            year: 'numeric',
+                            month: 'long',
+                            day: 'numeric',
+                          })}
+                        </MenuItem>
+                      ))}
+                    </TextField>
+                  ) : (
+                    <Grid item style={{ display: 'flex', alignItems: 'center' }} sx={{ mt: isMobile ? 2 : 0 }}>
+                      <Typography variant="h5">
+                        No Upcoming Events
+                      </Typography>
+                    </Grid>
+                  )}
                 </Tooltip>
               </Grid>
             ) : (
