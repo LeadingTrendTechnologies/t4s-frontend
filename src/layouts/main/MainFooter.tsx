@@ -15,7 +15,6 @@ const LINKS = [
   {
     headline: 'Tools-4-Schools',
     children: [
-      { name: 'About us', href: PATH_PAGE.about },
       { name: 'Contact us', href: PATH_PAGE.contact },
       { name: 'FAQs', href: PATH_PAGE.faqs },
     ],
@@ -23,8 +22,7 @@ const LINKS = [
   {
     headline: 'Legal',
     children: [
-      { name: 'Terms and Condition', href: '#' },
-      { name: 'Privacy Policy', href: '#' },
+      { name: 'Privacy Policy', href: PATH_PAGE.privacy },
     ],
   },
   {

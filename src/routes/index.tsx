@@ -136,6 +136,7 @@ export default function Router() {
         { path: 'checkout-success', element: <CheckoutSuccess /> },
         { path: 'contact-us', element: <Contact /> },
         { path: 'faqs', element: <Faqs /> },
+        { path: 'privacy-policy', element: <PrivacyPolicy /> },
         {
           path: 'login',
           element: (
@@ -156,7 +157,7 @@ const Register = Loadable(lazy(() => import('../pages/auth/Register')));
 const ResetPassword = Loadable(lazy(() => import('../pages/auth/ResetPassword')));
 const VerifyCode = Loadable(lazy(() => import('../pages/auth/VerifyCode')));
 
-// DASHBOARD
+const PrivacyPolicy = Loadable(lazy(() => import('../pages/PrivacyPolicy')))
 
 // GENERAL
 const GeneralApp = Loadable(lazy(() => import('../pages/admin/GeneralApp')));
