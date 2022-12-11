@@ -6,8 +6,6 @@ import { Container } from '@mui/material';
 import { PATH_DASHBOARD } from '../../routes/paths';
 // hooks
 import useSettings from '../../hooks/useSettings';
-// _mock_
-import { _userList } from '../../_mock';
 // components
 import Page from '../../components/Page';
 import HeaderBreadcrumbs from '../../components/HeaderBreadcrumbs';
@@ -46,11 +44,12 @@ export default function UserCreate() {
   });
 
   const [transactions, setTransactions] = useState<Transaction[]>([]);
-
   const [name, setName] = useState<string>('');
+  const [isLoading, setIsLoading] = useState<boolean>(true);
 
   useEffect(() => {
     if (userId) {
+      setIsLoading(true);
       getUserWithPastTransactions(userId)
         .then((userResponse: UserWithTransactions) => {
           setName(`${userResponse.user.firstName} ${userResponse.user.lastName}`);
@@ -59,8 +58,11 @@ export default function UserCreate() {
         })
         .catch((err: any) => {
           console.log(err);
-        });
+        }).finally(() => {
+          setIsLoading(false);
+      });
     } else {
+      setIsLoading(false);
       setUser({
         _id: '',
         userId: '',
@@ -89,7 +91,7 @@ export default function UserCreate() {
           ]}
         />
 
-        <UserNewEditForm isEdit={isEdit} currentUser={user} />
+        <UserNewEditForm isEdit={isEdit} currentUser={user} isLoading={isLoading}/>
         {isEdit && <UserPastTransactions transactions={transactions} />}
       </Container>
     </Page>

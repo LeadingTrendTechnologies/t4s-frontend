@@ -1,5 +1,5 @@
 import * as Yup from 'yup';
-import { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useSnackbar } from 'notistack';
 import { useNavigate } from 'react-router-dom';
 // form
@@ -7,7 +7,7 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 // @mui
 import { LoadingButton } from '@mui/lab';
-import { Box, Card, Grid, Stack } from '@mui/material';
+import { Box, Card, Grid, Skeleton, Stack } from '@mui/material';
 // routes
 import { PATH_DASHBOARD } from '../../../routes/paths';
 // @types
@@ -17,6 +17,7 @@ import { FormProvider, RHFSelect, RHFTextField } from '../../../components/hook-
 import { QueryKey, useGetData, useMutateData } from 'src/hooks/useQueryHook';
 import { getSchools } from 'src/api/schools';
 import { createUser, updateUser } from 'src/api/user';
+import useResponsive from "../../../hooks/useResponsive";
 
 // ----------------------------------------------------------------------
 
@@ -27,6 +28,7 @@ interface FormValuesProps extends Omit<User, 'classLoad'> {
 type Props = {
   isEdit: boolean;
   currentUser?: User;
+  isLoading: boolean;
 };
 
 const NewUserSchema = Yup.object().shape({
@@ -55,10 +57,11 @@ const grades = [
   '12th',
 ];
 
-export default function UserNewEditForm({ isEdit, currentUser }: Props) {
+export default function UserNewEditForm({ isEdit, currentUser, isLoading }: Props) {
   const navigate = useNavigate();
   const { enqueueSnackbar } = useSnackbar();
   const { data } = useGetData(QueryKey.schools, getSchools);
+  const isMobile = useResponsive('down', 'sm');
 
   const { mutateAsync: modifyUser } = useMutateData<UserRequestBody>(updateUser, [QueryKey.users]);
   const { mutateAsync: createUserMutation } = useMutateData<UserRequestBody>(createUser, [
@@ -142,56 +145,73 @@ export default function UserNewEditForm({ isEdit, currentUser }: Props) {
       <Grid container spacing={3}>
         <Grid item xs={12} md={8}>
           <Card sx={{ p: 3, pt: 5 }}>
-            <Box
-              sx={{
-                display: 'grid',
-                columnGap: 2,
-                rowGap: 3,
-              }}
-            >
-              <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-                <RHFTextField name="firstName" label="First Name*" />
-                <RHFTextField name="lastName" label="Last Name*" />
-              </Stack>
+            {isLoading ? (
+              <Grid sx={{ mt: -3 }}>
+                <Stack direction={{ xs: 'column', sm: 'row' }} spacing={isMobile ? -1 : 2}>
+                  <Skeleton sx={{ width: isMobile ? '100%' : '50%', height: 100 }} />
+                  <Skeleton sx={{ width: isMobile ? '100%' : '50%', height: 100 }} />
+                </Stack>
+                <Skeleton sx={{ width: '100%', height: 100, my:-2 }} />
+                <Stack direction={{ xs: 'column', sm: 'row' }} spacing={isMobile ? -1 : 2}>
+                  <Skeleton sx={{ width: isMobile ? '100%' : '50%', height: 100 }} />
+                  <Skeleton sx={{ width: isMobile ? '100%' : '50%', height: 100 }} />
+                </Stack>
+                <Skeleton sx={{ width: '100%', height: 100, mt:-2 }} />
+              </Grid>
+            ) : (
+              <Grid>
+                <Box
+                  sx={{
+                    display: 'grid',
+                    columnGap: 2,
+                    rowGap: 3,
+                  }}
+                >
+                  <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+                    <RHFTextField name="firstName" label="First Name*" />
+                    <RHFTextField name="lastName" label="Last Name*" />
+                  </Stack>
 
-              <RHFTextField name="email" label="Email Address*" />
+                  <RHFTextField name="email" label="Email Address*" />
 
-              <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-                <RHFSelect name="grade" label="Grade*">
-                  <option value="" />
-                  {grades.map((option) => (
-                    <option key={option} value={option}>
-                      {option}
-                    </option>
-                  ))}
-                  <option key="Other" value="Other">
-                    Other
-                  </option>
-                </RHFSelect>
+                  <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+                    <RHFSelect name="grade" label="Grade*">
+                      <option value="" />
+                      {grades.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                      <option key="Other" value="Other">
+                        Other
+                      </option>
+                    </RHFSelect>
 
-                <RHFSelect name="school" label="School*">
-                  <option value="" />
-                  {schools.map((option) => (
-                    <option key={option} value={option}>
-                      {option}
-                    </option>
-                  ))}
-                </RHFSelect>
-              </Stack>
+                    <RHFSelect name="school" label="School*">
+                      <option value="" />
+                      {schools.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </RHFSelect>
+                  </Stack>
 
-              <RHFTextField name="classLoad" label="Class Load*" />
-            </Box>
+                  <RHFTextField name="classLoad" label="Class Load*" />
+                </Box>
 
-            <Stack alignItems="flex-end" sx={{ mt: 3 }}>
-              <LoadingButton
-                disabled={!isDirty}
-                type="submit"
-                variant="contained"
-                loading={isSubmitting}
-              >
-                {!isEdit ? 'Create User' : 'Save Changes'}
-              </LoadingButton>
-            </Stack>
+                <Stack alignItems="flex-end" sx={{ mt: 3 }}>
+                  <LoadingButton
+                    disabled={!isDirty}
+                    type="submit"
+                    variant="contained"
+                    loading={isSubmitting}
+                  >
+                    {!isEdit ? 'Create User' : 'Save Changes'}
+                  </LoadingButton>
+                </Stack>
+              </Grid>
+            )}
           </Card>
         </Grid>
       </Grid>
