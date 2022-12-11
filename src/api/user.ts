@@ -6,6 +6,11 @@ export const getUser = async (userId: string) => {
   return response.data;
 };
 
+export const getUserWithPastTransactions = async (userId: string) => {
+  const response = await axiosInstance.get(`/user/${userId}/transactions`);
+  return response.data;
+};
+
 export const getUsers = async () => {
   const response = await axiosInstance.get(`/user/all`);
   return response.data;

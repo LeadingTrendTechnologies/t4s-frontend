@@ -14,10 +14,11 @@ import HeaderBreadcrumbs from '../../components/HeaderBreadcrumbs';
 // sections
 import UserNewEditForm from '../../sections/@dashboard/user/UserNewEditForm';
 import { useEffect, useState } from 'react';
-import { User } from 'src/@types/user';
-import { getUser } from 'src/api/user';
+import { User, UserWithTransactions } from 'src/@types/user';
+import { getUserWithPastTransactions } from 'src/api/user';
 
 import { UserPastTransactions } from 'src/sections/user/UserPastTransactions';
+import { Transaction } from 'src/@types/transactions';
 
 // ----------------------------------------------------------------------
 
@@ -44,14 +45,17 @@ export default function UserCreate() {
     __v: '',
   });
 
+  const [transactions, setTransactions] = useState<Transaction[]>([]);
+
   const [name, setName] = useState<string>('');
 
   useEffect(() => {
     if (userId) {
-      getUser(userId)
-        .then((userResponse: User) => {
-          setName(`${userResponse.firstName} ${userResponse.lastName}`);
-          setUser(userResponse);
+      getUserWithPastTransactions(userId)
+        .then((userResponse: UserWithTransactions) => {
+          setName(`${userResponse.user.firstName} ${userResponse.user.lastName}`);
+          setUser(userResponse.user);
+          setTransactions(userResponse.transactions);
         })
         .catch((err: any) => {
           console.log(err);
@@ -86,7 +90,7 @@ export default function UserCreate() {
         />
 
         <UserNewEditForm isEdit={isEdit} currentUser={user} />
-        {isEdit && <UserPastTransactions />}
+        {isEdit && <UserPastTransactions transactions={transactions} />}
       </Container>
     </Page>
   );

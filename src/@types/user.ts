@@ -1,5 +1,7 @@
 // ----------------------------------------------------------------------
 
+import { Transaction } from './transactions';
+
 export type UserInvoice = {
   id: string;
   createdAt: Date | string | number;
@@ -85,6 +87,11 @@ export type User = {
   createdAt: string;
   updatedAt: string;
   __v: string;
+};
+
+export type UserWithTransactions = {
+  user: User;
+  transactions: Transaction[];
 };
 
 export type UserRequestBody = Omit<User, '_id' | 'userId' | 'createdAt' | 'updatedAt' | '__v'>;

@@ -53,7 +53,7 @@ export const ModifyItemTableCell: React.FC<ModifyItemTableCellProps> = (props) =
             </MenuItem>
             <MenuItem onClick={() => onModifyItem(ModifyType.Edit)}>
               <Iconify icon={'eva:edit-fill'} />
-              Edit
+              View / Edit
             </MenuItem>
           </>
         }
