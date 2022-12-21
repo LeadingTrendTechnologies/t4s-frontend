@@ -9,14 +9,15 @@ import { MailLabel } from '../../../@types/mail';
 import { PATH_DASHBOARD } from '../../../routes/paths';
 // components
 import Iconify from '../../../components/Iconify';
+import appIcons from "../../../appIcons";
 
 // ----------------------------------------------------------------------
 
 const LABEL_ICONS = {
   all: 'eva:email-fill',
   inbox: 'eva:inbox-fill',
-  trash: 'eva:trash-2-outline',
-  drafts: 'eva:file-fill',
+  trash: appIcons.trash,
+  drafts: appIcons.file,
   spam: 'ic:round-report',
   sent: 'ic:round-send',
   starred: 'eva:star-fill',

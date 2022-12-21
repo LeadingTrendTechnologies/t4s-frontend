@@ -12,6 +12,7 @@ import {
 } from '@mui/material';
 // components
 import Iconify from '../../components/Iconify';
+import appIcons from "../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -50,7 +51,7 @@ export default function PaymentNewCardForm({ onCancel }: Props) {
                       edge="end"
                       onClick={(event) => setIsOpen(event.currentTarget)}
                     >
-                      <Iconify icon={'eva:info-fill'} />
+                      <Iconify icon={appIcons.info} />
                     </IconButton>
                   </InputAdornment>
                 ),

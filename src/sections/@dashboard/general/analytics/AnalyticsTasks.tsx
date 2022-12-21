@@ -16,6 +16,7 @@ import {
 // components
 import Iconify from '../../../../components/Iconify';
 import MenuPopover from '../../../../components/MenuPopover';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -122,7 +123,7 @@ function MoreMenuButton() {
   return (
     <>
       <IconButton size="large" onClick={handleOpen}>
-        <Iconify icon={'eva:more-vertical-fill'} width={20} height={20} />
+        <Iconify icon={appIcons.verticalDots} width={20} height={20} />
       </IconButton>
 
       <MenuPopover
@@ -139,12 +140,12 @@ function MoreMenuButton() {
         }}
       >
         <MenuItem>
-          <Iconify icon={'eva:checkmark-circle-2-fill'} sx={{ ...ICON }} />
+          <Iconify icon={appIcons.checkCircle} sx={{ ...ICON }} />
           Mark Complete
         </MenuItem>
 
         <MenuItem>
-          <Iconify icon={'eva:edit-fill'} sx={{ ...ICON }} />
+          <Iconify icon={appIcons.editPencil} sx={{ ...ICON }} />
           Edit
         </MenuItem>
 
@@ -156,7 +157,7 @@ function MoreMenuButton() {
         <Divider sx={{ borderStyle: 'dashed' }} />
 
         <MenuItem sx={{ color: 'error.main' }}>
-          <Iconify icon={'eva:trash-2-outline'} sx={{ ...ICON }} />
+          <Iconify icon={appIcons.trash} sx={{ ...ICON }} />
           Delete
         </MenuItem>
       </MenuPopover>

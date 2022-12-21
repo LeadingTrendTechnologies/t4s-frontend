@@ -12,6 +12,7 @@ import Image from '../../../../components/Image';
 import Iconify from '../../../../components/Iconify';
 import MenuPopover from '../../../../components/MenuPopover';
 import { CarouselDots } from '../../../../components/carousel';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -186,7 +187,7 @@ function MoreMenuButton() {
   return (
     <>
       <IconButton size="large" color="inherit" sx={{ opacity: 0.48 }} onClick={handleOpen}>
-        <Iconify icon={'eva:more-vertical-fill'} width={20} height={20} />
+        <Iconify icon={appIcons.verticalDots} width={20} height={20} />
       </IconButton>
 
       <MenuPopover
@@ -203,12 +204,12 @@ function MoreMenuButton() {
         }}
       >
         <MenuItem onClick={handleClose} sx={{ color: 'error.main' }}>
-          <Iconify icon={'eva:trash-2-outline'} sx={{ ...ICON }} />
+          <Iconify icon={appIcons.trash} sx={{ ...ICON }} />
           Delete card
         </MenuItem>
 
         <MenuItem onClick={handleClose}>
-          <Iconify icon={'eva:edit-fill'} sx={{ ...ICON }} />
+          <Iconify icon={appIcons.editPencil} sx={{ ...ICON }} />
           Edit card
         </MenuItem>
       </MenuPopover>

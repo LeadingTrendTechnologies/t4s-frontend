@@ -13,6 +13,7 @@ import Label from '../../../../components/Label';
 import Image from '../../../../components/Image';
 import Iconify from '../../../../components/Iconify';
 import { TableMoreMenu } from '../../../../components/table';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -95,7 +96,7 @@ export default function ProductTableRow({
                 }}
                 sx={{ color: 'error.main' }}
               >
-                <Iconify icon={'eva:trash-2-outline'} />
+                <Iconify icon={appIcons.trash} />
                 Delete
               </MenuItem>
               <MenuItem
@@ -104,7 +105,7 @@ export default function ProductTableRow({
                   handleCloseMenu();
                 }}
               >
-                <Iconify icon={'eva:edit-fill'} />
+                <Iconify icon={appIcons.editPencil} />
                 Edit
               </MenuItem>
             </>

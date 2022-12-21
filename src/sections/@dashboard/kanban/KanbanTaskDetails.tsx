@@ -28,6 +28,7 @@ import KanbanTaskCommentList from './KanbanTaskCommentList';
 import KanbanTaskAttachments from './KanbanTaskAttachments';
 import KanbanTaskCommentInput from './KanbanTaskCommentInput';
 import { useDatePicker, DisplayTime } from './KanbanTaskAdd';
+import appIcons from "../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -111,7 +112,7 @@ export default function KanbanTaskDetails({ card, isOpen, onClose, onDeleteTask 
             variant="outlined"
             color={taskCompleted ? 'primary' : 'inherit'}
             startIcon={
-              taskCompleted && <Iconify icon={'eva:checkmark-fill'} width={16} height={16} />
+              taskCompleted && <Iconify icon={appIcons.checkMark} width={16} height={16} />
             }
             onClick={handleToggleCompleted}
           >
@@ -136,7 +137,7 @@ export default function KanbanTaskDetails({ card, isOpen, onClose, onDeleteTask 
 
             <Tooltip title="Delete task">
               <IconButtonAnimate onClick={onDeleteTask} size="small">
-                <Iconify icon={'eva:trash-2-outline'} width={20} height={20} />
+                <Iconify icon={appIcons.trash} width={20} height={20} />
               </IconButtonAnimate>
             </Tooltip>
 
@@ -178,7 +179,7 @@ export default function KanbanTaskDetails({ card, isOpen, onClose, onDeleteTask 
                   <IconButtonAnimate
                     sx={{ p: 1, ml: 0.5, border: (theme) => `dashed 1px ${theme.palette.divider}` }}
                   >
-                    <Iconify icon={'eva:plus-fill'} width={20} height={20} />
+                    <Iconify icon={appIcons.plus} width={20} height={20} />
                   </IconButtonAnimate>
                 </Tooltip>
               </Stack>
@@ -206,7 +207,7 @@ export default function KanbanTaskDetails({ card, isOpen, onClose, onDeleteTask 
                         border: (theme) => `dashed 1px ${theme.palette.divider}`,
                       }}
                     >
-                      <Iconify icon={'eva:plus-fill'} width={20} height={20} />
+                      <Iconify icon={appIcons.plus} width={20} height={20} />
                     </IconButtonAnimate>
                   </Tooltip>
                 )}

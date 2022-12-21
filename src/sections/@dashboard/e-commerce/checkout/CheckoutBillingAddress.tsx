@@ -14,6 +14,7 @@ import Iconify from '../../../../components/Iconify';
 //
 import CheckoutSummary from './CheckoutSummary';
 import CheckoutNewAddressForm from './CheckoutNewAddressForm';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -69,7 +70,7 @@ export default function CheckoutBillingAddress() {
             <Button
               size="small"
               onClick={handleClickOpen}
-              startIcon={<Iconify icon={'eva:plus-fill'} />}
+              startIcon={<Iconify icon={appIcons.plus} />}
             >
               Add new address
             </Button>

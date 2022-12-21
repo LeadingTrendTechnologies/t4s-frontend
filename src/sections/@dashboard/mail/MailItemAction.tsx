@@ -3,6 +3,7 @@ import { styled } from '@mui/material/styles';
 import { Tooltip, IconButton } from '@mui/material';
 // components
 import Iconify from '../../../components/Iconify';
+import appIcons from "../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -50,7 +51,7 @@ export default function MailItemAction({
     },
     {
       name: 'Delete',
-      icon: 'eva:trash-2-outline',
+      icon: appIcons.trash,
       action: handleDelete,
     },
     {

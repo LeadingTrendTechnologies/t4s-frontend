@@ -194,7 +194,7 @@ export default function ChatSidebar() {
     <>
       {!isDesktop && (
         <ToggleButtonStyle onClick={handleToggleSidebar}>
-          <Iconify width={16} height={16} icon={'eva:people-fill'} />
+          <Iconify width={16} height={16} icon={appIcons.people} />
         </ToggleButtonStyle>
       )}
 

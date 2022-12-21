@@ -17,6 +17,7 @@ import {
 import { DeliveryOption } from '../../../../@types/product';
 // components
 import Iconify from '../../../../components/Iconify';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -73,7 +74,7 @@ export default function CheckoutDelivery({ deliveryOptions, onApplyShipping }: P
                       <FormControlLabel
                         value={delivery.value}
                         control={
-                          <Radio checkedIcon={<Iconify icon={'eva:checkmark-circle-2-fill'} />} />
+                          <Radio checkedIcon={<Iconify icon={appIcons.checkCircle} />} />
                         }
                         label={
                           <Box sx={{ ml: 1 }}>

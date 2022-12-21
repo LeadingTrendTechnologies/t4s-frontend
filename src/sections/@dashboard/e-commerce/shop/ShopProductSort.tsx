@@ -7,6 +7,7 @@ import { sortByProducts } from '../../../../redux/slices/product';
 // components
 import Iconify from '../../../../components/Iconify';
 import MenuPopover from '../../../../components/MenuPopover';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -58,7 +59,7 @@ export default function ShopProductSort() {
         color="inherit"
         disableRipple
         onClick={(event) => handleOpen(event.currentTarget)}
-        endIcon={<Iconify icon={open ? 'eva:chevron-up-fill' : 'eva:chevron-down-fill'} />}
+        endIcon={<Iconify icon={open ? appIcons.arrow.empty.up : appIcons.arrow.empty.down} />}
       >
         Sort By:&nbsp;
         <Typography component="span" variant="subtitle2" sx={{ color: 'text.secondary' }}>

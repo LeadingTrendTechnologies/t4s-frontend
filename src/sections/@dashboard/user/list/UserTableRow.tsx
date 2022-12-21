@@ -62,7 +62,7 @@ export default function UserTableRow({
 
       <TableCell align="center">
         <Iconify
-          icon={isVerified ? 'eva:checkmark-circle-fill' : 'eva:clock-outline'}
+          icon={isVerified ? 'eva:checkmark-circle-fill' : appIcons.clock.outline}
           sx={{
             width: 20,
             height: 20,

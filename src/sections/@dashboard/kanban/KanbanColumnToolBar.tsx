@@ -4,6 +4,7 @@ import { Stack, OutlinedInput, MenuItem, IconButton } from '@mui/material';
 // components
 import Iconify from '../../../components/Iconify';
 import MenuPopover from '../../../components/MenuPopover';
+import appIcons from "../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -92,14 +93,14 @@ export default function KanbanColumnToolBar({ columnName, onDelete, onUpdate }: 
       >
         <MenuItem onClick={onDelete} sx={{ color: 'error.main' }}>
           <Iconify
-            icon={'eva:trash-2-outline'}
+            icon={appIcons.trash}
             sx={{ width: 20, height: 20, flexShrink: 0, mr: 1 }}
           />
           Delete section
         </MenuItem>
 
         <MenuItem onClick={handleClickRename}>
-          <Iconify icon={'eva:edit-fill'} sx={{ width: 20, height: 20, flexShrink: 0, mr: 1 }} />
+          <Iconify icon={appIcons.editPencil} sx={{ width: 20, height: 20, flexShrink: 0, mr: 1 }} />
           Rename section
         </MenuItem>
       </MenuPopover>

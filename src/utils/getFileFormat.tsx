@@ -1,6 +1,7 @@
 // components
 import Image from '../components/Image';
 import Iconify from '../components/Iconify';
+import appIcons from "../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -96,7 +97,7 @@ export function getFileThumb(fileUrl: string) {
       thumb = <Image src={fileUrl} alt={fileUrl} sx={{ height: 1 }} />;
       break;
     default:
-      thumb = <Iconify icon={'eva:file-fill'} sx={{ width: 28, height: 28 }} />;
+      thumb = <Iconify icon={appIcons.file} sx={{ width: 28, height: 28 }} />;
   }
   return thumb;
 }

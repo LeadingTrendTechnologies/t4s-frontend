@@ -20,6 +20,7 @@ import {
   AccountNotifications,
   AccountChangePassword,
 } from '../../sections/@dashboard/user/account';
+import appIcons from "../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -47,7 +48,7 @@ export default function UserAccount() {
     },
     {
       value: 'notifications',
-      icon: <Iconify icon={'eva:bell-fill'} width={20} height={20} />,
+      icon: <Iconify icon={appIcons.bell} width={20} height={20} />,
       component: <AccountNotifications />,
     },
     {

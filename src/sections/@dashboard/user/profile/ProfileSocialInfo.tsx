@@ -5,6 +5,7 @@ import { Link, Card, CardHeader, Stack } from '@mui/material'; // @types
 import { Profile } from '../../../../@types/user';
 // components
 import Iconify from '../../../../components/Iconify';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -28,22 +29,22 @@ export default function ProfileSocialInfo({ profile }: Props) {
   const SOCIALS = [
     {
       name: 'Linkedin',
-      icon: <IconStyle icon={'eva:linkedin-fill'} color="#006097" />,
+      icon: <IconStyle icon={appIcons.socialMedia.linkedIn.letter} color="#006097" />,
       href: linkedinLink,
     },
     {
       name: 'Twitter',
-      icon: <IconStyle icon={'eva:twitter-fill'} color="#1C9CEA" />,
+      icon: <IconStyle icon={appIcons.socialMedia.twitter.logo} color="#1C9CEA" />,
       href: twitterLink,
     },
     {
       name: 'Instagram',
-      icon: <IconStyle icon={'ant-design:instagram-filled'} color="#D7336D" />,
+      icon: <IconStyle icon={appIcons.socialMedia.instagram.logo} color="#D7336D" />,
       href: instagramLink,
     },
     {
       name: 'Facebook',
-      icon: <IconStyle icon={'eva:facebook-fill'} color="#1877F2" />,
+      icon: <IconStyle icon={appIcons.socialMedia.facebook.letter} color="#1877F2" />,
       href: facebookLink,
     },
   ];

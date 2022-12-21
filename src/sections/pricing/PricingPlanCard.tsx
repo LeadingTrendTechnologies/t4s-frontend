@@ -5,6 +5,7 @@ import { Card, Button, Typography, Box, Stack } from '@mui/material';
 // components
 import Label from '../../components/Label';
 import Iconify from '../../components/Iconify';
+import appIcons from "../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -110,7 +111,7 @@ export default function PricingPlanCard({ card, index }: Props) {
             spacing={1.5}
             sx={{ typography: 'body2', color: item.isAvailable ? 'text.primary' : 'text.disabled' }}
           >
-            <Iconify icon={'eva:checkmark-fill'} sx={{ width: 20, height: 20 }} />
+            <Iconify icon={appIcons.checkMark} sx={{ width: 20, height: 20 }} />
             <Typography variant="body2">{item.text}</Typography>
           </Stack>
         ))}

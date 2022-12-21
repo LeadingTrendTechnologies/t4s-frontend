@@ -11,6 +11,7 @@ import { _invoiceAddressFrom, _invoiceAddressTo } from '../../../../_mock';
 import Iconify from '../../../../components/Iconify';
 //
 import InvoiceAddressListDialog from './InvoiceAddressListDialog';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -78,7 +79,7 @@ export default function InvoiceNewEditAddress() {
 
           <Button
             size="small"
-            startIcon={<Iconify icon={invoiceTo ? 'eva:edit-fill' : 'eva:plus-fill'} />}
+            startIcon={<Iconify icon={invoiceTo ? appIcons.editPencil : appIcons.plus} />}
             onClick={onOpenTo}
           >
             {invoiceTo ? 'Change' : 'Add'}

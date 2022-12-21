@@ -16,6 +16,7 @@ import useResponsive from '../../../hooks/useResponsive';
 // components
 import Iconify from '../../../components/Iconify';
 import Editor from '../../../components/editor';
+import appIcons from "../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -116,7 +117,7 @@ export default function MailCompose({ isOpenCompose, onCloseCompose }: Props) {
           </IconButton>
 
           <IconButton onClick={handleClose}>
-            <Iconify icon={'eva:close-fill'} width={20} height={20} />
+            <Iconify icon={appIcons.close} width={20} height={20} />
           </IconButton>
         </Box>
 

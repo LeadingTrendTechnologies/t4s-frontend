@@ -17,6 +17,7 @@ import Image from '../../components/Image';
 import Iconify from '../../components/Iconify';
 //
 import PaymentNewCardForm from './PaymentNewCardForm';
+import appIcons from "../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -113,7 +114,7 @@ export default function PaymentMethods() {
               >
                 <FormControlLabel
                   value={value}
-                  control={<Radio checkedIcon={<Iconify icon={'eva:checkmark-circle-2-fill'} />} />}
+                  control={<Radio checkedIcon={<Iconify icon={appIcons.checkCircle} />} />}
                   label={
                     <Typography variant="subtitle2" sx={{ ml: 1 }}>
                       {title}
@@ -145,7 +146,7 @@ export default function PaymentMethods() {
 
                     <Button
                       size="small"
-                      startIcon={<Iconify icon={'eva:plus-fill'} width={20} height={20} />}
+                      startIcon={<Iconify icon={appIcons.plus} width={20} height={20} />}
                       onClick={handleCollapseIn}
                       sx={{ my: 3 }}
                     >

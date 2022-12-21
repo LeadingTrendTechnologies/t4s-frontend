@@ -19,6 +19,7 @@ import uuidv4 from '../../../utils/uuidv4';
 import { KanbanCard } from '../../../@types/kanban';
 // components
 import Iconify from '../../../components/Iconify';
+import appIcons from "../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -102,7 +103,7 @@ export default function KanbanTaskAdd({ onAddTask, onCloseAddTask }: Props) {
             <Stack direction="row" spacing={1.5} alignItems="center">
               <Tooltip title="Assign this task">
                 <IconButton size="small">
-                  <Iconify icon={'eva:people-fill'} width={20} height={20} />
+                  <Iconify icon={appIcons.people} width={20} height={20} />
                 </IconButton>
               </Tooltip>
 

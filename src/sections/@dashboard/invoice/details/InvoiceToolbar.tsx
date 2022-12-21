@@ -21,6 +21,7 @@ import { Invoice } from '../../../../@types/invoice';
 import Iconify from '../../../../components/Iconify';
 //
 import InvoicePDF from './InvoicePDF';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -49,7 +50,7 @@ export default function InvoiceToolbar({ invoice }: Props) {
         <Stack direction="row" spacing={1}>
           <Tooltip title="Edit">
             <IconButton onClick={handleEdit}>
-              <Iconify icon={'eva:edit-fill'} />
+              <Iconify icon={appIcons.editPencil} />
             </IconButton>
           </Tooltip>
 
@@ -79,7 +80,7 @@ export default function InvoiceToolbar({ invoice }: Props) {
 
           <Tooltip title="Print">
             <IconButton>
-              <Iconify icon={'eva:printer-fill'} />
+              <Iconify icon={appIcons.printer} />
             </IconButton>
           </Tooltip>
 
@@ -99,7 +100,7 @@ export default function InvoiceToolbar({ invoice }: Props) {
         <Button
           color="inherit"
           variant="outlined"
-          startIcon={<Iconify icon={'eva:checkmark-fill'} />}
+          startIcon={<Iconify icon={appIcons.checkMark} />}
           sx={{ alignSelf: 'flex-end' }}
         >
           Mark as Paid
@@ -117,7 +118,7 @@ export default function InvoiceToolbar({ invoice }: Props) {
           >
             <Tooltip title="Close">
               <IconButton color="inherit" onClick={onClose}>
-                <Iconify icon={'eva:close-fill'} />
+                <Iconify icon={appIcons.close} />
               </IconButton>
             </Tooltip>
           </DialogActions>

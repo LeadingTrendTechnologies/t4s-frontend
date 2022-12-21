@@ -24,6 +24,7 @@ import { CardOption, PaymentOption } from '../../../../@types/product';
 // components
 import Image from '../../../../components/Image';
 import Iconify from '../../../../components/Iconify';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -80,7 +81,7 @@ export default function CheckoutPaymentMethods({ paymentOptions, cardOptions }: 
                         <FormControlLabel
                           value={value}
                           control={
-                            <Radio checkedIcon={<Iconify icon={'eva:checkmark-circle-2-fill'} />} />
+                            <Radio checkedIcon={<Iconify icon={appIcons.checkCircle} />} />
                           }
                           label={
                             <Box sx={{ ml: 1 }}>
@@ -118,7 +119,7 @@ export default function CheckoutPaymentMethods({ paymentOptions, cardOptions }: 
 
                             <Button
                               size="small"
-                              startIcon={<Iconify icon={'eva:plus-fill'} width={20} height={20} />}
+                              startIcon={<Iconify icon={appIcons.plus} width={20} height={20} />}
                               sx={{ my: 3 }}
                             >
                               Add new card

@@ -17,6 +17,7 @@ import Iconify from '../../../../components/Iconify';
 import SocialsButton from '../../../../components/SocialsButton';
 import { ColorSinglePicker } from '../../../../components/color-utils';
 import { FormProvider, RHFSelect } from '../../../../components/hook-form';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -308,7 +309,7 @@ function Incrementer({
         disabled={quantity >= available}
         onClick={onIncrementQuantity}
       >
-        <Iconify icon={'eva:plus-fill'} width={14} height={14} />
+        <Iconify icon={appIcons.plus} width={14} height={14} />
       </IconButton>
     </Box>
   );

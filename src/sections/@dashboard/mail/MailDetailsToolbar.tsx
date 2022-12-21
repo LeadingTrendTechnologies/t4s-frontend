@@ -14,6 +14,7 @@ import { Mail } from '../../../@types/mail';
 // components
 import Avatar from '../../../components/Avatar';
 import Iconify from '../../../components/Iconify';
+import appIcons from "../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -100,7 +101,7 @@ export default function MailDetailsToolbar({ mail, ...other }: Props) {
 
         <Tooltip title="More options">
           <IconButton>
-            <Iconify icon={'eva:more-vertical-fill'} width={20} height={20} />
+            <Iconify icon={appIcons.verticalDots} width={20} height={20} />
           </IconButton>
         </Tooltip>
       </Box>

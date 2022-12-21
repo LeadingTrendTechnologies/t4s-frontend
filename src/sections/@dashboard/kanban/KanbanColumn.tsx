@@ -15,6 +15,7 @@ import Iconify from '../../../components/Iconify';
 import KanbanAddTask from './KanbanTaskAdd';
 import KanbanTaskCard from './KanbanTaskCard';
 import KanbanColumnToolBar from './KanbanColumnToolBar';
+import appIcons from "../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -111,7 +112,7 @@ export default function KanbanColumn({ column, index }: Props) {
                 fullWidth
                 size="large"
                 color="inherit"
-                startIcon={<Iconify icon={'eva:plus-fill'} width={20} height={20} />}
+                startIcon={<Iconify icon={appIcons.plus} width={20} height={20} />}
                 onClick={handleOpenAddTask}
                 sx={{ fontSize: 14 }}
               >

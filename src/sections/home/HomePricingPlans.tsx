@@ -18,6 +18,7 @@ import { _homePlans } from '../../_mock';
 import Image from '../../components/Image';
 import Iconify from '../../components/Iconify';
 import { varFade, MotionViewport } from '../../components/animate';
+import appIcons from "../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -150,7 +151,7 @@ function PlanCard({ plan }: PlanCardProps) {
           {commons.map((option) => (
             <Stack key={option} spacing={1.5} direction="row" alignItems="center">
               <Iconify
-                icon={'eva:checkmark-fill'}
+                icon={appIcons.checkMark}
                 sx={{ color: 'primary.main', width: 20, height: 20 }}
               />
               <Typography variant="body2">{option}</Typography>
@@ -177,7 +178,7 @@ function PlanCard({ plan }: PlanCardProps) {
                 key={option}
               >
                 <Iconify
-                  icon={'eva:checkmark-fill'}
+                  icon={appIcons.checkMark}
                   sx={{
                     width: 20,
                     height: 20,
@@ -200,7 +201,7 @@ function PlanCard({ plan }: PlanCardProps) {
             href="https://material-ui.com/store/license/#i-standard-license"
             sx={{ typography: 'body2', display: 'flex', alignItems: 'center' }}
           >
-            Learn more <Iconify icon={'eva:chevron-right-fill'} width={20} height={20} />
+            Learn more <Iconify icon={appIcons.arrow.empty.right} width={20} height={20} />
           </Link>
         </Stack>
 

@@ -2,6 +2,7 @@ import { Stack, InputAdornment, TextField, MenuItem } from '@mui/material';
 import DatePicker from '@mui/lab/DatePicker';
 // components
 import Iconify from '../../../../components/Iconify';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -104,7 +105,7 @@ export default function InvoiceTableToolbar({
           startAdornment: (
             <InputAdornment position="start">
               <Iconify
-                icon={'eva:search-fill'}
+                icon={appIcons.search}
                 sx={{ color: 'text.disabled', width: 20, height: 20 }}
               />
             </InputAdornment>

@@ -20,6 +20,7 @@ import { CartItem } from '../../../../@types/product';
 // components
 import Image from '../../../../components/Image';
 import Iconify from '../../../../components/Iconify';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -125,7 +126,7 @@ export default function CheckoutProductList({
 
                 <TableCell align="right">
                   <IconButton onClick={() => onDelete(id)}>
-                    <Iconify icon={'eva:trash-2-outline'} width={20} height={20} />
+                    <Iconify icon={appIcons.trash} width={20} height={20} />
                   </IconButton>
                 </TableCell>
               </TableRow>
@@ -160,7 +161,7 @@ function Incrementer({ available, quantity, onIncrease, onDecrease }: Incremente
           onClick={onIncrease}
           disabled={quantity >= available}
         >
-          <Iconify icon={'eva:plus-fill'} width={16} height={16} />
+          <Iconify icon={appIcons.plus} width={16} height={16} />
         </IconButton>
       </IncrementerStyle>
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>

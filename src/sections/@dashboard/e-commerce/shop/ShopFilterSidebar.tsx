@@ -21,6 +21,7 @@ import Iconify from '../../../../components/Iconify';
 import Scrollbar from '../../../../components/Scrollbar';
 import { ColorManyPicker } from '../../../../components/color-utils';
 import { RHFMultiCheckbox, RHFRadioGroup } from '../../../../components/hook-form';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -98,7 +99,7 @@ export default function ShopFilterSidebar({ isOpen, onResetAll, onOpen, onClose 
             Filters
           </Typography>
           <IconButton onClick={onClose}>
-            <Iconify icon={'eva:close-fill'} width={20} height={20} />
+            <Iconify icon={appIcons.close} width={20} height={20} />
           </IconButton>
         </Stack>
 

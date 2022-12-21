@@ -16,6 +16,7 @@ import { CreditCard } from '../../../../@types/user';
 // components
 import Image from '../../../../components/Image';
 import Iconify from '../../../../components/Iconify';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -61,14 +62,14 @@ export default function AccountBillingPaymentMethod({ cards, isOpen, onOpen, onC
                 position: 'absolute',
               }}
             >
-              <Iconify icon={'eva:more-vertical-fill'} width={20} height={20} />
+              <Iconify icon={appIcons.verticalDots} width={20} height={20} />
             </IconButton>
           </Paper>
         ))}
       </Stack>
 
       <Box sx={{ mt: 3 }}>
-        <Button size="small" startIcon={<Iconify icon={'eva:plus-fill'} />} onClick={onOpen}>
+        <Button size="small" startIcon={<Iconify icon={appIcons.plus} />} onClick={onOpen}>
           Add new card
         </Button>
       </Box>

@@ -23,6 +23,7 @@ import {
   ProfileGallery,
   ProfileFollowers,
 } from '../../sections/@dashboard/user/profile';
+import appIcons from "../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -70,7 +71,7 @@ export default function UserProfile() {
     },
     {
       value: 'friends',
-      icon: <Iconify icon={'eva:people-fill'} width={20} height={20} />,
+      icon: <Iconify icon={appIcons.people} width={20} height={20} />,
       component: (
         <ProfileFriends
           friends={_userFriends}

@@ -4,6 +4,7 @@ import { Box, Card, Button, Typography, Stack, Paper } from '@mui/material';
 import { UserAddressBook } from '../../../../@types/user';
 // components
 import Iconify from '../../../../components/Iconify';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -50,7 +51,7 @@ export default function AccountBillingAddressBook({ addressBook }: Props) {
               <Button
                 color="error"
                 size="small"
-                startIcon={<Iconify icon={'eva:trash-2-outline'} />}
+                startIcon={<Iconify icon={appIcons.trash} />}
                 onClick={() => {}}
                 sx={{ mr: 1 }}
               >
@@ -58,7 +59,7 @@ export default function AccountBillingAddressBook({ addressBook }: Props) {
               </Button>
               <Button
                 size="small"
-                startIcon={<Iconify icon={'eva:edit-fill'} />}
+                startIcon={<Iconify icon={appIcons.editPencil} />}
                 onClick={() => {}}
               >
                 Edit
@@ -67,7 +68,7 @@ export default function AccountBillingAddressBook({ addressBook }: Props) {
           </Paper>
         ))}
 
-        <Button size="small" startIcon={<Iconify icon={'eva:plus-fill'} />}>
+        <Button size="small" startIcon={<Iconify icon={appIcons.plus} />}>
           Add new address
         </Button>
       </Stack>

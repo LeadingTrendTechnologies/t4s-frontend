@@ -14,6 +14,7 @@ import Scrollbar from '../../../components/Scrollbar';
 import { SkeletonMailSidebarItem } from '../../../components/skeleton';
 //
 import MailSidebarItem from './MailSidebarItem';
+import appIcons from "../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -50,7 +51,7 @@ export default function MailSidebar({ isOpenSidebar, onOpenCompose, onCloseSideb
         <Button
           fullWidth
           variant="contained"
-          startIcon={<Iconify icon={'eva:plus-fill'} />}
+          startIcon={<Iconify icon={appIcons.plus} />}
           onClick={handleOpenCompose}
         >
           Compose

@@ -9,25 +9,26 @@ import { Profile } from '../../../../@types/user';
 // components
 import Iconify from '../../../../components/Iconify';
 import { FormProvider, RHFTextField } from '../../../../components/hook-form';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
 const SOCIAL_LINKS = [
   {
     value: 'facebookLink',
-    icon: <Iconify icon={'eva:facebook-fill'} width={24} height={24} />,
+    icon: <Iconify icon={appIcons.socialMedia.facebook.letter} width={24} height={24} />,
   },
   {
     value: 'instagramLink',
-    icon: <Iconify icon={'ant-design:instagram-filled'} width={24} height={24} />,
+    icon: <Iconify icon={appIcons.socialMedia.instagram.logo} width={24} height={24} />,
   },
   {
     value: 'linkedinLink',
-    icon: <Iconify icon={'eva:linkedin-fill'} width={24} height={24} />,
+    icon: <Iconify icon={appIcons.socialMedia.linkedIn.letter} width={24} height={24} />,
   },
   {
     value: 'twitterLink',
-    icon: <Iconify icon={'eva:twitter-fill'} width={24} height={24} />,
+    icon: <Iconify icon={appIcons.socialMedia.twitter.logo} width={24} height={24} />,
   },
 ] as const;
 

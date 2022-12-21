@@ -51,7 +51,7 @@ const useNavMenu = () => {
     // {
     //   title: 'Pages',
     //   path: '/pages',
-    //   icon: <Iconify icon={'eva:file-fill'} {...ICON_SIZE} />,
+    //   icon: <Iconify icon={appIcons.file} {...ICON_SIZE} />,
     //   children: [
     //     {
     //       subheader: 'Other',

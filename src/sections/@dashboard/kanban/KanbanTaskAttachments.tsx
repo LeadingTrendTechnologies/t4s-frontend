@@ -9,6 +9,7 @@ import Image from '../../../components/Image';
 import Iconify from '../../../components/Iconify';
 import LightboxModal from '../../../components/LightboxModal';
 import { varFade } from '../../../components/animate';
+import appIcons from "../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -143,7 +144,7 @@ function UploadFile() {
                   },
                 }}
               >
-                <Iconify icon={'eva:close-fill'} />
+                <Iconify icon={appIcons.close} />
               </IconButton>
             </Box>
           </Box>
@@ -158,7 +159,7 @@ function UploadFile() {
       >
         <input {...getInputProps()} />
 
-        <Iconify icon={'eva:plus-fill'} sx={{ color: 'text.secondary' }} />
+        <Iconify icon={appIcons.plus} sx={{ color: 'text.secondary' }} />
       </DropZoneStyle>
     </>
   );

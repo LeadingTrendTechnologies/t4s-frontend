@@ -6,6 +6,7 @@ import useResponsive from '../../../hooks/useResponsive';
 // components
 import Iconify from '../../../components/Iconify';
 import InputStyle from '../../../components/InputStyle';
+import appIcons from "../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -73,7 +74,7 @@ export default function MailToolbar({
           </Tooltip>
           <Tooltip title="More">
             <IconButton>
-              <Iconify icon={'eva:more-vertical-fill'} width={20} height={20} />
+              <Iconify icon={appIcons.verticalDots} width={20} height={20} />
             </IconButton>
           </Tooltip>
         </>
@@ -89,7 +90,7 @@ export default function MailToolbar({
           startAdornment: (
             <InputAdornment position="start">
               <Iconify
-                icon={'eva:search-fill'}
+                icon={appIcons.search}
                 sx={{ color: 'text.disabled', width: 20, height: 20 }}
               />
             </InputAdornment>

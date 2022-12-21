@@ -7,6 +7,7 @@ import useSettings from 'src/hooks/useSettings';
 import useTabs from 'src/hooks/useTabs';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import { UpdatedEmailText } from 'src/sections/settings/UpdatedEmailText';
+import { UpdateSchoolInfo } from "../../sections/settings/schoolInfo/UpdateSchoolInfo";
 
 const Settings = () => {
   const { themeStretch } = useSettings();
@@ -19,11 +20,11 @@ const Settings = () => {
       icon: <Iconify icon={'clarity:email-line'} width={20} height={20} />,
       component: <UpdatedEmailText />,
     },
-    // {
-    //   value: 'reservation details',
-    //   icon: <Iconify icon={'ant-design:info-circle-outlined'} width={20} height={20} />,
-    //   component: <AccountNotifications />,
-    // },
+    {
+      value: 'school information',
+      icon: <Iconify icon={'ion:school-outline'} width={20} height={20} />,
+      component: <UpdateSchoolInfo />,
+    },
     // {
     //   value: 'social_links',
     //   icon: <Iconify icon={'eva:share-fill'} width={20} height={20} />,

@@ -19,6 +19,7 @@ import Image from '../../../../components/Image';
 import Iconify from '../../../../components/Iconify';
 import InputStyle from '../../../../components/InputStyle';
 import SearchNotFound from '../../../../components/SearchNotFound';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -86,7 +87,7 @@ export default function ShopProductSearch() {
             startAdornment: (
               <InputAdornment position="start">
                 <Iconify
-                  icon={'eva:search-fill'}
+                  icon={appIcons.search}
                   sx={{ ml: 1, width: 20, height: 20, color: 'text.disabled' }}
                 />
               </InputAdornment>

@@ -29,6 +29,7 @@ import Image from '../../../../components/Image';
 import Iconify from '../../../../components/Iconify';
 import MyAvatar from '../../../../components/MyAvatar';
 import EmojiPicker from '../../../../components/EmojiPicker';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -84,7 +85,7 @@ export default function ProfilePostCard({ post }: Props) {
         }
         action={
           <IconButton>
-            <Iconify icon={'eva:more-vertical-fill'} width={20} height={20} />
+            <Iconify icon={appIcons.verticalDots} width={20} height={20} />
           </IconButton>
         }
       />

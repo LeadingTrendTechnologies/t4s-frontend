@@ -8,6 +8,7 @@ import { fShortenNumber } from '../../../../utils/formatNumber';
 import { Product, ProductReview } from '../../../../@types/product';
 // components
 import Iconify from '../../../../components/Iconify';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -124,7 +125,7 @@ function ReviewItem({ review }: ReviewItemProps) {
             <Button
               size="small"
               color="inherit"
-              startIcon={<Iconify icon={!isHelpful ? 'ic:round-thumb-up' : 'eva:checkmark-fill'} />}
+              startIcon={<Iconify icon={!isHelpful ? 'ic:round-thumb-up' : appIcons.checkMark} />}
               onClick={handleClickHelpful}
             >
               {isHelpful ? 'Helpful' : 'Thank'}({fShortenNumber(!isHelpful ? helpful : helpful + 1)}

@@ -14,6 +14,7 @@ import {
 import { _bankingContacts } from '../../../../_mock';
 // components
 import Iconify from '../../../../components/Iconify';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -26,7 +27,7 @@ export default function BankingContacts() {
         action={
           <Tooltip title="Add Contact">
             <IconButton color="primary" size="large">
-              <Iconify icon={'eva:plus-fill'} width={20} height={20} />
+              <Iconify icon={appIcons.plus} width={20} height={20} />
             </IconButton>
           </Tooltip>
         }

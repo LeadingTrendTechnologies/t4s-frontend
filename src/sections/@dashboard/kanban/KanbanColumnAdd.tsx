@@ -6,6 +6,7 @@ import { useDispatch } from '../../../redux/store';
 import { createColumn } from '../../../redux/slices/kanban';
 // components
 import Iconify from '../../../components/Iconify';
+import appIcons from "../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -64,7 +65,7 @@ export default function KanbanColumnAdd() {
           size="large"
           color="inherit"
           variant="outlined"
-          startIcon={<Iconify icon={'eva:plus-fill'} width={20} height={20} />}
+          startIcon={<Iconify icon={appIcons.plus} width={20} height={20} />}
           onClick={handleOpen}
         >
           Add section

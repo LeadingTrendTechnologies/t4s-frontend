@@ -16,6 +16,7 @@ import Iconify from '../../../../components/Iconify';
 import InputStyle from '../../../../components/InputStyle';
 import SocialsButton from '../../../../components/SocialsButton';
 import SearchNotFound from '../../../../components/SearchNotFound';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -44,7 +45,7 @@ export default function ProfileFriends({ friends, findFriends, onFindFriends }: 
           startAdornment: (
             <InputAdornment position="start">
               <Iconify
-                icon={'eva:search-fill'}
+                icon={appIcons.search}
                 sx={{ color: 'text.disabled', width: 20, height: 20 }}
               />
             </InputAdornment>
@@ -97,7 +98,7 @@ function FriendCard({ friend }: { friend: Friend }) {
       <SocialsButton initialColor />
 
       <IconButton sx={{ top: 8, right: 8, position: 'absolute' }}>
-        <Iconify icon={'eva:more-vertical-fill'} width={20} height={20} />
+        <Iconify icon={appIcons.verticalDots} width={20} height={20} />
       </IconButton>
     </Card>
   );

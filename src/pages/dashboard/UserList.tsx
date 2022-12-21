@@ -14,6 +14,7 @@ import { useEffect, useState } from 'react';
 import { User } from 'src/@types/user';
 import socketIO from 'src/models/socketIO';
 import { socket } from 'src/socket';
+import appIcons from "../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -112,7 +113,7 @@ export default function UserList() {
               variant="contained"
               component={RouterLink}
               to={PATH_DASHBOARD.user.new}
-              startIcon={<Iconify icon={'eva:plus-fill'} />}
+              startIcon={<Iconify icon={appIcons.plus} />}
             >
               New User
             </Button>

@@ -12,6 +12,7 @@ import Label from '../../../../components/Label';
 import Image from '../../../../components/Image';
 import Iconify from '../../../../components/Iconify';
 import { CarouselArrows } from '../../../../components/carousel';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -123,7 +124,7 @@ function BookingItem({ item }: { item: BookingItemProps }) {
           </Stack>
 
           <Stack direction="row" alignItems="center" spacing={1}>
-            <Iconify icon={'eva:people-fill'} width={16} height={16} />
+            <Iconify icon={appIcons.people} width={16} height={16} />
             <Typography variant="caption">{person} Person</Typography>
           </Stack>
         </Stack>

@@ -5,6 +5,7 @@ import { Box, Grid, Card, Button, Avatar, Typography } from '@mui/material'; // 
 import { Follower } from '../../../../@types/user';
 // components
 import Iconify from '../../../../components/Iconify';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -60,7 +61,7 @@ function FollowerCard({ follower }: FollowerCardProps) {
         onClick={() => setToogle(!toggle)}
         variant={toggle ? 'text' : 'outlined'}
         color={toggle ? 'primary' : 'inherit'}
-        startIcon={toggle && <Iconify icon={'eva:checkmark-fill'} />}
+        startIcon={toggle && <Iconify icon={appIcons.checkMark} />}
       >
         {toggle ? 'Followed' : 'Follow'}
       </Button>

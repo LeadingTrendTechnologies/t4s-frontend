@@ -10,6 +10,7 @@ import { _bookingReview } from '../../../../_mock';
 // components
 import Iconify from '../../../../components/Iconify';
 import { CarouselArrows } from '../../../../components/carousel';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -103,7 +104,7 @@ function ReviewItem({ item }: { item: ReviewItemProps }) {
         <Button
           fullWidth
           variant="contained"
-          endIcon={<Iconify icon={'eva:checkmark-circle-2-fill'} />}
+          endIcon={<Iconify icon={appIcons.checkCircle} />}
         >
           Accept
         </Button>

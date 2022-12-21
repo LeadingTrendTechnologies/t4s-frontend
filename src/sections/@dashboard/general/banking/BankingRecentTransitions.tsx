@@ -30,6 +30,7 @@ import Label from '../../../../components/Label';
 import Iconify from '../../../../components/Iconify';
 import Scrollbar from '../../../../components/Scrollbar';
 import MenuPopover from '../../../../components/MenuPopover';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -82,8 +83,8 @@ export default function BankingRecentTransitions() {
                             <Iconify
                               icon={
                                 row.type === 'Income'
-                                  ? 'eva:diagonal-arrow-left-down-fill'
-                                  : 'eva:diagonal-arrow-right-up-fill'
+                                  ? appIcons.arrow.full.diagonalDownLeft
+                                  : appIcons.arrow.full.diagonalUpRight
                               }
                               width={16}
                               height={16}
@@ -210,7 +211,7 @@ function MoreMenuButton() {
   return (
     <>
       <IconButton size="large" onClick={handleOpen}>
-        <Iconify icon={'eva:more-vertical-fill'} width={20} height={20} />
+        <Iconify icon={appIcons.verticalDots} width={20} height={20} />
       </IconButton>
 
       <MenuPopover
@@ -232,7 +233,7 @@ function MoreMenuButton() {
         </MenuItem>
 
         <MenuItem>
-          <Iconify icon={'eva:printer-fill'} sx={{ ...ICON }} />
+          <Iconify icon={appIcons.printer} sx={{ ...ICON }} />
           Print
         </MenuItem>
 
@@ -244,7 +245,7 @@ function MoreMenuButton() {
         <Divider sx={{ borderStyle: 'dashed' }} />
 
         <MenuItem sx={{ color: 'error.main' }}>
-          <Iconify icon={'eva:trash-2-outline'} sx={{ ...ICON }} />
+          <Iconify icon={appIcons.trash} sx={{ ...ICON }} />
           Delete
         </MenuItem>
       </MenuPopover>
