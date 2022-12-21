@@ -115,7 +115,7 @@ export default function MenuMobile({ isOffset, isHome, navConfig }: MenuProps) {
           </IconButtonAnimate>
           {!showScanner && (
             <IconButtonAnimate onClick={() => toggleScanner(true)} size="large" color="primary">
-              <Iconify icon={'bx:qr-scan'} />
+              <Iconify icon={appIcons.qrCode} />
             </IconButtonAnimate>
           )}
         </>

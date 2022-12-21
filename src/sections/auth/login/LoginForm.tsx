@@ -12,6 +12,7 @@ import useIsMountedRef from '../../../hooks/useIsMountedRef';
 // components
 import Iconify from '../../../components/Iconify';
 import { FormProvider, RHFTextField } from '../../../components/hook-form';
+import appIcons from "../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -84,7 +85,7 @@ export default function LoginForm() {
             endAdornment: (
               <InputAdornment position="end">
                 <IconButton onClick={() => setShowPassword(!showPassword)} edge="end">
-                  <Iconify icon={showPassword ? 'eva:eye-fill' : 'eva:eye-off-fill'} />
+                  <Iconify icon={showPassword ? appIcons.eye : appIcons.eyeOff} />
                 </IconButton>
               </InputAdornment>
             ),

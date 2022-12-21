@@ -10,25 +10,26 @@ import { Post } from '../../../@types/blog';
 // components
 import Image from '../../../components/Image';
 import Iconify from '../../../components/Iconify';
+import appIcons from "../../../appIcons";
 
 // ----------------------------------------------------------------------
 
 const SOCIALS = [
   {
     name: 'Facebook',
-    icon: <Iconify icon="eva:facebook-fill" width={20} height={20} color="#1877F2" />,
+    icon: <Iconify icon={appIcons.socialMedia.facebook.letter} width={20} height={20} color="#1877F2" />,
   },
   {
     name: 'Instagram',
-    icon: <Iconify icon="ant-design:instagram-filled" width={20} height={20} color="#D7336D" />,
+    icon: <Iconify icon={appIcons.socialMedia.instagram.logo} width={20} height={20} color="#D7336D" />,
   },
   {
     name: 'Linkedin',
-    icon: <Iconify icon="eva:linkedin-fill" width={20} height={20} color="#006097" />,
+    icon: <Iconify icon={appIcons.socialMedia.linkedIn.letter} width={20} height={20} color="#006097" />,
   },
   {
     name: 'Twitter',
-    icon: <Iconify icon="eva:twitter-fill" width={20} height={20} color="#1C9CEA" />,
+    icon: <Iconify icon={appIcons.socialMedia.twitter.logo} width={20} height={20} color="#1C9CEA" />,
   },
 ];
 
@@ -106,7 +107,7 @@ export default function BlogPostHero({ post }: Props) {
         <SpeedDial
           direction={isDesktop ? 'left' : 'up'}
           ariaLabel="Share post"
-          icon={<Iconify icon="eva:share-fill" sx={{ width: 20, height: 20 }} />}
+          icon={<Iconify icon={appIcons.shareFill} sx={{ width: 20, height: 20 }} />}
           sx={{ '& .MuiSpeedDial-fab': { width: 48, height: 48 } }}
         >
           {SOCIALS.map((action) => (

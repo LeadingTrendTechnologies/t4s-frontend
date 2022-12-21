@@ -8,6 +8,7 @@ import { Box, IconButton, ClickAwayListener, BoxProps } from '@mui/material';
 import cssStyles from '../utils/cssStyles';
 //
 import Iconify from './Iconify';
+import appIcons from "../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -118,7 +119,7 @@ export default function EmojiPicker({
           {emojiPicker}
         </PickerStyle>
         <IconButton disabled={disabled} size="small" onClick={triggerPicker}>
-          <Iconify icon={'eva:smiling-face-fill'} width={20} height={20} />
+          <Iconify icon={appIcons.smilingFace} width={20} height={20} />
         </IconButton>
       </RootStyle>
     </ClickAwayListener>

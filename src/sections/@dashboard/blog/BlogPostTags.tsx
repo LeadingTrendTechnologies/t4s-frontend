@@ -6,6 +6,7 @@ import { fShortenNumber } from '../../../utils/formatNumber';
 import { Post } from '../../../@types/blog';
 // components
 import Iconify from '../../../components/Iconify';
+import appIcons from "../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -29,8 +30,8 @@ export default function BlogPostTags({ post }: Props) {
               defaultChecked
               size="small"
               color="error"
-              icon={<Iconify icon="eva:heart-fill" />}
-              checkedIcon={<Iconify icon="eva:heart-fill" />}
+              icon={<Iconify icon={appIcons.heart} />}
+              checkedIcon={<Iconify icon={appIcons.heart} />}
             />
           }
           label={fShortenNumber(favorite)}

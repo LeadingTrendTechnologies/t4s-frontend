@@ -13,6 +13,7 @@ import React, { FC, useState } from 'react';
 import { TransitionProps } from 'react-transition-group/Transition';
 import Iconify from 'src/components/Iconify';
 import axiosInstance from 'src/utils/axios';
+import appIcons from "../../appIcons";
 
 const Transition = React.forwardRef(function Transition(
   props: TransitionProps & {
@@ -80,7 +81,7 @@ export const Feedback: FC<FeedbackProps> = (props) => {
   return (
     <>
       <Button size="medium" sx={{ px: 5, py: 1.5 }} variant="contained" onClick={onclick}>
-        <Iconify icon={'ant-design:star-filled'} sx={{ mr: 2 }} height={20} width={20} />
+        <Iconify icon={appIcons.star} sx={{ mr: 2 }} height={20} width={20} />
         Rate Our App!
       </Button>
 

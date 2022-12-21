@@ -117,7 +117,7 @@ export default function Settings() {
                 <Typography variant="subtitle1">Settings</Typography>
                 <div>
                   <IconButtonAnimate onClick={onResetSetting}>
-                    <Iconify icon={'ic:round-refresh'} width={20} height={20} />
+                    <Iconify icon={appIcons.refresh} width={20} height={20} />
                   </IconButtonAnimate>
                   <IconButtonAnimate onClick={handleClose}>
                     <Iconify icon={appIcons.close} width={20} height={20} />

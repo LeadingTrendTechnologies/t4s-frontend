@@ -3,6 +3,7 @@ import { Quill } from 'react-quill';
 import Iconify from '../Iconify';
 //
 import EditorToolbarStyle from './EditorToolbarStyle';
+import appIcons from "../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -164,10 +165,10 @@ export default function EditorToolbar({ id, isSimple, ...other }: EditorToolbarP
         {!isSimple && (
           <div className="ql-formats">
             <button type="button" className="ql-undo">
-              <Iconify icon={'ic:round-undo'} width={18} height={18} />
+              <Iconify icon={appIcons.undo} width={18} height={18} />
             </button>
             <button type="button" className="ql-redo">
-              <Iconify icon={'ic:round-redo'} width={18} height={18} />
+              <Iconify icon={appIcons.redo} width={18} height={18} />
             </button>
           </div>
         )}

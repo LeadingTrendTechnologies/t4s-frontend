@@ -32,12 +32,12 @@ export default function UserAccount() {
   const ACCOUNT_TABS = [
     {
       value: 'general',
-      icon: <Iconify icon={'ic:round-account-box'} width={20} height={20} />,
+      icon: <Iconify icon={appIcons.personInSquare} width={20} height={20} />,
       component: <AccountGeneral />,
     },
     {
       value: 'billing',
-      icon: <Iconify icon={'ic:round-receipt'} width={20} height={20} />,
+      icon: <Iconify icon={appIcons.receipt} width={20} height={20} />,
       component: (
         <AccountBilling
           cards={_userPayment}
@@ -53,12 +53,12 @@ export default function UserAccount() {
     },
     {
       value: 'social_links',
-      icon: <Iconify icon={'eva:share-fill'} width={20} height={20} />,
+      icon: <Iconify icon={appIcons.shareFill} width={20} height={20} />,
       component: <AccountSocialLinks myProfile={_userAbout} />,
     },
     {
       value: 'change_password',
-      icon: <Iconify icon={'ic:round-vpn-key'} width={20} height={20} />,
+      icon: <Iconify icon={appIcons.key} width={20} height={20} />,
       component: <AccountChangePassword />,
     },
   ];

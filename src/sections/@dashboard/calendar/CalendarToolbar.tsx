@@ -9,6 +9,7 @@ import useResponsive from '../../../hooks/useResponsive';
 import { CalendarView } from '../../../@types/calendar';
 // components
 import Iconify from '../../../components/Iconify';
+import appIcons from "../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -57,13 +58,13 @@ export default function CalendarToolbar({
 
       <Stack direction="row" alignItems="center" spacing={2} sx={{ ml: 7 }}>
         <IconButton onClick={onPrevDate}>
-          <Iconify icon="eva:arrow-ios-back-fill" width={20} height={20} />
+          <Iconify icon={appIcons.arrow.empty.left} width={20} height={20} />
         </IconButton>
 
         <Typography variant="h5">{fDate(date)}</Typography>
 
         <IconButton onClick={onNextDate}>
-          <Iconify icon="eva:arrow-ios-forward-fill" width={20} height={20} />
+          <Iconify icon={appIcons.arrow.empty.right} width={20} height={20} />
         </IconButton>
       </Stack>
 

@@ -7,7 +7,7 @@ import useSettings from 'src/hooks/useSettings';
 import useTabs from 'src/hooks/useTabs';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import { UpdatedEmailText } from 'src/sections/settings/UpdatedEmailText';
-import { UpdateSchoolInfo } from "../../sections/settings/schoolInfo/UpdateSchoolInfo";
+import appIcons from "../../appIcons";
 
 const Settings = () => {
   const { themeStretch } = useSettings();
@@ -17,13 +17,8 @@ const Settings = () => {
   const ACCOUNT_TABS = [
     {
       value: 'email text',
-      icon: <Iconify icon={'clarity:email-line'} width={20} height={20} />,
+      icon: <Iconify icon={appIcons.email} width={20} height={20} />,
       component: <UpdatedEmailText />,
-    },
-    {
-      value: 'school information',
-      icon: <Iconify icon={'ion:school-outline'} width={20} height={20} />,
-      component: <UpdateSchoolInfo />,
     },
     // {
     //   value: 'social_links',

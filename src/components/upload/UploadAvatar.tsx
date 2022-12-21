@@ -9,6 +9,7 @@ import { UploadProps } from './type';
 import Image from '../Image';
 import Iconify from '../Iconify';
 import RejectionFiles from './RejectionFiles';
+import appIcons from "../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -100,7 +101,7 @@ export default function UploadAvatar({ error, file, helperText, sx, ...other }: 
               }),
             }}
           >
-            <Iconify icon={'ic:round-add-a-photo'} sx={{ width: 24, height: 24, mb: 1 }} />
+            <Iconify icon={appIcons.newCamera} sx={{ width: 24, height: 24, mb: 1 }} />
             <Typography variant="caption">{file ? 'Update photo' : 'Upload photo'}</Typography>
           </PlaceholderStyle>
         </DropZoneStyle>

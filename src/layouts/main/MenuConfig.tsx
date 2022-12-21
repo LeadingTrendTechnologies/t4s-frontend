@@ -5,6 +5,7 @@ import { PATH_AFTER_LOGIN } from '../../config';
 // components
 import Iconify from '../../components/Iconify';
 import useResponsive from 'src/hooks/useResponsive';
+import appIcons from "../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -19,33 +20,33 @@ const useNavMenu = () => {
   const navMenu = [
     {
       title: 'Home',
-      icon: <Iconify icon={'ant-design:home-filled'} {...ICON_SIZE} />,
+      icon: <Iconify icon={appIcons.home} {...ICON_SIZE} />,
       path: '/',
     },
     {
       title: 'Inventory',
-      icon: <Iconify icon={'clarity:list-solid'} {...ICON_SIZE} />,
+      icon: <Iconify icon={appIcons.listSolid} {...ICON_SIZE} />,
       path: PATH_PAGE.inventory,
     },
     {
       title: 'Reservation',
-      icon: <Iconify icon={'ant-design:calendar-filled'} {...ICON_SIZE} />,
+      icon: <Iconify icon={appIcons.calendar} {...ICON_SIZE} />,
       path: PATH_PAGE.reservation,
     },
     {
       title: 'Contact',
-      icon: <Iconify icon={'fluent:contact-card-32-filled'} {...ICON_SIZE} />,
+      icon: <Iconify icon={appIcons.infoCard} {...ICON_SIZE} />,
       path: PATH_PAGE.contact,
     },
 
     {
       title: 'FAQ',
-      icon: <Iconify icon={'wpf:faq'} {...ICON_SIZE} />,
+      icon: <Iconify icon={appIcons.faq} {...ICON_SIZE} />,
       path: PATH_PAGE.faqs,
     },
     {
       title: 'Login',
-      icon: <Iconify icon={'clarity:login-solid'} {...ICON_SIZE} />,
+      icon: <Iconify icon={appIcons.login} {...ICON_SIZE} />,
       path: PATH_AUTH.login,
     },
     // {
@@ -97,7 +98,7 @@ const useNavMenu = () => {
   isMobile &&
     navMenu.splice(2, 0, {
       title: 'Shop',
-      icon: <Iconify icon={'clarity:shopping-cart-solid'} {...ICON_SIZE} />,
+      icon: <Iconify icon={appIcons.shoppingCart} {...ICON_SIZE} />,
       path: PATH_PAGE.shop,
     });
 

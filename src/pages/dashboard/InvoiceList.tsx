@@ -308,7 +308,7 @@ export default function InvoiceList() {
                     <Stack spacing={1} direction="row">
                       <Tooltip title="Sent">
                         <IconButton color="primary">
-                          <Iconify icon={'ic:round-send'} />
+                          <Iconify icon={appIcons.send} />
                         </IconButton>
                       </Tooltip>
 
