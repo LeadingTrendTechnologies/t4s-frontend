@@ -5,6 +5,7 @@ import { Box, Avatar, Button, Divider, Collapse, Typography } from '@mui/materia
 import { Participant } from '../../../@types/chat';
 // components
 import Iconify from '../../../components/Iconify';
+import appIcons from "../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -80,7 +81,7 @@ export default function ChatRoomOneParticipant({ participants, isCollapse, onCol
         onClick={onCollapse}
         endIcon={
           <Iconify
-            icon={isCollapse ? 'eva:arrow-ios-downward-fill' : 'eva:arrow-ios-forward-fill'}
+            icon={isCollapse ? appIcons.arrow.empty.down : appIcons.arrow.empty.right}
             width={16}
             height={16}
           />

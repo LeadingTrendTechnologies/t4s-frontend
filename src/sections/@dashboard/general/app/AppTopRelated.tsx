@@ -10,6 +10,7 @@ import Label from '../../../../components/Label';
 import Image from '../../../../components/Image';
 import Iconify from '../../../../components/Iconify';
 import Scrollbar from '../../../../components/Scrollbar';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -66,7 +67,7 @@ function ApplicationItem({ app }: { app: ApplicationItemProps }) {
           <Iconify
             width={16}
             height={16}
-            icon={system === 'Mac' ? 'ant-design:apple-filled' : 'ant-design:windows-filled'}
+            icon={system === 'Mac' ? appIcons.company.apple : appIcons.company.windows}
           />
           <Typography variant="caption" sx={{ ml: 0.5, mr: 1 }}>
             {system}

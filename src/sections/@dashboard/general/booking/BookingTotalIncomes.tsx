@@ -8,6 +8,7 @@ import { fCurrency, fPercent } from '../../../../utils/formatNumber';
 // components
 import Iconify from '../../../../components/Iconify';
 import BaseOptionChart from '../../../../components/chart/BaseOptionChart';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -57,7 +58,7 @@ export default function BookingTotalIncomes() {
             <Iconify
               width={20}
               height={20}
-              icon={PERCENT >= 0 ? 'eva:trending-up-fill' : 'eva:trending-down-fill'}
+              icon={PERCENT >= 0 ? appIcons.trending.up : appIcons.trending.down}
             />
             <Typography variant="subtitle2" component="span" sx={{ ml: 0.5 }}>
               {PERCENT > 0 && '+'}

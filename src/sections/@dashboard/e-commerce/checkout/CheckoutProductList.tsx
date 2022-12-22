@@ -152,7 +152,7 @@ function Incrementer({ available, quantity, onIncrease, onDecrease }: Incremente
     <Box sx={{ width: 96, textAlign: 'right' }}>
       <IncrementerStyle>
         <IconButton size="small" color="inherit" onClick={onDecrease} disabled={quantity <= 1}>
-          <Iconify icon={'eva:minus-fill'} width={16} height={16} />
+          <Iconify icon={appIcons.minus} width={16} height={16} />
         </IconButton>
         {quantity}
         <IconButton

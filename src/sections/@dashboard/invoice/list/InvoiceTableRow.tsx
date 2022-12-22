@@ -124,7 +124,7 @@ export default function InvoiceTableRow({
                   handleCloseMenu();
                 }}
               >
-                <Iconify icon={'eva:eye-fill'} />
+                <Iconify icon={appIcons.eye} />
                 View
               </MenuItem>
 

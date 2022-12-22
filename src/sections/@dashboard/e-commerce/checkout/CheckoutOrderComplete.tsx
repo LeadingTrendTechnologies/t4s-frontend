@@ -12,6 +12,7 @@ import Iconify from '../../../../components/Iconify';
 import { DialogAnimate } from '../../../../components/animate';
 // assets
 import { OrderCompleteIllustration } from '../../../../assets';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -68,13 +69,13 @@ export default function CheckoutOrderComplete({ open }: DialogProps) {
           <Button
             color="inherit"
             onClick={handleResetStep}
-            startIcon={<Iconify icon={'eva:arrow-ios-back-fill'} />}
+            startIcon={<Iconify icon={appIcons.arrow.empty.left} />}
           >
             Continue Shopping
           </Button>
           <Button
             variant="contained"
-            startIcon={<Iconify icon={'ant-design:file-pdf-filled'} />}
+            startIcon={<Iconify icon={appIcons.pdf} />}
             onClick={handleResetStep}
           >
             Download as PDF

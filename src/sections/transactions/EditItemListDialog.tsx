@@ -20,6 +20,7 @@ import { AddItem, BinItem, Item } from 'src/@types/item';
 import { getAdminInventory } from 'src/api/inventory';
 import Iconify from 'src/components/Iconify';
 import useResponsive from 'src/hooks/useResponsive';
+import appIcons from "../../appIcons";
 
 interface EditItemListDialog {
   open: boolean;
@@ -150,7 +151,7 @@ export const EditItemListDialog: FC<EditItemListDialog> = (props) => {
             <Iconify
               onClick={handleClose}
               sx={{ mx: 1 }}
-              icon={'eva:close-outline'}
+              icon={appIcons.close}
               height={30}
               width={30}
             />
@@ -181,7 +182,7 @@ export const EditItemListDialog: FC<EditItemListDialog> = (props) => {
             <Grid container>
               <Iconify
                 sx={{ ml: 3, marginTop: '24px' }}
-                icon={'eva:close-outline'}
+                icon={appIcons.close}
                 height={30}
                 width={30}
                 onClick={handleClose}
@@ -217,7 +218,7 @@ export const EditItemListDialog: FC<EditItemListDialog> = (props) => {
                   InputProps={{
                     endAdornment: (
                       <Iconify
-                        icon={'eva:close-outline'}
+                        icon={appIcons.close}
                         height={30}
                         width={30}
                         onClick={() => setSearchInput('')}

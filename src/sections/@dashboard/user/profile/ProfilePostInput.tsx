@@ -3,6 +3,7 @@ import { useRef } from 'react';
 import { Box, Card, Button, TextField, IconButton } from '@mui/material';
 // components
 import Iconify from '../../../../components/Iconify';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -38,10 +39,10 @@ export default function ProfilePostInput() {
       >
         <Box sx={{ display: 'flex' }}>
           <IconButton size="small" onClick={handleAttach} sx={{ mr: 1 }}>
-            <Iconify icon={'ic:round-add-photo-alternate'} width={24} height={24} />
+            <Iconify icon={appIcons.newImage} width={24} height={24} />
           </IconButton>
           <IconButton size="small" onClick={handleAttach}>
-            <Iconify icon={'eva:attach-2-fill'} width={24} height={24} />
+            <Iconify icon={appIcons.attachment} width={24} height={24} />
           </IconButton>
         </Box>
         <Button variant="contained">Post</Button>

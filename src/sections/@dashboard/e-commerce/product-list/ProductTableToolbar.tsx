@@ -37,7 +37,7 @@ export default function ProductTableToolbar({ filterName, onFilterName }: Props)
 
       <Tooltip title="Filter list">
         <IconButton>
-          <Iconify icon={'ic:round-filter-list'} />
+          <Iconify icon={appIcons.filterList} />
         </IconButton>
       </Tooltip>
     </Stack>

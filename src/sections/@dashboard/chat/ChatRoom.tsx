@@ -12,6 +12,7 @@ import Iconify from '../../../components/Iconify';
 import ChatRoomAttachment from './ChatRoomAttachment';
 import ChatRoomOneParticipant from './ChatRoomOneParticipant';
 import ChatRoomGroupParticipant from './ChatRoomGroupParticipant';
+import appIcons from "../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -120,7 +121,7 @@ export default function ChatRoom({ conversation, participants }: Props) {
         <Iconify
           width={16}
           height={16}
-          icon={openSidebar ? 'eva:arrow-ios-forward-fill' : 'eva:arrow-ios-back-fill'}
+          icon={openSidebar ? appIcons.arrow.empty.right : appIcons.arrow.empty.left}
         />
       </ToggleButtonStyle>
 

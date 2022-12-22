@@ -20,6 +20,7 @@ import Avatar from '../../../components/Avatar';
 import Iconify from '../../../components/Iconify';
 //
 import MailItemAction from './MailItemAction';
+import appIcons from "../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -113,16 +114,16 @@ export default function MailItem({
             <Checkbox
               color="warning"
               defaultChecked={mail.isStarred}
-              icon={<Iconify icon={'eva:star-outline'} />}
-              checkedIcon={<Iconify icon={'eva:star-fill'} />}
+              icon={<Iconify icon={appIcons.starOutline} />}
+              checkedIcon={<Iconify icon={appIcons.star} />}
             />
           </Tooltip>
           <Tooltip title="Important">
             <Checkbox
               color="warning"
               defaultChecked={mail.isImportant}
-              checkedIcon={<Iconify icon={'ic:round-label-important'} />}
-              icon={<Iconify icon={'ic:round-label-important'} />}
+              checkedIcon={<Iconify icon={appIcons.importantLabel} />}
+              icon={<Iconify icon={appIcons.importantLabel} />}
             />
           </Tooltip>
         </Box>
@@ -209,7 +210,7 @@ export default function MailItem({
 
               {isAttached && (
                 <Iconify
-                  icon={'eva:link-fill'}
+                  icon={appIcons.link}
                   sx={{
                     mx: 2,
                     width: 20,

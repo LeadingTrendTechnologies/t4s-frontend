@@ -56,7 +56,7 @@ export default function InvoiceToolbar({ invoice }: Props) {
 
           <Tooltip title="View">
             <IconButton onClick={onOpen}>
-              <Iconify icon={'eva:eye-fill'} />
+              <Iconify icon={appIcons.eye} />
             </IconButton>
           </Tooltip>
 
@@ -71,7 +71,7 @@ export default function InvoiceToolbar({ invoice }: Props) {
                   {loading ? (
                     <CircularProgress size={24} color="inherit" />
                   ) : (
-                    <Iconify icon={'eva:download-fill'} />
+                    <Iconify icon={appIcons.download} />
                   )}
                 </IconButton>
               </Tooltip>
@@ -86,13 +86,13 @@ export default function InvoiceToolbar({ invoice }: Props) {
 
           <Tooltip title="Send">
             <IconButton>
-              <Iconify icon={'ic:round-send'} />
+              <Iconify icon={appIcons.send} />
             </IconButton>
           </Tooltip>
 
           <Tooltip title="Share">
             <IconButton>
-              <Iconify icon={'eva:share-fill'} />
+              <Iconify icon={appIcons.shareFill} />
             </IconButton>
           </Tooltip>
         </Stack>

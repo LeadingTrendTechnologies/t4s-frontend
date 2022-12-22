@@ -140,7 +140,7 @@ export default function BankingRecentTransitions() {
           <Button
             size="small"
             color="inherit"
-            endIcon={<Iconify icon={'eva:arrow-ios-forward-fill'} />}
+            endIcon={<Iconify icon={appIcons.arrow.empty.right} />}
           >
             View All
           </Button>
@@ -228,7 +228,7 @@ function MoreMenuButton() {
         }}
       >
         <MenuItem>
-          <Iconify icon={'eva:download-fill'} sx={{ ...ICON }} />
+          <Iconify icon={appIcons.download} sx={{ ...ICON }} />
           Download
         </MenuItem>
 
@@ -238,7 +238,7 @@ function MoreMenuButton() {
         </MenuItem>
 
         <MenuItem>
-          <Iconify icon={'eva:share-fill'} sx={{ ...ICON }} />
+          <Iconify icon={appIcons.shareFill} sx={{ ...ICON }} />
           Share
         </MenuItem>
 

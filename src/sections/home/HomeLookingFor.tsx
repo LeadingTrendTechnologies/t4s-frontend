@@ -6,6 +6,7 @@ import { Box, Button, Container, Typography, Grid } from '@mui/material';
 import Image from '../../components/Image';
 import Iconify from '../../components/Iconify';
 import { MotionViewport, varFade } from '../../components/animate';
+import appIcons from "../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -49,7 +50,7 @@ export default function HomeLookingFor() {
                 target="_blank"
                 rel="noopener"
                 href="https://material-ui.com/store/items/zone-landing-page/"
-                endIcon={<Iconify icon={'ic:round-arrow-right-alt'} />}
+                endIcon={<Iconify icon={appIcons.arrow.full.right} />}
               >
                 Visit Zone Landing
               </Button>

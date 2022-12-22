@@ -6,6 +6,7 @@ import useSettings from '../../hooks/useSettings';
 //
 import Iconify from '../Iconify';
 import { BoxMask } from '.';
+import appIcons from "../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -41,7 +42,7 @@ export default function SettingDirection() {
                 }}
               >
                 <Iconify
-                  icon={index === 0 ? 'ph:align-left-duotone' : 'ph:align-right-duotone'}
+                  icon={index === 0 ? appIcons.duotone.left : appIcons.duotone.right}
                   width={28}
                   height={28}
                 />

@@ -150,7 +150,7 @@ export default function ChatSidebar() {
             <Iconify
               width={20}
               height={20}
-              icon={openSidebar ? 'eva:arrow-ios-back-fill' : 'eva:arrow-ios-forward-fill'}
+              icon={openSidebar ? appIcons.arrow.empty.left : appIcons.arrow.empty.right}
             />
           </IconButton>
 

@@ -10,6 +10,7 @@ import { ColorSchema } from '../../../../theme/palette';
 // components
 import Iconify from '../../../../components/Iconify';
 import BaseOptionChart from '../../../../components/chart/BaseOptionChart';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -95,7 +96,7 @@ export default function BankingWidgetSummary({
           <Iconify
             width={20}
             height={20}
-            icon={percent >= 0 ? 'eva:trending-up-fill' : 'eva:trending-down-fill'}
+            icon={percent >= 0 ? appIcons.trending.up : appIcons.trending.down}
           />
           <Typography variant="subtitle2" component="span" sx={{ ml: 0.5 }}>
             {percent > 0 && '+'}

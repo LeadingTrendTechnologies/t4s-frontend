@@ -8,6 +8,7 @@ import { fNumber, fPercent } from '../../../../utils/formatNumber';
 // components
 import Iconify from '../../../../components/Iconify';
 import { BaseOptionChart } from '../../../../components/chart';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -78,7 +79,7 @@ export default function EcommerceWidgetSummary({
             <Iconify
               width={16}
               height={16}
-              icon={percent >= 0 ? 'eva:trending-up-fill' : 'eva:trending-down-fill'}
+              icon={percent >= 0 ? appIcons.trending.up : appIcons.trending.down}
             />
           </IconWrapperStyle>
 

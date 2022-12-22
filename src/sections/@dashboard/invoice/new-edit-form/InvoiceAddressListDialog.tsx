@@ -5,6 +5,7 @@ import { InvoiceAddress } from '../../../../@types/invoice';
 // components
 import Iconify from '../../../../components/Iconify';
 import Scrollbar from '../../../../components/Scrollbar';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -41,7 +42,7 @@ export default function InvoiceAddressListDialog({
         <Button
           size="small"
           variant="outlined"
-          startIcon={<Iconify icon="eva:plus-fill" />}
+          startIcon={<Iconify icon={appIcons.plus} />}
           sx={{ alignSelf: 'flex-end' }}
         >
           Add New

@@ -9,6 +9,7 @@ import { Mail } from '../../../@types/mail';
 // components
 import Iconify from '../../../components/Iconify';
 import Scrollbar from '../../../components/Scrollbar';
+import appIcons from "../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -85,7 +86,7 @@ function FileItem({ fileUrl }: FileItemProps) {
         {getFileThumb(fileUrl)}
         <DownloadStyle>
           <IconButton>
-            <Iconify icon={'eva:arrow-circle-down-fill'} />
+            <Iconify icon={appIcons.arrow.circled.down} />
           </IconButton>
         </DownloadStyle>
       </ThumbStyle>

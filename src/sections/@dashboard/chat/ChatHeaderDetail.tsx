@@ -9,6 +9,7 @@ import { Participant } from '../../../@types/chat';
 // components
 import Iconify from '../../../components/Iconify';
 import BadgeStatus from '../../../components/BadgeStatus';
+import appIcons from "../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -39,13 +40,13 @@ export default function ChatHeaderDetail({ participants }: Props) {
 
       <Box sx={{ flexGrow: 1 }} />
       <IconButton>
-        <Iconify icon="eva:phone-fill" width={20} height={20} />
+        <Iconify icon={appIcons.phone} width={20} height={20} />
       </IconButton>
       <IconButton>
-        <Iconify icon="eva:video-fill" width={20} height={20} />
+        <Iconify icon={appIcons.video} width={20} height={20} />
       </IconButton>
       <IconButton>
-        <Iconify icon="eva:more-vertical-fill" width={20} height={20} />
+        <Iconify icon={appIcons.more} width={20} height={20} />
       </IconButton>
     </RootStyle>
   );
@@ -107,7 +108,7 @@ function GroupAvatar({ participants }: Props) {
       >
         <Box sx={{ display: 'flex', alignItems: 'center' }}>
           {participants.length} persons
-          <Iconify icon="eva:arrow-ios-forward-fill" />
+          <Iconify icon={appIcons.arrow.empty.right} />
         </Box>
       </Link>
     </div>

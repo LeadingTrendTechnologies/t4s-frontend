@@ -8,6 +8,7 @@ import getColorName from '../../../../utils/getColorName';
 import { ProductFilter } from '../../../../@types/product';
 // components
 import Iconify from '../../../../components/Iconify';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -163,7 +164,7 @@ export default function ShopTagFiltered({
           color="error"
           size="small"
           onClick={onResetAll}
-          startIcon={<Iconify icon={'ic:round-clear-all'} />}
+          startIcon={<Iconify icon={appIcons.clearAll} />}
         >
           Clear All
         </Button>

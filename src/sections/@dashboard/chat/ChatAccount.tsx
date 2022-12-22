@@ -19,6 +19,7 @@ import Iconify from '../../../components/Iconify';
 import MyAvatar from '../../../components/MyAvatar';
 import MenuPopover from '../../../components/MenuPopover';
 import BadgeStatus, { BadgeStatusEnum } from '../../../components/BadgeStatus';
+import appIcons from "../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -73,7 +74,7 @@ export default function ChatAccount() {
 
           <Tooltip title="Log out">
             <IconButton color="error">
-              <Iconify icon="ic:round-power-settings-new" width={20} height={20} />
+              <Iconify icon={appIcons.power} width={20} height={20} />
             </IconButton>
           </Tooltip>
         </Stack>
@@ -115,12 +116,12 @@ export default function ChatAccount() {
           </MenuItem>
 
           <MenuItem>
-            <Iconify icon="ic:round-account-box" sx={{ ...ICON }} />
+            <Iconify icon={appIcons.personInSquare} sx={{ ...ICON }} />
             Profile
           </MenuItem>
 
           <MenuItem>
-            <Iconify icon="eva:settings-2-fill" sx={{ ...ICON }} />
+            <Iconify icon={appIcons.settings} sx={{ ...ICON }} />
             Settings
           </MenuItem>
         </List>

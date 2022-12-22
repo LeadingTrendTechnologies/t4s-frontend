@@ -9,6 +9,7 @@ import cssStyles from '../../utils/cssStyles';
 // components
 import Iconify from '../../components/Iconify';
 import { MotionViewport, varFade } from '../../components/animate';
+import appIcons from "../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -167,7 +168,7 @@ function TestimonialLink() {
   return (
     <Link href="#" variant="subtitle2" sx={{ display: 'flex', alignItems: 'center' }}>
       Read more testimonials
-      <Iconify icon={'ic:round-arrow-right-alt'} sx={{ ml: 1, width: 20, height: 20 }} />
+      <Iconify icon={appIcons.arrow.full.right} sx={{ ml: 1, width: 20, height: 20 }} />
     </Link>
   );
 }

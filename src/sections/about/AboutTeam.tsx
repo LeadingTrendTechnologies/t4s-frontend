@@ -12,6 +12,7 @@ import Iconify from '../../components/Iconify';
 import { CarouselArrows } from '../../components/carousel';
 import SocialsButton from '../../components/SocialsButton';
 import { MotionViewport, varFade } from '../../components/animate';
+import appIcons from "../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -97,7 +98,7 @@ export default function AboutTeam() {
         variant="outlined"
         color="inherit"
         size="large"
-        endIcon={<Iconify icon={'ic:round-arrow-right-alt'} width={24} height={24} />}
+        endIcon={<Iconify icon={appIcons.arrow.full.right} width={24} height={24} />}
         sx={{ mx: 'auto' }}
       >
         View all team members

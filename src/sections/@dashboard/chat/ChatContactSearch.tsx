@@ -3,6 +3,7 @@ import { InputAdornment, ClickAwayListener } from '@mui/material';
 // components
 import Iconify from '../../../components/Iconify';
 import InputStyle from '../../../components/InputStyle';
+import appIcons from "../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -27,7 +28,7 @@ export default function ChatContactSearch({ query, onChange, onFocus, onClickAwa
           startAdornment: (
             <InputAdornment position="start">
               <Iconify
-                icon="eva:search-fill"
+                icon={appIcons.search}
                 sx={{ color: 'text.disabled', width: 20, height: 20 }}
               />
             </InputAdornment>

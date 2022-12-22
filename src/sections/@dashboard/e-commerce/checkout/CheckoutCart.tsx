@@ -20,6 +20,7 @@ import EmptyContent from '../../../../components/EmptyContent';
 //
 import CheckoutSummary from './CheckoutSummary';
 import CheckoutProductList from './CheckoutProductList';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -92,7 +93,7 @@ export default function CheckoutCart() {
           color="inherit"
           component={RouterLink}
           to={PATH_DASHBOARD.eCommerce.root}
-          startIcon={<Iconify icon={'eva:arrow-ios-back-fill'} />}
+          startIcon={<Iconify icon={appIcons.arrow.empty.left} />}
         >
           Continue Shopping
         </Button>

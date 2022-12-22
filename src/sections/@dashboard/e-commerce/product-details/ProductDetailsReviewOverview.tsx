@@ -8,6 +8,7 @@ import { fShortenNumber } from '../../../../utils/formatNumber';
 import { Product } from '../../../../@types/product';
 // components
 import Iconify from '../../../../components/Iconify';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -74,7 +75,7 @@ export default function ProductDetailsReviewOverview({ product, onOpen }: Props)
             size="large"
             onClick={onOpen}
             variant="outlined"
-            startIcon={<Iconify icon={'eva:edit-2-fill'} />}
+            startIcon={<Iconify icon={appIcons.editPencil} />}
           >
             Write your review
           </Button>

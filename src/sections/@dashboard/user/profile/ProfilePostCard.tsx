@@ -102,8 +102,8 @@ export default function ProfilePostCard({ post }: Props) {
                 size="small"
                 color="error"
                 checked={isLiked}
-                icon={<Iconify icon={'eva:heart-fill'} />}
-                checkedIcon={<Iconify icon={'eva:heart-fill'} />}
+                icon={<Iconify icon={appIcons.heart} />}
+                checkedIcon={<Iconify icon={appIcons.heart} />}
                 onChange={isLiked ? handleUnlike : handleLike}
               />
             }
@@ -117,10 +117,10 @@ export default function ProfilePostCard({ post }: Props) {
           </AvatarGroup>
           <Box sx={{ flexGrow: 1 }} />
           <IconButton onClick={handleClickComment}>
-            <Iconify icon={'eva:message-square-fill'} width={20} height={20} />
+            <Iconify icon={appIcons.message} width={20} height={20} />
           </IconButton>
           <IconButton>
-            <Iconify icon={'eva:share-fill'} width={20} height={20} />
+            <Iconify icon={appIcons.shareFill} width={20} height={20} />
           </IconButton>
         </Stack>
 
@@ -163,7 +163,7 @@ export default function ProfilePostCard({ post }: Props) {
               endAdornment: (
                 <InputAdornment position="end">
                   <IconButton size="small" onClick={handleClickAttach}>
-                    <Iconify icon={'ic:round-add-photo-alternate'} width={24} height={24} />
+                    <Iconify icon={appIcons.newImage} width={24} height={24} />
                   </IconButton>
                   <EmojiPicker alignRight value={message} setValue={setMessage} />
                 </InputAdornment>
@@ -179,7 +179,7 @@ export default function ProfilePostCard({ post }: Props) {
             }}
           />
           <IconButton>
-            <Iconify icon={'ic:round-send'} width={24} height={24} />
+            <Iconify icon={appIcons.send} width={24} height={24} />
           </IconButton>
           <input type="file" ref={fileInputRef} style={{ display: 'none' }} />
         </Stack>

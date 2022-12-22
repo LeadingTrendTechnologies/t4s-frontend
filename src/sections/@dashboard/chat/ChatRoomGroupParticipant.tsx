@@ -18,6 +18,7 @@ import Scrollbar from '../../../components/Scrollbar';
 import BadgeStatus from '../../../components/BadgeStatus';
 //
 import ChatRoomPopup from './ChatRoomPopup';
+import appIcons from "../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -58,7 +59,7 @@ export default function ChatRoomGroupParticipant({
         onClick={onCollapse}
         endIcon={
           <Iconify
-            icon={isCollapse ? 'eva:arrow-ios-downward-fill' : 'eva:arrow-ios-forward-fill'}
+            icon={isCollapse ? appIcons.arrow.empty.down : appIcons.arrow.empty.right}
             width={16}
             height={16}
           />

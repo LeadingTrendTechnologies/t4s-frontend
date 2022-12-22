@@ -56,7 +56,7 @@ export default function MailDetailsToolbar({ mail, ...other }: Props) {
       <Box sx={{ display: 'flex', alignItems: 'center' }}>
         <Tooltip title="Back">
           <IconButton onClick={handleBack}>
-            <Iconify icon={'eva:arrow-ios-back-fill'} width={20} height={20} />
+            <Iconify icon={appIcons.arrow.empty.left} width={20} height={20} />
           </IconButton>
         </Tooltip>
         <Avatar
@@ -93,7 +93,7 @@ export default function MailDetailsToolbar({ mail, ...other }: Props) {
             </Typography>
             <Tooltip title="Reply">
               <IconButton>
-                <Iconify icon={'ic:round-reply'} width={20} height={20} />
+                <Iconify icon={appIcons.reply} width={20} height={20} />
               </IconButton>
             </Tooltip>
           </>

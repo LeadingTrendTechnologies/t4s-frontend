@@ -2,6 +2,7 @@ import { Button, Grid, TextField } from '@mui/material';
 import React, { FC } from 'react';
 import { BinItem } from 'src/@types/item';
 import Iconify from 'src/components/Iconify';
+import appIcons from "../../appIcons";
 
 interface UpdateAmountProps {
   decreaseAmount: () => void;
@@ -19,7 +20,7 @@ export const UpdateAmount: FC<UpdateAmountProps> = (props) => {
         <Iconify
           onClick={decreaseAmount}
           color="black"
-          icon={'akar-icons:minus'}
+          icon={appIcons.minus}
           height={24}
           width={24}
           sx={{
@@ -46,7 +47,7 @@ export const UpdateAmount: FC<UpdateAmountProps> = (props) => {
       <Button sx={{ ml: -1, minWidth: 'auto' }}>
         <Iconify
           onClick={increaseAmount}
-          icon={'akar-icons:plus'}
+          icon={appIcons.plus}
           color="black"
           height={24}
           width={24}

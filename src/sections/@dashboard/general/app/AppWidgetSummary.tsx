@@ -6,6 +6,7 @@ import { Box, Card, Typography, Stack } from '@mui/material';
 import { fNumber, fPercent } from '../../../../utils/formatNumber';
 // components
 import Iconify from '../../../../components/Iconify';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -66,7 +67,7 @@ export default function AppWidgetSummary({ title, percent, total, chartColor, ch
             <Iconify
               width={16}
               height={16}
-              icon={percent >= 0 ? 'eva:trending-up-fill' : 'eva:trending-down-fill'}
+              icon={percent >= 0 ? appIcons.trending.up : appIcons.trending.down}
             />
           </IconWrapperStyle>
           <Typography component="span" variant="subtitle2">

@@ -48,7 +48,7 @@ export default function BankingContacts() {
 
             <Tooltip title="Quick Transfer">
               <IconButton size="small">
-                <Iconify icon={'eva:flash-fill'} width={22} height={22} />
+                <Iconify icon={appIcons.lighting} width={22} height={22} />
               </IconButton>
             </Tooltip>
           </Stack>

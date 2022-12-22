@@ -8,6 +8,7 @@ import { fShortenNumber } from '../../../../utils/formatNumber';
 import { _appAuthors } from '../../../../_mock';
 // components
 import Iconify from '../../../../components/Iconify';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -65,7 +66,7 @@ function AuthorItem({ author, index }: AuthorItemProps) {
             color: 'text.secondary',
           }}
         >
-          <Iconify icon={'eva:heart-fill'} sx={{ width: 16, height: 16, mr: 0.5 }} />
+          <Iconify icon={appIcons.heart} sx={{ width: 16, height: 16, mr: 0.5 }} />
           {fShortenNumber(author.favourite)}
         </Typography>
       </Box>
@@ -82,7 +83,7 @@ function AuthorItem({ author, index }: AuthorItemProps) {
           }),
         }}
       >
-        <Iconify icon={'ant-design:trophy-filled'} width={20} height={20} />
+        <Iconify icon={appIcons.trophy} width={20} height={20} />
       </IconWrapperStyle>
     </Stack>
   );

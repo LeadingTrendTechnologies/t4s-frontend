@@ -3,6 +3,7 @@ import React, { FC, useContext } from 'react';
 import { BinItem } from 'src/@types/item';
 import Iconify from 'src/components/Iconify';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
+import appIcons from "../../../appIcons";
 
 interface CartItemDisplayProps {
   item: BinItem;
@@ -34,7 +35,7 @@ export const CartItemDisplay: FC<CartItemDisplayProps> = (props) => {
             sx={{ mr: 1, borderRadius: '5px', backgroundColor: '#D7AB4E', color: 'white' }}
           />
           <Iconify
-            icon={'bxs:trash-alt'}
+            icon={appIcons.trash}
             height={25}
             width={25}
             onClick={() => deleteItem(item._id)}

@@ -8,6 +8,7 @@ import { fCurrency } from '../../../../utils/formatNumber';
 import { UserInvoice } from '../../../../@types/user';
 // components
 import Iconify from '../../../../components/Iconify';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -36,7 +37,7 @@ export default function AccountBillingInvoiceHistory({ invoices }: Props) {
         ))}
       </Stack>
 
-      <Button size="small" endIcon={<Iconify icon={'eva:arrow-ios-forward-fill'} />}>
+      <Button size="small" endIcon={<Iconify icon={appIcons.arrow.empty.right} />}>
         All invoices
       </Button>
     </Stack>

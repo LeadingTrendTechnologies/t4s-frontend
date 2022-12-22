@@ -6,6 +6,7 @@ import useSettings from '../../hooks/useSettings';
 //
 import Iconify from '../Iconify';
 import { BoxMask } from '.';
+import appIcons from "../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -42,7 +43,7 @@ export default function SettingMode() {
                 }}
               >
                 <Iconify
-                  icon={index === 0 ? 'ph:sun-duotone' : 'ph:moon-duotone'}
+                  icon={index === 0 ? appIcons.duotone.sun : appIcons.duotone.moon}
                   width={28}
                   height={28}
                 />

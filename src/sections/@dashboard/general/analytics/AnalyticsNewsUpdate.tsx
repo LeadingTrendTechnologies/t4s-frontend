@@ -9,6 +9,7 @@ import { _analyticPost } from '../../../../_mock';
 import Image from '../../../../components/Image';
 import Iconify from '../../../../components/Iconify';
 import Scrollbar from '../../../../components/Scrollbar';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -33,7 +34,7 @@ export default function AnalyticsNewsUpdate() {
           size="small"
           color="inherit"
           component={RouterLink}
-          endIcon={<Iconify icon={'eva:arrow-ios-forward-fill'} />}
+          endIcon={<Iconify icon={appIcons.arrow.empty.right} />}
         >
           View all
         </Button>

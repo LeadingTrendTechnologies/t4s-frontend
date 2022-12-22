@@ -75,7 +75,7 @@ export default function ShopFilterSidebar({ isOpen, onResetAll, onOpen, onClose 
       <Button
         disableRipple
         color="inherit"
-        endIcon={<Iconify icon={'ic:round-filter-list'} />}
+        endIcon={<Iconify icon={appIcons.filterList} />}
         onClick={onOpen}
       >
         Filters
@@ -191,7 +191,7 @@ export default function ShopFilterSidebar({ isOpen, onResetAll, onOpen, onClose 
             color="inherit"
             variant="outlined"
             onClick={onResetAll}
-            startIcon={<Iconify icon={'ic:round-clear-all'} />}
+            startIcon={<Iconify icon={appIcons.clearAll} />}
           >
             Clear All
           </Button>

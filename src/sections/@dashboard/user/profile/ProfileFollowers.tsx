@@ -50,7 +50,7 @@ function FollowerCard({ follower }: FollowerCardProps) {
           {name}
         </Typography>
         <Box sx={{ display: 'flex', alignItems: 'center' }}>
-          <Iconify icon={'eva:pin-fill'} sx={{ width: 16, height: 16, mr: 0.5, flexShrink: 0 }} />
+          <Iconify icon={appIcons.mapPin} sx={{ width: 16, height: 16, mr: 0.5, flexShrink: 0 }} />
           <Typography variant="body2" sx={{ color: 'text.secondary' }} noWrap>
             {country}
           </Typography>

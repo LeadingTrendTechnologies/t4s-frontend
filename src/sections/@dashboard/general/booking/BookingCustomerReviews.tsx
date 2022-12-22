@@ -112,7 +112,7 @@ function ReviewItem({ item }: { item: ReviewItemProps }) {
           fullWidth
           variant="contained"
           color="error"
-          endIcon={<Iconify icon={'eva:close-circle-fill'} />}
+          endIcon={<Iconify icon={appIcons.close} />}
         >
           Reject
         </Button>

@@ -9,6 +9,7 @@ import { Participant } from '../../../@types/chat';
 // components
 import Iconify from '../../../components/Iconify';
 import SearchNotFound from '../../../components/SearchNotFound';
+import appIcons from "../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -110,7 +111,7 @@ export default function ChatHeaderCompose({ contacts, recipients, onAddRecipient
                       }),
                     }}
                   >
-                    <Iconify icon="eva:checkmark-fill" width={20} height={20} />
+                    <Iconify icon={appIcons.checkMark} width={20} height={20} />
                   </Box>
                 </Box>
 

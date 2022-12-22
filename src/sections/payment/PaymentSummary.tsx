@@ -5,6 +5,7 @@ import { LoadingButton } from '@mui/lab';
 // components
 import Label from '../../components/Label';
 import Iconify from '../../components/Iconify';
+import appIcons from "../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -78,7 +79,7 @@ export default function PaymentSummary() {
 
       <Stack alignItems="center" spacing={1}>
         <Stack direction="row" alignItems="center" spacing={1.5}>
-          <Iconify icon={'eva:shield-fill'} sx={{ width: 20, height: 20, color: 'primary.main' }} />
+          <Iconify icon={appIcons.shield} sx={{ width: 20, height: 20, color: 'primary.main' }} />
           <Typography variant="subtitle2">Secure credit card payment</Typography>
         </Stack>
         <Typography variant="caption" sx={{ color: 'text.secondary', textAlign: 'center' }}>

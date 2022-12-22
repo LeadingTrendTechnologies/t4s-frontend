@@ -145,11 +145,11 @@ export default function MailCompose({ isOpenCompose, onCloseCompose }: Props) {
           <Button variant="contained">Send</Button>
 
           <IconButton size="small" sx={{ ml: 2, mr: 1 }}>
-            <Iconify icon={'ic:round-add-photo-alternate'} width={24} height={24} />
+            <Iconify icon={appIcons.newImage} width={24} height={24} />
           </IconButton>
 
           <IconButton size="small">
-            <Iconify icon={'eva:attach-2-fill'} width={24} height={24} />
+            <Iconify icon={appIcons.attachment} width={24} height={24} />
           </IconButton>
         </Box>
       </RootStyle>

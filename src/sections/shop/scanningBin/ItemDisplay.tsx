@@ -14,6 +14,7 @@ import { BinItem } from 'src/@types/item';
 import Iconify from 'src/components/Iconify';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
 import { ItemDetails } from './itemDetails';
+import appIcons from "../../../appIcons";
 
 interface ItemDisplayProps {
   open: boolean;
@@ -82,7 +83,7 @@ export const ItemDisplay: FC<ItemDisplayProps> = (props) => {
           <Iconify
             onClick={onClose}
             sx={{ mx: 1 }}
-            icon={'eva:close-outline'}
+            icon={appIcons.close}
             height={30}
             width={30}
           />

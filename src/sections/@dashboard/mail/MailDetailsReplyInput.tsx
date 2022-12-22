@@ -3,6 +3,7 @@ import { useRef, useState } from 'react';
 import { Box, Button, TextField, IconButton } from '@mui/material';
 // components
 import Iconify from '../../../components/Iconify';
+import appIcons from "../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -41,11 +42,11 @@ export default function MailDetailsReplyInput() {
         }}
       >
         <IconButton size="small" onClick={handleAttach}>
-          <Iconify icon={'ic:round-add-photo-alternate'} width={24} height={24} />
+          <Iconify icon={appIcons.newImage} width={24} height={24} />
         </IconButton>
 
         <IconButton size="small" onClick={handleAttach} sx={{ ml: 1, mr: 2 }}>
-          <Iconify icon={'eva:attach-2-fill'} width={24} height={24} />
+          <Iconify icon={appIcons.attachment} width={24} height={24} />
         </IconButton>
 
         <Button variant="contained">Send</Button>

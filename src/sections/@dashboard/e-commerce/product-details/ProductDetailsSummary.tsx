@@ -241,7 +241,7 @@ export default function ProductDetailsSummary({
             size="large"
             color="warning"
             variant="contained"
-            startIcon={<Iconify icon={'ic:round-add-shopping-cart'} />}
+            startIcon={<Iconify icon={appIcons.shoppingCartAdd} />}
             onClick={handleAddCart}
             sx={{ whiteSpace: 'nowrap' }}
           >
@@ -296,7 +296,7 @@ function Incrementer({
         disabled={quantity <= 1}
         onClick={onDecrementQuantity}
       >
-        <Iconify icon={'eva:minus-fill'} width={14} height={14} />
+        <Iconify icon={appIcons.minus} width={14} height={14} />
       </IconButton>
 
       <Typography variant="body2" component="span" sx={{ width: 40, textAlign: 'center' }}>

@@ -4,6 +4,7 @@ import { alpha } from '@mui/material/styles';
 import { Button } from '@mui/material';
 // components
 import Iconify from '../Iconify';
+import appIcons from "../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -26,7 +27,7 @@ export default function SettingFullscreen() {
       size="large"
       variant="outlined"
       color={fullscreen ? 'primary' : 'inherit'}
-      startIcon={<Iconify icon={fullscreen ? 'ic:round-fullscreen-exit' : 'ic:round-fullscreen'} />}
+      startIcon={<Iconify icon={fullscreen ? appIcons.fullscreen.exit : appIcons.fullscreen.open} />}
       onClick={toggleFullScreen}
       sx={{
         fontSize: 14,

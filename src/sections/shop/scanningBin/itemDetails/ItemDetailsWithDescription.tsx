@@ -2,6 +2,7 @@ import { Grid, TextField, Typography } from '@mui/material';
 import React, { FC } from 'react';
 import { BinItem } from 'src/@types/item';
 import Iconify from 'src/components/Iconify';
+import appIcons from "../../../../appIcons";
 
 interface ItemDetailsWithDescriptionProps {
   item: BinItem;
@@ -47,7 +48,7 @@ export const ItemDetailsWithDescription: FC<ItemDetailsWithDescriptionProps> = (
       <Grid display="flex" alignItems="center" justifyContent="flex-end" sx={{ pr: 3 }}>
         <Iconify
           onClick={decreaseAmount}
-          icon={'akar-icons:minus'}
+          icon={appIcons.minus}
           height={25}
           width={25}
           sx={{
@@ -71,7 +72,7 @@ export const ItemDetailsWithDescription: FC<ItemDetailsWithDescriptionProps> = (
         />
         <Iconify
           onClick={increaseAmount}
-          icon={'akar-icons:plus'}
+          icon={appIcons.plus}
           height={25}
           width={25}
           sx={{

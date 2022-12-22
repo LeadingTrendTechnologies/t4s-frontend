@@ -101,7 +101,7 @@ function ReviewItem({ review }: ReviewItemProps) {
                 color: 'primary.main',
               }}
             >
-              <Iconify icon={'ic:round-verified'} width={16} height={16} />
+              <Iconify icon={appIcons.verified} width={16} height={16} />
               &nbsp;Verified purchase
             </Typography>
           )}
@@ -125,7 +125,7 @@ function ReviewItem({ review }: ReviewItemProps) {
             <Button
               size="small"
               color="inherit"
-              startIcon={<Iconify icon={!isHelpful ? 'ic:round-thumb-up' : appIcons.checkMark} />}
+              startIcon={<Iconify icon={!isHelpful ? appIcons.thumbsUp : appIcons.checkMark} />}
               onClick={handleClickHelpful}
             >
               {isHelpful ? 'Helpful' : 'Thank'}({fShortenNumber(!isHelpful ? helpful : helpful + 1)}

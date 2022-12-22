@@ -51,7 +51,7 @@ export default function InvoiceNewEditAddress() {
             From:
           </Typography>
 
-          <Button size="small" startIcon={<Iconify icon="eva:edit-fill" />} onClick={onOpenFrom}>
+          <Button size="small" startIcon={<Iconify icon={appIcons.editPencil} />} onClick={onOpenFrom}>
             Change
           </Button>
 

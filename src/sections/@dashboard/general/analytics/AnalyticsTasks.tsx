@@ -150,7 +150,7 @@ function MoreMenuButton() {
         </MenuItem>
 
         <MenuItem>
-          <Iconify icon={'eva:share-fill'} sx={{ ...ICON }} />
+          <Iconify icon={appIcons.shareFill} sx={{ ...ICON }} />
           Share
         </MenuItem>
 

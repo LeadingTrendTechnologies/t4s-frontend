@@ -82,7 +82,7 @@ export default function UserProfile() {
     },
     {
       value: 'gallery',
-      icon: <Iconify icon={'ic:round-perm-media'} width={20} height={20} />,
+      icon: <Iconify icon={appIcons.media} width={20} height={20} />,
       component: <ProfileGallery gallery={_userGallery} />,
     },
   ];

@@ -49,7 +49,7 @@ export default function MailToolbar({
     <RootStyle {...other}>
       {!mdUp && (
         <IconButton onClick={onOpenSidebar}>
-          <Iconify icon={'eva:menu-fill'} />
+          <Iconify icon={appIcons.menu} />
         </IconButton>
       )}
 
@@ -64,12 +64,12 @@ export default function MailToolbar({
           />
           <Tooltip title="Refresh">
             <IconButton>
-              <Iconify icon={'eva:refresh-fill'} width={20} height={20} />
+              <Iconify icon={appIcons.refresh} width={20} height={20} />
             </IconButton>
           </Tooltip>
           <Tooltip title="Dense">
             <IconButton onClick={onToggleDense}>
-              <Iconify icon={'eva:collapse-fill'} width={20} height={20} />
+              <Iconify icon={appIcons.collapse} width={20} height={20} />
             </IconButton>
           </Tooltip>
           <Tooltip title="More">
@@ -105,12 +105,12 @@ export default function MailToolbar({
           </Typography>
           <Tooltip title="Next page">
             <IconButton>
-              <Iconify icon={'eva:arrow-ios-back-fill'} width={20} height={20} />
+              <Iconify icon={appIcons.arrow.empty.left} width={20} height={20} />
             </IconButton>
           </Tooltip>
           <Tooltip title="Previous page">
             <IconButton>
-              <Iconify icon={'eva:arrow-ios-forward-fill'} width={20} height={20} />
+              <Iconify icon={appIcons.arrow.empty.right} width={20} height={20} />
             </IconButton>
           </Tooltip>
         </Box>

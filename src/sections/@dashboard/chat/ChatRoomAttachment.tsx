@@ -11,6 +11,7 @@ import { Conversation, Message } from '../../../@types/chat';
 // components
 import Iconify from '../../../components/Iconify';
 import Scrollbar from '../../../components/Scrollbar';
+import appIcons from "../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -74,7 +75,7 @@ export default function ChatRoomAttachment({ conversation, isCollapse, onCollaps
         onClick={onCollapse}
         endIcon={
           <Iconify
-            icon={isCollapse ? 'eva:arrow-ios-downward-fill' : 'eva:arrow-ios-forward-fill'}
+            icon={isCollapse ? appIcons.arrow.empty.down : appIcons.arrow.empty.right}
             width={16}
             height={16}
           />

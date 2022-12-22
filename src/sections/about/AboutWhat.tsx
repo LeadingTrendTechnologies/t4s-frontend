@@ -12,6 +12,7 @@ import { _skills } from '../../_mock';
 import Image from '../../components/Image';
 import Iconify from '../../components/Iconify';
 import { MotionViewport, varFade } from '../../components/animate';
+import appIcons from "../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -106,7 +107,7 @@ export default function AboutWhat() {
                 variant="outlined"
                 color="inherit"
                 size="large"
-                endIcon={<Iconify icon={'ic:round-arrow-right-alt'} width={24} height={24} />}
+                endIcon={<Iconify icon={appIcons.arrow.full.right} width={24} height={24} />}
               >
                 Check out our work
               </Button>

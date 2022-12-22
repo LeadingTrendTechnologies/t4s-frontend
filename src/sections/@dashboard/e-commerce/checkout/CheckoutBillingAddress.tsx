@@ -63,7 +63,7 @@ export default function CheckoutBillingAddress() {
               size="small"
               color="inherit"
               onClick={handleBackStep}
-              startIcon={<Iconify icon={'eva:arrow-ios-back-fill'} />}
+              startIcon={<Iconify icon={appIcons.arrow.empty.left} />}
             >
               Back
             </Button>

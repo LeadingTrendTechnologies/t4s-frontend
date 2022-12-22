@@ -78,7 +78,7 @@ export default function KanbanColumnToolBar({ columnName, onDelete, onUpdate }: 
         />
 
         <IconButton size="small" onClick={handleOpen} color={open ? 'inherit' : 'default'}>
-          <Iconify icon={'eva:more-horizontal-fill'} width={20} height={20} />
+          <Iconify icon={appIcons.moreHorizontal} width={20} height={20} />
         </IconButton>
       </Stack>
 

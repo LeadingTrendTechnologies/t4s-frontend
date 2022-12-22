@@ -128,7 +128,7 @@ function CardItem({ card }: CardItemProps) {
               {showCurrency ? '********' : fCurrency(balance)}
             </Typography>
             <IconButton color="inherit" onClick={onToggleShowCurrency} sx={{ opacity: 0.48 }}>
-              <Iconify icon={showCurrency ? 'eva:eye-fill' : 'eva:eye-off-fill'} />
+              <Iconify icon={showCurrency ? appIcons.eye : appIcons.eyeOff} />
             </IconButton>
           </Stack>
         </div>

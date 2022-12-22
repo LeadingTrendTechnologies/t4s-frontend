@@ -23,6 +23,7 @@ import CheckoutSummary from './CheckoutSummary';
 import CheckoutDelivery from './CheckoutDelivery';
 import CheckoutBillingInfo from './CheckoutBillingInfo';
 import CheckoutPaymentMethods from './CheckoutPaymentMethods';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -137,7 +138,7 @@ export default function CheckoutPayment() {
             size="small"
             color="inherit"
             onClick={handleBackStep}
-            startIcon={<Iconify icon={'eva:arrow-ios-back-fill'} />}
+            startIcon={<Iconify icon={appIcons.arrow.empty.left} />}
           >
             Back
           </Button>

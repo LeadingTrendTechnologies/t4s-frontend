@@ -9,6 +9,7 @@ import Image from '../../../components/Image';
 import Iconify from '../../../components/Iconify';
 //
 import KanbanTaskDetails from './KanbanTaskDetails';
+import appIcons from "../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -97,8 +98,8 @@ export default function KanbanTaskCard({ card, onDeleteTask, index }: Props) {
             <Checkbox
               disableRipple
               checked={completed}
-              icon={<Iconify icon={'eva:radio-button-off-outline'} />}
-              checkedIcon={<Iconify icon={'eva:checkmark-circle-2-outline'} />}
+              icon={<Iconify icon={appIcons.radioOff} />}
+              checkedIcon={<Iconify icon={appIcons.radioChecked} />}
               onChange={handleChangeComplete}
               sx={{ position: 'absolute', bottom: 15 }}
             />

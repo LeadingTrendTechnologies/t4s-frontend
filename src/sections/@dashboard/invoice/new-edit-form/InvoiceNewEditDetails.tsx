@@ -7,6 +7,7 @@ import { fNumber } from '../../../../utils/formatNumber';
 // components
 import Iconify from '../../../../components/Iconify';
 import { RHFSelect, RHFTextField } from '../../../../components/hook-form';
+import appIcons from "../../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -144,7 +145,7 @@ export default function InvoiceNewEditDetails() {
             <Button
               size="small"
               color="error"
-              startIcon={<Iconify icon="eva:trash-2-outline" />}
+              startIcon={<Iconify icon={appIcons.trash} />}
               onClick={() => handleRemove(index)}
             >
               Remove
@@ -162,7 +163,7 @@ export default function InvoiceNewEditDetails() {
       >
         <Button
           size="small"
-          startIcon={<Iconify icon="eva:plus-fill" />}
+          startIcon={<Iconify icon={appIcons.plus} />}
           onClick={handleAdd}
           sx={{ flexShrink: 0 }}
         >

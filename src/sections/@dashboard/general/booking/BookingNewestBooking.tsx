@@ -119,7 +119,7 @@ function BookingItem({ item }: { item: BookingItemProps }) {
 
         <Stack direction="row" alignItems="center" spacing={3} sx={{ color: 'text.secondary' }}>
           <Stack direction="row" alignItems="center" spacing={1}>
-            <Iconify icon={'ic:round-vpn-key'} width={16} height={16} />
+            <Iconify icon={appIcons.key} width={16} height={16} />
             <Typography variant="caption">Room {roomNumber}</Typography>
           </Stack>
 

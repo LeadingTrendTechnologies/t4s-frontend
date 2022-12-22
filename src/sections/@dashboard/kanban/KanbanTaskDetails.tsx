@@ -122,14 +122,14 @@ export default function KanbanTaskDetails({ card, isOpen, onClose, onDeleteTask 
           <Stack direction="row" spacing={1} justifyContent="flex-end" flexGrow={1}>
             <Tooltip title="Like this">
               <IconButtonAnimate size="small">
-                <Iconify icon={'ic:round-thumb-up'} width={20} height={20} />
+                <Iconify icon={appIcons.thumbsUp} width={20} height={20} />
               </IconButtonAnimate>
             </Tooltip>
 
             <>
               <Tooltip title="Attachment">
                 <IconButtonAnimate size="small" onClick={handleAttach}>
-                  <Iconify icon={'eva:attach-2-fill'} width={20} height={20} />
+                  <Iconify icon={appIcons.attachment} width={20} height={20} />
                 </IconButtonAnimate>
               </Tooltip>
               <input ref={fileInputRef} type="file" style={{ display: 'none' }} />
@@ -143,7 +143,7 @@ export default function KanbanTaskDetails({ card, isOpen, onClose, onDeleteTask 
 
             <Tooltip title="More actions">
               <IconButtonAnimate size="small">
-                <Iconify icon={'eva:more-horizontal-fill'} width={20} height={20} />
+                <Iconify icon={appIcons.moreHorizontal} width={20} height={20} />
               </IconButtonAnimate>
             </Tooltip>
           </Stack>

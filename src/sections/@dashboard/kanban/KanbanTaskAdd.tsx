@@ -95,8 +95,8 @@ export default function KanbanTaskAdd({ onAddTask, onCloseAddTask }: Props) {
                 disableRipple
                 checked={completed}
                 onChange={handleChangeCompleted}
-                icon={<Iconify icon={'eva:radio-button-off-outline'} />}
-                checkedIcon={<Iconify icon={'eva:checkmark-circle-2-outline'} />}
+                icon={<Iconify icon={appIcons.radioOff} />}
+                checkedIcon={<Iconify icon={appIcons.radioChecked} />}
               />
             </Tooltip>
 
@@ -118,7 +118,7 @@ export default function KanbanTaskAdd({ onAddTask, onCloseAddTask }: Props) {
               ) : (
                 <Tooltip title="Add due date">
                   <IconButton size="small" onClick={onOpenPicker}>
-                    <Iconify icon={'eva:calendar-fill'} width={20} height={20} />
+                    <Iconify icon={appIcons.calendar} width={20} height={20} />
                   </IconButton>
                 </Tooltip>
               )}

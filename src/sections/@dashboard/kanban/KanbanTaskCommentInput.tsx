@@ -3,6 +3,7 @@ import { Stack, Paper, Button, Tooltip, OutlinedInput, IconButton } from '@mui/m
 // components
 import Iconify from '../../../components/Iconify';
 import MyAvatar from '../../../components/MyAvatar';
+import appIcons from "../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -24,11 +25,11 @@ export default function KanbanTaskCommentInput() {
           <Stack direction="row" spacing={0.5}>
             <Tooltip title="Add photo">
               <IconButton size="small">
-                <Iconify icon={'ic:round-add-photo-alternate'} width={20} height={20} />
+                <Iconify icon={appIcons.newImage} width={20} height={20} />
               </IconButton>
             </Tooltip>
             <IconButton size="small">
-              <Iconify icon={'eva:attach-2-fill'} width={20} height={20} />
+              <Iconify icon={appIcons.attachment} width={20} height={20} />
             </IconButton>
           </Stack>
 

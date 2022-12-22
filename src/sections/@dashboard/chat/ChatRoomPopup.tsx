@@ -6,6 +6,7 @@ import { Participant } from '../../../@types/chat';
 // components
 import Iconify from '../../../components/Iconify';
 import { DialogAnimate } from '../../../components/animate';
+import appIcons from "../../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -48,21 +49,21 @@ export default function ChatRoomPopup({ participant, isOpen, onClose }: Props) {
 
         <RowStyle>
           <Iconify
-            icon={'eva:pin-fill'}
+            icon={appIcons.mapPin}
             sx={{ mr: 1, width: 16, height: 16, color: 'text.disabled' }}
           />
           <Typography variant="body2">{address}</Typography>
         </RowStyle>
         <RowStyle>
           <Iconify
-            icon={'eva:phone-fill'}
+            icon={appIcons.phone}
             sx={{ mr: 1, width: 16, height: 16, color: 'text.disabled' }}
           />
           <Typography variant="body2">{phone}</Typography>
         </RowStyle>
         <RowStyle>
           <Iconify
-            icon={'eva:email-fill'}
+            icon={appIcons.email}
             sx={{ mr: 1, width: 16, height: 16, color: 'text.disabled' }}
           />
           <Typography variant="body2">{email}</Typography>
