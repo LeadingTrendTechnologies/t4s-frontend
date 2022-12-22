@@ -9,6 +9,7 @@ import { useState } from 'react';
 import { downloadReservationList } from 'src/api/reservation';
 import download from 'downloadjs';
 import { useSnackbar } from 'notistack';
+import appIcons from "../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -75,7 +76,7 @@ export default function DownloadReservations() {
               variant="contained"
             >
               <Iconify
-                icon={'akar-icons:download'}
+                icon={appIcons.download}
                 width={23}
                 height={23}
                 sx={{ mb: 0.5, mr: 1 }}

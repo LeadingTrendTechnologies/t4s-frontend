@@ -6,6 +6,7 @@ import Iconify from 'src/components/Iconify';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
 import EmptyCart from '../../assets/illustration_empty_cart-min.png';
 import { CartDisplay } from './cart/CartDisplay';
+import appIcons from "../../appIcons";
 
 export const ShoppingCart = () => {
   const { cart, clearShoppingData } = useContext(ShoppingContext);
@@ -33,7 +34,7 @@ export const ShoppingCart = () => {
         <Typography variant="h5" sx={{ mb: -1, mr: 1 }}>
           To begin scanning
         </Typography>
-        <Iconify icon={'akar-icons:arrow-back'} color="#95979D" rotate={1} width={40} height={40} />
+        <Iconify icon={appIcons.arrow.full.back} color="#95979D" rotate={1} width={40} height={40} />
       </Grid>
       <Grid sx={{ marginTop: '4rem' }}>
         <EmptyContent

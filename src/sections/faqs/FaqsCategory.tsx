@@ -18,6 +18,7 @@ import useResponsive from '../../hooks/useResponsive';
 import Image from '../../components/Image';
 import Iconify from '../../components/Iconify';
 import { MotionViewport, varFade } from '../../components/animate';
+import appIcons from "../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -66,7 +67,7 @@ export default function FaqsCategory() {
       <>
         <AppBar position="absolute" color="transparent" sx={{ top: -120, boxShadow: 0 }}>
           <Toolbar>
-            <Button startIcon={<Iconify icon="eva:menu-2-fill" />} onClick={onOpen}>
+            <Button startIcon={<Iconify icon={appIcons.menu} />} onClick={onOpen}>
               Categories
             </Button>
           </Toolbar>

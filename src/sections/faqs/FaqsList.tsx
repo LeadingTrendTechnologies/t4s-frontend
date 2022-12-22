@@ -4,6 +4,7 @@ import { getSchools } from 'src/api/schools';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
 // components
 import Iconify from '../../components/Iconify';
+import appIcons from "../../appIcons";
 
 // ----------------------------------------------------------------------
 const items: string[] = [
@@ -73,7 +74,7 @@ export default function FaqsList() {
       {questions.map((accordion) => (
         <Accordion key={accordion.id}>
           <AccordionSummary
-            expandIcon={<Iconify icon={'eva:arrow-ios-downward-fill'} width={20} height={20} />}
+            expandIcon={<Iconify icon={appIcons.arrow.empty.down} width={20} height={20} />}
           >
             <Typography variant="subtitle1">{accordion.heading}</Typography>
           </AccordionSummary>

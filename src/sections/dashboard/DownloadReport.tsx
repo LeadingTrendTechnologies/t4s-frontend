@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import download from 'downloadjs';
 import { useSnackbar } from 'notistack';
 import { generateItemReport } from 'src/api/inventory';
+import appIcons from "../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -97,7 +98,7 @@ export default function DownloadReport() {
             sx={{ mt: 2 }}
             variant="contained"
           >
-            <Iconify icon={'akar-icons:download'} width={23} height={23} sx={{ mb: 0.5, mr: 1 }} />
+            <Iconify icon={appIcons.download} width={23} height={23} sx={{ mb: 0.5, mr: 1 }} />
             Generate Report
           </LoadingButton>
         </Grid>

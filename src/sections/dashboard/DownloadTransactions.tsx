@@ -7,6 +7,7 @@ import { LoadingButton } from '@mui/lab';
 import { useState } from 'react';
 import download from 'downloadjs';
 import { useSnackbar } from 'notistack';
+import appIcons from "../../appIcons";
 
 // ----------------------------------------------------------------------
 
@@ -74,7 +75,7 @@ export default function DownloadTransactions() {
               variant="contained"
             >
               <Iconify
-                icon={'akar-icons:download'}
+                icon={appIcons.download}
                 width={23}
                 height={23}
                 sx={{ mb: 0.5, mr: 1 }}

@@ -15,7 +15,8 @@ export default {
     full: {
       diagonalDownLeft: 'eva:diagonal-arrow-left-down-fill',
       diagonalUpRight: 'eva:diagonal-arrow-right-up-fill',
-      left: 'akar-icons:arrow-left'
+      left: 'akar-icons:arrow-left',
+      back: 'akar-icons:arrow-back'
     },
   },
   bell: 'eva:bell-fill',
@@ -29,7 +30,7 @@ export default {
   },
   close: 'eva:close-fill',
   copyIcon: 'eva:copy-fill',
-  download: 'eva:download-outline',
+  download: 'akar-icons:download',
   doubleCheck: 'eva:done-all-fill',
   editPencil: 'eva:edit-fill',
   email: 'clarity:email-line',
