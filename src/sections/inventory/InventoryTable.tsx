@@ -10,7 +10,6 @@ import {
   InputAdornment,
   useTheme,
   useMediaQuery,
-  Skeleton,
 } from '@mui/material';
 import { ResponsiveTable } from 'src/components/table/ResponsiveTable';
 import { Icon } from '@iconify/react';

@@ -1,20 +1,11 @@
-import {
-  Dialog,
-  AppBar,
-  Toolbar,
-  IconButton,
-  Typography,
-  Button,
-  Grid,
-  Slide,
-} from '@mui/material';
+import { Dialog, AppBar, Toolbar, Typography, Button, Grid, Slide } from '@mui/material';
 import { TransitionProps } from '@mui/material/transitions';
 import React, { FC, useContext, useEffect, useState } from 'react';
 import { BinItem } from 'src/@types/item';
 import Iconify from 'src/components/Iconify';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
 import { ItemDetails } from './itemDetails';
-import appIcons from "../../../appIcons";
+import appIcons from '../../../appIcons';
 
 interface ItemDisplayProps {
   open: boolean;
@@ -46,11 +37,7 @@ export const ItemDisplay: FC<ItemDisplayProps> = (props) => {
   }, [items]);
 
   useEffect(() => {
-    setDisableSave(
-      itemsList.some((item) => {
-        return item.takeAmount > item.limit;
-      })
-    );
+    setDisableSave(itemsList.some((item) => item.takeAmount > item.limit));
   }, [itemsList]);
 
   const onSave = () => {
@@ -80,13 +67,7 @@ export const ItemDisplay: FC<ItemDisplayProps> = (props) => {
     >
       <AppBar sx={{ py: 1 }}>
         <Toolbar>
-          <Iconify
-            onClick={onClose}
-            sx={{ mx: 1 }}
-            icon={appIcons.close}
-            height={30}
-            width={30}
-          />
+          <Iconify onClick={onClose} sx={{ mx: 1 }} icon={appIcons.close} height={30} width={30} />
           <Typography sx={{ ml: 2, flex: 1 }} variant="h5" component="div">
             Select Items
           </Typography>

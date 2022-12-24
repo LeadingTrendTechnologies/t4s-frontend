@@ -3,7 +3,6 @@ import {
   Container,
   Grid,
   InputAdornment,
-  Skeleton,
   Stack,
   StackProps,
   styled,

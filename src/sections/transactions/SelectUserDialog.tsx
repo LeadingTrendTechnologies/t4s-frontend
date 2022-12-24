@@ -55,16 +55,14 @@ export const SelectUserDialog: FC<SelectUserDialogProps> = (props) => {
   }, [selectedUser]);
 
   useEffect(() => {
-    setUsersList(() => {
-      return users
-        ? users.map((userInfo: User) => {
-            return {
-              ...userInfo,
-              label: `${userInfo.firstName} ${userInfo.lastName}`,
-            };
-          })
-        : [];
-    });
+    setUsersList(() =>
+      users
+        ? users.map((userInfo: User) => ({
+            ...userInfo,
+            label: `${userInfo.firstName} ${userInfo.lastName}`,
+          }))
+        : []
+    );
   }, [users]);
 
   const onCancel = () => {

@@ -56,17 +56,15 @@ export const TransactionUserInfo: FC<TransactionUserInfosProps> = (props) => {
   };
 
   const onUserChange = (user: User) => {
-    setTransactionInfo((oldState) => {
-      return {
-        ...oldState,
-        name: `${user.firstName} ${user.lastName}`,
-        email: user.email,
-        school: user.school,
-        grade: user.grade,
-        userId: user.userId,
-        classLoad: user.classLoad || 0,
-      };
-    });
+    setTransactionInfo((oldState) => ({
+      ...oldState,
+      name: `${user.firstName} ${user.lastName}`,
+      email: user.email,
+      school: user.school,
+      grade: user.grade,
+      userId: user.userId,
+      classLoad: user.classLoad || 0,
+    }));
     toggleOpen();
   };
 

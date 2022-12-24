@@ -50,16 +50,14 @@ export const EventForm: FC<EventFormProps> = (props) => {
   };
 
   const defaultValues = useMemo(
-    () => {
-      return {
-        _id: event._id,
-        spotId: event.spotId,
-        name: event.name,
-        description: event.description,
-        start: event.start,
-        end: event.end,
-      };
-    },
+    () => ({
+      _id: event._id,
+      spotId: event.spotId,
+      name: event.name,
+      description: event.description,
+      start: event.start,
+      end: event.end,
+    }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [event]
   );
@@ -161,9 +159,7 @@ export const EventForm: FC<EventFormProps> = (props) => {
   );
 
   const showCancelButton = useMemo(
-    () => {
-      return JSON.stringify(values) !== JSON.stringify(defaultValues);
-    },
+    () => JSON.stringify(values) !== JSON.stringify(defaultValues),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [values, isNew, event]
   );

@@ -5,11 +5,9 @@ import {
   DialogTitle,
   Grid,
   TextField,
-  Typography,
   useMediaQuery,
   useTheme,
 } from '@mui/material';
-import { title } from 'process';
 import React, { FC, useState } from 'react';
 
 interface IncrementAmountDialogProps {

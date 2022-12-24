@@ -3,12 +3,12 @@ import React, { FC, useContext } from 'react';
 import QrReader from 'react-qr-reader';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
 
-interface QrCodeReader {
+interface QrCodeReaderProps {
   setData: React.Dispatch<React.SetStateAction<string | null>>;
   showReader: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-export const QrCodeReader: FC<QrCodeReader> = (props) => {
+export const QrCodeReader: FC<QrCodeReaderProps> = (props) => {
   const { setData, showReader } = props;
   const { toggleScanner } = useContext(ShoppingContext);
 

@@ -23,32 +23,30 @@ export const InputCode: FC<InputCodeProps> = ({
   onMaxInputHit,
   gotInfoSuccessfully,
   message,
-}) => {
-  return (
-    <Grid container flexDirection="column" justifyContent="center">
-      <Typography textAlign="center" sx={{ mb: 2 }}>
-        Input your shopping code below.
-      </Typography>
+}) => (
+  <Grid container flexDirection="column" justifyContent="center">
+    <Typography textAlign="center" sx={{ mb: 2 }}>
+      Input your shopping code below.
+    </Typography>
 
-      <Box
-        sx={{
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-          flexDirection: 'column',
-        }}
-      >
-        <VerifyCodeForm
-          methods={methods}
-          onMaxInputHit={onMaxInputHit}
-          disabled={!!message && gotInfoSuccessfully}
-        />
-        {message && (
-          <Alert sx={{ mt: 2 }} severity={gotInfoSuccessfully ? 'success' : 'error'}>
-            {message}
-          </Alert>
-        )}
-      </Box>
-    </Grid>
-  );
-};
+    <Box
+      sx={{
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        flexDirection: 'column',
+      }}
+    >
+      <VerifyCodeForm
+        methods={methods}
+        onMaxInputHit={onMaxInputHit}
+        disabled={!!message && gotInfoSuccessfully}
+      />
+      {message && (
+        <Alert sx={{ mt: 2 }} severity={gotInfoSuccessfully ? 'success' : 'error'}>
+          {message}
+        </Alert>
+      )}
+    </Box>
+  </Grid>
+);

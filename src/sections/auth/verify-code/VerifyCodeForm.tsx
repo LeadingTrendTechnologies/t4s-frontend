@@ -55,7 +55,7 @@ const VerifyCodeForm: React.FC<VerifyCodeFormProps> = (props) => {
 
     const fieldIntIndex = Number(fieldIndex);
 
-    if (fieldIntIndex == 4 && value && onMaxInputHit) {
+    if (fieldIntIndex === 4 && value && onMaxInputHit) {
       const code = methods.getValues();
       onMaxInputHit(`${Object.values(code).join('')}${value}`);
     }

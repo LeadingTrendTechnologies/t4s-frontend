@@ -1,8 +1,7 @@
 import { Button, Grid, TextField } from '@mui/material';
 import React, { FC } from 'react';
-import { BinItem } from 'src/@types/item';
 import Iconify from 'src/components/Iconify';
-import appIcons from "../../appIcons";
+import appIcons from '../../appIcons';
 
 interface UpdateAmountProps {
   decreaseAmount: () => void;

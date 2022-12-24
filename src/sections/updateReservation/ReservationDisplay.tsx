@@ -23,9 +23,9 @@ export const ReservationDisplay: React.FC<ReservationDisplayProps> = (props) => 
   }, [reservations]);
 
   const removeReservation = (reservationId: string) => {
-    setReservationList((oldData) => {
-      return oldData.filter((reservationInfo) => reservationInfo.id !== reservationId);
-    });
+    setReservationList((oldData) =>
+      oldData.filter((reservationInfo) => reservationInfo.id !== reservationId)
+    );
   };
 
   return (

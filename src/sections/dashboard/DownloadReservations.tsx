@@ -9,7 +9,7 @@ import { useState } from 'react';
 import { downloadReservationList } from 'src/api/reservation';
 import download from 'downloadjs';
 import { useSnackbar } from 'notistack';
-import appIcons from "../../appIcons";
+import appIcons from '../../appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -59,13 +59,11 @@ export default function DownloadReservations() {
               fullWidth
               label="Event"
             >
-              {data.map((event: Event) => {
-                return (
-                  <MenuItem key={event._id} value={event._id}>
-                    {new Date(event.start).toDateString()}
-                  </MenuItem>
-                );
-              })}
+              {data.map((event: Event) => (
+                <MenuItem key={event._id} value={event._id}>
+                  {new Date(event.start).toDateString()}
+                </MenuItem>
+              ))}
             </TextField>
             <LoadingButton
               loading={isGettingDetails}
@@ -75,12 +73,7 @@ export default function DownloadReservations() {
               sx={{ mt: 2 }}
               variant="contained"
             >
-              <Iconify
-                icon={appIcons.download}
-                width={23}
-                height={23}
-                sx={{ mb: 0.5, mr: 1 }}
-              />
+              <Iconify icon={appIcons.download} width={23} height={23} sx={{ mb: 0.5, mr: 1 }} />
               Download Reservation List
             </LoadingButton>
           </Grid>

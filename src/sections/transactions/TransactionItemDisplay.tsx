@@ -1,4 +1,4 @@
-import { Typography, Button, Divider, Stack, Grid } from '@mui/material';
+import { Typography, Button, Stack, Grid } from '@mui/material';
 import React, { FC, useEffect, useState } from 'react';
 import { BinItem } from 'src/@types/item';
 import { Transaction } from 'src/@types/transactions';

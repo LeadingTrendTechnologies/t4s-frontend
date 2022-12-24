@@ -20,9 +20,9 @@ import { AddItem, BinItem, Item } from 'src/@types/item';
 import { getAdminInventory } from 'src/api/inventory';
 import Iconify from 'src/components/Iconify';
 import useResponsive from 'src/hooks/useResponsive';
-import appIcons from "../../appIcons";
+import appIcons from '../../appIcons';
 
-interface EditItemListDialog {
+interface EditItemListDialogProps {
   open: boolean;
   handleClose: () => void;
   onSave: (checkedItems: BinItem[]) => void;
@@ -57,7 +57,7 @@ const Transition = React.forwardRef(function Transition(
   return <Slide direction="up" ref={ref} {...props} />;
 });
 
-export const EditItemListDialog: FC<EditItemListDialog> = (props) => {
+export const EditItemListDialog: FC<EditItemListDialogProps> = (props) => {
   const { open, handleClose, onSave, currentList } = props;
   const isMobile = useResponsive('down', 'sm');
 
@@ -233,22 +233,20 @@ export const EditItemListDialog: FC<EditItemListDialog> = (props) => {
             <ResponsiveDialogContent sx={{ pt: 2 }}>
               <Grid>
                 {!!items.length ? (
-                  items.map((item, idx) => {
-                    if (
-                      !searchInput ||
-                      item.name.toLowerCase().includes(searchInput.toLowerCase())
-                    ) {
-                      return (
-                        <Grid container alignItems="center" key={item._id}>
-                          <Checkbox
-                            checked={item.isChecked}
-                            onChange={() => handleOnCheck(idx, !item.isChecked)}
-                          />
-                          <Typography>{item.name}</Typography>
-                        </Grid>
-                      );
-                    }
-                  })
+                  items
+                    .filter(
+                      (item) =>
+                        !searchInput || item.name.toLowerCase().includes(searchInput.toLowerCase())
+                    )
+                    .map((item, idx) => (
+                      <Grid container alignItems="center" key={item._id}>
+                        <Checkbox
+                          checked={item.isChecked}
+                          onChange={() => handleOnCheck(idx, !item.isChecked)}
+                        />
+                        <Typography>{item.name}</Typography>
+                      </Grid>
+                    ))
                 ) : (
                   <Grid container justifyContent="center" sx={{ mt: 5 }}>
                     <Typography textAlign="center">No Items Available</Typography>

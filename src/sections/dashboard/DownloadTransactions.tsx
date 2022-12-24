@@ -7,7 +7,7 @@ import { LoadingButton } from '@mui/lab';
 import { useState } from 'react';
 import download from 'downloadjs';
 import { useSnackbar } from 'notistack';
-import appIcons from "../../appIcons";
+import appIcons from '../../appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -58,13 +58,11 @@ export default function DownloadTransactions() {
               fullWidth
               label="Past Event"
             >
-              {data.map((event: string) => {
-                return (
-                  <MenuItem key={event} value={event}>
-                    {event}
-                  </MenuItem>
-                );
-              })}
+              {data.map((event: string) => (
+                <MenuItem key={event} value={event}>
+                  {event}
+                </MenuItem>
+              ))}
             </TextField>
             <LoadingButton
               loading={isGettingDetails}
@@ -74,12 +72,7 @@ export default function DownloadTransactions() {
               sx={{ mt: 2 }}
               variant="contained"
             >
-              <Iconify
-                icon={appIcons.download}
-                width={23}
-                height={23}
-                sx={{ mb: 0.5, mr: 1 }}
-              />
+              <Iconify icon={appIcons.download} width={23} height={23} sx={{ mb: 0.5, mr: 1 }} />
               Download Past Event
             </LoadingButton>
           </Grid>

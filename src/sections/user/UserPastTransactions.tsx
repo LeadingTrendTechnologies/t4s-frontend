@@ -7,16 +7,14 @@ interface UserPastTransactionsProps {
   transactions: Transaction[];
 }
 
-export const UserPastTransactions: FC<UserPastTransactionsProps> = ({ transactions }) => {
-  return (
-    <Grid xs={12} md={8} sx={{ mt: 6 }}>
-      <Typography variant="h3">Past Transactions</Typography>
-      <Typography variant="subtitle1">Within the last two years</Typography>
-      <Grid sx={{ mt: 2 }}>
-        {transactions.map((transaction) => (
-          <PastTransaction key={transaction._id} transaction={transaction} />
-        ))}
-      </Grid>
+export const UserPastTransactions: FC<UserPastTransactionsProps> = ({ transactions }) => (
+  <Grid xs={12} md={8} sx={{ mt: 6 }}>
+    <Typography variant="h3">Past Transactions</Typography>
+    <Typography variant="subtitle1">Within the last two years</Typography>
+    <Grid sx={{ mt: 2 }}>
+      {transactions.map((transaction) => (
+        <PastTransaction key={transaction._id} transaction={transaction} />
+      ))}
     </Grid>
-  );
-};
+  </Grid>
+);
