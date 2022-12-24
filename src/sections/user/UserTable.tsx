@@ -20,6 +20,8 @@ import { ROOTS_DASHBOARD, path } from 'src/routes/paths';
 import { QueryKey, useMutateData } from 'src/hooks/useQueryHook';
 import { deleteUser } from 'src/api/user';
 import { useSnackbar } from 'notistack';
+import RenderComponent from '../../components/RenderComponent';
+import TableWithSearchLoadingScreen from '../../components/loadingScreens/TableWithSearchLoadingScreen';
 
 const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props} />)(
   ({ theme }) => ({
@@ -89,38 +91,35 @@ export const UserTable: React.FC<ResponsiveTableProps> = (props) => {
             }}
             justifyContent="flex-start"
           >
-            {!props.isLoading ? (
-              <TextField
-                fullWidth={isMobile}
-                label="Search"
-                sx={{ width: isMobile ? '100%' : '400px' }}
-                onChange={(e) => setSearchText(e.target.value)}
-                value={searchText}
-                InputProps={{
-                  endAdornment: (
-                    <InputAdornment position="end">
-                      {searchText && (
-                        <Icon
-                          icon="bi:x-lg"
-                          width={20}
-                          style={{ marginRight: '0.5rem' }}
-                          onClick={() => setSearchText('')}
-                        />
-                      )}
-                      <Icon icon="ant-design:search-outlined" width={25} />
-                    </InputAdornment>
-                  ),
-                }}
-              />
-            ) : (
-              <Skeleton
-                animation="pulse"
-                variant="rectangular"
-                width={isMobile ? '100%' : '400px'}
-                height={55}
-                sx={{ borderRadius: '6px' }}
-              />
-            )}
+            <RenderComponent status={props.status}>
+              <RenderComponent.Content>
+                <TextField
+                  fullWidth={isMobile}
+                  label="Search"
+                  sx={{ width: isMobile ? '100%' : '400px' }}
+                  onChange={(e) => setSearchText(e.target.value)}
+                  value={searchText}
+                  InputProps={{
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        {searchText && (
+                          <Icon
+                            icon="bi:x-lg"
+                            width={20}
+                            style={{ marginRight: '0.5rem' }}
+                            onClick={() => setSearchText('')}
+                          />
+                        )}
+                        <Icon icon="ant-design:search-outlined" width={25} />
+                      </InputAdornment>
+                    ),
+                  }}
+                />
+              </RenderComponent.Content>
+              <RenderComponent.Loading>
+                <TableWithSearchLoadingScreen />
+              </RenderComponent.Loading>
+            </RenderComponent>
           </Grid>
 
           <ResponsiveTable {...props} rows={data} onModify={onModify} />

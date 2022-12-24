@@ -14,6 +14,7 @@ import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
 import { socket } from 'src/socket';
 import socketIO from 'src/models/socketIO';
 import { useSnackbar } from 'notistack';
+import { Status } from '../../components/RenderComponent';
 
 const columns = [
   {
@@ -175,6 +176,7 @@ const ReservationList = () => {
             links={[{ name: 'Dashboard', href: PATH_DASHBOARD.root }, { name: 'Reservations' }]}
           />
           <ReservationTable
+            status={Status.success}
             columns={columns}
             rows={reservations}
             isLoading={isLoading}

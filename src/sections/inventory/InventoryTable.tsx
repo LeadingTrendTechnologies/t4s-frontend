@@ -24,6 +24,8 @@ import { PATH_DASHBOARD } from 'src/routes/paths';
 import { ModifyItemProvider } from 'src/contexts/ModifyItemContext';
 import { LoadingButton } from '@mui/lab';
 import download from 'downloadjs';
+import RenderComponent from '../../components/RenderComponent';
+import TableWithSearchLoadingScreen from '../../components/loadingScreens/TableWithSearchLoadingScreen';
 
 const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props} />)(
   ({ theme }) => ({
@@ -150,52 +152,49 @@ const InventoryTable: React.FC<InventoryTableProps> = (props) => {
               }}
               justifyContent="flex-start"
             >
-              {!props.isLoading ? (
-                <Grid
-                  container
-                  justifyContent="space-between"
-                  direction={isMobile ? 'column-reverse' : 'row'}
-                >
-                  <TextField
-                    fullWidth={isMobile}
-                    label="Search"
-                    sx={{ width: isMobile ? '100%' : '400px', mt: isMobile ? 3 : 0 }}
-                    onChange={(e) => setSearchText(e.target.value)}
-                    value={searchText}
-                    InputProps={{
-                      endAdornment: (
-                        <InputAdornment position="end">
-                          {searchText && (
-                            <Icon
-                              icon="bi:x-lg"
-                              width={20}
-                              style={{ marginRight: '0.5rem' }}
-                              onClick={() => setSearchText('')}
-                            />
-                          )}
-                          <Icon icon="ant-design:search-outlined" width={25} />
-                        </InputAdornment>
-                      ),
-                    }}
-                  />
-
-                  <LoadingButton
-                    loading={downloadingCart}
-                    onClick={onDownloadCart}
-                    variant="contained"
+              <RenderComponent status={restProps.status}>
+                <RenderComponent.Content>
+                  <Grid
+                    container
+                    justifyContent="space-between"
+                    direction={isMobile ? 'column-reverse' : 'row'}
                   >
-                    Download Cart
-                  </LoadingButton>
-                </Grid>
-              ) : (
-                <Skeleton
-                  animation="pulse"
-                  variant="rectangular"
-                  width={isMobile ? '100%' : '400px'}
-                  height={55}
-                  sx={{ borderRadius: '6px' }}
-                />
-              )}
+                    <TextField
+                      fullWidth={isMobile}
+                      label="Search"
+                      sx={{ width: isMobile ? '100%' : '400px', mt: isMobile ? 3 : 0 }}
+                      onChange={(e) => setSearchText(e.target.value)}
+                      value={searchText}
+                      InputProps={{
+                        endAdornment: (
+                          <InputAdornment position="end">
+                            {searchText && (
+                              <Icon
+                                icon="bi:x-lg"
+                                width={20}
+                                style={{ marginRight: '0.5rem' }}
+                                onClick={() => setSearchText('')}
+                              />
+                            )}
+                            <Icon icon="ant-design:search-outlined" width={25} />
+                          </InputAdornment>
+                        ),
+                      }}
+                    />
+
+                    <LoadingButton
+                      loading={downloadingCart}
+                      onClick={onDownloadCart}
+                      variant="contained"
+                    >
+                      Download Cart
+                    </LoadingButton>
+                  </Grid>
+                </RenderComponent.Content>
+                <RenderComponent.Loading>
+                  <TableWithSearchLoadingScreen />
+                </RenderComponent.Loading>
+              </RenderComponent>
             </Grid>
 
             <ResponsiveTable {...restProps} rows={data} onModify={onModify} />

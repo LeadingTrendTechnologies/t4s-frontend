@@ -1,15 +1,14 @@
 import {
-  Container,
   Card,
+  Container,
+  Grid,
+  InputAdornment,
   Stack,
   StackProps,
   styled,
+  TextField,
   useMediaQuery,
   useTheme,
-  TextField,
-  Grid,
-  InputAdornment,
-  Skeleton,
 } from '@mui/material';
 import { useSnackbar } from 'notistack';
 import { FC, useEffect, useState } from 'react';
@@ -22,10 +21,13 @@ import { ModifyItemProvider } from 'src/contexts/ModifyItemContext';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import { Icon } from '@iconify/react';
 import { ConfirmDeleteTransaction } from './ConfirmDeleteTransaction';
+import RenderComponent, { Status } from '../../components/RenderComponent';
+import { TableWithSearchLoadingScreen } from '../../components/loadingScreens';
 
 interface TransactionTableProps {
   transactions: TransactionDisplay[];
   isLoading: boolean;
+  status: Status;
 }
 
 const columns = [
@@ -66,7 +68,11 @@ const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props}
   })
 );
 
-export const TransactionTable: FC<TransactionTableProps> = ({ transactions, isLoading }) => {
+export const TransactionTable: FC<TransactionTableProps> = ({
+  transactions,
+  isLoading,
+  status,
+}) => {
   const navigate = useNavigate();
   const { enqueueSnackbar } = useSnackbar();
   const theme = useTheme();
@@ -162,40 +168,38 @@ export const TransactionTable: FC<TransactionTableProps> = ({ transactions, isLo
               }}
               justifyContent="flex-start"
             >
-              {!isLoading ? (
-                <TextField
-                  fullWidth={isMobile}
-                  label="Search"
-                  sx={{ width: isMobile ? '100%' : '400px', mt: isMobile ? 3 : 0 }}
-                  onChange={(e) => setSearchText(e.target.value)}
-                  value={searchText}
-                  InputProps={{
-                    endAdornment: (
-                      <InputAdornment position="end">
-                        {searchText && (
-                          <Icon
-                            icon="bi:x-lg"
-                            width={20}
-                            style={{ marginRight: '0.5rem' }}
-                            onClick={() => setSearchText('')}
-                          />
-                        )}
-                        <Icon icon="ant-design:search-outlined" width={25} />
-                      </InputAdornment>
-                    ),
-                  }}
-                />
-              ) : (
-                <Skeleton
-                  animation="pulse"
-                  variant="rectangular"
-                  width={isMobile ? '100%' : '400px'}
-                  height={55}
-                  sx={{ borderRadius: '6px' }}
-                />
-              )}
+              <RenderComponent status={status}>
+                <RenderComponent.Content>
+                  <TextField
+                    fullWidth={isMobile}
+                    label="Search"
+                    sx={{ width: isMobile ? '100%' : '400px', mt: isMobile ? 3 : 0 }}
+                    onChange={(e) => setSearchText(e.target.value)}
+                    value={searchText}
+                    InputProps={{
+                      endAdornment: (
+                        <InputAdornment position="end">
+                          {searchText && (
+                            <Icon
+                              icon="bi:x-lg"
+                              width={20}
+                              style={{ marginRight: '0.5rem' }}
+                              onClick={() => setSearchText('')}
+                            />
+                          )}
+                          <Icon icon="ant-design:search-outlined" width={25} />
+                        </InputAdornment>
+                      ),
+                    }}
+                  />
+                </RenderComponent.Content>
+                <RenderComponent.Loading>
+                  <TableWithSearchLoadingScreen />
+                </RenderComponent.Loading>
+              </RenderComponent>
             </Grid>
             <ResponsiveTable
+              status={status}
               isEditable
               columns={columns}
               rows={data}

@@ -1,4 +1,4 @@
-import { Container, Button } from '@mui/material';
+import { Button, Container } from '@mui/material';
 import React, { useEffect, useState } from 'react';
 import HeaderBreadcrumbs from 'src/components/HeaderBreadcrumbs';
 import Iconify from 'src/components/Iconify';
@@ -11,6 +11,7 @@ import InventoryTable from 'src/sections/inventory/InventoryTable';
 import { socket } from 'src/socket';
 import socketIO from 'src/models/socketIO';
 import appIcons from 'src/appIcons';
+import { Status } from '../../components/RenderComponent';
 
 const columns = [
   {
@@ -40,6 +41,7 @@ const InventoryList = () => {
 
   const [items, setItems] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [status, setStatus] = useState<Status>(() => Status.loading);
 
   const onInventoryChange = (operationType: string, document: any) => {
     if (document) {
@@ -78,13 +80,15 @@ const InventoryList = () => {
   };
 
   useEffect(() => {
+    setStatus(Status.loading);
     getAdminInventory()
       .then((response) => {
         setItems(response);
         setIsLoading(false);
+        setStatus(Status.success);
       })
       .catch((error) => {
-        setIsLoading(false);
+        setStatus(Status.error);
       });
 
     socket.on('itemUpdate', (data) => {
@@ -109,7 +113,14 @@ const InventoryList = () => {
             </Button>
           }
         />
-        <InventoryTable isEditable isAdmin isLoading={isLoading} columns={columns} rows={items} />
+        <InventoryTable
+          status={status}
+          isEditable
+          isAdmin
+          isLoading={isLoading}
+          columns={columns}
+          rows={items}
+        />
       </Container>
     </Page>
   );

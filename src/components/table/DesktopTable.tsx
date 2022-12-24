@@ -18,6 +18,8 @@ import TableHeadCustom from './TableHeadCustom';
 import NoDataImage from '../../assets/nodata-found.png';
 import Iconify from '../Iconify';
 import appIcons from 'src/appIcons';
+import RenderComponent from '../RenderComponent';
+import TableContentsLoadingScreen from '../loadingScreens/TableContentsLoadingScreen';
 
 function applySortFilter({
   tableData,
@@ -50,7 +52,7 @@ function applySortFilter({
 
 export const DesktopTable: React.FC<TableProps> = (props) => {
   const {
-    isLoading,
+    status,
     isEditable = false,
     onModify,
     defaultOrderBy = '',
@@ -75,65 +77,61 @@ export const DesktopTable: React.FC<TableProps> = (props) => {
   return (
     <>
       <TableContainer sx={{ width: '100%' }}>
-        {isLoading ? (
-          <Grid sx={{ px: 2 }}>
-            <Skeleton
-              animation="pulse"
-              variant="rectangular"
-              height={450}
-              sx={{ borderRadius: '6px' }}
-            />
-          </Grid>
-        ) : (
-          <Table>
-            <TableHeadCustom
-              order={order}
-              orderBy={orderBy}
-              headLabel={props.columns}
-              rowCount={rows.length}
-              numSelected={selected.length}
-              onSort={onSort}
-            />
-            {rows.length > 0 ? (
-              <TableBody>
-                {dataFiltered
-                  .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                  .map((row: Row, idx) => (
-                    <TableRow key={idx}>
-                      {props.columns.map((column) => (
-                        <TableCell key={column.key}>{row[column.key]}</TableCell>
-                      ))}
-                      {isEditable && onModify && !deleteOnly && (
-                        <ModifyItemTableCell index={idx} onModify={onModify} row={row} />
-                      )}
-                      {onModify && deleteOnly && (
-                        <TableCell>
-                          <Tooltip title="Delete">
-                            <Button
-                              sx={{ color: 'error.main' }}
-                              onClick={() => onModify(ModifyType.Delete, row)}
-                            >
-                              <Iconify icon={appIcons.trash} height={25} width={25} />
-                            </Button>
-                          </Tooltip>
-                        </TableCell>
-                      )}
-                    </TableRow>
-                  ))}
-              </TableBody>
-            ) : (
-              <TableBody>
-                <TableRow>
-                  <TableCell colSpan={7}>
-                    <Grid container justifyContent="center">
-                      <img alt="No data" src={NoDataImage} />
-                    </Grid>
-                  </TableCell>
-                </TableRow>
-              </TableBody>
-            )}
-          </Table>
-        )}
+        <RenderComponent status={status}>
+          <RenderComponent.Content>
+            <Table>
+              <TableHeadCustom
+                order={order}
+                orderBy={orderBy}
+                headLabel={props.columns}
+                rowCount={rows.length}
+                numSelected={selected.length}
+                onSort={onSort}
+              />
+              {rows.length > 0 ? (
+                <TableBody>
+                  {dataFiltered
+                    .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                    .map((row: Row, idx) => (
+                      <TableRow key={idx}>
+                        {props.columns.map((column) => (
+                          <TableCell key={column.key}>{row[column.key]}</TableCell>
+                        ))}
+                        {isEditable && onModify && !deleteOnly && (
+                          <ModifyItemTableCell index={idx} onModify={onModify} row={row} />
+                        )}
+                        {onModify && deleteOnly && (
+                          <TableCell>
+                            <Tooltip title="Delete">
+                              <Button
+                                sx={{ color: 'error.main' }}
+                                onClick={() => onModify(ModifyType.Delete, row)}
+                              >
+                                <Iconify icon={appIcons.trash} height={25} width={25} />
+                              </Button>
+                            </Tooltip>
+                          </TableCell>
+                        )}
+                      </TableRow>
+                    ))}
+                </TableBody>
+              ) : (
+                <TableBody>
+                  <TableRow>
+                    <TableCell colSpan={7}>
+                      <Grid container justifyContent="center">
+                        <img alt="No data" src={NoDataImage} />
+                      </Grid>
+                    </TableCell>
+                  </TableRow>
+                </TableBody>
+              )}
+            </Table>
+          </RenderComponent.Content>
+          <RenderComponent.Loading>
+            <TableContentsLoadingScreen />
+          </RenderComponent.Loading>
+        </RenderComponent>
       </TableContainer>
       <TablePagination
         rowsPerPageOptions={[10, 30, { value: rows.length, label: 'All' }]}

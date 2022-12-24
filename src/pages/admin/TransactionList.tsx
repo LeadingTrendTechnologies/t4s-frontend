@@ -9,13 +9,14 @@ import { TransactionTable } from 'src/sections/transactions/TransactionTable';
 import { Link as RouterLink } from 'react-router-dom';
 import { Transaction, TransactionDisplay } from 'src/@types/transactions';
 import { getEvents } from 'src/api/calendar';
-import { useGetData, QueryKey } from 'src/hooks/useQueryHook';
+import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
 import { Event } from 'src/@types/calendar';
 import { getTransactions } from 'src/api/transactions';
 import { formatTime } from 'src/utils/formatTime';
 import { socket } from 'src/socket';
 import socketIO from 'src/models/socketIO';
 import appIcons from 'src/appIcons';
+import { Status } from '../../components/RenderComponent';
 
 const TransactionList = () => {
   const { themeStretch } = useSettings();
@@ -25,6 +26,7 @@ const TransactionList = () => {
   const [transactions, setTransactions] = useState<TransactionDisplay[]>([]);
   const [event, setEvent] = useState<Event | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [status, setStatus] = useState<Status>(Status.loading);
 
   useEffect(() => {
     if (data) {
@@ -85,6 +87,7 @@ const TransactionList = () => {
   };
 
   useEffect(() => {
+    setStatus(Status.loading);
     setIsLoading(true);
     getTransactions(event?._id || 'needs-event')
       .then((response) => {
@@ -96,12 +99,11 @@ const TransactionList = () => {
           };
         });
         setTransactions(formattedTransactions);
+        setStatus(Status.success);
       })
       .catch((err) => {
+        setStatus(Status.error);
         console.error(err);
-      })
-      .finally(() => {
-        setIsLoading(false);
       });
   }, [event]);
 
@@ -122,7 +124,7 @@ const TransactionList = () => {
             </Button>
           }
         />
-        <TransactionTable transactions={transactions} isLoading={isLoading} />
+        <TransactionTable status={status} transactions={transactions} isLoading={isLoading} />
       </Container>
     </Page>
   );

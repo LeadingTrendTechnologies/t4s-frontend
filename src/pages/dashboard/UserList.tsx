@@ -14,7 +14,8 @@ import { useEffect, useState } from 'react';
 import { User } from 'src/@types/user';
 import socketIO from 'src/models/socketIO';
 import { socket } from 'src/socket';
-import appIcons from "../../appIcons";
+import appIcons from '../../appIcons';
+import { Status } from '../../components/RenderComponent';
 
 // ----------------------------------------------------------------------
 
@@ -50,6 +51,7 @@ const columns = [
 export default function UserList() {
   const [data, setData] = useState<User[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [status, setStatus] = useState<Status>(() => Status.loading);
 
   const onUserChange = (operationType: string, document: any) => {
     if (document) {
@@ -88,13 +90,15 @@ export default function UserList() {
   };
 
   useEffect(() => {
+    setStatus(Status.loading);
     setIsLoading(true);
     getUsers()
       .then((res) => {
         setData(res);
+        setStatus(Status.success);
       })
-      .finally(() => {
-        setIsLoading(false);
+      .catch(() => {
+        setStatus(Status.error);
       });
 
     socket.on('userUpdate', (data) => {
@@ -120,7 +124,13 @@ export default function UserList() {
           }
         />
 
-        <UserTable isLoading={isLoading} columns={columns} rows={data} isEditable={true} />
+        <UserTable
+          status={status}
+          isLoading={isLoading}
+          columns={columns}
+          rows={data}
+          isEditable={true}
+        />
       </Container>
     </Page>
   );

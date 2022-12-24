@@ -1,3 +1,5 @@
+import { Status } from '../components/RenderComponent';
+
 export enum ModifyType {
   Edit,
   Delete,
@@ -21,6 +23,7 @@ export interface ResponsiveTableProps {
   columns: Column[];
   rows: Row[];
   isLoading: boolean;
+  status: Status;
   isEditable?: boolean;
   onModify?: (arg0: ModifyType, arg1: Row) => void;
   defaultOrderBy?: string;

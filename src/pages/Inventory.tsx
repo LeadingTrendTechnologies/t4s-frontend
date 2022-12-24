@@ -8,6 +8,8 @@ import { Header } from 'src/components/Header';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
 import { getUserInventory } from 'src/api/inventory';
 import { Grid } from '@mui/material';
+import { Status } from '../components/RenderComponent';
+import { useEffect, useState } from 'react';
 
 // ----------------------------------------------------------------------
 
@@ -44,7 +46,13 @@ const columns = [
 // ----------------------------------------------------------------------
 
 export default function Inventory() {
-  const { data, status } = useGetData(QueryKey.userInventory, getUserInventory);
+  const { data, status: inventoryStatus } = useGetData(QueryKey.userInventory, getUserInventory);
+
+  const [status, setStatus] = useState<Status>(() => Status.loading);
+
+  useEffect(() => {
+    setStatus(inventoryStatus === 'idle' ? Status.success : (inventoryStatus as Status));
+  }, [inventoryStatus]);
 
   return (
     <Page title="Inventory">
@@ -54,7 +62,12 @@ export default function Inventory() {
           subtitle="Below is a current list of inventory we have in stock."
         />
         <Grid sx={{ mt: 7 }}>
-          <InventoryTable isLoading={status === 'loading'} columns={columns} rows={data || []} />
+          <InventoryTable
+            status={status}
+            isLoading={inventoryStatus === 'loading'}
+            columns={columns}
+            rows={data || []}
+          />
         </Grid>
       </RootStyle>
     </Page>
