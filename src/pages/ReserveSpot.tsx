@@ -14,7 +14,7 @@ import { ReservationBody } from 'src/@types/reservation';
 import { SuccessScreen } from 'src/sections/reserve/SuccessScreen';
 import Iconify from 'src/components/Iconify';
 import { PATH_PAGE } from 'src/routes/paths';
-import appIcons from "../appIcons";
+import appIcons from '../appIcons';
 
 const RootStyle = styled('div')(({ theme }) => ({
   paddingTop: theme.spacing(8),
@@ -127,14 +127,12 @@ const ReserveSpot = () => {
             sx={{ mt: -3, mb: 3 }}
             onClick={() => navigate(PATH_PAGE.reservation, { replace: true })}
           >
-            <Iconify icon={appIcons.arrow.full.left} width={32} height={32} sx={{ mr: 1 }} /> Back to
-            calendar
+            <Iconify icon={appIcons.arrow.full.left} width={32} height={32} sx={{ mr: 1 }} /> Back
+            to calendar
           </Button>
 
           {reservationSaved ? (
-            <>
-              <SuccessScreen />
-            </>
+            <SuccessScreen />
           ) : (
             <MakeReservation spots={spotsList} makeReservation={makeReservation} />
           )}

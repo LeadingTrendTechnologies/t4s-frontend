@@ -8,7 +8,7 @@ export const SuccessScreen = () => (
       <img src={SuccessPng} height={150} alt="Success" />
     </Grid>
 
-    <Typography sx={{ mt: 2 }} variant="h3">
+    <Typography sx={{ mt: 2 }} textAlign="center" variant="h3">
       Your spot has been reserved!
     </Typography>
     <Typography sx={{ mt: 1 }} textAlign="center" variant="h6">
