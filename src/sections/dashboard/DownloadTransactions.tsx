@@ -8,6 +8,7 @@ import { useState } from 'react';
 import download from 'downloadjs';
 import { useSnackbar } from 'notistack';
 import appIcons from '../../appIcons';
+import { PastEvent } from '../../@types/calendar';
 
 // ----------------------------------------------------------------------
 
@@ -26,8 +27,9 @@ export default function DownloadTransactions() {
   };
 
   const onClick = () => {
+    const event = data.find((event: PastEvent) => event.date === selectedEvent);
     setIsGettingDetails(true);
-    downloadPastEvent(selectedEvent)
+    downloadPastEvent(event)
       .then((res) => {
         const content = res.headers['content-type'];
         download(res.data, `${selectedEvent}.pdf`, content);
@@ -58,9 +60,9 @@ export default function DownloadTransactions() {
               fullWidth
               label="Past Event"
             >
-              {data.map((event: string) => (
-                <MenuItem key={event} value={event}>
-                  {event}
+              {data.map((event: PastEvent) => (
+                <MenuItem key={event.date} value={event.date}>
+                  {event.date}
                 </MenuItem>
               ))}
             </TextField>

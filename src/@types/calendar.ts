@@ -26,3 +26,8 @@ export interface ModifyEvent extends Omit<Event, 'start' | 'end'> {
   start: Date | null;
   end: Date | null;
 }
+
+export interface PastEvent {
+  date: string;
+  id: string;
+}

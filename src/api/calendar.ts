@@ -1,4 +1,4 @@
-import { Event } from 'src/@types/calendar';
+import { Event, PastEvent } from 'src/@types/calendar';
 import axiosInstance from 'src/utils/axios';
 
 export const getEvents = async () => {
@@ -30,8 +30,11 @@ export const pastEvents = async () => {
   return response.data;
 };
 
-export const downloadPastEvent = async (eventDate: string) => {
-  const response: any = await axiosInstance.get(`/events/pdf/${eventDate}`, {
+export const downloadPastEvent = async (event: PastEvent) => {
+  const route = `/generate/event-transactions?${
+    event.id ? `id=${event.id}` : `date=${event.date}`
+  }`;
+  const response: any = await axiosInstance.get(route, {
     responseType: 'blob',
   });
   return response;
