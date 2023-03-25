@@ -12,7 +12,7 @@ import useIsMountedRef from '../../../hooks/useIsMountedRef';
 // components
 import Iconify from '../../../components/Iconify';
 import { FormProvider, RHFTextField } from '../../../components/hook-form';
-import appIcons from "../../../appIcons";
+import appIcons from '../../../appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -72,7 +72,7 @@ export default function LoginForm() {
         <RHFTextField
           name="username"
           label="Username"
-          InputProps={{
+          inputProps={{
             autoCapitalize: 'none',
           }}
         />
