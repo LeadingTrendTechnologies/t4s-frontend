@@ -5,4 +5,4 @@ export const latlng = {
   lng: -85.83142197895535,
 };
 
-export const email = 'tool4schools@yahoo.com';
+export const email = 'kiwanis.tools4schools@gmail.com';
