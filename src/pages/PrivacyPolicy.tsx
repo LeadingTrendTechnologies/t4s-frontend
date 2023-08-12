@@ -1,6 +1,7 @@
 import Page from "../components/Page";
 import { styled } from "@mui/material/styles";
 import { Grid, Typography } from "@mui/material";
+import { email } from "src/utils/getBaseInfo";
 
 const RootStyle = styled('div')(({ theme }) => ({
   padding: theme.spacing(8),
@@ -258,7 +259,7 @@ const PrivacyPolicy = () => (
           <Grid sx={{ px: 3 }}>
             <ul>
               <li>
-                <Typography variant='body1'>By email: tool4schools@yahoo.com</Typography>
+                <Typography variant='body1'>By email: {email}</Typography>
               </li>
               <li>
                 <Typography variant='body1'>By visiting this page on our website: <a href="https://tools-4-schools.com/contact-us" rel="external nofollow noopener" target="_blank">https://tools-4-schools.com/contact-us</a></Typography>
