@@ -1,4 +1,4 @@
-import { Chip, Grid, Typography } from '@mui/material';
+import { Button, Chip, Grid, Typography } from '@mui/material';
 import React, { FC, useContext } from 'react';
 import { BinItem } from 'src/@types/item';
 import Iconify from 'src/components/Iconify';
@@ -34,12 +34,14 @@ export const CartItemDisplay: FC<CartItemDisplayProps> = (props) => {
             label={item.takeAmount}
             sx={{ mr: 1, borderRadius: '5px', backgroundColor: '#D7AB4E', color: 'white' }}
           />
-          <Iconify
-            icon={appIcons.trash}
-            height={25}
-            width={25}
-            onClick={() => deleteItem(item._id)}
-          />
+          <Button sx={{ color: 'black' }}>
+            <Iconify
+              icon={appIcons.trash}
+              height={27}
+              width={27}
+              onClick={() => deleteItem(item._id)}
+            />
+          </Button>
         </Grid>
       </Grid>
       <hr

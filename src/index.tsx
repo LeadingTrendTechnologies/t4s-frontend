@@ -38,6 +38,7 @@ import { store, persistor } from './redux/store';
 // contexts
 import { SettingsProvider } from './contexts/SettingsContext';
 import { CollapseDrawerProvider } from './contexts/CollapseDrawerContext';
+import './index.css';
 
 // Check our docs
 // https://docs-minimals.vercel.app/authentication/ts-version

@@ -46,34 +46,22 @@ const navConfig = [
       // USER
       {
         title: 'users',
-        path: PATH_DASHBOARD.user.root,
+        path: PATH_DASHBOARD.user.list,
         icon: ICONS.user,
-        children: [
-          { title: 'list', path: PATH_DASHBOARD.user.list },
-          { title: 'create', path: PATH_DASHBOARD.user.new },
-        ],
       },
 
       // E-COMMERCE
       {
         title: 'inventory',
-        path: PATH_DASHBOARD.inventory.root,
+        path: PATH_DASHBOARD.inventory.list,
         icon: ICONS.cart,
-        children: [
-          { title: 'list', path: PATH_DASHBOARD.inventory.list },
-          { title: 'create', path: PATH_DASHBOARD.inventory.new },
-        ],
       },
 
       // TRANSACTIONS
       {
         title: 'transactions',
-        path: PATH_DASHBOARD.transaction.root,
+        path: PATH_DASHBOARD.transaction.list,
         icon: ICONS.invoice,
-        children: [
-          { title: 'list', path: PATH_DASHBOARD.transaction.list },
-          { title: 'create', path: PATH_DASHBOARD.transaction.new },
-        ],
       },
 
       // BLOG

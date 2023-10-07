@@ -115,13 +115,22 @@ export default function useTable(props?: Props) {
 // ----------------------------------------------------------------------
 
 export function descendingComparator<T>(a: T, b: T, orderBy: keyof T) {
-  if (b[orderBy] < a[orderBy]) {
-    return -1;
-  }
-  if (b[orderBy] > a[orderBy]) {
-    return 1;
-  }
-  return 0;
+  var timestamp = Date.parse(`${new Date().toLocaleDateString()} ${a[orderBy]}`);
+
+  if (isNaN(timestamp)) {
+    if (b[orderBy] < a[orderBy]) {
+      return -1;
+    }
+    if (b[orderBy] > a[orderBy]) {
+      return 1;
+    }
+    return 0;
+  }  
+
+  var aDate = new Date(`${new Date().toLocaleDateString()} ${a}`);
+  var bDate = new Date(`${new Date().toLocaleDateString()} ${b}`);
+  if (aDate === bDate) return 0;
+  return aDate > bDate ? 1 : -1;
 }
 
 export function getComparator<Key extends keyof any>(

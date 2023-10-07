@@ -1,4 +1,4 @@
-import { Button, Container } from '@mui/material';
+import { Button, Container, Stack } from '@mui/material';
 import React, { useEffect, useState } from 'react';
 import HeaderBreadcrumbs from 'src/components/HeaderBreadcrumbs';
 import Iconify from 'src/components/Iconify';
@@ -21,18 +21,47 @@ import { Status } from '../../components/RenderComponent';
 const TransactionList = () => {
   const { themeStretch } = useSettings();
 
-  const { data } = useGetData(QueryKey.events, getEvents);
-
   const [transactions, setTransactions] = useState<TransactionDisplay[]>([]);
   const [event, setEvent] = useState<Event | null>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
   const [status, setStatus] = useState<Status>(Status.loading);
 
-  useEffect(() => {
-    if (data) {
-      setEvent(data[0]);
+  const { data: events, isLoading: isLoadingEvents, status: eventStatus } = useGetData(QueryKey.events, getEvents);
+  const { data: transactionsData, isLoading: isLoadingTransactions, status: transactionStatus, refetch: refetchTransactions, isFetching: isFetchingTransactions } = useGetData([QueryKey.getTransactions, event?._id || 'needs-event'], () => getTransactions(event?._id || 'needs-event'), {
+    enabled: !isLoadingEvents,
+    select: (data: Transaction[]) => {
+      if (!data) return [];
+
+      return data.map((transaction: Transaction) => {
+        const { createdAt, ...restTransaction } = transaction;
+        return {
+          ...restTransaction,
+          time: formatTime(createdAt),
+        };
+      });
     }
-  }, [data]);
+  });
+
+  useEffect(() => {
+    if (events) {
+      setEvent(events[0]);
+    }
+  }, [events]);
+
+  useEffect(() => {
+    if (transactionsData) {
+      setTransactions(transactionsData);
+    }
+  }, [transactionsData]);
+
+  useEffect(() => {
+    if (eventStatus === Status.loading || transactionStatus === Status.loading || isFetchingTransactions) {
+      setStatus(Status.loading);
+    } else if (eventStatus === Status.success && transactionStatus === Status.success) {
+      setStatus(Status.success);
+    } else if (eventStatus === Status.error || transactionStatus === Status.error) {
+      setStatus(Status.error);
+    } 
+  }, [eventStatus, transactionStatus, isFetchingTransactions]);
 
   useEffect(() => {
     socket.on('transactionUpdate', (data) => {
@@ -47,7 +76,7 @@ const TransactionList = () => {
           setTransactions((totalTransactions) => {
             const transactionList = [...totalTransactions];
             const { createdAt, ...restTransaction } = document;
-            transactionList.push({
+            transactionList.unshift({
               ...restTransaction,
               time: formatTime(createdAt),
             });
@@ -86,27 +115,6 @@ const TransactionList = () => {
     }
   };
 
-  useEffect(() => {
-    setStatus(Status.loading);
-    setIsLoading(true);
-    getTransactions(event?._id || 'needs-event')
-      .then((response) => {
-        const formattedTransactions = response.map((transaction: Transaction) => {
-          const { createdAt, ...restTransaction } = transaction;
-          return {
-            ...restTransaction,
-            time: formatTime(createdAt),
-          };
-        });
-        setTransactions(formattedTransactions);
-        setStatus(Status.success);
-      })
-      .catch((err) => {
-        setStatus(Status.error);
-        console.error(err);
-      });
-  }, [event]);
-
   return (
     <Page title="Transaction: List">
       <Container maxWidth={themeStretch ? false : 'lg'}>
@@ -114,17 +122,26 @@ const TransactionList = () => {
           heading="Transaction List"
           links={[{ name: 'Dashboard', href: PATH_DASHBOARD.root }, { name: 'Transaction' }]}
           action={
-            <Button
-              variant="contained"
-              component={RouterLink}
-              to={PATH_DASHBOARD.transaction.new}
-              startIcon={<Iconify icon={appIcons.plus} />}
-            >
-              New Transaction
-            </Button>
+            <Stack direction='row' spacing={3}>
+              <Button
+                variant="contained"
+                component={RouterLink}
+                to={PATH_DASHBOARD.transaction.new}
+                startIcon={<Iconify icon={appIcons.plus} />}
+              >
+                New Transaction
+              </Button>
+              <Button 
+                variant="outlined" 
+                startIcon={<Iconify icon='subway:round-arrow-1' />}
+                onClick={() => refetchTransactions()}
+              >
+                Refetch
+              </Button>
+            </Stack>
           }
         />
-        <TransactionTable status={status} transactions={transactions} isLoading={isLoading} />
+        <TransactionTable status={status} transactions={transactions} isLoading={isLoadingEvents || isLoadingTransactions} />
       </Container>
     </Page>
   );

@@ -20,7 +20,7 @@ export default function TableMoreMenu({ actions, open, onClose, onOpen }: Props)
   return (
     <>
       <IconButton onClick={onOpen}>
-        <Iconify icon={appIcons.verticalDots} width={20} height={20} />
+        <Iconify icon={appIcons.verticalDots} width={27} height={27} />
       </IconButton>
 
       <MenuPopover

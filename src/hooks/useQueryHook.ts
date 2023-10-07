@@ -9,10 +9,11 @@ export enum QueryKey {
   event = 'event',
   spots = 'spots',
   transaction = 'transaction',
+  getTransactions = 'get-transactions',
   pastEvents = 'past-events',
 }
 
-export const useGetData = (key: QueryKey | string, api: (params?: any) => any, settings?: any) =>
+export const useGetData = (key: any, api: (params?: any) => any, settings?: any) =>
   useQuery(key, api, {
     refetchOnWindowFocus: false,
     refetchOnMount: false,

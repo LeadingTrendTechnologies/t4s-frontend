@@ -5,21 +5,17 @@ import {
   TableContainer,
   TablePagination,
   TableRow,
-  Skeleton,
   Grid,
-  Button,
 } from '@mui/material';
 import React, { useState } from 'react';
-import { ModifyType, Row, TableProps } from 'src/@types/table';
-import { ModifyItemTableCell } from './ModifyItemTableCell';
+import { Row, TableProps } from 'src/@types/table';
 import NoDataImage from '../../assets/nodata-found.png';
-import Iconify from '../Iconify';
-import appIcons from 'src/appIcons';
 import RenderComponent from '../RenderComponent';
 import TableContentsLoadingScreen from '../loadingScreens/TableContentsLoadingScreen';
+import BaseMobileRow from './BaseMobileRow';
 
 export const MobileTable: React.FC<TableProps> = (props) => {
-  const { rows, columns, status, isEditable = false, onModify, deleteOnly = false } = props;
+  const { rows, columns, status, isEditable = false, onModify, deleteOnly = false, CustomMobileRow } = props;
 
   const [rowsPerPage, setRowsPerPage] = useState(10);
   const [page, setPage] = useState(0);
@@ -38,59 +34,25 @@ export const MobileTable: React.FC<TableProps> = (props) => {
       <TableContainer>
         <RenderComponent status={status}>
           <RenderComponent.Content>
-            <Table aria-label="simple table">
+            <Table aria-label="simple table" sx={{
+              overflowX: 'hidden',
+            }}>
               {rows.length > 0 ? (
                 <TableBody>
                   {rows
                     .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                    .map((row: Row, rowIdx) => (
-                      <>
-                        {columns.map((column, columnIdx) => (
-                          <TableRow
-                            key={column.key}
-                            sx={{
-                              borderBottom:
-                                columnIdx === columns.length - 1 &&
-                                rowIdx !== rows.length - 1 &&
-                                !isEditable
-                                  ? 'thin solid rgba(0, 0, 0, 0.12)'
-                                  : '',
-                            }}
-                          >
-                            <TableCell component="th" scope="row">
-                              <b>{column.name}</b>
-                            </TableCell>
-                            <TableCell align="right">{row[column.key]}</TableCell>
-                          </TableRow>
-                        ))}
-                        {isEditable && onModify && !deleteOnly && (
-                          <TableRow
-                            sx={{
-                              borderBottom: 'thin solid rgba(0, 0, 0, 0.12)',
-                            }}
-                          >
-                            <TableCell component="th" scope="row" />
-                            <ModifyItemTableCell index={rowIdx} onModify={onModify} row={row} />
-                          </TableRow>
-                        )}
-                        {onModify && deleteOnly && (
-                          <TableRow
-                            sx={{
-                              borderBottom: 'thin solid rgba(0, 0, 0, 0.12)',
-                            }}
-                          >
-                            <TableCell align="right" colSpan={2}>
-                              <Button
-                                sx={{ color: 'error.main' }}
-                                onClick={() => onModify(ModifyType.Delete, row)}
-                              >
-                                <Iconify icon={appIcons.trash} height={25} width={25} />
-                              </Button>
-                            </TableCell>
-                          </TableRow>
-                        )}
-                      </>
-                    ))}
+                    .map((row: Row, rowIdx) => !!CustomMobileRow ? <CustomMobileRow row={row}/> :
+                      <BaseMobileRow 
+                        columns={columns} 
+                        row={row} 
+                        rowIdx={rowIdx} 
+                        isEditable={isEditable} 
+                        deleteOnly={deleteOnly} 
+                        rowLength={rows.length}
+                        onModify={onModify}
+                        key={`row-${rowIdx}`}
+                      />
+                    )}
                 </TableBody>
               ) : (
                 <TableBody>

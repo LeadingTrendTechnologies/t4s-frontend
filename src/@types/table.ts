@@ -29,6 +29,7 @@ export interface ResponsiveTableProps {
   defaultOrderBy?: string;
   defaultOrder?: 'asc' | 'desc';
   deleteOnly?: boolean;
+  CustomMobileRow?: (row: Row) => JSX.Element;
 }
 
 export interface TableProps extends ResponsiveTableProps {}

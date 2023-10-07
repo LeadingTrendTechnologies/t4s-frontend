@@ -20,8 +20,8 @@ export const UpdateAmount: FC<UpdateAmountProps> = (props) => {
           onClick={decreaseAmount}
           color="black"
           icon={appIcons.minus}
-          height={24}
-          width={24}
+          height={27}
+          width={27}
           sx={{
             mb: error ? 6 : 0,
           }}
@@ -48,8 +48,8 @@ export const UpdateAmount: FC<UpdateAmountProps> = (props) => {
           onClick={increaseAmount}
           icon={appIcons.plus}
           color="black"
-          height={24}
-          width={24}
+          height={27}
+          width={27}
           sx={{
             mb: error ? 6 : 0,
           }}
