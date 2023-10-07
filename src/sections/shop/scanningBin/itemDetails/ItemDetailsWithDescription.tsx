@@ -1,4 +1,4 @@
-import { Grid, TextField, Typography } from '@mui/material';
+import { Button, Grid, TextField, Typography } from '@mui/material';
 import React, { FC } from 'react';
 import { BinItem } from 'src/@types/item';
 import Iconify from 'src/components/Iconify';
@@ -46,15 +46,17 @@ export const ItemDetailsWithDescription: FC<ItemDetailsWithDescriptionProps> = (
       </Grid>
 
       <Grid display="flex" alignItems="center" justifyContent="flex-end" sx={{ pr: 3 }}>
-        <Iconify
-          onClick={decreaseAmount}
-          icon={appIcons.minus}
-          height={25}
-          width={25}
-          sx={{
-            mb: error ? 6 : 0,
-          }}
-        />
+        <Button sx={{ mr: -1, minWidth: 'auto', color: 'black' }}>
+          <Iconify
+            onClick={decreaseAmount}
+            icon={appIcons.minus}
+            height={27}
+            width={27}
+            sx={{
+              mb: error ? 6 : 0,
+            }}
+          />
+        </Button>
         <TextField
           size="small"
           variant="standard"
@@ -70,15 +72,17 @@ export const ItemDetailsWithDescription: FC<ItemDetailsWithDescriptionProps> = (
           error={!!error}
           helperText={error}
         />
-        <Iconify
-          onClick={increaseAmount}
-          icon={appIcons.plus}
-          height={25}
-          width={25}
-          sx={{
-            mb: error ? 6 : 0,
-          }}
-        />
+        <Button sx={{ ml: -1, minWidth: 'auto', color: 'black' }}>
+          <Iconify
+            onClick={increaseAmount}
+            icon={appIcons.plus}
+            height={27}
+            width={27}
+            sx={{
+              mb: error ? 6 : 0,
+            }}
+          />
+        </Button>
       </Grid>
     </>
   );

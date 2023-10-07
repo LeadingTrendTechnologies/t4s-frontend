@@ -98,7 +98,9 @@ export const DesktopTable: React.FC<TableProps> = (props) => {
                           <TableCell key={column.key}>{row[column.key]}</TableCell>
                         ))}
                         {isEditable && onModify && !deleteOnly && (
-                          <ModifyItemTableCell index={idx} onModify={onModify} row={row} />
+                          <TableCell align="right">
+                            <ModifyItemTableCell index={idx} onModify={onModify} row={row} />
+                          </TableCell>
                         )}
                         {onModify && deleteOnly && (
                           <TableCell>

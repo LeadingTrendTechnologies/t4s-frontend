@@ -7,7 +7,7 @@ import Iconify from '../Iconify';
 import TableMoreMenu from './TableMoreMenu';
 
 interface ModifyItemTableCellProps {
-  index: number;
+  index?: number;
   onModify?: (arg0: ModifyType, arg1: Row) => void;
   row: Row;
 }
@@ -41,24 +41,22 @@ export const ModifyItemTableCell: React.FC<ModifyItemTableCellProps> = (props) =
   }, [showModify]);
 
   return (
-    <TableCell align="right">
-      <TableMoreMenu
-        open={openMenu}
-        onOpen={handleOpenMenu}
-        onClose={handleCloseMenu}
-        actions={
-          <>
-            <MenuItem onClick={() => onModifyItem(ModifyType.Delete)} sx={{ color: 'error.main' }}>
-              <Iconify icon={appIcons.trash} />
-              Delete
-            </MenuItem>
-            <MenuItem onClick={() => onModifyItem(ModifyType.Edit)}>
-              <Iconify icon={appIcons.editPencil} />
-              View / Edit
-            </MenuItem>
-          </>
-        }
-      />
-    </TableCell>
+    <TableMoreMenu
+      open={openMenu}
+      onOpen={handleOpenMenu}
+      onClose={handleCloseMenu}
+      actions={
+        <>
+          <MenuItem onClick={() => onModifyItem(ModifyType.Delete)} sx={{ color: 'error.main' }}>
+            <Iconify icon={appIcons.trash} />
+            Delete
+          </MenuItem>
+          <MenuItem onClick={() => onModifyItem(ModifyType.Edit)}>
+            <Iconify icon={appIcons.editPencil} />
+            View / Edit
+          </MenuItem>
+        </>
+      }
+    />
   );
 };

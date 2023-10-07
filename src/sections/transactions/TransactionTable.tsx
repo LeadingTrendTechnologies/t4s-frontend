@@ -23,6 +23,7 @@ import { Icon } from '@iconify/react';
 import { ConfirmDeleteTransaction } from './ConfirmDeleteTransaction';
 import RenderComponent, { Status } from '../../components/RenderComponent';
 import { TableWithSearchLoadingScreen } from '../../components/loadingScreens';
+import MobileTransactionRow from './MobileTransactionRow';
 
 interface TransactionTableProps {
   transactions: TransactionDisplay[];
@@ -206,7 +207,8 @@ export const TransactionTable: FC<TransactionTableProps> = ({
               isLoading={isLoading}
               defaultOrderBy="time"
               onModify={onModify}
-              defaultOrder="desc"
+              defaultOrder="asc"
+              CustomMobileRow={(row: Row) => <MobileTransactionRow row={row.row} onModify={onModify}/>}
             />
           </Card>
         </ContentStyle>

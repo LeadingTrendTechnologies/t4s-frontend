@@ -79,6 +79,7 @@ export const ItemDisplay: FC<ItemDisplayProps> = (props) => {
       <Grid
         sx={{
           marginTop: '72px',
+          overflowX: 'hidden',
         }}
       >
         {itemsList.map((item: BinItem, index: number) => (
