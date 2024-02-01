@@ -15,7 +15,7 @@ import {
   CircularProgress,
 } from '@mui/material';
 import { TransitionProps } from '@mui/material/transitions';
-import React, { FC, useEffect, useState } from 'react';
+import React, { FC, useEffect, useMemo, useState } from 'react';
 import { AddItem, BinItem, Item } from 'src/@types/item';
 import { getAdminInventory } from 'src/api/inventory';
 import Iconify from 'src/components/Iconify';
@@ -124,13 +124,16 @@ export const EditItemListDialog: FC<EditItemListDialogProps> = (props) => {
     onSave(checkedItems);
   };
 
-  const handleOnCheck = (idx: number, value: boolean) => {
+  const handleOnCheck = (id: string, value: boolean) => {
     setItems((prevItems) => {
+      const idx = prevItems.findIndex((item) => item._id === id);
       let newItems = [...prevItems];
       newItems[idx].isChecked = value;
       return newItems;
     });
   };
+
+  const itemList = useMemo(() => items.filter((item) =>!searchInput || item.name.toLowerCase().includes(searchInput.toLowerCase())), [items, searchInput]);
 
   return (
     <Dialog
@@ -233,16 +236,13 @@ export const EditItemListDialog: FC<EditItemListDialogProps> = (props) => {
             <ResponsiveDialogContent sx={{ pt: 2 }}>
               <Grid>
                 {!!items.length ? (
-                  items
-                    .filter(
-                      (item) =>
-                        !searchInput || item.name.toLowerCase().includes(searchInput.toLowerCase())
-                    )
-                    .map((item, idx) => (
+                  itemList
+                    .map((item) => (
                       <Grid container alignItems="center" key={item._id}>
                         <Checkbox
                           checked={item.isChecked}
-                          onChange={() => handleOnCheck(idx, !item.isChecked)}
+                          onChange={() => handleOnCheck(item._id, !item.isChecked)}
+                          id={item._id}
                         />
                         <Typography>{item.name}</Typography>
                       </Grid>
