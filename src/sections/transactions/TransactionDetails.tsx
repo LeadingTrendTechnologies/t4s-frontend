@@ -191,23 +191,9 @@ export const TransactionDetails: FC<TransactionDetailsProps> = (props) => {
             setTransactionInfo={setTransactionInfo}
             toggleEdit={toggleEditItems}
             editItems={editItems}
+            onCancel={onCancel}
+            onSave={onSave}
           />
-        )}
-
-        {showUpdateOptions && isMobile && (
-          <Stack direction="row" justifyContent="center" sx={{ mb: 3 }}>
-            <Button onClick={onCancel} variant="contained" sx={{ mr: 2 }}>
-              Cancel Changes
-            </Button>
-            <LoadingButton
-              loading={isSaving}
-              disabled={disableSaveButton}
-              onClick={onSave}
-              variant="contained"
-            >
-              Save Changes
-            </LoadingButton>
-          </Stack>
         )}
       </Card>
     </>

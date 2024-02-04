@@ -104,7 +104,7 @@ export const TransactionUserInfo: FC<TransactionUserInfosProps> = (props) => {
               {isNew ? 'Select User' : 'Delete Transaction'}
             </Button>
           </Stack>
-          {transactionInfo.userId ? (
+          {transactionInfo.userId !== undefined ? (
             <>
               {transactionInfo.createdAt && (
                 <Typography variant="subtitle2">

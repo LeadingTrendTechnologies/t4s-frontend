@@ -1,4 +1,4 @@
-import { Typography, Button, Stack, Grid } from '@mui/material';
+import { Typography, Button, Stack } from '@mui/material';
 import React, { FC, useEffect, useState } from 'react';
 import { BinItem } from 'src/@types/item';
 import { Transaction } from 'src/@types/transactions';
@@ -6,19 +6,28 @@ import appIcons from 'src/appIcons';
 import Iconify from 'src/components/Iconify';
 import { DisplayItem } from './DisplayItem';
 import { EditItemListDialog } from './EditItemListDialog';
+import UpdateOptionsSpeedDial from './UpdateOptionsSpeedDial';
 
 interface TransactionItemDisplayProps {
   items: BinItem[];
   setTransactionInfo: React.Dispatch<React.SetStateAction<Transaction>>;
   toggleEdit: () => void;
   editItems: boolean;
+  onCancel: VoidFunction;
+  onSave: VoidFunction;
 }
 
 export const TransactionItemDisplay: FC<TransactionItemDisplayProps> = (props) => {
-  const { items, setTransactionInfo, toggleEdit, editItems } = props;
-
+  const { items, setTransactionInfo, toggleEdit, editItems, onCancel: onCancelChanges, onSave: onSaveChanges } = props;
+  
   const [itemList, setItemList] = useState<BinItem[]>([]);
   const [addItems, setAddItems] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (editItems && items.length === 0) {
+      setAddItems(true);
+    }
+  }, [items, editItems]);
 
   useEffect(() => {
     setItemList(items);
@@ -79,11 +88,11 @@ export const TransactionItemDisplay: FC<TransactionItemDisplayProps> = (props) =
           <Typography sx={{ pb: 3 }}>No Items In Transaction</Typography>
         )}
         {editItems && (
-          <Grid container justifyContent="center">
-            <Button onClick={toggleAddItems} variant="contained" color="secondary">
-              Add Items
-            </Button>
-          </Grid>
+          <UpdateOptionsSpeedDial
+            onSaveChanges={onSaveChanges}
+            onCancelChanges={onCancelChanges}
+            toggleAddItems={toggleAddItems}
+          />
         )}
       </Stack>
     </>
