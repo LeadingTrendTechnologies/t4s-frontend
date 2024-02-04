@@ -96,6 +96,7 @@ export default {
   redo: 'ic:round-redo',
   refresh: 'ic:round-refresh',
   reply: 'ic:round-reply',
+  save: 'lets-icons:save',
   search: 'eva:search-fill',
   send: 'ic:round-send',
   settings: 'eva:settings-2-fill',
