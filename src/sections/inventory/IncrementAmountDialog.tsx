@@ -20,9 +20,8 @@ interface IncrementAmountDialogProps {
 
 export const IncrementAmountDialog: FC<IncrementAmountDialogProps> = (props) => {
   const { open, addAmount, bin, onCancel, onSave } = props;
-
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.only('sm'));
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
   const [amount, setAmount] = useState<string>('');
 
@@ -46,8 +45,12 @@ export const IncrementAmountDialog: FC<IncrementAmountDialogProps> = (props) => 
   };
 
   return (
-    <Dialog onClose={onCancelChange} open={open}>
-      <Grid justifyContent="center" width={isMobile ? '90%' : '400px'}>
+    <Dialog
+      onClose={onCancelChange}
+      open={open}
+      PaperProps={{ sx: { width: isMobile ? '90%' : '400px' } }}
+    >
+      <Grid justifyContent="center">
         <DialogTitle sx={{ textAlign: 'center' }}>
           {addAmount ? 'Add' : 'Subtract'} Amount {addAmount ? 'to' : 'from'} {bin}
         </DialogTitle>

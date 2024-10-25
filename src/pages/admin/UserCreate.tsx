@@ -1,7 +1,7 @@
 import { capitalCase } from 'change-case';
-import { useParams, useLocation } from 'react-router-dom';
+import { useParams, useLocation, useNavigate } from 'react-router-dom';
 // @mui
-import { Container } from '@mui/material';
+import { Button, Container, Grid } from '@mui/material';
 // routes
 import { PATH_DASHBOARD } from '../../routes/paths';
 // hooks
@@ -17,6 +17,9 @@ import { getUserWithPastTransactions } from 'src/api/user';
 
 import { UserPastTransactions } from 'src/sections/user/UserPastTransactions';
 import { Transaction } from 'src/@types/transactions';
+import appIcons from 'src/appIcons';
+import Iconify from 'src/components/Iconify';
+import useResponsive from 'src/hooks/useResponsive';
 
 // ----------------------------------------------------------------------
 
@@ -46,6 +49,9 @@ export default function UserCreate() {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [name, setName] = useState<string>('');
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  const isMobile = useResponsive('down', 'sm');
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (userId) {
@@ -58,9 +64,10 @@ export default function UserCreate() {
         })
         .catch((err: any) => {
           console.log(err);
-        }).finally(() => {
+        })
+        .finally(() => {
           setIsLoading(false);
-      });
+        });
     } else {
       setIsLoading(false);
       setUser({
@@ -90,8 +97,19 @@ export default function UserCreate() {
             { name: !isEdit ? 'New user' : capitalCase(name) },
           ]}
         />
-
-        <UserNewEditForm isEdit={isEdit} currentUser={user} isLoading={isLoading}/>
+        {isMobile && (
+          <Grid
+            sx={{
+              pb: 3,
+            }}
+          >
+            <Button variant="contained" onClick={() => navigate(PATH_DASHBOARD.user.list)}>
+              <Iconify icon={appIcons.arrow.filled.left} width={20} height={20} />
+              Back
+            </Button>
+          </Grid>
+        )}
+        <UserNewEditForm isEdit={isEdit} currentUser={user} isLoading={isLoading} />
         {isEdit && <UserPastTransactions transactions={transactions} />}
       </Container>
     </Page>

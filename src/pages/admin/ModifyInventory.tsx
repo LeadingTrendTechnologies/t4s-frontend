@@ -1,11 +1,7 @@
 import { useEffect, useState } from 'react';
-import { paramCase } from 'change-case';
-import { useParams, useLocation } from 'react-router-dom';
+import { useParams, useLocation, useNavigate } from 'react-router-dom';
 // @mui
-import { Container } from '@mui/material';
-// redux
-import { useDispatch, useSelector } from '../../redux/store';
-import { getProducts } from '../../redux/slices/product';
+import { Button, Container, Grid } from '@mui/material';
 // routes
 import { PATH_DASHBOARD } from '../../routes/paths';
 // hooks
@@ -17,6 +13,9 @@ import HeaderBreadcrumbs from '../../components/HeaderBreadcrumbs';
 import ProductNewEditForm from '../../sections/@dashboard/e-commerce/ProductNewEditForm';
 import { getItem } from 'src/api/inventory';
 import { AdminItem } from 'src/@types/item';
+import useResponsive from 'src/hooks/useResponsive';
+import Iconify from 'src/components/Iconify';
+import appIcons from 'src/appIcons';
 
 // ----------------------------------------------------------------------
 
@@ -24,6 +23,8 @@ export default function ModifyInventory() {
   const { themeStretch } = useSettings();
   const { pathname } = useLocation();
   const { id = '' } = useParams();
+  const isMobile = useResponsive('down', 'sm');
+  const navigate = useNavigate();
 
   const isNew = pathname.includes('new');
 
@@ -73,7 +74,18 @@ export default function ModifyInventory() {
             { name: isNew ? 'New item' : item?.name || 'Edit Item' },
           ]}
         />
-
+        {isMobile && (
+          <Grid
+            sx={{
+              pb: 3,
+            }}
+          >
+            <Button variant="contained" onClick={() => navigate(PATH_DASHBOARD.inventory.list)}>
+              <Iconify icon={appIcons.arrow.filled.left} width={20} height={20} />
+              Back
+            </Button>
+          </Grid>
+        )}
         <ProductNewEditForm isEdit={!isNew} currentProduct={item} isLoading={isLoading} />
       </Container>
     </Page>

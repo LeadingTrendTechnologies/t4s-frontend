@@ -12,7 +12,7 @@ interface InputReservationNumberProps {
 }
 
 export const InputReservationNumber: React.FC<InputReservationNumberProps> = (props) => {
-  const { setShopper } = useContext(ShoppingContext);
+  const { setShopper, toggleScanner } = useContext(ShoppingContext);
 
   const { enqueueSnackbar } = useSnackbar();
 
@@ -25,6 +25,7 @@ export const InputReservationNumber: React.FC<InputReservationNumberProps> = (pr
       .then((data) => {
         setShopper(data.data);
         enqueueSnackbar(`Welcome ${data.data.firstName}!`);
+        toggleScanner(true);
       })
       .catch((error) => {
         props.setError(error.message);

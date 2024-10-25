@@ -1,15 +1,19 @@
-import { Container } from '@mui/material';
-import React, { useEffect, useState } from 'react';
+import { Button, Container, Grid } from '@mui/material';
+import { useEffect, useState } from 'react';
 import { useLocation, useParams } from 'react-router';
 import { Transaction } from 'src/@types/transactions';
 import { getTransaction } from 'src/api/transactions';
 import { getUsers } from 'src/api/user';
+import appIcons from 'src/appIcons';
 import HeaderBreadcrumbs from 'src/components/HeaderBreadcrumbs';
+import Iconify from 'src/components/Iconify';
 import Page from 'src/components/Page';
 import { useGetData, QueryKey } from 'src/hooks/useQueryHook';
 import useSettings from 'src/hooks/useSettings';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import { TransactionDetails } from 'src/sections/transactions/TransactionDetails';
+import { useNavigate } from 'react-router';
+import useResponsive from 'src/hooks/useResponsive';
 
 export const defaultTransaction: Transaction = {
   _id: '',
@@ -28,6 +32,8 @@ const ModifyTransaction = () => {
   const { pathname } = useLocation();
   const { id = '' } = useParams();
   const { themeStretch } = useSettings();
+  const navigate = useNavigate();
+  const isMobile = useResponsive('down', 'sm');
 
   const isNew = pathname.includes('new');
 
@@ -60,6 +66,19 @@ const ModifyTransaction = () => {
             { name: isNew ? 'New Transaction' : transaction?.name || 'Edit Transaction' },
           ]}
         />
+        {isMobile && (
+          <Grid
+            sx={{
+              pb: 3,
+            }}
+          >
+            <Button variant="contained" onClick={() => navigate(PATH_DASHBOARD.transaction.list)}>
+              <Iconify icon={appIcons.arrow.filled.left} width={20} height={20} />
+              Back
+            </Button>
+          </Grid>
+        )}
+
         <TransactionDetails
           isNew={isNew}
           transaction={transaction || defaultTransaction}
