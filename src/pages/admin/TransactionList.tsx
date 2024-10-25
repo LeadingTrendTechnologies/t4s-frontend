@@ -25,21 +25,35 @@ const TransactionList = () => {
   const [event, setEvent] = useState<Event | null>(null);
   const [status, setStatus] = useState<Status>(Status.loading);
 
-  const { data: events, isLoading: isLoadingEvents, status: eventStatus } = useGetData(QueryKey.events, getEvents);
-  const { data: transactionsData, isLoading: isLoadingTransactions, status: transactionStatus, refetch: refetchTransactions, isFetching: isFetchingTransactions } = useGetData([QueryKey.getTransactions, event?._id || 'needs-event'], () => getTransactions(event?._id || 'needs-event'), {
-    enabled: !isLoadingEvents,
-    select: (data: Transaction[]) => {
-      if (!data) return [];
+  const {
+    data: events,
+    isLoading: isLoadingEvents,
+    status: eventStatus,
+  } = useGetData(QueryKey.events, getEvents);
+  const {
+    data: transactionsData,
+    isLoading: isLoadingTransactions,
+    status: transactionStatus,
+    refetch: refetchTransactions,
+    isFetching: isFetchingTransactions,
+  } = useGetData(
+    [QueryKey.getTransactions, event?._id || 'needs-event'],
+    () => getTransactions(event?._id || 'needs-event'),
+    {
+      enabled: !isLoadingEvents,
+      select: (data: Transaction[]) => {
+        if (!data) return [];
 
-      return data.map((transaction: Transaction) => {
-        const { createdAt, ...restTransaction } = transaction;
-        return {
-          ...restTransaction,
-          time: formatTime(createdAt),
-        };
-      });
+        return data.map((transaction: Transaction) => {
+          const { createdAt, ...restTransaction } = transaction;
+          return {
+            ...restTransaction,
+            time: formatTime(createdAt),
+          };
+        });
+      },
     }
-  });
+  );
 
   useEffect(() => {
     if (events) {
@@ -54,13 +68,17 @@ const TransactionList = () => {
   }, [transactionsData]);
 
   useEffect(() => {
-    if (eventStatus === Status.loading || transactionStatus === Status.loading || isFetchingTransactions) {
+    if (
+      eventStatus === Status.loading ||
+      transactionStatus === Status.loading ||
+      isFetchingTransactions
+    ) {
       setStatus(Status.loading);
     } else if (eventStatus === Status.success && transactionStatus === Status.success) {
       setStatus(Status.success);
     } else if (eventStatus === Status.error || transactionStatus === Status.error) {
       setStatus(Status.error);
-    } 
+    }
   }, [eventStatus, transactionStatus, isFetchingTransactions]);
 
   useEffect(() => {
@@ -122,7 +140,7 @@ const TransactionList = () => {
           heading="Transaction List"
           links={[{ name: 'Dashboard', href: PATH_DASHBOARD.root }, { name: 'Transaction' }]}
           action={
-            <Stack direction='row' spacing={3}>
+            <Stack direction="row" spacing={3}>
               <Button
                 variant="contained"
                 component={RouterLink}
@@ -131,17 +149,21 @@ const TransactionList = () => {
               >
                 New Transaction
               </Button>
-              <Button 
-                variant="outlined" 
-                startIcon={<Iconify icon='subway:round-arrow-1' />}
+              <Button
+                variant="outlined"
+                startIcon={<Iconify icon="subway:round-arrow-1" />}
                 onClick={() => refetchTransactions()}
               >
-                Refetch
+                Refresh
               </Button>
             </Stack>
           }
         />
-        <TransactionTable status={status} transactions={transactions} isLoading={isLoadingEvents || isLoadingTransactions} />
+        <TransactionTable
+          status={status}
+          transactions={transactions}
+          isLoading={isLoadingEvents || isLoadingTransactions}
+        />
       </Container>
     </Page>
   );

@@ -74,6 +74,7 @@ export default function ProductNewEditForm({ isEdit, currentProduct, isLoading }
   const [openIncrementDialog, setOpenIncrementDialog] = useState<boolean>(false);
   const [openNewBinDialog, setOpenNewBinDialog] = useState<boolean>(false);
   const [locationsModified, setLocationsModified] = useState<boolean>(false);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [updateInfo, setUpdateInfo] = useState<{
     type: 'add' | 'subtract';
     bin: string;
@@ -108,7 +109,7 @@ export default function ProductNewEditForm({ isEdit, currentProduct, isLoading }
   const {
     reset,
     handleSubmit,
-    formState: { isSubmitting, isDirty },
+    formState: { isDirty },
   } = methods;
 
   useEffect(() => {
@@ -130,25 +131,34 @@ export default function ProductNewEditForm({ isEdit, currentProduct, isLoading }
   };
 
   const onSubmit = async (data: AdminItem) => {
+    setIsSubmitting(true);
     if (data._id) {
       updateItem(data, locations)
         .then(() => {
           requestComplete('Item successfully saved!');
+          setLocationsModified(false);
           window.location.reload();
         })
         .catch((err: any) => {
           requestFailed('Error when saving item, please try again.');
+        })
+        .finally(() => {
+          setIsSubmitting(false);
         });
     } else {
       createItem(data, locations)
         .then((res) => {
           requestComplete('Item successfully saved!');
+          setLocationsModified(false);
           navigate(`${PATH_DASHBOARD.inventory.root}/${res}`, {
             replace: true,
           });
         })
         .catch((err: any) => {
           requestFailed('Error when saving item, please try again.');
+        })
+        .finally(() => {
+          setIsSubmitting(false);
         });
     }
   };
