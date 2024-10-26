@@ -120,6 +120,7 @@ const InventoryList = () => {
           isLoading={isLoading}
           columns={columns}
           rows={items}
+          storageKey="inventory-search"
         />
       </Container>
     </Page>
