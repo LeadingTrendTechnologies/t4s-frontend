@@ -208,7 +208,9 @@ export const TransactionTable: FC<TransactionTableProps> = ({
               defaultOrderBy="time"
               onModify={onModify}
               defaultOrder="asc"
-              CustomMobileRow={(row: Row) => <MobileTransactionRow row={row.row} onModify={onModify}/>}
+              CustomMobileRow={(row: Row) => (
+                <MobileTransactionRow row={row.row} onModify={onModify} />
+              )}
             />
           </Card>
         </ContentStyle>

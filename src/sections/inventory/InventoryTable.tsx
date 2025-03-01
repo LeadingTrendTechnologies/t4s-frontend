@@ -25,6 +25,7 @@ import { LoadingButton } from '@mui/lab';
 import download from 'downloadjs';
 import RenderComponent from '../../components/RenderComponent';
 import TableWithSearchLoadingScreen from '../../components/loadingScreens/TableWithSearchLoadingScreen';
+import { MobileInventoryRow } from './MobileInventoryRow';
 
 const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props} />)(
   ({ theme }) => ({
@@ -196,7 +197,19 @@ const InventoryTable: React.FC<InventoryTableProps> = (props) => {
               </RenderComponent>
             </Grid>
 
-            <ResponsiveTable {...restProps} rows={data} onModify={onModify} />
+            <ResponsiveTable
+              {...restProps}
+              rows={data}
+              onModify={onModify}
+              CustomMobileRow={(row: Row) => (
+                <MobileInventoryRow
+                  row={row.row}
+                  onModify={onModify}
+                  isAdmin={isAdmin}
+                  isEditable={!!restProps.isEditable}
+                />
+              )}
+            />
           </Card>
         </ContentStyle>
       </Container>

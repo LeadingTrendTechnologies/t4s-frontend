@@ -1,0 +1,51 @@
+import { Grid, TableRow, Typography } from '@mui/material';
+import { FC } from 'react';
+import { ModifyType, Row } from 'src/@types/table';
+import appIcons from 'src/appIcons';
+import Iconify from 'src/components/Iconify';
+
+interface MobileInventoryRowProps {
+  row: Row;
+  onModify?: (modifyType: ModifyType, row: any) => void;
+  isEditable: boolean;
+  isAdmin: boolean;
+}
+
+export const MobileInventoryRow: FC<MobileInventoryRowProps> = ({
+  row,
+  onModify,
+  isEditable,
+  isAdmin,
+}) => {
+  return (
+    <TableRow
+      sx={{
+        borderBottom: 'thin solid rgba(0, 0, 0, 0.12)',
+      }}
+      onClick={() => isAdmin && onModify?.(ModifyType.Edit, row)}
+    >
+      <Grid
+        container
+        justifyContent="space-between"
+        alignItems="center"
+        wrap="nowrap"
+        sx={{ p: 3 }}
+      >
+        <Grid>
+          <Typography variant="caption">Limit: {row.limit}</Typography>
+          <Typography variant="h6" sx={{ mr: 2 }}>
+            {row.name}
+          </Typography>
+          <Typography variant="subtitle1">In Stock: {row.amount}</Typography>
+          <Typography variant="subtitle1">Location(s): {row.locationString}</Typography>
+          <Typography variant="subtitle2">{row.description}</Typography>
+        </Grid>
+        {isEditable && (
+          <Grid>
+            <Iconify icon={appIcons.arrow.full.right} width={20} height={20} />
+          </Grid>
+        )}
+      </Grid>
+    </TableRow>
+  );
+};
