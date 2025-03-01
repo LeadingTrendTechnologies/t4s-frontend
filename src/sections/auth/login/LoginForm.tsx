@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 // @mui
-import { Stack, Alert, IconButton, InputAdornment } from '@mui/material';
+import { Stack, Alert, IconButton, InputAdornment, Typography, Grid, Link } from '@mui/material';
 import { LoadingButton } from '@mui/lab';
 // hooks
 import useAuth from '../../../hooks/useAuth';
@@ -12,7 +12,9 @@ import useIsMountedRef from '../../../hooks/useIsMountedRef';
 // components
 import Iconify from '../../../components/Iconify';
 import { FormProvider, RHFTextField } from '../../../components/hook-form';
-import appIcons from "../../../appIcons";
+import appIcons from '../../../appIcons';
+import { PATH_PAGE } from 'src/routes/paths';
+import { Link as RouterLink } from 'react-router-dom';
 
 // ----------------------------------------------------------------------
 
@@ -72,7 +74,7 @@ export default function LoginForm() {
         <RHFTextField
           name="username"
           label="Username"
-          InputProps={{
+          inputProps={{
             autoCapitalize: 'none',
           }}
         />
@@ -93,6 +95,17 @@ export default function LoginForm() {
           }}
         />
       </Stack>
+      <Grid sx={{ mt: -3, mb: 3 }}>
+        <Typography variant="body2">
+          <b>This is an admin sign in only, teachers do not have a sign in.</b>
+        </Typography>
+        <Typography variant="body2" sx={{ my: 1 }}>
+          If you are teacher trying to create a reservation. Please visit the{' '}
+          <Link component={RouterLink} to={PATH_PAGE.reservation} color="primary">
+            <b>Reservation Page</b>
+          </Link>
+        </Typography>
+      </Grid>
 
       <LoadingButton
         fullWidth
