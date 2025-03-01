@@ -51,16 +51,12 @@ const InventoryTable: React.FC<InventoryTableProps> = (props) => {
   const navigate = useNavigate();
 
   const [data, setData] = useState<Row[]>([]);
-  const [searchText, setSearchText] = useState<string>('');
+  const [searchText, setSearchText] = useState<string>(
+    props.storageKey ? sessionStorage.getItem(props.storageKey) ?? '' : ''
+  );
   const [confirmDelete, setConfirmDelete] = useState<boolean>(false);
   const [downloadingCart, setDownloadingCart] = useState<boolean>(false);
   const [deletedItem, setDeletedItem] = useState<Row>();
-
-  useEffect(() => {
-    if (props.rows) {
-      setData(props.rows);
-    }
-  }, [props.rows]);
 
   useEffect(() => {
     if (searchText) {
@@ -80,13 +76,16 @@ const InventoryTable: React.FC<InventoryTableProps> = (props) => {
       setData(props.rows);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchText]);
+  }, [searchText, props.rows]);
 
   const onModify = (modifyType: ModifyType, row: Row) => {
     if (modifyType === ModifyType.Delete) {
       setDeletedItem(row);
       toggleConfirmDialog();
     } else {
+      if (props.storageKey) {
+        sessionStorage.setItem(props.storageKey, searchText);
+      }
       navigate(`${PATH_DASHBOARD.inventory.root}/${row._id}`, { replace: true });
     }
   };
