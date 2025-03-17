@@ -74,18 +74,16 @@ export default function ModifyInventory() {
             { name: isNew ? 'New item' : item?.name || 'Edit Item' },
           ]}
         />
-        {isMobile && (
-          <Grid
-            sx={{
-              pb: 3,
-            }}
-          >
-            <Button variant="contained" onClick={() => navigate(PATH_DASHBOARD.inventory.list)}>
-              <Iconify icon={appIcons.arrow.filled.left} width={20} height={20} />
-              Back
-            </Button>
-          </Grid>
-        )}
+        <Grid
+          sx={{
+            pb: 3,
+          }}
+        >
+          <Button variant="contained" onClick={() => navigate(PATH_DASHBOARD.inventory.list)}>
+            <Iconify icon={appIcons.arrow.filled.left} width={20} height={20} />
+            Back
+          </Button>
+        </Grid>
         <ProductNewEditForm isEdit={!isNew} currentProduct={item} isLoading={isLoading} />
       </Container>
     </Page>

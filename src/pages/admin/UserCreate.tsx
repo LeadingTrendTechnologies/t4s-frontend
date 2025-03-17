@@ -19,7 +19,6 @@ import { UserPastTransactions } from 'src/sections/user/UserPastTransactions';
 import { Transaction } from 'src/@types/transactions';
 import appIcons from 'src/appIcons';
 import Iconify from 'src/components/Iconify';
-import useResponsive from 'src/hooks/useResponsive';
 
 // ----------------------------------------------------------------------
 
@@ -49,7 +48,6 @@ export default function UserCreate() {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [name, setName] = useState<string>('');
   const [isLoading, setIsLoading] = useState<boolean>(true);
-  const isMobile = useResponsive('down', 'sm');
 
   const navigate = useNavigate();
 

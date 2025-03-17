@@ -191,8 +191,17 @@ export default function UserNewEditForm({ isEdit, currentUser, isLoading }: Prop
                 container
                 justifyContent="end"
               >
-                <Button variant="contained" onClick={() => setConfirmDelete(true)}>
-                  <Iconify icon={appIcons.trash} width={20} height={20} />
+                <Button
+                  variant="contained"
+                  color="secondary"
+                  onClick={() => setConfirmDelete(true)}
+                >
+                  <Iconify
+                    icon={appIcons.trash}
+                    width={20}
+                    height={20}
+                    style={{ marginRight: '0.25rem' }}
+                  />
                   Delete
                 </Button>
               </Grid>
