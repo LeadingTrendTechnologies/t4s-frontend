@@ -7,7 +7,8 @@ import useSettings from 'src/hooks/useSettings';
 import useTabs from 'src/hooks/useTabs';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import { UpdatedEmailText } from 'src/sections/settings/UpdatedEmailText';
-import appIcons from "../../appIcons";
+import appIcons from '../../appIcons';
+import { CreateQRCode } from 'src/sections/settings/CreateQRCode';
 
 const Settings = () => {
   const { themeStretch } = useSettings();
@@ -20,11 +21,11 @@ const Settings = () => {
       icon: <Iconify icon={appIcons.email} width={20} height={20} />,
       component: <UpdatedEmailText />,
     },
-    // {
-    //   value: 'social_links',
-    //   icon: <Iconify icon={'eva:share-fill'} width={20} height={20} />,
-    //   component: <AccountSocialLinks myProfile={_userAbout} />,
-    // },
+    {
+      value: 'create qr code',
+      icon: <Iconify icon={appIcons.qrCode} width={20} height={20} />,
+      component: <CreateQRCode />,
+    },
     // {
     //   value: 'change_password',
     //   icon: <Iconify icon={'ic:round-vpn-key'} width={20} height={20} />,
