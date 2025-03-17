@@ -1,5 +1,5 @@
 import { LoadingButton } from '@mui/lab';
-import { Button, Card, CardActions, CardContent, Grid, Skeleton } from '@mui/material';
+import { Button, Card, CardActions, CardContent, Grid, Skeleton, Typography } from '@mui/material';
 import { useSnackbar } from 'notistack';
 import { useEffect, useMemo, useState } from 'react';
 import { getEmailText, saveEmailText } from 'src/api/settings';
@@ -62,7 +62,16 @@ export const UpdatedEmailText = () => {
             sx={{ borderRadius: '6px' }}
           />
         ) : (
-          <Editor onChange={onChange} value={emailText} />
+          <>
+            <Grid sx={{ pb: 3 }}>
+              <Typography variant="h4">Modify Reservation Email Text</Typography>
+              <Typography variant="body1">
+                This text will be displayed below the teachers code and above the cancel/change
+                reservation links
+              </Typography>
+            </Grid>
+            <Editor onChange={onChange} value={emailText} />
+          </>
         )}
       </CardContent>
       {isModified && (
