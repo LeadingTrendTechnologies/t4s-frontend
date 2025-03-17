@@ -21,6 +21,9 @@ import { deleteUser } from 'src/api/user';
 import { useSnackbar } from 'notistack';
 import RenderComponent from '../../components/RenderComponent';
 import TableWithSearchLoadingScreen from '../../components/loadingScreens/TableWithSearchLoadingScreen';
+import { UserMobileRow } from './UserMobileRow';
+import { User } from 'src/@types/user';
+import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
 
 const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props} />)(
   ({ theme }) => ({
@@ -40,6 +43,8 @@ export const UserTable: React.FC<ResponsiveTableProps> = (props) => {
 
   const [data, setData] = useState<Row[]>([]);
   const [searchText, setSearchText] = useState<string>('');
+  const [deleteItemId, setDeleteItemId] = useState<string>('');
+  const [confirmButtonLoading, setConfirmButtonLoading] = useState<boolean>(false);
 
   useEffect(() => {
     if (props.rows) {
@@ -71,59 +76,98 @@ export const UserTable: React.FC<ResponsiveTableProps> = (props) => {
     if (modifyType === ModifyType.Edit) {
       navigate(path(ROOTS_DASHBOARD, `/user/${item.userId}/edit`), { replace: true });
     } else {
-      await mutateAsync({ id: item.userId });
-      enqueueSnackbar('Delete success!');
+      setDeleteItemId(item.userId);
     }
   };
 
-  return (
-    <Container disableGutters={isMobile}>
-      <ContentStyle>
-        <Card variant="outlined" sx={{ borderRadius: isMobile ? 0 : '6px' }}>
-          <Grid
-            container
-            sx={{
-              mt: 3,
-              px: 3,
-              pb: 3,
-              borderBottom: isMobile ? 'thin solid rgba(0, 0, 0, 0.12)' : '',
-            }}
-            justifyContent="flex-start"
-          >
-            <RenderComponent status={props.status}>
-              <RenderComponent.Content>
-                <TextField
-                  fullWidth={isMobile}
-                  label="Search"
-                  sx={{ width: isMobile ? '100%' : '400px' }}
-                  onChange={(e) => setSearchText(e.target.value)}
-                  value={searchText}
-                  InputProps={{
-                    endAdornment: (
-                      <InputAdornment position="end">
-                        {searchText && (
-                          <Icon
-                            icon="bi:x-lg"
-                            width={20}
-                            style={{ marginRight: '0.5rem' }}
-                            onClick={() => setSearchText('')}
-                          />
-                        )}
-                        <Icon icon="ant-design:search-outlined" width={25} />
-                      </InputAdornment>
-                    ),
-                  }}
-                />
-              </RenderComponent.Content>
-              <RenderComponent.Loading>
-                <TableWithSearchLoadingScreen />
-              </RenderComponent.Loading>
-            </RenderComponent>
-          </Grid>
+  const onDelete = () => {
+    setConfirmButtonLoading(true);
+    mutateAsync({ id: deleteItemId })
+      .then(() => {
+        enqueueSnackbar('Delete success!');
+        setSearchText('');
+      })
+      .catch(() => {
+        enqueueSnackbar('Error when trying to delete user. Please try again.', {
+          variant: 'error',
+        });
+      })
+      .finally(() => {
+        onCancelDelete();
+      });
+  };
 
-          <ResponsiveTable {...props} rows={data} onModify={onModify} />
-        </Card>
-      </ContentStyle>
-    </Container>
+  const onCancelDelete = () => {
+    setConfirmButtonLoading(false);
+    setDeleteItemId('');
+  };
+
+  return (
+    <>
+      <MemoizedConfirmDialog
+        open={!!deleteItemId}
+        title="Delete User"
+        subtitle="Are you sure you want to delete this user?"
+        onConfirm={onDelete}
+        onCancel={onCancelDelete}
+        confirmButtonText="Delete"
+        confirmButtonLoading={confirmButtonLoading}
+      />
+      <Container disableGutters={isMobile}>
+        <ContentStyle>
+          <Card variant="outlined" sx={{ borderRadius: isMobile ? 0 : '6px' }}>
+            <Grid
+              container
+              sx={{
+                mt: 3,
+                px: 3,
+                pb: 3,
+                borderBottom: isMobile ? 'thin solid rgba(0, 0, 0, 0.12)' : '',
+              }}
+              justifyContent="flex-start"
+            >
+              <RenderComponent status={props.status}>
+                <RenderComponent.Content>
+                  <TextField
+                    fullWidth={isMobile}
+                    label="Search"
+                    sx={{ width: isMobile ? '100%' : '400px' }}
+                    onChange={(e) => setSearchText(e.target.value)}
+                    value={searchText}
+                    InputProps={{
+                      endAdornment: (
+                        <InputAdornment position="end">
+                          {searchText && (
+                            <Icon
+                              icon="bi:x-lg"
+                              width={20}
+                              style={{ marginRight: '0.5rem' }}
+                              onClick={() => setSearchText('')}
+                            />
+                          )}
+                          <Icon icon="ant-design:search-outlined" width={25} />
+                        </InputAdornment>
+                      ),
+                    }}
+                  />
+                </RenderComponent.Content>
+                <RenderComponent.Loading>
+                  <TableWithSearchLoadingScreen />
+                </RenderComponent.Loading>
+              </RenderComponent>
+            </Grid>
+
+            <ResponsiveTable
+              {...props}
+              rows={data}
+              onModify={onModify}
+              CustomMobileRow={(row: Row) => (
+                <UserMobileRow user={{ ...(row.row as User) }} onModify={onModify} />
+              )}
+            />
+          </Card>
+        </ContentStyle>
+      </Container>
+    </>
   );
 };

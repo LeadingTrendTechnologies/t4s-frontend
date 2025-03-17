@@ -97,18 +97,16 @@ export default function UserCreate() {
             { name: !isEdit ? 'New user' : capitalCase(name) },
           ]}
         />
-        {isMobile && (
-          <Grid
-            sx={{
-              pb: 3,
-            }}
-          >
-            <Button variant="contained" onClick={() => navigate(PATH_DASHBOARD.user.list)}>
-              <Iconify icon={appIcons.arrow.filled.left} width={20} height={20} />
-              Back
-            </Button>
-          </Grid>
-        )}
+        <Grid
+          sx={{
+            pb: 3,
+          }}
+        >
+          <Button variant="contained" onClick={() => navigate(PATH_DASHBOARD.user.list)}>
+            <Iconify icon={appIcons.arrow.filled.left} width={20} height={20} />
+            Back
+          </Button>
+        </Grid>
         <UserNewEditForm isEdit={isEdit} currentUser={user} isLoading={isLoading} />
         {isEdit && <UserPastTransactions transactions={transactions} />}
       </Container>
