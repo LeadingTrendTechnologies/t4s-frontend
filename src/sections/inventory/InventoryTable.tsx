@@ -57,6 +57,7 @@ const InventoryTable: React.FC<InventoryTableProps> = (props) => {
   const [confirmDelete, setConfirmDelete] = useState<boolean>(false);
   const [downloadingCart, setDownloadingCart] = useState<boolean>(false);
   const [deletedItem, setDeletedItem] = useState<Row>();
+  const [confirmButtonLoading, setConfirmButtonLoading] = useState<boolean>(false);
 
   useEffect(() => {
     if (searchText) {
@@ -92,18 +93,22 @@ const InventoryTable: React.FC<InventoryTableProps> = (props) => {
 
   const onDelete = async () => {
     if (deletedItem) {
+      setConfirmButtonLoading(true);
       await deleteItem(deletedItem?._id)
         .then(() => {
           enqueueSnackbar('Item successfully deleted!');
-          onCancel();
         })
         .catch(() => {
           enqueueSnackbar('Error when deleting item, please try again.', { variant: 'error' });
+        })
+        .finally(() => {
+          onCancel();
         });
     }
   };
 
   const onCancel = () => {
+    setConfirmButtonLoading(false);
     setDeletedItem(undefined);
     toggleConfirmDialog();
   };
@@ -128,6 +133,13 @@ const InventoryTable: React.FC<InventoryTableProps> = (props) => {
       });
   };
 
+  const onClear = () => {
+    if (props.storageKey) {
+      sessionStorage.setItem(props.storageKey, '');
+    }
+    setSearchText('');
+  };
+
   return (
     <ModifyItemProvider>
       <MemoizedConfirmDialog
@@ -137,6 +149,7 @@ const InventoryTable: React.FC<InventoryTableProps> = (props) => {
         onConfirm={onDelete}
         onCancel={onCancel}
         confirmButtonText="Delete"
+        confirmButtonLoading={confirmButtonLoading}
       />
       <Container disableGutters={isMobile}>
         <ContentStyle>
@@ -172,7 +185,7 @@ const InventoryTable: React.FC<InventoryTableProps> = (props) => {
                                 icon="bi:x-lg"
                                 width={20}
                                 style={{ marginRight: '0.5rem' }}
-                                onClick={() => setSearchText('')}
+                                onClick={onClear}
                               />
                             )}
                             <Icon icon="ant-design:search-outlined" width={25} />

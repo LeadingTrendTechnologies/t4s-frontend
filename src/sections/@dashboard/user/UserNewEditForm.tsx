@@ -7,7 +7,7 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 // @mui
 import { LoadingButton } from '@mui/lab';
-import { Box, Card, Grid, Skeleton, Stack } from '@mui/material';
+import { Box, Button, Card, Grid, Skeleton, Stack } from '@mui/material';
 // routes
 import { PATH_DASHBOARD } from '../../../routes/paths';
 // @types
@@ -16,8 +16,11 @@ import { User, UserRequestBody } from '../../../@types/user';
 import { FormProvider, RHFSelect, RHFTextField } from '../../../components/hook-form';
 import { QueryKey, useGetData, useMutateData } from 'src/hooks/useQueryHook';
 import { getSchools } from 'src/api/schools';
-import { createUser, updateUser } from 'src/api/user';
-import useResponsive from "../../../hooks/useResponsive";
+import { createUser, deleteUser, updateUser } from 'src/api/user';
+import useResponsive from '../../../hooks/useResponsive';
+import appIcons from 'src/appIcons';
+import Iconify from 'src/components/Iconify';
+import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
 
 // ----------------------------------------------------------------------
 
@@ -67,8 +70,11 @@ export default function UserNewEditForm({ isEdit, currentUser, isLoading }: Prop
   const { mutateAsync: createUserMutation } = useMutateData<UserRequestBody>(createUser, [
     QueryKey.users,
   ]);
+  const { mutateAsync: deleteUserMutation } = useMutateData<any>(deleteUser, [QueryKey.users]);
 
   const [schools, setSchools] = useState([]);
+  const [confirmDelete, setConfirmDelete] = useState<boolean>(false);
+  const [confirmButtonLoading, setConfirmButtonLoading] = useState<boolean>(false);
 
   const defaultValues = useMemo(
     () => ({
@@ -140,81 +146,138 @@ export default function UserNewEditForm({ isEdit, currentUser, isLoading }: Prop
     }
   };
 
+  const onDelete = () => {
+    setConfirmButtonLoading(true);
+    deleteUserMutation({ id: currentUser?.userId ?? '' })
+      .then(() => {
+        enqueueSnackbar('Delete success!');
+        navigate(PATH_DASHBOARD.user.list);
+      })
+      .catch(() => {
+        enqueueSnackbar('Error when trying to delete user. Please try again.', {
+          variant: 'error',
+        });
+      })
+      .finally(() => {
+        onCancelDelete();
+      });
+  };
+
+  const onCancelDelete = () => {
+    setConfirmButtonLoading(false);
+    setConfirmDelete(false);
+  };
+
   return (
-    <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
-      <Grid container spacing={3}>
-        <Grid item xs={12} md={8}>
-          <Card sx={{ p: 3, pt: 5 }}>
-            {isLoading ? (
-              <Grid sx={{ mt: -3 }}>
-                <Stack direction={{ xs: 'column', sm: 'row' }} spacing={isMobile ? -1 : 2}>
-                  <Skeleton sx={{ width: isMobile ? '100%' : '50%', height: 100 }} />
-                  <Skeleton sx={{ width: isMobile ? '100%' : '50%', height: 100 }} />
-                </Stack>
-                <Skeleton sx={{ width: '100%', height: 100, my:-2 }} />
-                <Stack direction={{ xs: 'column', sm: 'row' }} spacing={isMobile ? -1 : 2}>
-                  <Skeleton sx={{ width: isMobile ? '100%' : '50%', height: 100 }} />
-                  <Skeleton sx={{ width: isMobile ? '100%' : '50%', height: 100 }} />
-                </Stack>
-                <Skeleton sx={{ width: '100%', height: 100, mt:-2 }} />
-              </Grid>
-            ) : (
-              <Grid>
-                <Box
-                  sx={{
-                    display: 'grid',
-                    columnGap: 2,
-                    rowGap: 3,
-                  }}
+    <>
+      <MemoizedConfirmDialog
+        open={confirmDelete}
+        title="Delete User"
+        subtitle="Are you sure you want to delete this user?"
+        onConfirm={onDelete}
+        onCancel={onCancelDelete}
+        confirmButtonText="Delete"
+        confirmButtonLoading={confirmButtonLoading}
+      />
+      <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
+        <Grid container spacing={3}>
+          <Grid item xs={12} md={8}>
+            {isEdit && (
+              <Grid
+                sx={{
+                  pb: 3,
+                  mt: -7.5,
+                }}
+                container
+                justifyContent="end"
+              >
+                <Button
+                  variant="contained"
+                  color="secondary"
+                  onClick={() => setConfirmDelete(true)}
                 >
-                  <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-                    <RHFTextField name="firstName" label="First Name*" />
-                    <RHFTextField name="lastName" label="Last Name*" />
-                  </Stack>
-
-                  <RHFTextField name="email" label="Email Address*" />
-
-                  <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-                    <RHFSelect name="grade" label="Grade*">
-                      <option value="" />
-                      {grades.map((option) => (
-                        <option key={option} value={option}>
-                          {option}
-                        </option>
-                      ))}
-                      <option key="Other" value="Other">
-                        Other
-                      </option>
-                    </RHFSelect>
-
-                    <RHFSelect name="school" label="School*">
-                      <option value="" />
-                      {schools.map((option) => (
-                        <option key={option} value={option}>
-                          {option}
-                        </option>
-                      ))}
-                    </RHFSelect>
-                  </Stack>
-
-                  <RHFTextField name="classLoad" label="Class Load*" />
-                </Box>
-
-                <Stack alignItems="flex-end" sx={{ mt: 3 }}>
-                  <LoadingButton
-                    disabled={!isDirty}
-                    type="submit"
-                    variant="contained"
-                    loading={isSubmitting}
-                  >
-                    {!isEdit ? 'Create User' : 'Save Changes'}
-                  </LoadingButton>
-                </Stack>
+                  <Iconify
+                    icon={appIcons.trash}
+                    width={20}
+                    height={20}
+                    style={{ marginRight: '0.25rem' }}
+                  />
+                  Delete
+                </Button>
               </Grid>
             )}
-          </Card>
+            <Card sx={{ p: 3, pt: 5 }}>
+              {isLoading ? (
+                <Grid sx={{ mt: -3 }}>
+                  <Stack direction={{ xs: 'column', sm: 'row' }} spacing={isMobile ? -1 : 2}>
+                    <Skeleton sx={{ width: isMobile ? '100%' : '50%', height: 100 }} />
+                    <Skeleton sx={{ width: isMobile ? '100%' : '50%', height: 100 }} />
+                  </Stack>
+                  <Skeleton sx={{ width: '100%', height: 100, my: -2 }} />
+                  <Stack direction={{ xs: 'column', sm: 'row' }} spacing={isMobile ? -1 : 2}>
+                    <Skeleton sx={{ width: isMobile ? '100%' : '50%', height: 100 }} />
+                    <Skeleton sx={{ width: isMobile ? '100%' : '50%', height: 100 }} />
+                  </Stack>
+                  <Skeleton sx={{ width: '100%', height: 100, mt: -2 }} />
+                </Grid>
+              ) : (
+                <Grid>
+                  <Box
+                    sx={{
+                      display: 'grid',
+                      columnGap: 2,
+                      rowGap: 3,
+                    }}
+                  >
+                    <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+                      <RHFTextField name="firstName" label="First Name*" />
+                      <RHFTextField name="lastName" label="Last Name*" />
+                    </Stack>
+
+                    <RHFTextField name="email" label="Email Address*" />
+
+                    <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+                      <RHFSelect name="grade" label="Grade*">
+                        <option value="" />
+                        {grades.map((option) => (
+                          <option key={option} value={option}>
+                            {option}
+                          </option>
+                        ))}
+                        <option key="Other" value="Other">
+                          Other
+                        </option>
+                      </RHFSelect>
+
+                      <RHFSelect name="school" label="School*">
+                        <option value="" />
+                        {schools.map((option) => (
+                          <option key={option} value={option}>
+                            {option}
+                          </option>
+                        ))}
+                      </RHFSelect>
+                    </Stack>
+
+                    <RHFTextField name="classLoad" label="Class Load*" />
+                  </Box>
+
+                  <Stack alignItems="flex-end" sx={{ mt: 3 }}>
+                    <LoadingButton
+                      disabled={!isDirty}
+                      type="submit"
+                      variant="contained"
+                      loading={isSubmitting}
+                    >
+                      {!isEdit ? 'Create User' : 'Save Changes'}
+                    </LoadingButton>
+                  </Stack>
+                </Grid>
+              )}
+            </Card>
+          </Grid>
         </Grid>
-      </Grid>
-    </FormProvider>
+      </FormProvider>
+    </>
   );
 }

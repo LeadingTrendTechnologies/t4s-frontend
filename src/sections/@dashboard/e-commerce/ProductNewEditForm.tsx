@@ -27,7 +27,11 @@ import { FormProvider, RHFTextField } from '../../../components/hook-form';
 import { AdminItem, Locations } from 'src/@types/item';
 import { IncrementAmountDialog } from 'src/sections/inventory/IncrementAmountDialog';
 import { AddNewBinDialog } from 'src/sections/inventory/AddNewBinDialog';
-import { createItem, updateItem } from 'src/api/inventory';
+import { createItem, deleteItem, updateItem } from 'src/api/inventory';
+import appIcons from 'src/appIcons';
+import Iconify from 'src/components/Iconify';
+import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
+import { QueryKey, useMutateData } from 'src/hooks/useQueryHook';
 
 // ----------------------------------------------------------------------
 
@@ -75,10 +79,16 @@ export default function ProductNewEditForm({ isEdit, currentProduct, isLoading }
   const [openNewBinDialog, setOpenNewBinDialog] = useState<boolean>(false);
   const [locationsModified, setLocationsModified] = useState<boolean>(false);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [confirmDelete, setConfirmDelete] = useState<boolean>(false);
+  const [confirmButtonLoading, setConfirmButtonLoading] = useState<boolean>(false);
   const [updateInfo, setUpdateInfo] = useState<{
     type: 'add' | 'subtract';
     bin: string;
   }>({ type: 'add', bin: '' });
+
+  const { mutateAsync: deleteItemMutation } = useMutateData<any>(deleteItem, [
+    QueryKey.adminInventory,
+  ]);
 
   const defaultValues = useMemo(
     () => ({
@@ -215,6 +225,29 @@ export default function ProductNewEditForm({ isEdit, currentProduct, isLoading }
     setLocations({ ...currentProduct.locations });
   };
 
+  const onDeleteItem = () => {
+    setConfirmButtonLoading(true);
+
+    deleteItemMutation({ id: currentProduct._id })
+      .then(() => {
+        enqueueSnackbar('Item successfully deleted!');
+        sessionStorage.setItem('inventory-search', '');
+
+        navigate(PATH_DASHBOARD.inventory.list);
+      })
+      .catch(() => {
+        enqueueSnackbar('Error when deleting item, please try again.', { variant: 'error' });
+      })
+      .finally(() => {
+        onCancelDelete();
+      });
+  };
+
+  const onCancelDelete = () => {
+    setConfirmButtonLoading(false);
+    setConfirmDelete(false);
+  };
+
   return (
     <>
       <IncrementAmountDialog
@@ -224,10 +257,43 @@ export default function ProductNewEditForm({ isEdit, currentProduct, isLoading }
         onCancel={onCancelUpdate}
         onSave={onModifyAmount}
       />
+      <MemoizedConfirmDialog
+        open={confirmDelete}
+        title="Delete Item"
+        subtitle="Are you sure you want to delete this item?"
+        onConfirm={onDeleteItem}
+        onCancel={onCancelDelete}
+        confirmButtonText="Delete"
+        confirmButtonLoading={confirmButtonLoading}
+      />
       <AddNewBinDialog open={openNewBinDialog} onCancel={onCancelUpdate} onSave={onModifyAmount} />
       <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
         <Grid container spacing={3}>
           <Grid item xs={12} md={8}>
+            {isEdit && (
+              <Grid
+                sx={{
+                  pb: 3,
+                  mt: -7.5,
+                }}
+                container
+                justifyContent="end"
+              >
+                <Button
+                  variant="contained"
+                  color="secondary"
+                  onClick={() => setConfirmDelete(true)}
+                >
+                  <Iconify
+                    icon={appIcons.trash}
+                    width={20}
+                    height={20}
+                    style={{ marginRight: '0.25rem' }}
+                  />
+                  Delete
+                </Button>
+              </Grid>
+            )}
             <Card sx={{ p: 3 }}>
               {isLoading ? (
                 <Grid sx={{ mt: -11, mb: -9 }}>
