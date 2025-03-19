@@ -24,7 +24,7 @@ const Loadable = (Component: ElementType) => (props: any) => {
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const { isAuthenticated } = useAuth();
 
-  const isDashboard = pathname.includes('/dashboard') && isAuthenticated;
+  const isDashboard = pathname.includes('/admin') && isAuthenticated;
 
   return (
     <Suspense fallback={<LoadingScreen isDashboard={isDashboard} />}>
@@ -37,7 +37,7 @@ export default function Router() {
   return useRoutes([
     // Admin Routes
     {
-      path: 'dashboard',
+      path: 'admin',
       element: (
         <AuthGuard>
           <DashboardLayout />
@@ -45,14 +45,14 @@ export default function Router() {
       ),
       children: [
         { element: <Navigate to={PATH_AFTER_LOGIN} replace />, index: true },
-        { path: 'app', element: <GeneralApp /> },
+        { path: 'dashboard', element: <GeneralApp /> },
         { path: 'settings', element: <Settings /> },
         { path: 'reservation', element: <ReservationList /> },
 
         {
           path: 'user',
           children: [
-            { element: <Navigate to="/dashboard/user/profile" replace />, index: true },
+            { element: <Navigate to="/admin/user/profile" replace />, index: true },
             { path: 'list', element: <UserList /> },
             { path: 'new', element: <UserCreate /> },
             { path: ':userId/edit', element: <UserCreate /> },
@@ -61,7 +61,7 @@ export default function Router() {
         {
           path: 'transaction',
           children: [
-            { element: <Navigate to="/dashboard/transaction/list" replace />, index: true },
+            { element: <Navigate to="/admin/transaction/list" replace />, index: true },
             { path: 'list', element: <TransactionList /> },
             { path: ':id', element: <ModifyTransaction /> },
             { path: 'new', element: <ModifyTransaction /> },
@@ -70,7 +70,7 @@ export default function Router() {
         {
           path: 'inventory',
           children: [
-            { element: <Navigate to="/dashboard/inventory/list" replace />, index: true },
+            { element: <Navigate to="/admin/inventory/list" replace />, index: true },
             { path: 'list', element: <InventoryList /> },
             { path: ':id', element: <ModifyInventory /> },
             { path: 'new', element: <ModifyInventory /> },
