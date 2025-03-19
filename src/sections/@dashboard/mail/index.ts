@@ -7,5 +7,4 @@ export { default as MailList } from './MailList';
 export { default as MailItem } from './MailItem';
 export { default as MailItemAction } from './MailItemAction';
 export { default as MailToolbar } from './MailToolbar';
-export { default as MailSidebar } from './MailSidebar';
 export { default as MailSidebarItem } from './MailSidebarItem';

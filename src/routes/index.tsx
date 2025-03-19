@@ -35,25 +35,7 @@ const Loadable = (Component: ElementType) => (props: any) => {
 
 export default function Router() {
   return useRoutes([
-    {
-      path: 'auth',
-      children: [
-        {
-          path: 'register',
-          element: (
-            <GuestGuard>
-              <Register />
-            </GuestGuard>
-          ),
-        },
-        { path: 'login-unprotected', element: <Login /> },
-        { path: 'register-unprotected', element: <Register /> },
-        { path: 'reset-password', element: <ResetPassword /> },
-        { path: 'verify', element: <VerifyCode /> },
-      ],
-    },
-
-    // Dashboard Routes
+    // Admin Routes
     {
       path: 'dashboard',
       element: (
@@ -71,12 +53,9 @@ export default function Router() {
           path: 'user',
           children: [
             { element: <Navigate to="/dashboard/user/profile" replace />, index: true },
-            { path: 'profile', element: <UserProfile /> },
-            { path: 'cards', element: <UserCards /> },
             { path: 'list', element: <UserList /> },
             { path: 'new', element: <UserCreate /> },
             { path: ':userId/edit', element: <UserCreate /> },
-            { path: 'account', element: <UserAccount /> },
           ],
         },
         {
@@ -108,15 +87,13 @@ export default function Router() {
       ],
     },
 
-    // Main Routes
+    // Public Routes
     {
       path: '*',
       element: <LogoOnlyLayout />,
       children: [
         { path: 'coming-soon', element: <ComingSoon /> },
         { path: 'maintenance', element: <Maintenance /> },
-        { path: 'pricing', element: <Pricing /> },
-        { path: 'payment', element: <Payment /> },
         { path: '500', element: <Page500 /> },
         { path: '404', element: <NotFound /> },
         { path: '*', element: <Navigate to="/404" replace /> },
@@ -153,11 +130,8 @@ export default function Router() {
 
 // AUTHENTICATION
 const Login = Loadable(lazy(() => import('../pages/auth/Login')));
-const Register = Loadable(lazy(() => import('../pages/auth/Register')));
-const ResetPassword = Loadable(lazy(() => import('../pages/auth/ResetPassword')));
-const VerifyCode = Loadable(lazy(() => import('../pages/auth/VerifyCode')));
 
-const PrivacyPolicy = Loadable(lazy(() => import('../pages/PrivacyPolicy')))
+const PrivacyPolicy = Loadable(lazy(() => import('../pages/PrivacyPolicy')));
 
 // GENERAL
 const GeneralApp = Loadable(lazy(() => import('../pages/admin/GeneralApp')));
@@ -173,10 +147,7 @@ const InventoryList = Loadable(lazy(() => import('../pages/admin/InventoryList')
 const ModifyInventory = Loadable(lazy(() => import('../pages/admin/ModifyInventory')));
 
 // USER
-const UserProfile = Loadable(lazy(() => import('../pages/dashboard/UserProfile')));
-const UserCards = Loadable(lazy(() => import('../pages/dashboard/UserCards')));
-const UserList = Loadable(lazy(() => import('../pages/dashboard/UserList')));
-const UserAccount = Loadable(lazy(() => import('../pages/dashboard/UserAccount')));
+const UserList = Loadable(lazy(() => import('../pages/admin/UserList')));
 const UserCreate = Loadable(lazy(() => import('../pages/admin/UserCreate')));
 
 // APP
@@ -196,7 +167,5 @@ const CheckoutSuccess = Loadable(lazy(() => import('../pages/CheckoutSuccess')))
 const Faqs = Loadable(lazy(() => import('../pages/Faqs')));
 const ComingSoon = Loadable(lazy(() => import('../pages/ComingSoon')));
 const Maintenance = Loadable(lazy(() => import('../pages/Maintenance')));
-const Pricing = Loadable(lazy(() => import('../pages/Pricing')));
-const Payment = Loadable(lazy(() => import('../pages/Payment')));
 const Page500 = Loadable(lazy(() => import('../pages/Page500')));
 const NotFound = Loadable(lazy(() => import('../pages/Page404')));
