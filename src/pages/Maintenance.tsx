@@ -4,8 +4,7 @@ import { styled } from '@mui/material/styles';
 import { Button, Typography, Container } from '@mui/material';
 // components
 import Page from '../components/Page';
-//
-import { MaintenanceIllustration } from '../assets';
+import MaintenanceIllustration from 'src/assets/illustration_maintenance';
 
 // ----------------------------------------------------------------------
 

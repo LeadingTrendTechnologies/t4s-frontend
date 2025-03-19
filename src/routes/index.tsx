@@ -104,7 +104,6 @@ export default function Router() {
       element: <MainLayout />,
       children: [
         { element: <HomePage />, index: true },
-        { path: 'about-us', element: <About /> },
         { path: 'inventory', element: <Inventory /> },
         { path: 'reservation', element: <Reservation /> },
         { path: 'shop', element: <Shopping /> },
@@ -156,7 +155,6 @@ const ModifyEvent = Loadable(lazy(() => import('../pages/admin/ModifyEvent')));
 
 // MAIN
 const HomePage = Loadable(lazy(() => import('../pages/Home')));
-const About = Loadable(lazy(() => import('../pages/About')));
 const Contact = Loadable(lazy(() => import('../pages/Contact')));
 const Reservation = Loadable(lazy(() => import('../pages/Reservation')));
 const Inventory = Loadable(lazy(() => import('../pages/Inventory')));

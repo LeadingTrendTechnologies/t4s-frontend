@@ -4,7 +4,7 @@ import { styled } from '@mui/material/styles';
 import { Box, Button, Typography, Container } from '@mui/material';
 // components
 import Page from '../components/Page';
-import { SeverErrorIllustration } from '../assets';
+import SeverErrorIllustration from 'src/assets/illustration_500';
 
 // ----------------------------------------------------------------------
 
