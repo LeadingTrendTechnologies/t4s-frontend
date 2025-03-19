@@ -9,20 +9,20 @@ import ScrollToTop from './components/ScrollToTop';
 import { ProgressBarStyle } from './components/ProgressBar';
 import NotistackProvider from './components/NotistackProvider';
 import ThemeColorPresets from './components/ThemeColorPresets';
-import ThemeLocalization from './components/ThemeLocalization';
 import MotionLazyContainer from './components/animate/MotionLazyContainer';
 import { QueryClient, QueryClientProvider } from 'react-query';
 import { ShoppingProvider } from './contexts/ShoppingContext';
+import { Suspense } from 'react';
 
 // ----------------------------------------------------------------------
 const queryClient = new QueryClient();
 
 export default function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <ThemeProvider>
-        <ThemeColorPresets>
-          <ThemeLocalization>
+    <Suspense fallback={null}>
+      <QueryClientProvider client={queryClient}>
+        <ThemeProvider>
+          <ThemeColorPresets>
             <RtlLayout>
               <NotistackProvider>
                 <MotionLazyContainer>
@@ -35,9 +35,9 @@ export default function App() {
                 </MotionLazyContainer>
               </NotistackProvider>
             </RtlLayout>
-          </ThemeLocalization>
-        </ThemeColorPresets>
-      </ThemeProvider>
-    </QueryClientProvider>
+          </ThemeColorPresets>
+        </ThemeProvider>
+      </QueryClientProvider>
+    </Suspense>
   );
 }

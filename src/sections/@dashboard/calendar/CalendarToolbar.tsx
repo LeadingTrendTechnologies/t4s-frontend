@@ -1,6 +1,6 @@
 // @mui
 import { styled } from '@mui/material/styles';
-import { Stack, Button, Tooltip, Typography, IconButton, ToggleButton } from '@mui/material';
+import { Stack, Button, Typography, IconButton } from '@mui/material';
 // utils
 import { fDate } from '../../../utils/formatTime';
 // hooks
@@ -9,16 +9,9 @@ import useResponsive from '../../../hooks/useResponsive';
 import { CalendarView } from '../../../@types/calendar';
 // components
 import Iconify from '../../../components/Iconify';
-import appIcons from "../../../appIcons";
+import appIcons from '../../../appIcons';
 
 // ----------------------------------------------------------------------
-
-const VIEW_OPTIONS = [
-  { value: 'dayGridMonth', label: 'Month', icon: 'ic:round-view-module' },
-  { value: 'timeGridWeek', label: 'Week', icon: 'ic:round-view-week' },
-  { value: 'timeGridDay', label: 'Day', icon: 'ic:round-view-day' },
-  { value: 'listWeek', label: 'Agenda', icon: 'ic:round-view-agenda' },
-] as const;
 
 const RootStyle = styled('div')(({ theme }) => ({
   display: 'flex',
@@ -42,19 +35,12 @@ type Props = {
   onChangeView: (newView: CalendarView) => void;
 };
 
-export default function CalendarToolbar({
-  date,
-  view,
-  onToday,
-  onNextDate,
-  onPrevDate,
-  onChangeView,
-}: Props) {
+export default function CalendarToolbar({ date, onToday, onNextDate, onPrevDate }: Props) {
   const isDesktop = useResponsive('up', 'sm');
 
   return (
     <RootStyle>
-      {isDesktop && <Stack direction="row" spacing={0.5}></Stack>}
+      {isDesktop && <Stack direction="row" spacing={0.5} />}
 
       <Stack direction="row" alignItems="center" spacing={2} sx={{ ml: 7 }}>
         <IconButton onClick={onPrevDate}>

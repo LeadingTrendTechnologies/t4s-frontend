@@ -2,6 +2,7 @@ import { Button, Card, CardContent, Grid, TextField, Typography } from '@mui/mat
 import { useRef, useState } from 'react';
 import Iconify from 'src/components/Iconify';
 import { QRCodeCanvas } from 'qrcode.react';
+import appIcons from 'src/appIcons';
 
 export const CreateQRCode = () => {
   const [code, setCode] = useState<string>('');
@@ -52,8 +53,8 @@ export const CreateQRCode = () => {
               </div>
               <Button
                 onClick={downloadQRCode}
-                variant="outlined"
-                startIcon={<Iconify icon="subway:round-arrow-1" />}
+                variant="contained"
+                startIcon={<Iconify icon={appIcons.download} />}
                 sx={{ width: '80%', py: 2 }}
               >
                 Download QR Code

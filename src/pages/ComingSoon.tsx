@@ -7,8 +7,7 @@ import useCountdown from '../hooks/useCountdown';
 import Page from '../components/Page';
 import InputStyle from '../components/InputStyle';
 import SocialsButton from '../components/SocialsButton';
-// assets
-import { ComingSoonIllustration } from '../assets';
+import ComingSoonIllustration from 'src/assets/illustration_coming_soon';
 
 // ----------------------------------------------------------------------
 

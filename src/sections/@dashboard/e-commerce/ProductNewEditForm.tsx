@@ -53,19 +53,13 @@ const NewProductSchema = Yup.object().shape({
   limit: Yup.number()
     .notRequired()
     .nullable()
-    .transform((currentValue, originalValue) => {
-      return originalValue === '' ? null : currentValue;
-    }),
+    .transform((currentValue, originalValue) => (originalValue === '' ? null : currentValue)),
   retail: Yup.number()
     .notRequired()
     .nullable()
-    .transform((currentValue, originalValue) => {
-      return originalValue === '' ? null : currentValue;
-    }),
+    .transform((currentValue, originalValue) => (originalValue === '' ? null : currentValue)),
   minimum: Yup.number()
-    .transform((currentValue, originalValue) => {
-      return originalValue === '' ? null : currentValue;
-    })
+    .transform((currentValue, originalValue) => (originalValue === '' ? null : currentValue))
     .notRequired()
     .nullable(),
 });
