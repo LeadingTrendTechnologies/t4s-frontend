@@ -1,30 +1,26 @@
 import i18n from 'i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 import { initReactI18next } from 'react-i18next';
-//
-import enLocales from './en.json';
-import deLocales from './de.json';
-import frLocales from './fr.json';
+import ChainedBackend from 'i18next-chained-backend';
+import HttpBackend from 'i18next-http-backend';
 
 // ----------------------------------------------------------------------
 
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
+  .use(ChainedBackend)
   .init({
-    resources: {
-      en: { translations: enLocales },
-      de: { translations: deLocales },
-      fr: { translations: frLocales }
-    },
-    lng: localStorage.getItem('i18nextLng') || 'en',
     fallbackLng: 'en',
-    debug: false,
-    ns: ['translations'],
-    defaultNS: 'translations',
-    interpolation: {
-      escapeValue: false
-    }
+    // ... your i18next config
+    backend: {
+      backends: [HttpBackend],
+      backendOptions: [
+        {
+          loadPath: '/locales/{{lng}}/{{ns}}.json',
+        },
+      ],
+    },
   });
 
 export default i18n;
