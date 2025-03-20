@@ -4,10 +4,10 @@ import { Grid, Container, Typography, Box } from '@mui/material';
 // components
 import Page from '../components/Page';
 // sections
-import { FaqsList } from '../sections/faqs';
 import { ContactForm } from 'src/sections/contact';
 import { Header } from 'src/components/Header';
 import { TextAnimate, varFade } from 'src/components/animate';
+import FaqsList from 'src/sections/faqs/FaqsList';
 
 // ----------------------------------------------------------------------
 
