@@ -5,7 +5,7 @@ export function path(root: string, sublink: string) {
 }
 
 export const ROOTS_AUTH = '/auth';
-export const ROOTS_DASHBOARD = '/dashboard';
+export const ROOTS_DASHBOARD = '/admin';
 
 // ----------------------------------------------------------------------
 
@@ -37,7 +37,7 @@ export const PATH_PAGE = {
 export const PATH_DASHBOARD = {
   root: ROOTS_DASHBOARD,
   general: {
-    app: path(ROOTS_DASHBOARD, '/app'),
+    app: path(ROOTS_DASHBOARD, '/dashboard'),
     settings: path(ROOTS_DASHBOARD, '/settings'),
   },
   calendar: {

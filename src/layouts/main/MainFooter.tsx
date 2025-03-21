@@ -1,47 +1,40 @@
 import { Link as RouterLink } from 'react-router-dom';
-// @mui
 import { styled } from '@mui/material/styles';
 import { Grid, Link, Divider, Container, Typography, Stack } from '@mui/material';
-// routes
 import { PATH_PAGE } from '../../routes/paths';
-// components
 import Logo from '../../components/Logo';
 import SocialsButton from '../../components/SocialsButton';
-import { email, address } from 'src/utils/getBaseInfo';
-
-// ----------------------------------------------------------------------
-
-const LINKS = [
-  {
-    headline: 'Tools-4-Schools',
-    children: [
-      { name: 'Contact us', href: PATH_PAGE.contact },
-      { name: 'FAQs', href: PATH_PAGE.faqs },
-    ],
-  },
-  {
-    headline: 'Legal',
-    children: [
-      { name: 'Privacy Policy', href: PATH_PAGE.privacy },
-    ],
-  },
-  {
-    headline: 'Contact',
-    children: [
-      { name: email, href: '#' },
-      { name: address, href: '#' },
-    ],
-  },
-];
+import { email } from 'src/utils/getBaseInfo';
+import useAddress from 'src/hooks/useAddress';
 
 const RootStyle = styled('div')(({ theme }) => ({
   position: 'relative',
   backgroundColor: theme.palette.background.default,
 }));
 
-// ----------------------------------------------------------------------
-
 export default function MainFooter() {
+  const { address } = useAddress();
+
+  const LINKS = [
+    {
+      headline: 'Tools-4-Schools',
+      children: [
+        { name: 'Contact us', href: PATH_PAGE.contact },
+        { name: 'FAQs', href: PATH_PAGE.faqs },
+      ],
+    },
+    {
+      headline: 'Legal',
+      children: [{ name: 'Privacy Policy', href: PATH_PAGE.privacy }],
+    },
+    {
+      headline: 'Contact',
+      children: [
+        { name: email, href: '#' },
+        { name: address, href: '#' },
+      ],
+    },
+  ];
   return (
     <RootStyle>
       <Divider />

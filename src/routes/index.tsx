@@ -24,7 +24,7 @@ const Loadable = (Component: ElementType) => (props: any) => {
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const { isAuthenticated } = useAuth();
 
-  const isDashboard = pathname.includes('/dashboard') && isAuthenticated;
+  const isDashboard = pathname.includes('/admin') && isAuthenticated;
 
   return (
     <Suspense fallback={<LoadingScreen isDashboard={isDashboard} />}>
@@ -37,7 +37,7 @@ export default function Router() {
   return useRoutes([
     // Admin Routes
     {
-      path: 'dashboard',
+      path: 'admin',
       element: (
         <AuthGuard>
           <DashboardLayout />
@@ -45,14 +45,14 @@ export default function Router() {
       ),
       children: [
         { element: <Navigate to={PATH_AFTER_LOGIN} replace />, index: true },
-        { path: 'app', element: <GeneralApp /> },
+        { path: 'dashboard', element: <GeneralApp /> },
         { path: 'settings', element: <Settings /> },
         { path: 'reservation', element: <ReservationList /> },
 
         {
           path: 'user',
           children: [
-            { element: <Navigate to="/dashboard/user/profile" replace />, index: true },
+            { element: <Navigate to="/admin/user/profile" replace />, index: true },
             { path: 'list', element: <UserList /> },
             { path: 'new', element: <UserCreate /> },
             { path: ':userId/edit', element: <UserCreate /> },
@@ -61,7 +61,7 @@ export default function Router() {
         {
           path: 'transaction',
           children: [
-            { element: <Navigate to="/dashboard/transaction/list" replace />, index: true },
+            { element: <Navigate to="/admin/transaction/list" replace />, index: true },
             { path: 'list', element: <TransactionList /> },
             { path: ':id', element: <ModifyTransaction /> },
             { path: 'new', element: <ModifyTransaction /> },
@@ -70,7 +70,7 @@ export default function Router() {
         {
           path: 'inventory',
           children: [
-            { element: <Navigate to="/dashboard/inventory/list" replace />, index: true },
+            { element: <Navigate to="/admin/inventory/list" replace />, index: true },
             { path: 'list', element: <InventoryList /> },
             { path: ':id', element: <ModifyInventory /> },
             { path: 'new', element: <ModifyInventory /> },
@@ -154,7 +154,7 @@ const Calendar = Loadable(lazy(() => import('../pages/admin/Calendar')));
 const ModifyEvent = Loadable(lazy(() => import('../pages/admin/ModifyEvent')));
 
 // MAIN
-const HomePage = Loadable(lazy(() => import('../pages/Home')));
+const HomePage = Loadable(lazy(() => import('../pages/public/home')));
 const Contact = Loadable(lazy(() => import('../pages/Contact')));
 const Reservation = Loadable(lazy(() => import('../pages/Reservation')));
 const Inventory = Loadable(lazy(() => import('../pages/Inventory')));
@@ -162,7 +162,7 @@ const Shopping = Loadable(lazy(() => import('../pages/Shopping')));
 const ReserveSpot = Loadable(lazy(() => import('../pages/ReserveSpot')));
 const ReservationInfo = Loadable(lazy(() => import('../pages/ReservationInfo')));
 const CheckoutSuccess = Loadable(lazy(() => import('../pages/CheckoutSuccess')));
-const Faqs = Loadable(lazy(() => import('../pages/Faqs')));
+const Faqs = Loadable(lazy(() => import('../pages/public/faqs')));
 const ComingSoon = Loadable(lazy(() => import('../pages/ComingSoon')));
 const Maintenance = Loadable(lazy(() => import('../pages/Maintenance')));
 const Page500 = Loadable(lazy(() => import('../pages/Page500')));

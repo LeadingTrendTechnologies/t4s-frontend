@@ -1,20 +1,9 @@
 import { m } from 'framer-motion';
-// @mui
 import { styled } from '@mui/material/styles';
 import { Box, Container, Typography, Grid } from '@mui/material';
-//
 import { TextAnimate, MotionContainer, varFade } from '../../components/animate';
-import useAddressLinks from 'src/hooks/useAddressLink';
-import { address, email } from 'src/utils/getBaseInfo';
-
-// ----------------------------------------------------------------------
-
-const CONTACTS = [
-  {
-    address,
-    email,
-  },
-];
+import useAddress from 'src/hooks/useAddress';
+import { email } from 'src/utils/getBaseInfo';
 
 const RootStyle = styled('div')(({ theme }) => ({
   backgroundSize: 'cover',
@@ -43,10 +32,8 @@ const AddressContainer = styled(Grid)(({ theme }) => ({
   },
 }));
 
-// ----------------------------------------------------------------------
-
 export default function ContactHero() {
-  const addressLink = useAddressLinks();
+  const { link, address } = useAddress();
 
   return (
     <RootStyle>
@@ -61,22 +48,20 @@ export default function ContactHero() {
           </Box>
 
           <AddressContainer container spacing={5} sx={{ mt: 1, color: 'common.white' }}>
-            {CONTACTS.map((contact) => (
-              <Grid key={contact.address} item>
-                <m.div variants={varFade().inRight}>
-                  <Typography variant="body1">
-                    <a
-                      onClick={() => window.open(addressLink)}
-                      style={{ textDecoration: 'underline' }}
-                      target="_blank"
-                    >
-                      {contact.address} (Click for directions)
-                    </a>
-                    <br /> {contact.email}
-                  </Typography>
-                </m.div>
-              </Grid>
-            ))}
+            <Grid key={address} item>
+              <m.div variants={varFade().inRight}>
+                <Typography variant="body1">
+                  <a
+                    onClick={() => window.open(link)}
+                    style={{ textDecoration: 'underline' }}
+                    target="_blank"
+                  >
+                    {address} (Click for directions)
+                  </a>
+                  <br /> {email}
+                </Typography>
+              </m.div>
+            </Grid>
           </AddressContainer>
         </ContentStyle>
       </Container>

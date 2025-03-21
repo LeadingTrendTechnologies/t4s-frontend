@@ -1,0 +1,16 @@
+export const neededItems: string[] = [
+  'Baggies (Gallon zip lock)',
+  'Clipboards',
+  'Construction Paper',
+  'Crayons (24 count)',
+  'Dry Erase Markers (Black, Red & Blue)',
+  'Folders (Prong and No Prong)',
+  'Glue Sticks',
+  'Kleenex Boxes',
+  'Lead Pencil Refills .09',
+  'Post It Notes',
+  'Rubber Bands',
+  'Rulers',
+  'Scissors (Adult size)',
+  'Duct Tape',
+];

@@ -1,5 +1,5 @@
 // i18n
-import './locales/i18n';
+import './i18n';
 
 // highlight
 import './utils/highlight';
@@ -39,9 +39,6 @@ import { store, persistor } from './redux/store';
 import { SettingsProvider } from './contexts/SettingsContext';
 import { CollapseDrawerProvider } from './contexts/CollapseDrawerContext';
 import './index.css';
-
-// Check our docs
-// https://docs-minimals.vercel.app/authentication/ts-version
 
 import { AuthProvider } from './contexts/JWTContext';
 // import { AuthProvider } from './contexts/Auth0Context';
