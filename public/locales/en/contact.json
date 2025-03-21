@@ -1,0 +1,12 @@
+{
+  "enterMessage": "Enter your message here.",
+  "submitNow": "Submit Now",
+  "snackbarSuccess": "Information has been sent",
+  "validation": {
+    "name": "Name is required",
+    "email": "Email is required",
+    "emailStructure": "Email must be a valid email",
+    "school": "School is required",
+    "message": "Message is required"
+  }
+}

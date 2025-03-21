@@ -1,0 +1,12 @@
+{
+  "name": "Tools-4-Schools",
+  "mission": "Supporting local teachers with the tools to help children succeed in the classroom.",
+  "address": "902 South Main Street Goshen, IN 46526",
+  "other": "Other",
+  "school": "School",
+  "user": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone Number (Optional)"
+  }
+}

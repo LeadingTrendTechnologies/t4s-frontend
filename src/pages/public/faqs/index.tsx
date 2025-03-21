@@ -1,15 +1,12 @@
-// @mui
 import { styled } from '@mui/material/styles';
-import { Grid, Container, Typography, Box } from '@mui/material';
-// components
-import Page from '../components/Page';
-// sections
+import { Grid, Container, Typography, Box, Stack } from '@mui/material';
 import { ContactForm } from 'src/sections/contact';
 import { Header } from 'src/components/Header';
-import { TextAnimate, varFade } from 'src/components/animate';
-import FaqsList from 'src/sections/faqs/FaqsList';
-
-// ----------------------------------------------------------------------
+import { MotionViewport, TextAnimate, varFade } from 'src/components/animate';
+import FaqsList from 'src/pages/public/faqs/components/FaqsList';
+import Page from 'src/components/Page';
+import { useTranslation } from 'react-i18next';
+import { m } from 'framer-motion';
 
 const RootStyle = styled('div')(({ theme }) => ({
   paddingTop: theme.spacing(8),
@@ -24,38 +21,43 @@ const BoxContainer = styled(Box)(({ theme }) => ({
   flexWrap: 'wrap',
   justifyContent: 'center',
 }));
-// ----------------------------------------------------------------------
 
 export default function Faqs() {
+  const { t } = useTranslation(['faq']);
   return (
     <Page title="Faqs">
       <RootStyle>
         <Header
           title={
-            <div>
-              <TextAnimate text="How" sx={{ color: 'primary.main' }} variants={varFade().inRight} />
+            <>
+              <TextAnimate
+                text={t('faq:heroTitle1')}
+                sx={{ color: 'primary.main' }}
+                variants={varFade().inRight}
+              />
               <br />
               <BoxContainer sx={{ display: 'inline-flex', color: 'common.white' }}>
-                <TextAnimate text="can" sx={{ mr: 2 }} />
-                <TextAnimate text="we" sx={{ mr: 2 }} />
-                <TextAnimate text="help" sx={{ mr: 2 }} />
-                <TextAnimate text="you?" />
+                <TextAnimate text={t('faq:heroTitle2')} sx={{ mr: 2 }} />
               </BoxContainer>
-            </div>
+            </>
           }
         />
 
         <Container sx={{ mt: 15, mb: 10, position: 'relative' }}>
-          <Typography variant="h3" sx={{ mb: 5 }}>
-            Frequently asked questions
-          </Typography>
+          <Stack component={MotionViewport} spacing={5}>
+            <m.div variants={varFade().inUp}>
+              <Typography variant="h3" sx={{ mb: 5 }}>
+                {t('faq:title')}
+              </Typography>
+            </m.div>
+          </Stack>
 
           <Grid container spacing={10}>
             <Grid item xs={12} md={6}>
               <FaqsList />
             </Grid>
             <Grid item xs={12} md={6}>
-              <ContactForm title="Haven't found the right help?" />
+              <ContactForm title={t('faq:haventFoundRightHelp')} />
             </Grid>
           </Grid>
         </Container>

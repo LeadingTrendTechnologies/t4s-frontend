@@ -24,8 +24,8 @@ export default function TextAnimate({ text, variants, sx, ...other }: TextAnimat
       }}
       {...other}
     >
-      {text.split('').map((letter, index) => (
-        <m.span key={index} variants={variants || varFade().inUp}>
+      {text.split(' ').map((letter, index) => (
+        <m.span key={index} variants={variants || varFade().inUp} style={{ marginRight: '1rem' }}>
           {letter}
         </m.span>
       ))}

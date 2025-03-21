@@ -14,6 +14,7 @@ import React, { FC, ReactNode, useEffect, useState } from 'react';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
 import { getSchools } from 'src/api/schools';
 import { formatPhoneNumber } from 'src/utils/formatString';
+import { useTranslation } from 'react-i18next';
 
 // ----------------------------------------------------------------------
 type ContactValuesProps = {
@@ -24,14 +25,6 @@ type ContactValuesProps = {
   message: string;
   afterSubmit?: string;
 };
-
-const ContactSchema = Yup.object().shape({
-  name: Yup.string().trim().required('Name is required'),
-  email: Yup.string().trim().email('Email must be a valid email').required('Email is required'),
-  school: Yup.string().required('School is required'),
-  phone: Yup.string(),
-  message: Yup.string().trim().required('Message is required'),
-});
 
 const defaultValues = {
   name: '',
@@ -47,9 +40,21 @@ interface ContactFormProps {
 
 export const ContactForm: FC<ContactFormProps> = (props) => {
   const isMountedRef = useIsMountedRef();
+  const { t } = useTranslation(['common', 'contact']);
 
   const [open, setOpen] = useState(false);
   const [schools, setSchools] = useState([]);
+
+  const ContactSchema = Yup.object().shape({
+    name: Yup.string().trim().required(t('contact:validation.name')),
+    email: Yup.string()
+      .trim()
+      .email(t('contact:validation.emailStructure'))
+      .required(t('contact:validation.email')),
+    school: Yup.string().required(t('contact:validation.school')),
+    phone: Yup.string(),
+    message: Yup.string().trim().required(t('contact:validation.message')),
+  });
 
   const methods = useForm<ContactValuesProps>({
     resolver: yupResolver(ContactSchema),
@@ -67,7 +72,7 @@ export const ContactForm: FC<ContactFormProps> = (props) => {
   const onSubmit = async (data: ContactValuesProps) => {
     await axios
       .post('/contact', data)
-      .then((data) => {
+      .then(() => {
         reset();
         setOpen(true);
       })
@@ -113,21 +118,21 @@ export const ContactForm: FC<ContactFormProps> = (props) => {
           {!!errors.afterSubmit && <Alert severity="error">{errors.afterSubmit.message}</Alert>}
 
           <m.div variants={varFade().inUp}>
-            <RHFTextField fullWidth name="name" label="Name" />
+            <RHFTextField fullWidth name="name" label={t('common:user.name')} />
           </m.div>
 
           <m.div variants={varFade().inUp}>
-            <RHFTextField fullWidth name="email" label="Email" />
+            <RHFTextField fullWidth name="email" label={t('common:user.email')} />
           </m.div>
 
           <m.div variants={varFade().inUp}>
-            <RHFTextField select name="school" fullWidth label="School">
+            <RHFTextField select name="school" fullWidth label={t('common:school')}>
               {schools.map((school: string) => (
                 <MenuItem key={school} value={school}>
                   {school}
                 </MenuItem>
               ))}
-              <MenuItem value="Other">Other</MenuItem>
+              <MenuItem value="Other">{t('common:other')}</MenuItem>
             </RHFTextField>
           </m.div>
 
@@ -135,7 +140,7 @@ export const ContactForm: FC<ContactFormProps> = (props) => {
             <RHFTextField
               fullWidth
               name="phone"
-              label="Phone Number (Optional)"
+              label={t('common:user.phone')}
               onChange={onPhoneChange}
             />
           </m.div>
@@ -144,7 +149,7 @@ export const ContactForm: FC<ContactFormProps> = (props) => {
             <RHFTextField
               fullWidth
               name="message"
-              label="Enter your message here."
+              label={t('contact:enterMessage')}
               multiline
               rows={4}
             />
@@ -153,7 +158,7 @@ export const ContactForm: FC<ContactFormProps> = (props) => {
 
         <m.div variants={varFade().inUp}>
           <LoadingButton size="large" type="submit" variant="contained" loading={isSubmitting}>
-            Submit Now
+            {t('contact:submitNow')}
           </LoadingButton>
         </m.div>
       </Stack>
@@ -161,7 +166,7 @@ export const ContactForm: FC<ContactFormProps> = (props) => {
         open={open}
         autoHideDuration={5000}
         onClose={handleClose}
-        message="Information has been sent"
+        message={t('contact:snackbarSuccess')}
         anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
       />
     </FormProvider>

@@ -1,17 +1,12 @@
-// @mui
 import { styled } from '@mui/material/styles';
 import { Grid, Container, Typography, Box } from '@mui/material';
-// components
 import Page from '../components/Page';
-// sections
 import { ContactForm, ContactMap } from '../sections/contact';
 import { Header } from 'src/components/Header';
 import { TextAnimate, varFade } from 'src/components/animate';
-import { address, email } from 'src/utils/getBaseInfo';
+import { email } from 'src/utils/getBaseInfo';
 import { m } from 'framer-motion';
-import useAddressLinks from 'src/hooks/useAddressLink';
-
-// ----------------------------------------------------------------------
+import useAddress from 'src/hooks/useAddress';
 
 const RootStyle = styled('div')(({ theme }) => ({
   paddingTop: theme.spacing(8),
@@ -20,10 +15,8 @@ const RootStyle = styled('div')(({ theme }) => ({
   },
 }));
 
-// ----------------------------------------------------------------------
-
 export default function Contact() {
-  const addressLink = useAddressLinks();
+  const { link, address } = useAddress();
 
   return (
     <Page title="Contact us">
@@ -49,7 +42,7 @@ export default function Contact() {
               <m.div variants={varFade().inRight}>
                 <Typography variant="body1">
                   <a
-                    onClick={() => window.open(addressLink)}
+                    onClick={() => window.open(link)}
                     style={{ textDecoration: 'underline' }}
                     target="_blank"
                   >

@@ -1,0 +1,36 @@
+{
+  "heroTitle1": "How",
+  "heroTitle2": "can we help you?",
+  "title": "Frequently asked questions",
+  "haventFoundRightHelp": "Haven't found the right help?",
+  "questions": {
+    "whatIsT4S": {
+      "title": "What is Tools-4-Schools?",
+      "bullet1": "Started in 2002 by club member Dick Barnes",
+      "bullet2": "Program provides free supplies to teachers throughout the school year",
+      "bullet3": "Lesson personal financial burden on teachers",
+      "bullet4": "A501C (3) program"
+    },
+    "whereDoWeGetSupplies": {
+      "title": "Where do we get our supplies?",
+      "bullet1": "Donation from members",
+      "bullet2": "Purchases from community and local businesses",
+      "bullet3": "Individual donations"
+    },
+    "whatCanYouDoToHelp": {
+      "title": "What can you do to help?",
+      "bullet1": "Continue support through donations",
+      "bullet2": "Financial support"
+    },
+    "whatSuppliesAreBest": {
+      "title": "What supplies are best to donate?"
+    },
+    "schoolsWeProvideTo": {
+      "title": "What schools do you provide supplies to?"
+    },
+    "whatIfYouDontCarryItem": {
+      "title": "What if you don't carry an item I need in the class?",
+      "bullet1": "We will try our best to honor every request we can fulfill, if you are looking for a specific item, head over to the contact us page and send us a message or talk to a worker when you come in next!"
+    }
+  }
+}

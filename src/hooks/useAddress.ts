@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { latlng } from 'src/utils/getBaseInfo';
 
-const useAddressLinks = () => {
-  const [addressLink, setAddressLink] = useState('');
+const useAddress = () => {
+  const [link, setLink] = useState('');
+  const { t } = useTranslation(['common']);
 
   useEffect(() => {
     if (
@@ -11,15 +13,15 @@ const useAddressLinks = () => {
       navigator.platform.indexOf('iPad') != -1 ||
       navigator.userAgent.includes('iPhone')
     )
-      setAddressLink(`maps://maps.google.com/maps?daddr=${latlng.lat},${latlng.lng}&amp;ll=`);
+      setLink(`maps://maps.google.com/maps?daddr=${latlng.lat},${latlng.lng}&amp;ll=`);
     else {
-      setAddressLink(
+      setLink(
         `https://www.google.com/maps/dir//${latlng.lat},${latlng.lng}/@${latlng.lat},${latlng.lng},12z`
       );
     }
   }, []);
 
-  return addressLink;
+  return { link, address: t('common:address') };
 };
 
-export default useAddressLinks;
+export default useAddress;

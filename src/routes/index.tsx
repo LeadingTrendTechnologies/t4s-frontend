@@ -154,7 +154,7 @@ const Calendar = Loadable(lazy(() => import('../pages/admin/Calendar')));
 const ModifyEvent = Loadable(lazy(() => import('../pages/admin/ModifyEvent')));
 
 // MAIN
-const HomePage = Loadable(lazy(() => import('../pages/Home')));
+const HomePage = Loadable(lazy(() => import('../pages/public/home')));
 const Contact = Loadable(lazy(() => import('../pages/Contact')));
 const Reservation = Loadable(lazy(() => import('../pages/Reservation')));
 const Inventory = Loadable(lazy(() => import('../pages/Inventory')));
@@ -162,7 +162,7 @@ const Shopping = Loadable(lazy(() => import('../pages/Shopping')));
 const ReserveSpot = Loadable(lazy(() => import('../pages/ReserveSpot')));
 const ReservationInfo = Loadable(lazy(() => import('../pages/ReservationInfo')));
 const CheckoutSuccess = Loadable(lazy(() => import('../pages/CheckoutSuccess')));
-const Faqs = Loadable(lazy(() => import('../pages/Faqs')));
+const Faqs = Loadable(lazy(() => import('../pages/public/faqs')));
 const ComingSoon = Loadable(lazy(() => import('../pages/ComingSoon')));
 const Maintenance = Loadable(lazy(() => import('../pages/Maintenance')));
 const Page500 = Loadable(lazy(() => import('../pages/Page500')));
