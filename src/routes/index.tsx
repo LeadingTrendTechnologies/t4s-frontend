@@ -155,7 +155,7 @@ const ModifyEvent = Loadable(lazy(() => import('../pages/admin/ModifyEvent')));
 
 // MAIN
 const HomePage = Loadable(lazy(() => import('../pages/public/home')));
-const Contact = Loadable(lazy(() => import('../pages/Contact')));
+const Contact = Loadable(lazy(() => import('../pages/public/contact')));
 const Reservation = Loadable(lazy(() => import('../pages/Reservation')));
 const Inventory = Loadable(lazy(() => import('../pages/Inventory')));
 const Shopping = Loadable(lazy(() => import('../pages/Shopping')));

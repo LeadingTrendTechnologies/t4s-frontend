@@ -1,22 +1,19 @@
 import * as Yup from 'yup';
 import { m } from 'framer-motion';
-// @mui
 import { Typography, Stack, MenuItem, Alert, Snackbar } from '@mui/material';
-// components
-import { MotionViewport, varFade } from '../../components/animate';
+import { MotionViewport, varFade } from '../../../../components/animate';
 import { yupResolver } from '@hookform/resolvers/yup';
 import useIsMountedRef from 'src/hooks/useIsMountedRef';
-import { FormProvider, RHFTextField } from '../../components/hook-form';
+import { FormProvider, RHFTextField } from '../../../../components/hook-form';
 import { useForm } from 'react-hook-form';
 import { LoadingButton } from '@mui/lab';
-import axios from '../../utils/axios';
+import axios from '../../../../utils/axios';
 import React, { FC, ReactNode, useEffect, useState } from 'react';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
 import { getSchools } from 'src/api/schools';
 import { formatPhoneNumber } from 'src/utils/formatString';
 import { useTranslation } from 'react-i18next';
 
-// ----------------------------------------------------------------------
 type ContactValuesProps = {
   name: string;
   email: string;
@@ -46,14 +43,14 @@ export const ContactForm: FC<ContactFormProps> = (props) => {
   const [schools, setSchools] = useState([]);
 
   const ContactSchema = Yup.object().shape({
-    name: Yup.string().trim().required(t('contact:validation.name')),
+    name: Yup.string().trim().required(t('contact:form.validation.name')),
     email: Yup.string()
       .trim()
-      .email(t('contact:validation.emailStructure'))
-      .required(t('contact:validation.email')),
-    school: Yup.string().required(t('contact:validation.school')),
+      .email(t('contact:form.validation.emailStructure'))
+      .required(t('contact:form.validation.email')),
+    school: Yup.string().required(t('contact:form.validation.school')),
     phone: Yup.string(),
-    message: Yup.string().trim().required(t('contact:validation.message')),
+    message: Yup.string().trim().required(t('contact:form.validation.message')),
   });
 
   const methods = useForm<ContactValuesProps>({
@@ -149,7 +146,7 @@ export const ContactForm: FC<ContactFormProps> = (props) => {
             <RHFTextField
               fullWidth
               name="message"
-              label={t('contact:enterMessage')}
+              label={t('contact:form.enterMessage')}
               multiline
               rows={4}
             />
@@ -158,7 +155,7 @@ export const ContactForm: FC<ContactFormProps> = (props) => {
 
         <m.div variants={varFade().inUp}>
           <LoadingButton size="large" type="submit" variant="contained" loading={isSubmitting}>
-            {t('contact:submitNow')}
+            {t('contact:form.submitNow')}
           </LoadingButton>
         </m.div>
       </Stack>
@@ -166,7 +163,7 @@ export const ContactForm: FC<ContactFormProps> = (props) => {
         open={open}
         autoHideDuration={5000}
         onClose={handleClose}
-        message={t('contact:snackbarSuccess')}
+        message={t('contact:form.snackbarSuccess')}
         anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
       />
     </FormProvider>

@@ -1,12 +1,12 @@
 import { styled } from '@mui/material/styles';
 import { Grid, Container, Typography, Box, Stack } from '@mui/material';
-import { ContactForm } from 'src/sections/contact';
 import { Header } from 'src/components/Header';
 import { MotionViewport, TextAnimate, varFade } from 'src/components/animate';
 import FaqsList from 'src/pages/public/faqs/components/FaqsList';
 import Page from 'src/components/Page';
 import { useTranslation } from 'react-i18next';
 import { m } from 'framer-motion';
+import { ContactForm } from '../contact/components/ContactForm';
 
 const RootStyle = styled('div')(({ theme }) => ({
   paddingTop: theme.spacing(8),

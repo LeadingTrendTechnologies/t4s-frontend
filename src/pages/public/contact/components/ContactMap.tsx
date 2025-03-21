@@ -1,15 +1,8 @@
-// @mui
 import { styled } from '@mui/material/styles';
-
-// config
-import { GOOGLE_MAPS } from '../../config';
 import { latlng } from 'src/utils/getBaseInfo';
-
-// components
 import GoogleMapReact from 'google-map-react';
 import LogoImage from 'src/assets/compressed-logo.png';
-
-// ----------------------------------------------------------------------
+import { GOOGLE_MAPS } from 'src/config';
 
 const RootStyle = styled('div')(({ theme }) => ({
   zIndex: 0,
@@ -21,8 +14,6 @@ const RootStyle = styled('div')(({ theme }) => ({
     display: 'none',
   },
 }));
-
-// ----------------------------------------------------------------------
 
 const Wrapper = styled('div')(({ theme }) => ({
   position: 'absolute',

@@ -1,12 +1,14 @@
 import { styled } from '@mui/material/styles';
 import { Grid, Container, Typography, Box } from '@mui/material';
-import Page from '../components/Page';
-import { ContactForm, ContactMap } from '../sections/contact';
 import { Header } from 'src/components/Header';
 import { TextAnimate, varFade } from 'src/components/animate';
 import { email } from 'src/utils/getBaseInfo';
 import { m } from 'framer-motion';
 import useAddress from 'src/hooks/useAddress';
+import Page from 'src/components/Page';
+import { ContactForm } from './components/ContactForm';
+import ContactMap from './components/ContactMap';
+import { Trans, useTranslation } from 'react-i18next';
 
 const RootStyle = styled('div')(({ theme }) => ({
   paddingTop: theme.spacing(8),
@@ -17,6 +19,7 @@ const RootStyle = styled('div')(({ theme }) => ({
 
 export default function Contact() {
   const { link, address } = useAddress();
+  const { t } = useTranslation(['contact']);
 
   return (
     <Page title="Contact us">
@@ -25,15 +28,13 @@ export default function Contact() {
           title={
             <>
               <TextAnimate
-                text="Where"
+                text={t('contact:titlePart1')}
                 sx={{ color: 'primary.main' }}
                 variants={varFade().inRight}
               />
               <br />
               <Box sx={{ display: 'inline-flex', color: 'common.white' }}>
-                <TextAnimate text="to" sx={{ mr: 2 }} />
-                <TextAnimate text="find" sx={{ mr: 2 }} />
-                <TextAnimate text="us?" />
+                <TextAnimate text={t('contact:titlePart2')} />
               </Box>
             </>
           }
@@ -43,10 +44,16 @@ export default function Contact() {
                 <Typography variant="body1">
                   <a
                     onClick={() => window.open(link)}
-                    style={{ textDecoration: 'underline' }}
+                    style={{ textDecoration: 'underline', cursor: 'pointer' }}
                     target="_blank"
                   >
-                    {address} <span style={{ color: '#E3642C' }}>(Click for directions)</span>
+                    <Trans
+                      i18nKey="contact:address"
+                      values={{ address }}
+                      components={{
+                        StyleComponent: <span style={{ color: '#E3642C' }} />,
+                      }}
+                    />
                   </a>
                   <br /> {email}
                 </Typography>
@@ -61,8 +68,12 @@ export default function Contact() {
               <ContactForm
                 title={
                   <Typography variant="h3">
-                    Feel free to contact us. <br />
-                    We'll be glad to hear from you.
+                    <Trans
+                      i18nKey="contact:formTitle"
+                      components={{
+                        BreakComponent: <br />,
+                      }}
+                    />
                   </Typography>
                 }
               />
