@@ -4,6 +4,7 @@ import { BinItem } from 'src/@types/item';
 import Iconify from 'src/components/Iconify';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
 import appIcons from 'src/appIcons';
+import { useTranslation } from 'react-i18next';
 
 interface CartItemDisplayProps {
   item: BinItem;
@@ -11,6 +12,7 @@ interface CartItemDisplayProps {
 
 export const CartItemDisplay: FC<CartItemDisplayProps> = (props) => {
   const { item } = props;
+  const { t } = useTranslation(['common']);
 
   const { deleteItem } = useContext(ShoppingContext);
 
@@ -26,7 +28,7 @@ export const CartItemDisplay: FC<CartItemDisplayProps> = (props) => {
         <Grid>
           <Typography variant="body1">{item.name}</Typography>
           <Typography variant="body2" sx={{ pt: 1 }}>
-            Bin: {item.bin}
+            {t('common:location')}: {item.bin}
           </Typography>
         </Grid>
         <Grid display="flex" alignItems="center" sx={{ pl: 3 }}>

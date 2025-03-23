@@ -414,7 +414,7 @@ export default function ProductNewEditForm({ isEdit, currentProduct, isLoading }
                       name="minimum"
                       placeholder="0"
                       InputLabelProps={{ shrink: true }}
-                      label="Minimum Amount in Racks"
+                      label="Minimum Amount in Locations"
                       type="number"
                     />
                   </Stack>

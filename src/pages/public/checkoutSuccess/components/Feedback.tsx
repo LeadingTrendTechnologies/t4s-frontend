@@ -14,6 +14,7 @@ import { TransitionProps } from 'react-transition-group/Transition';
 import Iconify from 'src/components/Iconify';
 import axiosInstance from 'src/utils/axios';
 import appIcons from '../../../../appIcons';
+import { useTranslation } from 'react-i18next';
 
 const Transition = React.forwardRef(function Transition(
   props: TransitionProps & {
@@ -33,6 +34,8 @@ interface FeedbackProps {
 
 export const Feedback: FC<FeedbackProps> = (props) => {
   const { email, name, school, id } = props;
+
+  const { t } = useTranslation(['common', 'checkoutSuccess']);
 
   const [openDialog, setOpenDialog] = useState<boolean>(false);
   const [rating, setRating] = useState<number | null>(0);
@@ -73,7 +76,7 @@ export const Feedback: FC<FeedbackProps> = (props) => {
       },
     });
 
-    enqueueSnackbar('Thank you for your feedback!');
+    enqueueSnackbar(t('checkoutSuccess:feedBack.thankYouForFeedback'));
 
     onCancel();
   };
@@ -82,23 +85,23 @@ export const Feedback: FC<FeedbackProps> = (props) => {
     <>
       <Button size="medium" sx={{ px: 5, py: 1.5 }} variant="contained" onClick={onclick}>
         <Iconify icon={appIcons.star} sx={{ mr: 2 }} height={20} width={20} />
-        Rate Our App!
+        {t('checkoutSuccess:feedBack.rateApp')}
       </Button>
 
       <Dialog fullWidth onClose={onclick} open={openDialog} TransitionComponent={Transition}>
         <Grid sx={{ p: 4 }}>
           <Grid container direction="column" justifyContent="center" alignItems="center">
-            <Typography variant="h5">How was your experience?</Typography>
+            <Typography variant="h5">{t('checkoutSuccess:feedBack.title')}</Typography>
             <Rating
               value={rating}
               sx={{ mt: 2 }}
               size="large"
-              onChange={(event: any, newValue: number | null) => {
+              onChange={(_: any, newValue: number | null) => {
                 setRating(newValue);
               }}
             />
             <Typography sx={{ mb: 3, mt: 1 }} variant="caption">
-              Use the stars to rate the app!
+              {t('checkoutSuccess:feedBack.useStars')}
             </Typography>
             <TextField
               placeholder="Describe your experience here"
@@ -113,15 +116,15 @@ export const Feedback: FC<FeedbackProps> = (props) => {
                 checked={checkboxState}
                 onChange={() => setCheckboxState((currentState) => !currentState)}
               />
-              <Typography>Make feedback anonymous</Typography>
+              <Typography>{t('checkoutSuccess:feedBack.makeFeedbackAnonymous')}</Typography>
             </Grid>
           </Grid>
           <Grid container justifyContent="center" sx={{ mt: 2 }}>
             <Button size="large" onClick={onCancel}>
-              Cancel
+              {t('common:cancel')}
             </Button>
             <Button size="large" onClick={onSubmit}>
-              Submit
+              {t('common:submit')}
             </Button>
           </Grid>
         </Grid>

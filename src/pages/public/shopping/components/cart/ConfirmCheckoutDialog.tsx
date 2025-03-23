@@ -6,7 +6,8 @@ import {
   DialogContentText,
   DialogTitle,
 } from '@mui/material';
-import React, { FC } from 'react';
+import { FC } from 'react';
+import { useTranslation } from 'react-i18next';
 
 interface ConfirmCheckoutDialogProps {
   open: boolean;
@@ -15,18 +16,19 @@ interface ConfirmCheckoutDialogProps {
 
 export const ConfirmCheckoutDialog: FC<ConfirmCheckoutDialogProps> = (props) => {
   const { open, onClick } = props;
+  const { t } = useTranslation(['common', 'shopping']);
 
   return (
     <Dialog open={open}>
-      <DialogTitle sx={{ pb: 1 }}>Checkout</DialogTitle>
+      <DialogTitle sx={{ pb: 1 }}>{t('shopping:shoppingCart.checkout')}</DialogTitle>
       <DialogContent sx={{ pb: 0 }}>
-        <DialogContentText>Are you sure you want to checkout?</DialogContentText>
+        <DialogContentText>{t('shopping:shoppingCart.confirmCheckout')}</DialogContentText>
       </DialogContent>
       <DialogActions sx={{ pt: 0 }}>
         <Button color="secondary" onClick={() => onClick(false)}>
-          Cancel
+          {t('common:cancel')}
         </Button>
-        <Button onClick={() => onClick(true)}>Checkout</Button>
+        <Button onClick={() => onClick(true)}>{t('shopping:shoppingCart.checkout')}</Button>
       </DialogActions>
     </Dialog>
   );
