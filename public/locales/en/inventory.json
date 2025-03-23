@@ -1,0 +1,16 @@
+{
+  "title": "Inventory",
+  "publicDescription": "Below is a current list of inventory we have in stock.",
+  "downloadCart": "Download Cart",
+  "deleteItemTitle": "Delete Item",
+  "deleteItemSubtitle": "Are you sure you want to delete this item?",
+  "itemDeletedSuccess": "Item successfully deleted!",
+  "itemDeletedError": "Error when deleting item, please try again.",
+  "table": {
+    "name": "Item Name",
+    "inStock": "In Stock",
+    "limit": "Limit",
+    "location": "Location(s)",
+    "description": "Description"
+  }
+}

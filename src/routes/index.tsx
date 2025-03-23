@@ -142,7 +142,7 @@ const TransactionList = Loadable(lazy(() => import('../pages/admin/TransactionLi
 const ModifyTransaction = Loadable(lazy(() => import('../pages/admin/ModifyTransaction')));
 
 // INVENTORY
-const InventoryList = Loadable(lazy(() => import('../pages/admin/InventoryList')));
+const InventoryList = Loadable(lazy(() => import('../pages/admin/inventory')));
 const ModifyInventory = Loadable(lazy(() => import('../pages/admin/ModifyInventory')));
 
 // USER
@@ -150,18 +150,18 @@ const UserList = Loadable(lazy(() => import('../pages/admin/UserList')));
 const UserCreate = Loadable(lazy(() => import('../pages/admin/UserCreate')));
 
 // APP
-const Calendar = Loadable(lazy(() => import('../pages/admin/Calendar')));
+const Calendar = Loadable(lazy(() => import('../pages/admin/calendar')));
 const ModifyEvent = Loadable(lazy(() => import('../pages/admin/ModifyEvent')));
 
 // MAIN
 const HomePage = Loadable(lazy(() => import('../pages/public/home')));
-const Contact = Loadable(lazy(() => import('../pages/Contact')));
-const Reservation = Loadable(lazy(() => import('../pages/Reservation')));
-const Inventory = Loadable(lazy(() => import('../pages/Inventory')));
-const Shopping = Loadable(lazy(() => import('../pages/Shopping')));
-const ReserveSpot = Loadable(lazy(() => import('../pages/ReserveSpot')));
-const ReservationInfo = Loadable(lazy(() => import('../pages/ReservationInfo')));
-const CheckoutSuccess = Loadable(lazy(() => import('../pages/CheckoutSuccess')));
+const Contact = Loadable(lazy(() => import('../pages/public/contact')));
+const Reservation = Loadable(lazy(() => import('../pages/public/reservation')));
+const Inventory = Loadable(lazy(() => import('../pages/public/inventory')));
+const Shopping = Loadable(lazy(() => import('../pages/public/shopping')));
+const ReserveSpot = Loadable(lazy(() => import('../pages/public/reserveSpot')));
+const ReservationInfo = Loadable(lazy(() => import('../pages/public/reservationInfo')));
+const CheckoutSuccess = Loadable(lazy(() => import('../pages/public/checkoutSuccess')));
 const Faqs = Loadable(lazy(() => import('../pages/public/faqs')));
 const ComingSoon = Loadable(lazy(() => import('../pages/ComingSoon')));
 const Maintenance = Loadable(lazy(() => import('../pages/Maintenance')));

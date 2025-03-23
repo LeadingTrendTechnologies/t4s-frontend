@@ -1,0 +1,57 @@
+import { Button, Chip, Grid, Typography } from '@mui/material';
+import React, { FC, useContext } from 'react';
+import { BinItem } from 'src/@types/item';
+import Iconify from 'src/components/Iconify';
+import { ShoppingContext } from 'src/contexts/ShoppingContext';
+import appIcons from 'src/appIcons';
+
+interface CartItemDisplayProps {
+  item: BinItem;
+}
+
+export const CartItemDisplay: FC<CartItemDisplayProps> = (props) => {
+  const { item } = props;
+
+  const { deleteItem } = useContext(ShoppingContext);
+
+  return (
+    <>
+      <Grid
+        sx={{ py: 2 }}
+        container
+        justifyContent="space-between"
+        alignItems="center"
+        flexWrap="nowrap"
+      >
+        <Grid>
+          <Typography variant="body1">{item.name}</Typography>
+          <Typography variant="body2" sx={{ pt: 1 }}>
+            Bin: {item.bin}
+          </Typography>
+        </Grid>
+        <Grid display="flex" alignItems="center" sx={{ pl: 3 }}>
+          <Chip
+            label={item.takeAmount}
+            sx={{ mr: 1, borderRadius: '5px', backgroundColor: '#D7AB4E', color: 'white' }}
+          />
+          <Button sx={{ color: 'black' }}>
+            <Iconify
+              icon={appIcons.trash}
+              height={27}
+              width={27}
+              onClick={() => deleteItem(item._id)}
+            />
+          </Button>
+        </Grid>
+      </Grid>
+      <hr
+        style={{
+          border: '0',
+          height: '0',
+          borderTop: '2px solid rgba(0, 0, 0, 0.1)',
+          borderBottom: '2px solid rgba(255, 255, 255, 0.3)',
+        }}
+      />
+    </>
+  );
+};

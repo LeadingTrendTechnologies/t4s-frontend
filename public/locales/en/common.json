@@ -4,9 +4,39 @@
   "address": "902 South Main Street Goshen, IN 46526",
   "other": "Other",
   "school": "School",
+  "search": "Search",
+  "delete": "Delete",
+  "grade": "Grade",
+  "downloadComplete": "Download Complete!",
+  "downloadError": "Error when downloading, please try again.",
+  "classLoad": "Class Load",
+  "classLoadDescription": "This helps us know how many students we are helping!",
+  "back": "Back",
+  "next": "Next",
+  "finish": "Finish",
+  "welcome": "Welcome",
+  "welcomeUser": "Welcome {{user}}",
+  "save": "Save",
+  "limit": "Limit",
+  "quit": "Quit",
+  "cancel": "Cancel",
+  "table": {
+    "all": "All",
+    "rowsPerPage": "Rows per page:"
+  },
   "user": {
     "name": "Name",
+    "firstName": "First Name",
+    "lastName": "Last Name",
     "email": "Email",
     "phone": "Phone Number (Optional)"
+  },
+  "validation": {
+    "firstName": "First name is required",
+    "lastName": "Last name is required",
+    "email": "Email is required",
+    "grade": "Grade is required",
+    "school": "School is required",
+    "classLoad": "Class load is required"
   }
 }

@@ -13,9 +13,19 @@ import NoDataImage from '../../assets/nodata-found.png';
 import RenderComponent from '../RenderComponent';
 import TableContentsLoadingScreen from '../loadingScreens/TableContentsLoadingScreen';
 import BaseMobileRow from './BaseMobileRow';
+import { useTranslation } from 'react-i18next';
 
 export const MobileTable: React.FC<TableProps> = (props) => {
-  const { rows, columns, status, isEditable = false, onModify, deleteOnly = false, CustomMobileRow } = props;
+  const {
+    rows,
+    columns,
+    status,
+    isEditable = false,
+    onModify,
+    deleteOnly = false,
+    CustomMobileRow,
+  } = props;
+  const { t } = useTranslation(['common']);
 
   const [rowsPerPage, setRowsPerPage] = useState(10);
   const [page, setPage] = useState(0);
@@ -34,24 +44,31 @@ export const MobileTable: React.FC<TableProps> = (props) => {
       <TableContainer>
         <RenderComponent status={status}>
           <RenderComponent.Content>
-            <Table aria-label="simple table" sx={{
-              overflowX: 'hidden',
-            }}>
+            <Table
+              aria-label="simple table"
+              sx={{
+                overflowX: 'hidden',
+              }}
+            >
               {rows.length > 0 ? (
                 <TableBody>
                   {rows
                     .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                    .map((row: Row, rowIdx) => !!CustomMobileRow ? <CustomMobileRow row={row}/> :
-                      <BaseMobileRow 
-                        columns={columns} 
-                        row={row} 
-                        rowIdx={rowIdx} 
-                        isEditable={isEditable} 
-                        deleteOnly={deleteOnly} 
-                        rowLength={rows.length}
-                        onModify={onModify}
-                        key={`row-${rowIdx}`}
-                      />
+                    .map((row: Row, rowIdx) =>
+                      !!CustomMobileRow ? (
+                        <CustomMobileRow row={row} />
+                      ) : (
+                        <BaseMobileRow
+                          columns={columns}
+                          row={row}
+                          rowIdx={rowIdx}
+                          isEditable={isEditable}
+                          deleteOnly={deleteOnly}
+                          rowLength={rows.length}
+                          onModify={onModify}
+                          key={`row-${rowIdx}`}
+                        />
+                      )
                     )}
                 </TableBody>
               ) : (
@@ -74,7 +91,8 @@ export const MobileTable: React.FC<TableProps> = (props) => {
       </TableContainer>
 
       <TablePagination
-        rowsPerPageOptions={[10, 30, { value: rows.length, label: 'All' }]}
+        rowsPerPageOptions={[10, 30, { value: rows.length, label: t('common:table.all') }]}
+        labelRowsPerPage={t('common:table.rowsPerPage')}
         component="div"
         count={rows.length}
         rowsPerPage={rowsPerPage}
