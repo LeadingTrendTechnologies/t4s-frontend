@@ -1,0 +1,36 @@
+{
+  "tabTitle": "Shop",
+  "rackId": "Rack ID",
+  "userInfo": {
+    "userCode": {
+      "description": "Input shopping code below.",
+      "optionOptionDescription": "Haven't shopped with us or forgot your code?",
+      "otherOption": "Create an account",
+      "verify": "Verify"
+    },
+    "inputInfo": {
+      "description": "Enter your info below",
+      "startShopping": "Start Shopping",
+      "optionOptionDescription": "Already have a shopping code?",
+      "otherOption": "Input Code"
+    }
+  },
+  "scanBin": {
+    "scanCode": "Scan QR Code",
+    "cantScanCode": "Can't Scan Code",
+    "unableToLoadScanner": "Unable to load scanner, please input the rack ID manually",
+    "getItems": "Get Items",
+    "rackRequired": "Rack ID is required",
+    "selectItems": {
+      "title": "Select Items",
+      "moreThanLimit": "More than limit"
+    }
+  },
+  "shoppingCart": {
+    "toBeingScanning": "To begin scanning",
+    "cartIsEmpty": "Cart is empty",
+    "cartIsEmptyDescription": "Looks like you have no items in your shopping cart.",
+    "quitShopping": "Quit Shopping",
+    "confirmQuitShopping": "Are you sure you want to quit shopping?"
+  }
+}

@@ -4,6 +4,7 @@ import axios from '../utils/axios';
 import { isValidToken, setSession } from '../utils/jwt';
 // @types
 import { ActionMap, AuthState, AuthUser, JWTContextType } from '../@types/auth';
+import storageKeys from 'src/constants/storageKeys';
 
 // ----------------------------------------------------------------------
 
@@ -83,7 +84,7 @@ function AuthProvider({ children }: AuthProviderProps) {
   useEffect(() => {
     const initialize = async () => {
       try {
-        const accessToken = window.localStorage.getItem('accessToken');
+        const accessToken = window.localStorage.getItem(storageKeys.accessToken);
 
         if (accessToken && isValidToken(accessToken)) {
           setSession(accessToken);
@@ -148,7 +149,7 @@ function AuthProvider({ children }: AuthProviderProps) {
     });
     const { accessToken, user } = response.data;
 
-    window.localStorage.setItem('accessToken', accessToken);
+    window.localStorage.setItem(storageKeys.accessToken, accessToken);
     dispatch({
       type: Types.Register,
       payload: {

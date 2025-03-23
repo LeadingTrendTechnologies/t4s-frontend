@@ -82,9 +82,9 @@ export const UpdateUserInfo: FC<UpdateUserInfoProps> = (props) => {
             </m.div>
             <m.div variants={varFade().inUp}>
               <RHFTextField select name="school" fullWidth label={`${t('common:school')}*`}>
-                {schools.map((grade: string) => (
-                  <MenuItem key={grade} value={grade}>
-                    {grade}
+                {schools.map((school: string) => (
+                  <MenuItem key={school} value={school}>
+                    {school}
                   </MenuItem>
                 ))}
               </RHFTextField>

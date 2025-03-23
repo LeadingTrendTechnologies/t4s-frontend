@@ -5,7 +5,8 @@ import { BinItem } from 'src/@types/item';
 import Iconify from 'src/components/Iconify';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
 import { ItemDetails } from './itemDetails';
-import appIcons from '../../../appIcons';
+import appIcons from 'src/appIcons';
+import { useTranslation } from 'react-i18next';
 
 interface ItemDisplayProps {
   open: boolean;
@@ -24,6 +25,7 @@ const Transition = React.forwardRef(function Transition(
 
 export const ItemDisplay: FC<ItemDisplayProps> = (props) => {
   const { open, onClose, items } = props;
+  const { t } = useTranslation(['common', 'shopping']);
 
   const { updateCart } = useContext(ShoppingContext);
 
@@ -69,10 +71,10 @@ export const ItemDisplay: FC<ItemDisplayProps> = (props) => {
         <Toolbar>
           <Iconify onClick={onClose} sx={{ mx: 1 }} icon={appIcons.close} height={30} width={30} />
           <Typography sx={{ ml: 2, flex: 1 }} variant="h5" component="div">
-            Select Items
+            {t('shopping:scanBin.selectItems.title')}
           </Typography>
           <Button disabled={disableSave} size="large" autoFocus color="inherit" onClick={onSave}>
-            Save
+            {t('common:save')}
           </Button>
         </Toolbar>
       </AppBar>

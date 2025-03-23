@@ -2,16 +2,19 @@ import { LoadingButton } from '@mui/lab';
 import { Box } from '@mui/material';
 import { useSnackbar } from 'notistack';
 import React, { useContext } from 'react';
+import { useTranslation } from 'react-i18next';
+import VerifyCode from 'src/components/VerifyCode';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
 import { FormValuesProps, useCodeInput } from 'src/hooks/useCodeInput';
 import axiosInstance from 'src/utils/axios';
-import { VerifyCodeForm } from '../auth/verify-code';
 
 interface InputReservationNumberProps {
   setError: any;
 }
 
 export const InputReservationNumber: React.FC<InputReservationNumberProps> = (props) => {
+  const { t } = useTranslation(['shopping']);
+
   const { setShopper, toggleScanner } = useContext(ShoppingContext);
 
   const { enqueueSnackbar } = useSnackbar();
@@ -41,7 +44,7 @@ export const InputReservationNumber: React.FC<InputReservationNumberProps> = (pr
         flexDirection: 'column',
       }}
     >
-      <VerifyCodeForm methods={methods} />
+      <VerifyCode methods={methods} />
       <LoadingButton
         fullWidth
         size="large"
@@ -51,7 +54,7 @@ export const InputReservationNumber: React.FC<InputReservationNumberProps> = (pr
         disabled={!methods.formState.isValid}
         sx={{ mt: 3, width: '10rem' }}
       >
-        Verify
+        {t('shopping:userInfo.userCode.verify')}
       </LoadingButton>
     </Box>
   );

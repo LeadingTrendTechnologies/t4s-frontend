@@ -1,12 +1,8 @@
 import { useEffect } from 'react';
-// form
 import { Controller, UseFormReturn } from 'react-hook-form';
-// @mui
 import { OutlinedInput, Stack } from '@mui/material';
 
-// ----------------------------------------------------------------------
-
-interface VerifyCodeFormProps {
+interface VerifyCodeProps {
   methods: UseFormReturn<
     {
       code1: string;
@@ -22,7 +18,7 @@ interface VerifyCodeFormProps {
 
 type ValueNames = 'code1' | 'code2' | 'code3' | 'code4';
 
-const VerifyCodeForm: React.FC<VerifyCodeFormProps> = (props) => {
+const VerifyCode: React.FC<VerifyCodeProps> = (props) => {
   const { methods, onMaxInputHit, disabled = false } = props;
 
   const { watch, control, setValue } = methods;
@@ -109,4 +105,4 @@ const VerifyCodeForm: React.FC<VerifyCodeFormProps> = (props) => {
     </form>
   );
 };
-export default VerifyCodeForm;
+export default VerifyCode;

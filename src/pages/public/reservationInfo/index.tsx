@@ -6,7 +6,7 @@ import { User } from 'src/@types/user';
 import { getUserReservations } from 'src/api/reservation';
 import { Header } from 'src/components/Header';
 import Page from 'src/components/Page';
-import { ReservationDisplay } from 'src/sections/updateReservation/ReservationDisplay';
+import { ReservationDisplay } from 'src/pages/public/reservationInfo/components/ReservationDisplay';
 
 const RootStyle = styled('div')(({ theme }) => ({
   paddingTop: theme.spacing(8),

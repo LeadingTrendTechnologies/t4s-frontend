@@ -13,6 +13,7 @@ import {
   ThemeColorPresets,
   SettingsContextProps,
 } from '../components/settings/type';
+import storageKeys from 'src/constants/storageKeys';
 
 // ----------------------------------------------------------------------
 
@@ -36,7 +37,7 @@ type SettingsProviderProps = {
 };
 
 function SettingsProvider({ children }: SettingsProviderProps) {
-  const [settings, setSettings] = useLocalStorage('settings', {
+  const [settings, setSettings] = useLocalStorage(storageKeys.settings, {
     themeMode: initialState.themeMode,
     themeDirection: initialState.themeDirection,
     themeColorPresets: initialState.themeColorPresets,

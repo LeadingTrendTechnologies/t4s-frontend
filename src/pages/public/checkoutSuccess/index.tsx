@@ -4,10 +4,11 @@ import React, { useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Transaction } from 'src/api/shopping';
 import Page from 'src/components/Page';
-import { CheckoutCartItems } from 'src/sections/checkoutSuccess/CheckoutCartItems';
-import { Feedback } from 'src/sections/checkoutSuccess/Feedback';
+import { CheckoutCartItems } from 'src/pages/public/checkoutSuccess/components/CheckoutCartItems';
+import { Feedback } from 'src/pages/public/checkoutSuccess/components/Feedback';
 import { PATH_PAGE } from 'src/routes/paths';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
+import storageKeys from 'src/constants/storageKeys';
 
 const RootStyle = styled('div')(({ theme }) => ({
   paddingTop: '64px',
@@ -23,7 +24,7 @@ const CheckoutSuccess = () => {
   const [checkoutInfo, setCheckoutInfo] = useState<Transaction | undefined>(undefined);
 
   useEffect(() => {
-    const info = localStorage.getItem('checkoutInfo');
+    const info = localStorage.getItem(storageKeys.checkoutInfo);
 
     if (info) {
       setCheckoutInfo(JSON.parse(info));

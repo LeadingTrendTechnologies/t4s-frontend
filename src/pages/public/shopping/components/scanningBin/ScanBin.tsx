@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { BinItem } from 'src/@types/item';
 import { getItemsInCart } from 'src/api/shopping';
 import { InputBinManually } from './InputBinManually';

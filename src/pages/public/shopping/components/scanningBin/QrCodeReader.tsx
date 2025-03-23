@@ -1,5 +1,6 @@
 import { Button, Stack, Typography, Grid } from '@mui/material';
 import React, { FC, useContext } from 'react';
+import { useTranslation } from 'react-i18next';
 import QrReader from 'react-qr-reader';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
 
@@ -10,6 +11,8 @@ interface QrCodeReaderProps {
 
 export const QrCodeReader: FC<QrCodeReaderProps> = (props) => {
   const { setData, showReader } = props;
+  const { t } = useTranslation(['common', 'shopping']);
+
   const { toggleScanner } = useContext(ShoppingContext);
 
   const cantScan = () => {
@@ -27,7 +30,7 @@ export const QrCodeReader: FC<QrCodeReaderProps> = (props) => {
   return (
     <Grid container justifyContent="center" sx={{ mt: 3 }}>
       <Typography align="center" variant="h3" sx={{ mb: 2 }}>
-        Scan QR Code
+        {t('shopping:scanBin.scanCode')}
       </Typography>
       <QrReader
         facingMode="environment"
@@ -42,10 +45,10 @@ export const QrCodeReader: FC<QrCodeReaderProps> = (props) => {
           sx={{ minWidth: '40%', p: 2 }}
           onClick={() => toggleScanner(false)}
         >
-          Back
+          {t('common:back')}
         </Button>
         <Button variant="contained" sx={{ minWidth: '40%', p: 2 }} onClick={cantScan}>
-          Can't Scan Code
+          {t('shopping:scanBin.cantScanCode')}
         </Button>
       </Stack>
     </Grid>

@@ -1,8 +1,8 @@
 import { Alert, Box, Grid, Typography } from '@mui/material';
 import { FC } from 'react';
 import { UseFormReturn } from 'react-hook-form';
-import { VerifyCodeForm } from '../../../../sections/auth/verify-code';
 import { useTranslation } from 'react-i18next';
+import VerifyCode from 'src/components/VerifyCode';
 
 interface InputCodeProps {
   methods: UseFormReturn<
@@ -40,7 +40,7 @@ export const InputCode: FC<InputCodeProps> = ({
           flexDirection: 'column',
         }}
       >
-        <VerifyCodeForm
+        <VerifyCode
           methods={methods}
           onMaxInputHit={onMaxInputHit}
           disabled={!!message && gotInfoSuccessfully}

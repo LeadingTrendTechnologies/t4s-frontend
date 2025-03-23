@@ -1,14 +1,17 @@
 import { Button, Grid, Typography } from '@mui/material';
-import React, { useContext, useState } from 'react';
+import { useContext, useState } from 'react';
 import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
 import EmptyContent from 'src/components/EmptyContent';
 import Iconify from 'src/components/Iconify';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
-import EmptyCart from '../../assets/illustration_empty_cart-min.png';
+import EmptyCart from 'src/assets/illustration_empty_cart-min.png';
 import { CartDisplay } from './cart/CartDisplay';
-import appIcons from "../../appIcons";
+import appIcons from 'src/appIcons';
+import { useTranslation } from 'react-i18next';
 
 export const ShoppingCart = () => {
+  const { t } = useTranslation(['common', 'shopping']);
+
   const { cart, clearShoppingData } = useContext(ShoppingContext);
 
   const [confirmCancel, setConfirmCancel] = useState<boolean>(false);
@@ -23,29 +26,35 @@ export const ShoppingCart = () => {
   ) : (
     <>
       <MemoizedConfirmDialog
-        title="Quit Shopping"
-        subtitle="Are you sure you want to quit shopping?"
+        title={t('shopping:shoppingCart.quitShopping')}
+        subtitle={t('shopping:shoppingCart.confirmQuitShopping')}
         open={confirmCancel}
         onCancel={() => setConfirmCancel(false)}
         onConfirm={onCancel}
-        confirmButtonText="Quit"
+        confirmButtonText={t('common:quit')}
       />
       <Grid sx={{ mt: 1 }} container justifyContent="flex-end" alignItems="flex-end">
         <Typography variant="h5" sx={{ mb: -1, mr: 1 }}>
-          To begin scanning
+          {t('shopping:shoppingCart.toBeingScanning')}
         </Typography>
-        <Iconify icon={appIcons.arrow.full.back} color="#95979D" rotate={1} width={40} height={40} />
+        <Iconify
+          icon={appIcons.arrow.full.back}
+          color="#95979D"
+          rotate={1}
+          width={40}
+          height={40}
+        />
       </Grid>
       <Grid sx={{ marginTop: '4rem' }}>
         <EmptyContent
-          title="Cart is empty"
-          description="Looks like you have no items in your shopping cart."
+          title={t('shopping:shoppingCart.cartIsEmpty')}
+          description={t('shopping:shoppingCart.cartIsEmptyDescription')}
           img={EmptyCart}
         />
       </Grid>
       <Grid>
         <Button onClick={() => setConfirmCancel(true)} sx={{ mt: 3 }} variant="contained">
-          Quit Shopping
+          {t('shopping:shoppingCart.quitShopping')}
         </Button>
       </Grid>
     </>

@@ -2,7 +2,8 @@ import { Grid, Typography, TextField, Button } from '@mui/material';
 import React, { FC } from 'react';
 import { BinItem } from 'src/@types/item';
 import Iconify from 'src/components/Iconify';
-import appIcons from "../../../../appIcons";
+import appIcons from 'src/appIcons';
+import { useTranslation } from 'react-i18next';
 
 interface ItemDetailsWithoutDescriptionProps {
   item: BinItem;
@@ -15,6 +16,8 @@ interface ItemDetailsWithoutDescriptionProps {
 
 export const ItemDetailsWithoutDescription: FC<ItemDetailsWithoutDescriptionProps> = (props) => {
   const { item, decreaseAmount, increaseAmount, amount, onChange, error } = props;
+
+  const { t } = useTranslation(['common']);
 
   return (
     <Grid
@@ -36,7 +39,7 @@ export const ItemDetailsWithoutDescription: FC<ItemDetailsWithoutDescriptionProp
           }}
           variant="subtitle1"
         >
-          Limit: {item.limit}
+          {t('common:limit')}: {item.limit}
         </Typography>
       </Grid>
       <Grid display="flex" alignItems="center">

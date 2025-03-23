@@ -1,5 +1,5 @@
 import { Grid } from '@mui/material';
-import React, { useContext, useEffect } from 'react';
+import { useContext, useEffect } from 'react';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
 import { ScanBin } from './scanningBin/ScanBin';
 import { ShoppingCart } from './ShoppingCart';

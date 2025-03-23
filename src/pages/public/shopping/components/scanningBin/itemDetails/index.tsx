@@ -2,6 +2,7 @@ import React, { FC, useEffect, useState } from 'react';
 import { BinItem } from 'src/@types/item';
 import { ItemDetailsWithDescription } from './ItemDetailsWithDescription';
 import { ItemDetailsWithoutDescription } from './ItemDetailsWithoutDescription';
+import { useTranslation } from 'react-i18next';
 
 interface ItemDetailsProps {
   item: BinItem;
@@ -11,6 +12,7 @@ interface ItemDetailsProps {
 
 export const ItemDetails: FC<ItemDetailsProps> = (props) => {
   const { item, updateTakeAmount, index } = props;
+  const { t } = useTranslation(['shopping']);
 
   const [amount, setAmount] = useState<string>('');
   const [error, setError] = useState<string>('');
@@ -52,7 +54,7 @@ export const ItemDetails: FC<ItemDetailsProps> = (props) => {
 
   useEffect(() => {
     if (amount && +amount > item.limit) {
-      setError('More than limit');
+      setError(t('shopping:scanBin.selectItems.moreThanLimit'));
     } else {
       setError('');
     }

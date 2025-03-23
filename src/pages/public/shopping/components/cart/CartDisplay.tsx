@@ -9,6 +9,7 @@ import { useMutateData } from 'src/hooks/useQueryHook';
 import { PATH_PAGE } from 'src/routes/paths';
 import { CartItemDisplay } from './CartItemDisplay';
 import { ConfirmCheckoutDialog } from './ConfirmCheckoutDialog';
+import storageKeys from 'src/constants/storageKeys';
 
 export const CartDisplay = () => {
   const { cart, shopper } = useContext(ShoppingContext);
@@ -36,7 +37,7 @@ export const CartDisplay = () => {
           items: cart,
         },
       }).then((result) => {
-        localStorage.setItem('checkoutInfo', JSON.stringify(result));
+        localStorage.setItem(storageKeys.checkoutInfo, JSON.stringify(result));
         navigate(PATH_PAGE.checkoutSuccess, { replace: true });
       });
     }

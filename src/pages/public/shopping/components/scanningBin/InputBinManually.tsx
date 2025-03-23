@@ -4,6 +4,7 @@ import { Stack, Typography } from '@mui/material';
 import { m } from 'framer-motion';
 import React, { FC, useContext } from 'react';
 import { useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 import { MotionViewport, varFade } from 'src/components/animate';
 import { FormProvider, RHFTextField } from 'src/components/hook-form';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
@@ -21,12 +22,14 @@ const defaultValues = {
   bin: '',
 };
 
-const BinSchema = Yup.object().shape({
-  bin: Yup.string().trim().required('Rack ID is required'),
-});
-
 export const InputBinManually: FC<InputBinManuallyProps> = (props) => {
   const { setData } = props;
+
+  const { t } = useTranslation(['common', 'shopping']);
+
+  const BinSchema = Yup.object().shape({
+    bin: Yup.string().trim().required(t('shopping:scanBin.rackRequired')),
+  });
 
   const { toggleScanner } = useContext(ShoppingContext);
 
@@ -53,14 +56,14 @@ export const InputBinManually: FC<InputBinManuallyProps> = (props) => {
   return (
     <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
       <Typography align="center" variant="h4" sx={{ pt: 5, pb: 3 }}>
-        Unable to load scanner, please input the rack ID manually
+        {t('shopping:scanBin.unableToLoadScanner')}
       </Typography>
       <Stack component={MotionViewport} spacing={5} sx={{ width: '100%' }}>
         <m.div variants={varFade().inUp}>
           <RHFTextField
             fullWidth
             name="bin"
-            label="Rack ID"
+            label={t('shopping:rackId')}
             inputProps={{ style: { textTransform: 'uppercase' } }}
           />
         </m.div>
@@ -73,10 +76,10 @@ export const InputBinManually: FC<InputBinManuallyProps> = (props) => {
               onClick={onCancel}
               sx={{ mr: 5 }}
             >
-              Cancel
+              {t('common:cancel')}
             </LoadingButton>
             <LoadingButton size="large" type="submit" variant="contained" loading={isSubmitting}>
-              Get Items
+              {t('shopping:scanBin.getItems')}
             </LoadingButton>
           </m.div>
         </Stack>

@@ -1,11 +1,14 @@
 import { Alert, Box, Button, Grid, Stack, Typography } from '@mui/material';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { InputReservationNumber } from './InputReservationNumber';
 import { ShopperInfoForm } from './ShopperInfoForm';
-import Image from '../../components/Image';
-import Logo from '../../assets/compressed-logo.png';
+import Image from 'src/components/Image';
+import Logo from 'src/assets/compressed-logo.png';
+import { useTranslation } from 'react-i18next';
 
 export const GetShoppersInfo = () => {
+  const { t } = useTranslation(['common', 'shopping']);
+
   const [showReservationCode, setShowReservationCode] = useState<boolean>(true);
   const [error, setError] = useState<string>('');
 
@@ -30,10 +33,10 @@ export const GetShoppersInfo = () => {
       >
         <Box>
           <Typography variant="h4" gutterBottom>
-            Welcome!
+            {t('common:welcome')}!
           </Typography>
           <Typography sx={{ color: 'text.secondary' }}>
-            {showReservationCode ? 'Input shopping code below.' : 'Enter your info below'}
+            {t(`shopping:userInfo.${showReservationCode ? 'userCode' : 'inputInfo'}.description`)}
           </Typography>
         </Box>
         <Image disabledEffect src={Logo} sx={{ width: 50, height: 50 }} />
@@ -50,10 +53,14 @@ export const GetShoppersInfo = () => {
         )}
         <Grid sx={{ mt: 3 }} textAlign="center">
           <Typography>
-            {showReservationCode ? "Don't have a shopping code?" : 'Already have a shopping code?'}
+            {t(
+              `shopping:userInfo.${
+                showReservationCode ? 'userCode' : 'inputInfo'
+              }.optionOptionDescription`
+            )}
           </Typography>
           <Button onClick={onToggleShowReservation}>
-            {showReservationCode ? 'Create an account' : 'Input Code'}
+            {t(`shopping:userInfo.${showReservationCode ? 'userCode' : 'inputInfo'}.otherOption`)}
           </Button>
         </Grid>
       </Grid>

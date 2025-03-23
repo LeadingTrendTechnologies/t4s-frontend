@@ -3,7 +3,7 @@ import React, { FC, useContext } from 'react';
 import { BinItem } from 'src/@types/item';
 import Iconify from 'src/components/Iconify';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
-import appIcons from "../../../appIcons";
+import appIcons from 'src/appIcons';
 
 interface CartItemDisplayProps {
   item: BinItem;

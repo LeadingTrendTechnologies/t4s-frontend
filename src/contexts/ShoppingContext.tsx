@@ -7,13 +7,14 @@ import {
   ShoppingState,
   Types,
 } from 'src/@types/shopping';
+import storageKeys from 'src/constants/storageKeys';
 import useLocalStorage from 'src/hooks/useLocalStorage';
 
 const initialState: ShoppingState = {
   cart: [],
   timer: null,
   shopper: null,
-  showScanner: false,
+  showScanner: true,
 };
 
 const ShoppingContext = createContext<ShoppingContextType>({
@@ -65,9 +66,12 @@ type ShoppingProviderProps = {
 const ShoppingProvider: FC<ShoppingProviderProps> = ({ children }) => {
   const [state, dispatch] = useReducer(reducer, initialState);
 
-  const [cart, setCart] = useLocalStorage<BinItem[]>('cart', []);
-  const [shopperDetails, setShopperDetails] = useLocalStorage<Shopper | null>('shopper', null);
-  const [timerInfo, setTimerInfo] = useLocalStorage<string | null>('timer', null);
+  const [cart, setCart] = useLocalStorage<BinItem[]>(storageKeys.cart, []);
+  const [shopperDetails, setShopperDetails] = useLocalStorage<Shopper | null>(
+    storageKeys.shopper,
+    null
+  );
+  const [timerInfo, setTimerInfo] = useLocalStorage<string | null>(storageKeys.timer, null);
 
   const setShopper = (shopper: Shopper | null) => {
     dispatch({

@@ -2,7 +2,8 @@ import { LoadingButton } from '@mui/lab';
 import { Grid, MenuItem, Stack, styled } from '@mui/material';
 import { m } from 'framer-motion';
 import { useSnackbar } from 'notistack';
-import React, { useState, useEffect, useContext } from 'react';
+import { useState, useEffect, useContext } from 'react';
+import { useTranslation } from 'react-i18next';
 import { getSchools } from 'src/api/schools';
 import { varFade } from 'src/components/animate';
 import { FormProvider, RHFTextField } from 'src/components/hook-form';
@@ -16,6 +17,8 @@ const ContainerGrid = styled(Grid)(({ theme }) => ({
 }));
 
 export const ShopperInfoForm = () => {
+  const { t } = useTranslation(['common', 'shopping']);
+
   const { setShopper } = useContext(ShoppingContext);
 
   const { methods } = useUserInfoInput();
@@ -39,7 +42,7 @@ export const ShopperInfoForm = () => {
       ...values,
       classLoad: classLoadNumber === '' ? 0 : +classLoadNumber,
     });
-    enqueueSnackbar(`Welcome ${values.firstName}!`);
+    enqueueSnackbar(`${t('common:welcomeUser', { user: values.firstName })}!`);
     setIsSaving(false);
   };
 
@@ -48,16 +51,16 @@ export const ShopperInfoForm = () => {
       <FormProvider methods={methods} onSubmit={methods.handleSubmit(onSave)}>
         <Stack spacing={3}>
           <m.div variants={varFade().inUp}>
-            <RHFTextField fullWidth name="firstName" label="First Name" />
+            <RHFTextField fullWidth name="firstName" label={t('common:user.firstName')} />
           </m.div>
           <m.div variants={varFade().inUp}>
-            <RHFTextField fullWidth name="lastName" label="Last Name" />
+            <RHFTextField fullWidth name="lastName" label={t('common:user.lastName')} />
           </m.div>
           <m.div variants={varFade().inUp}>
-            <RHFTextField fullWidth name="email" label="Email" />
+            <RHFTextField fullWidth name="email" label={t('common:user.email')} />
           </m.div>
           <m.div variants={varFade().inUp}>
-            <RHFTextField select name="school" fullWidth label="School">
+            <RHFTextField select name="school" fullWidth label={t('common:school')}>
               {schools.map((school: string) => (
                 <MenuItem key={school} value={school}>
                   {school}
@@ -66,13 +69,13 @@ export const ShopperInfoForm = () => {
             </RHFTextField>
           </m.div>
           <m.div variants={varFade().inUp}>
-            <RHFTextField select name="grade" fullWidth label="Grade">
+            <RHFTextField select name="grade" fullWidth label={t('common:grade')}>
               {grades.map((grade: string) => (
                 <MenuItem key={grade} value={grade}>
                   {grade}
                 </MenuItem>
               ))}
-              <MenuItem value="Other">Other</MenuItem>
+              <MenuItem value="Other">{t('common:other')}</MenuItem>
             </RHFTextField>
           </m.div>
           <m.div variants={varFade().inUp}>
@@ -81,7 +84,7 @@ export const ShopperInfoForm = () => {
               fullWidth
               type="number"
               name="classLoad"
-              label="Class Load"
+              label={t('common:classLoad')}
             />
           </m.div>
           <m.div variants={varFade().inUp}>
@@ -92,7 +95,7 @@ export const ShopperInfoForm = () => {
               variant="contained"
               loading={isSaving}
             >
-              Start Shopping
+              {t('shopping:userInfo.inputInfo.startShopping')}
             </LoadingButton>
           </m.div>
         </Stack>

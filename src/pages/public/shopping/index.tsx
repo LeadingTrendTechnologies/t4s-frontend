@@ -1,14 +1,11 @@
-// @mui
 import { styled } from '@mui/material/styles';
-// components
-import Page from '../components/Page';
-import { GetShoppersInfo } from 'src/sections/shop/GetShoppersInfo';
+import Page from '../../../components/Page';
 import { useContext, useEffect } from 'react';
-import { ShoppingContainer } from 'src/sections/shop/ShoppingContainer';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
-// sections
-
-// ----------------------------------------------------------------------
+import { GetShoppersInfo } from './components/GetShoppersInfo';
+import { ShoppingContainer } from './components/ShoppingContainer';
+import storageKeys from 'src/constants/storageKeys';
+import { useTranslation } from 'react-i18next';
 
 const RootStyle = styled('div')(({ theme }) => ({
   height: 'calc(100vh - 160px)',
@@ -18,21 +15,20 @@ const RootStyle = styled('div')(({ theme }) => ({
   },
 }));
 
-// ----------------------------------------------------------------------
-
 export default function Shopping() {
   const { shopper } = useContext(ShoppingContext);
+  const { t } = useTranslation(['shopping']);
 
   useEffect(() => {
-    const info = localStorage.getItem('checkoutInfo');
+    const info = localStorage.getItem(storageKeys.checkoutInfo);
 
     if (info) {
-      localStorage.removeItem('checkoutInfo');
+      localStorage.removeItem(storageKeys.checkoutInfo);
     }
   }, []);
 
   return (
-    <Page title="Shop">
+    <Page title={t('shopping:tabTitle')}>
       <RootStyle>{!shopper ? <GetShoppersInfo /> : <ShoppingContainer />}</RootStyle>
     </Page>
   );

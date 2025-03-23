@@ -13,7 +13,7 @@ import React, { FC, useState } from 'react';
 import { TransitionProps } from 'react-transition-group/Transition';
 import Iconify from 'src/components/Iconify';
 import axiosInstance from 'src/utils/axios';
-import appIcons from "../../appIcons";
+import appIcons from '../../../../appIcons';
 
 const Transition = React.forwardRef(function Transition(
   props: TransitionProps & {
