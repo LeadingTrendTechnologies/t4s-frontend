@@ -2,7 +2,7 @@ import FullCalendar, { EventClickArg, EventDropArg } from '@fullcalendar/react';
 import { Card, Container, Stack, StackProps, styled } from '@mui/material';
 import React, { FC, useEffect, useRef, useState } from 'react';
 import { CalendarView } from 'src/@types/calendar';
-import { CalendarStyle, CalendarToolbar } from '../../../../sections/@dashboard/calendar';
+// import { CalendarStyle, CalendarToolbar } from '../../../../sections/@dashboard/calendar';
 import listPlugin from '@fullcalendar/list';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
@@ -11,6 +11,8 @@ import interactionPlugin from '@fullcalendar/interaction';
 import { Event } from 'src/@types/calendar';
 import { useNavigate } from 'react-router';
 import { PATH_DASHBOARD, PATH_PAGE } from 'src/routes/paths';
+import CalendarStyle from './CalendarStyle';
+import CalendarToolbar from './CalendarToolbar';
 
 interface DesktopCalendarProps {
   events: Event[];

@@ -128,30 +128,30 @@ export default function Router() {
 }
 
 // AUTHENTICATION
-const Login = Loadable(lazy(() => import('../pages/auth/Login')));
+const Login = Loadable(lazy(() => import('../pages/login')));
 
 const PrivacyPolicy = Loadable(lazy(() => import('../pages/PrivacyPolicy')));
 
 // GENERAL
-const GeneralApp = Loadable(lazy(() => import('../pages/admin/GeneralApp')));
-const Settings = Loadable(lazy(() => import('../pages/admin/Settings')));
-const ReservationList = Loadable(lazy(() => import('../pages/admin/ReservationList')));
+const GeneralApp = Loadable(lazy(() => import('../pages/admin/dashboard')));
+const Settings = Loadable(lazy(() => import('../pages/admin/settings')));
+const ReservationList = Loadable(lazy(() => import('../pages/admin/reservationList')));
 
 // TRANSACTIONS
-const TransactionList = Loadable(lazy(() => import('../pages/admin/TransactionList')));
-const ModifyTransaction = Loadable(lazy(() => import('../pages/admin/ModifyTransaction')));
+const TransactionList = Loadable(lazy(() => import('../pages/admin/transactionList')));
+const ModifyTransaction = Loadable(lazy(() => import('../pages/admin/modifyTransaction')));
 
 // INVENTORY
 const InventoryList = Loadable(lazy(() => import('../pages/admin/inventory')));
-const ModifyInventory = Loadable(lazy(() => import('../pages/admin/ModifyInventory')));
+const ModifyInventory = Loadable(lazy(() => import('../pages/admin/modifyItem')));
 
 // USER
-const UserList = Loadable(lazy(() => import('../pages/admin/UserList')));
-const UserCreate = Loadable(lazy(() => import('../pages/admin/UserCreate')));
+const UserList = Loadable(lazy(() => import('../pages/admin/userList')));
+const UserCreate = Loadable(lazy(() => import('../pages/admin/modifyUser')));
 
 // APP
 const Calendar = Loadable(lazy(() => import('../pages/admin/calendar')));
-const ModifyEvent = Loadable(lazy(() => import('../pages/admin/ModifyEvent')));
+const ModifyEvent = Loadable(lazy(() => import('../pages/admin/modifyEvent')));
 
 // MAIN
 const HomePage = Loadable(lazy(() => import('../pages/public/home')));
