@@ -1,7 +1,7 @@
 import { LoadingButton } from '@mui/lab';
 import { Box } from '@mui/material';
 import { useSnackbar } from 'notistack';
-import React, { useContext } from 'react';
+import React, { useContext, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import VerifyCode from 'src/components/VerifyCode';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
@@ -16,8 +16,9 @@ export const InputReservationNumber: React.FC<InputReservationNumberProps> = (pr
   const { t } = useTranslation(['shopping']);
 
   const { setShopper, toggleScanner } = useContext(ShoppingContext);
-
   const { enqueueSnackbar } = useSnackbar();
+
+  const [hasHitMaxLength, setHasHitMaxLength] = useState<boolean>(false);
 
   const methods = useCodeInput();
 
@@ -44,14 +45,14 @@ export const InputReservationNumber: React.FC<InputReservationNumberProps> = (pr
         flexDirection: 'column',
       }}
     >
-      <VerifyCode methods={methods} />
+      <VerifyCode methods={methods} onMaxInputHit={() => setHasHitMaxLength(true)} />
       <LoadingButton
         fullWidth
         size="large"
         onClick={() => onSubmit(methods.getValues())}
         variant="contained"
         loading={methods.formState.isSubmitting}
-        disabled={!methods.formState.isValid}
+        disabled={!hasHitMaxLength}
         sx={{ mt: 3, width: '10rem' }}
       >
         {t('shopping:userInfo.userCode.verify')}
