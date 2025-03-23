@@ -1,6 +1,5 @@
 import { Box, Button, Container, Grid, styled, Typography } from '@mui/material';
-import Page from '../components/Page';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Header } from 'src/components/Header';
 import { TextAnimate, varFade } from 'src/components/animate';
 import { getEvent } from 'src/api/calendar';
@@ -8,13 +7,15 @@ import { useGetData, QueryKey } from 'src/hooks/useQueryHook';
 import { fDateTime, formatTime } from 'src/utils/formatTime';
 import { useNavigate, useParams } from 'react-router';
 import { createReservation, getSpots } from 'src/api/reservation';
-import { MakeReservation } from 'src/sections/reserve/MakeReservation';
+import { MakeReservation } from 'src/pages/public/reserveSpot/components/MakeReservation';
 import { Shopper } from 'src/@types/shopping';
 import { ReservationBody } from 'src/@types/reservation';
-import { SuccessScreen } from 'src/sections/reserve/SuccessScreen';
+import { SuccessScreen } from 'src/pages/public/reserveSpot/components/SuccessScreen';
 import Iconify from 'src/components/Iconify';
 import { PATH_PAGE } from 'src/routes/paths';
-import appIcons from '../appIcons';
+import Page from 'src/components/Page';
+import appIcons from 'src/appIcons';
+import { useTranslation } from 'react-i18next';
 
 const RootStyle = styled('div')(({ theme }) => ({
   paddingTop: theme.spacing(8),
@@ -26,6 +27,8 @@ const RootStyle = styled('div')(({ theme }) => ({
 const ReserveSpot = () => {
   const params = useParams();
   const navigate = useNavigate();
+
+  const { t } = useTranslation(['reservation']);
 
   const { data } = useGetData(`${QueryKey.event}/${params.eventId}`, () =>
     getEvent(params.eventId || '')
@@ -67,20 +70,19 @@ const ReserveSpot = () => {
   };
 
   return (
-    <Page title="Reservation">
+    <Page title={t('reservation:title')}>
       <RootStyle>
         <Header
           title={
             <>
               <TextAnimate
-                text="Reserve"
+                text={t('reservation:reserveSpot.titlePart1')}
                 sx={{ color: 'primary.main', marginBottom: '-1rem' }}
                 variants={varFade().inRight}
               />
               <br />
               <Box sx={{ display: 'inline-flex', color: 'common.white' }}>
-                <TextAnimate text="a" sx={{ mr: 2 }} />
-                <TextAnimate text="spot!" />
+                <TextAnimate text={t('reservation:reserveSpot.titlePart2')} />
               </Box>
             </>
           }
@@ -127,8 +129,8 @@ const ReserveSpot = () => {
             sx={{ mt: -3, mb: 3 }}
             onClick={() => navigate(PATH_PAGE.reservation, { replace: true })}
           >
-            <Iconify icon={appIcons.arrow.full.left} width={32} height={32} sx={{ mr: 1 }} /> Back
-            to calendar
+            <Iconify icon={appIcons.arrow.full.left} width={32} height={32} sx={{ mr: 1 }} />{' '}
+            {t('reservation:reserveSpot.backToCalendar')}
           </Button>
 
           {reservationSaved ? (

@@ -25,8 +25,8 @@ import { PATH_DASHBOARD } from '../../../routes/paths';
 // components
 import { FormProvider, RHFTextField } from '../../../components/hook-form';
 import { AdminItem, Locations } from 'src/@types/item';
-import { IncrementAmountDialog } from 'src/sections/inventory/IncrementAmountDialog';
-import { AddNewBinDialog } from 'src/sections/inventory/AddNewBinDialog';
+import { IncrementAmountDialog } from 'src/pages/admin/inventory/components/IncrementAmountDialog';
+import { AddNewBinDialog } from 'src/pages/admin/inventory/components/AddNewBinDialog';
 import { createItem, deleteItem, updateItem } from 'src/api/inventory';
 import appIcons from 'src/appIcons';
 import Iconify from 'src/components/Iconify';

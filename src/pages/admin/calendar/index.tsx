@@ -2,7 +2,7 @@
 import 'react-calendar/dist/Calendar.css';
 // sections
 import { Button, Container } from '@mui/material';
-import { EventCalendar } from 'src/components/calendar';
+import { EventCalendar } from 'src/pages/admin/calendar/components';
 import { getEvents } from 'src/api/calendar';
 import { Event } from 'src/@types/calendar';
 import Page from 'src/components/Page';

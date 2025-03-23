@@ -4,7 +4,7 @@ import HeaderBreadcrumbs from 'src/components/HeaderBreadcrumbs';
 import useSettings from 'src/hooks/useSettings';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import Page from 'src/components/Page';
-import { ReservationTable } from 'src/sections/reserve/ReservationTable';
+import { ReservationTable } from 'src/pages/public/reserveSpot/components/ReservationTable';
 import { Reservation } from 'src/@types/reservation';
 import { getEvents } from 'src/api/calendar';
 import { deleteReservation, getReservations } from 'src/api/reservation';

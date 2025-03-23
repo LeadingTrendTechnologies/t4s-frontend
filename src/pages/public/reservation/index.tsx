@@ -1,17 +1,13 @@
-// @mui
 import 'react-calendar/dist/Calendar.css';
 import { styled } from '@mui/material/styles';
-// components
-import Page from '../components/Page';
-// sections
 import { Header } from 'src/components/Header';
 import { Typography } from '@mui/material';
-import { EventCalendar } from 'src/components/calendar';
+import { EventCalendar } from 'src/pages/admin/calendar/components';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
 import { getEvents } from 'src/api/calendar';
 import { Event } from 'src/@types/calendar';
-
-// ----------------------------------------------------------------------
+import Page from 'src/components/Page';
+import { Trans, useTranslation } from 'react-i18next';
 
 const RootStyle = styled('div')(({ theme }) => ({
   paddingTop: theme.spacing(8),
@@ -20,16 +16,15 @@ const RootStyle = styled('div')(({ theme }) => ({
   },
 }));
 
-// ----------------------------------------------------------------------
-
 export default function Reservation() {
+  const { t } = useTranslation(['reservation']);
   const { data } = useGetData(QueryKey.events, getEvents);
 
   return (
-    <Page title="Reservation">
+    <Page title={t('reservation:title')}>
       <RootStyle>
         <Header
-          title="Reservation"
+          title={t('reservation:title')}
           subtitle={
             <Typography
               variant="h4"
@@ -39,8 +34,7 @@ export default function Reservation() {
                 fontWeight: 'fontWeightMedium',
               }}
             >
-              Currently we are only allowing 10 people every 30 minutes, <br /> so make sure to
-              reserve a spot!
+              <Trans i18nKey="reservation:subtitle" components={{ BreakComponent: <br /> }} />
             </Typography>
           }
         />

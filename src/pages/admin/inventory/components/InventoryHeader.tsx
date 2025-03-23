@@ -3,7 +3,7 @@ import { m } from 'framer-motion';
 import { styled } from '@mui/material/styles';
 import { Box, Container, Typography } from '@mui/material';
 // components
-import { MotionContainer, TextAnimate, varFade } from '../../components/animate';
+import { MotionContainer, TextAnimate, varFade } from '../../../../components/animate';
 
 // ----------------------------------------------------------------------
 

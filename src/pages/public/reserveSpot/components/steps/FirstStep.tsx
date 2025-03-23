@@ -7,6 +7,7 @@ import { InputCode } from '../InputCode';
 import { InputInfoForm } from '../InputInfoForm';
 import { disableButton } from '../MakeReservation';
 import { UpdateUserInfo } from './UpdateUserInfo';
+import { useTranslation } from 'react-i18next';
 
 interface FirstStepProps {
   showInputInfo: boolean;
@@ -47,6 +48,8 @@ export const FirstStep: FC<FirstStepProps> = (props) => {
     setUser,
   } = props;
 
+  const { t } = useTranslation(['reservation']);
+
   const [updateInfo, setUpdateInfo] = useState<boolean>(false);
   const [tempUser, setTempUser] = useState<Shopper>();
 
@@ -61,7 +64,12 @@ export const FirstStep: FC<FirstStepProps> = (props) => {
         const { hasUpdatedAccount, ...restData } = data.data;
         setUpdateInfo(!hasUpdatedAccount);
         setGotInfoSuccessfully(true);
-        setMessage(`Welcome back ${data.data.firstName}!`);
+
+        setMessage(
+          t('reservation:reserveSpot.firstStep.inputCode.successMessage', {
+            user: data.data.firstName,
+          })
+        );
         setUser(restData as Shopper);
 
         if (!hasUpdatedAccount) {
@@ -86,7 +94,9 @@ export const FirstStep: FC<FirstStepProps> = (props) => {
           alignContent={showInputInfo ? 'flex-start' : 'center'}
         >
           <Typography textAlign={showInputInfo ? 'start' : 'center'} variant="h6">
-            {showInputInfo ? 'Welcome!' : 'Welcome back!'}
+            {t(
+              `reservation:reserveSpot.firstStep.${showInputInfo ? 'inputInfo' : 'inputCode'}.title`
+            )}
           </Typography>
           <Grid container sx={{ mt: 1 }}>
             {showInputInfo ? (
@@ -112,16 +122,22 @@ export const FirstStep: FC<FirstStepProps> = (props) => {
           sx={{ mb: 2, mt: isMobile ? 1 : 0 }}
         >
           <Typography variant="subtitle2" textAlign="center">
-            {showInputInfo
-              ? 'Have you shopped with us before?'
-              : "Haven't shopped with us or forgot your code?"}{' '}
+            {t(
+              `reservation:reserveSpot.firstStep.${
+                showInputInfo ? 'inputInfo' : 'inputCode'
+              }.optionOptionDescription`
+            )}
             <Button
               variant="text"
               disabled={!disableButton(message, step, gotInfoSuccessfully)}
               sx={{ ml: isMobile ? -1 : 1 }}
               onClick={() => setShowInputInfo((oldState) => !oldState)}
             >
-              {showInputInfo ? 'Use same code' : 'Input info'}
+              {t(
+                `reservation:reserveSpot.firstStep.${
+                  showInputInfo ? 'inputInfo' : 'inputCode'
+                }.otherOption`
+              )}
             </Button>
           </Typography>
         </Grid>

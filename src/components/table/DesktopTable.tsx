@@ -20,6 +20,7 @@ import Iconify from '../Iconify';
 import appIcons from 'src/appIcons';
 import RenderComponent from '../RenderComponent';
 import TableContentsLoadingScreen from '../loadingScreens/TableContentsLoadingScreen';
+import { useTranslation } from 'react-i18next';
 
 function applySortFilter({
   tableData,
@@ -60,6 +61,7 @@ export const DesktopTable: React.FC<TableProps> = (props) => {
     defaultOrder = 'asc',
     deleteOnly = false,
   } = props;
+  const { t } = useTranslation(['common']);
   const { page, order, orderBy, rowsPerPage, selected, onSort, onChangePage, onChangeRowsPerPage } =
     useTable({
       defaultOrderBy,
@@ -136,7 +138,8 @@ export const DesktopTable: React.FC<TableProps> = (props) => {
         </RenderComponent>
       </TableContainer>
       <TablePagination
-        rowsPerPageOptions={[10, 30, { value: rows.length, label: 'All' }]}
+        rowsPerPageOptions={[10, 30, { value: rows.length, label: t('common:table.all') }]}
+        labelRowsPerPage={t('common:table.rowsPerPage')}
         component="div"
         count={rows.length}
         rowsPerPage={rowsPerPage}

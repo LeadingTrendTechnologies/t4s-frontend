@@ -2,9 +2,9 @@ import { Grid, styled } from '@mui/material';
 import React, { FC, useEffect, useState } from 'react';
 import Calendar from 'react-calendar';
 import { Event } from 'src/@types/calendar';
-import Iconify from '../Iconify';
+import Iconify from '../../../../components/Iconify';
 import { MobileEventList } from './MobileEventList';
-import appIcons from "../../appIcons";
+import appIcons from '../../../../appIcons';
 
 interface MobileCalendarProps {
   events: Event[];
@@ -101,7 +101,9 @@ export const MobileCalendar: FC<MobileCalendarProps> = (props) => {
           calendarType="US"
           onChange={setSelectedDate}
           value={selectedDate}
-          prevLabel={<Iconify icon={appIcons.arrow.empty.left} color="black" width={25} height={25} />}
+          prevLabel={
+            <Iconify icon={appIcons.arrow.empty.left} color="black" width={25} height={25} />
+          }
           nextLabel={
             <Iconify icon={appIcons.arrow.empty.right} color="black" width={25} height={25} />
           }

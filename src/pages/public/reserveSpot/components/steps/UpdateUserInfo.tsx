@@ -14,14 +14,15 @@ import { m } from 'framer-motion';
 import React, { FC, useEffect, useState } from 'react';
 import { varFade } from 'src/components/animate';
 import { grades } from 'src/models/userFormModels';
-import { Shopper } from '../../../@types/shopping';
-import { QueryKey, useGetData } from '../../../hooks/useQueryHook';
-import { getSchools } from '../../../api/schools';
-import { FormProvider, RHFTextField } from '../../../components/hook-form';
-import { useUserInfoInput } from '../../../hooks/useUserInfoInput';
+import { Shopper } from '../../../../../@types/shopping';
+import { QueryKey, useGetData } from '../../../../../hooks/useQueryHook';
+import { getSchools } from '../../../../../api/schools';
+import { FormProvider, RHFTextField } from '../../../../../components/hook-form';
+import { useUserInfoInput } from '../../../../../hooks/useUserInfoInput';
 import { LoadingButton } from '@mui/lab';
-import { updateUser } from '../../../api/user';
-import { UserRequestBody } from '../../../@types/user';
+import { updateUser } from '../../../../../api/user';
+import { UserRequestBody } from '../../../../../@types/user';
+import { useTranslation } from 'react-i18next';
 
 interface UpdateUserInfoProps {
   open: boolean;
@@ -32,6 +33,7 @@ export const UpdateUserInfo: FC<UpdateUserInfoProps> = (props) => {
   const { open, user, toggleOpen } = props;
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.only('xs'));
+  const { t } = useTranslation(['common', 'reservation']);
 
   const { methods } = useUserInfoInput();
 
@@ -61,25 +63,25 @@ export const UpdateUserInfo: FC<UpdateUserInfoProps> = (props) => {
   return (
     <Dialog open={open}>
       <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
-        <DialogTitle>Keep Us Updated!</DialogTitle>
+        <DialogTitle>{t('reservation:reserveSpot.updateUserInfo.title')}</DialogTitle>
         <DialogContent>
           <Typography variant="subtitle2">
-            We want to make sure we have your latest info!
+            {t('reservation:reserveSpot.updateUserInfo.subtitle')}
           </Typography>
           <Stack sx={{ mt: 3 }} spacing={3}>
             <Stack direction={isMobile ? 'column' : 'row'} spacing={3}>
               <m.div variants={varFade().inUp} style={{ width: isMobile ? '100%' : '50%' }}>
-                <RHFTextField fullWidth name="firstName" label="First Name*" />
+                <RHFTextField fullWidth name="firstName" label={`${t('common:user.firstName')}*`} />
               </m.div>
               <m.div variants={varFade().inUp} style={{ width: isMobile ? '100%' : '50%' }}>
-                <RHFTextField fullWidth name="lastName" label="Last Name*" />
+                <RHFTextField fullWidth name="lastName" label={`${t('common:user.lastName')}*`} />
               </m.div>
             </Stack>
             <m.div variants={varFade().inUp}>
-              <RHFTextField fullWidth name="email" label="Email*" />
+              <RHFTextField fullWidth name="email" label={`${t('common:user.email')}*`} />
             </m.div>
             <m.div variants={varFade().inUp}>
-              <RHFTextField select name="school" fullWidth label="School*">
+              <RHFTextField select name="school" fullWidth label={`${t('common:school')}*`}>
                 {schools.map((grade: string) => (
                   <MenuItem key={grade} value={grade}>
                     {grade}
@@ -94,7 +96,7 @@ export const UpdateUserInfo: FC<UpdateUserInfoProps> = (props) => {
                     {grade}
                   </MenuItem>
                 ))}
-                <MenuItem value="Other">Other</MenuItem>
+                <MenuItem value="Other">{t('common:other')}</MenuItem>
               </RHFTextField>
             </m.div>
             <m.div variants={varFade().inUp}>
@@ -103,23 +105,22 @@ export const UpdateUserInfo: FC<UpdateUserInfoProps> = (props) => {
                 fullWidth
                 type="number"
                 name="classLoad"
-                label="Class Load"
-                helperText="This helps us know how many students we are helping!"
+                label={t('common:classLoad')}
+                helperText={t('common:classLoadDescription')}
               />
             </m.div>
           </Stack>
           <Typography sx={{ mt: 2 }} variant="subtitle2">
-            This is the current info we have for you, once everything looks correct you can continue
-            on with making your reservation!
+            {t('reservation:reserveSpot.updateUserInfo.description')}
           </Typography>
         </DialogContent>
         <DialogActions sx={{ justifyContent: isMobile ? 'center' : 'flex-end' }}>
           <Stack direction="row" spacing={3}>
             <Button onClick={toggleOpen} variant="contained">
-              Update Later
+              {t('reservation:reserveSpot.updateUserInfo.updateLater')}
             </Button>
             <LoadingButton type="submit" variant="contained">
-              Looks Good!
+              {t('reservation:reserveSpot.updateUserInfo.looksGood')}
             </LoadingButton>
           </Stack>
         </DialogActions>

@@ -17,7 +17,7 @@ import { ReservationDetails } from 'src/@types/reservation';
 import { deleteReservation, getSpots, updateReservation } from 'src/api/reservation';
 import Iconify from 'src/components/Iconify';
 import { fDateTimeWithoutTime } from 'src/utils/formatTime';
-import { SelectTime } from '../reserve/SelectTime';
+import { SelectTime } from '../../pages/public/reserveSpot/components/SelectTime';
 import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
 import appIcons from 'src/appIcons';
 

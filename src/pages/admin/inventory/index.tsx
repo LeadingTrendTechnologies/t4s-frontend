@@ -7,11 +7,11 @@ import useSettings from 'src/hooks/useSettings';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import { Link as RouterLink } from 'react-router-dom';
 import { getAdminInventory } from 'src/api/inventory';
-import InventoryTable from 'src/sections/inventory/InventoryTable';
+import InventoryTable from 'src/pages/admin/inventory/components/InventoryTable';
 import { socket } from 'src/socket';
 import socketIO from 'src/models/socketIO';
 import appIcons from 'src/appIcons';
-import { Status } from '../../components/RenderComponent';
+import { Status } from 'src/components/RenderComponent';
 
 const columns = [
   {

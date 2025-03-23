@@ -1,0 +1,40 @@
+{
+  "title": "Reservation",
+  "subtitle": "Currently we are only allowing 10 people every 30 minutes, <BreakComponent /> so make sure to reserve a spot!",
+  "reserveSpot": {
+    "titlePart1": "Reserve",
+    "titlePart2": "a spot!",
+    "backToCalendar": "Back to calendar",
+    "success": {
+      "title": "Your spot has been reserved!",
+      "description": "An email has been sent to provide details about the event. <BreakComponent /> We can't wait to see you there!"
+    },
+    "updateUserInfo": {
+      "title": "Keep Us Updated!",
+      "subtitle": "We want to make sure we have your latest info!",
+      "description": "This is the current info we have for you, once everything looks correct you can continue on with making your reservation!",
+      "updateLater": "Update Later",
+      "looksGood": "Looks Good!"
+    },
+    "firstStep": {
+      "stepperTitle": "Input Info",
+      "inputCode": {
+        "title": "Welcome back!",
+        "description": "Input your shopping code below.",
+        "successMessage": "Welcome back {{user}}!",
+        "optionOptionDescription": "Haven't shopped with us or forgot your code?",
+        "otherOption": "Input info"
+      },
+      "inputInfo": {
+        "title": "Welcome!",
+        "optionOptionDescription": "Have you shopped with us before?",
+        "otherOption": "Use same code"
+      }
+    },
+    "secondStep": {
+      "stepperTitle": "Select a time",
+      "title": "Reserve a time!",
+      "selectTime": "Select a time"
+    }
+  }
+}

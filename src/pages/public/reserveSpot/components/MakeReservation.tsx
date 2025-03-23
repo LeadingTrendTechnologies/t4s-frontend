@@ -15,6 +15,7 @@ import { Shopper } from 'src/@types/shopping';
 import { useCodeInput } from 'src/hooks/useCodeInput';
 import { FirstStep } from './steps/FirstStep';
 import { SecondStep } from './steps/SecondStep';
+import { useTranslation } from 'react-i18next';
 
 interface MakeReservationProps {
   spots: string[];
@@ -27,8 +28,6 @@ const SectionContainer = styled(Grid)(({ theme }) => ({
   alignContent: 'center',
   width: '100%',
 }));
-
-const steps = ['Input Info', 'Select a time'];
 
 export const disableButton = (
   message: string,
@@ -47,6 +46,13 @@ export const disableButton = (
 
 export const MakeReservation: FC<MakeReservationProps> = (props) => {
   const { spots, makeReservation } = props;
+
+  const { t } = useTranslation(['common', 'reservation']);
+
+  const steps = [
+    t('reservation:reserveSpot.firstStep.stepperTitle'),
+    t('reservation:reserveSpot.secondStep.stepperTitle'),
+  ];
 
   const [activeStep, setActiveStep] = useState<number>(0);
   const [showInputInfo, setShowInputInfo] = useState<boolean>(false);
@@ -80,7 +86,9 @@ export const MakeReservation: FC<MakeReservationProps> = (props) => {
   const handleBack = () => {
     if (user) {
       setGotInfoSuccessfully(true);
-      setMessage(`Welcome back ${user.firstName}!`);
+      setMessage(
+        t('reservation:reserveSpot.firstStep.inputCode.successMessage', { user: user.firstName })
+      );
     }
     setActiveStep((prevActiveStep) => prevActiveStep - 1);
   };
@@ -88,7 +96,7 @@ export const MakeReservation: FC<MakeReservationProps> = (props) => {
   return (
     <SectionContainer container>
       <Stepper activeStep={activeStep} sx={{ width: isMobile ? '100%' : '50%', display: 'flex' }}>
-        {steps.map((label, index) => {
+        {steps.map((label) => {
           const stepProps: { completed?: boolean } = {};
           const labelProps: {
             optional?: React.ReactNode;
@@ -128,7 +136,7 @@ export const MakeReservation: FC<MakeReservationProps> = (props) => {
 
       <Box sx={{ display: 'flex', flexDirection: 'row', pt: 2 }}>
         <Button color="inherit" disabled={activeStep === 0} onClick={handleBack} sx={{ mr: 1 }}>
-          Back
+          {t('common:back')}
         </Button>
         <Box sx={{ flex: '1 1 auto' }} />
         <LoadingButton
@@ -136,7 +144,7 @@ export const MakeReservation: FC<MakeReservationProps> = (props) => {
           onClick={handleNext}
           loading={isSaving}
         >
-          {activeStep === steps.length - 1 ? 'Finish' : 'Next'}
+          {t(`common:${activeStep === steps.length - 1 ? 'finish' : 'next'}`)}
         </LoadingButton>
       </Box>
     </SectionContainer>

@@ -23,9 +23,10 @@ import { PATH_DASHBOARD } from 'src/routes/paths';
 import { ModifyItemProvider } from 'src/contexts/ModifyItemContext';
 import { LoadingButton } from '@mui/lab';
 import download from 'downloadjs';
-import RenderComponent from '../../components/RenderComponent';
-import TableWithSearchLoadingScreen from '../../components/loadingScreens/TableWithSearchLoadingScreen';
+import RenderComponent from '../../../../components/RenderComponent';
+import TableWithSearchLoadingScreen from '../../../../components/loadingScreens/TableWithSearchLoadingScreen';
 import { MobileInventoryRow } from './MobileInventoryRow';
+import { useTranslation } from 'react-i18next';
 
 const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props} />)(
   ({ theme }) => ({
@@ -49,6 +50,7 @@ const InventoryTable: React.FC<InventoryTableProps> = (props) => {
   const isMobile = useMediaQuery(theme.breakpoints.only('xs'));
   const { enqueueSnackbar } = useSnackbar();
   const navigate = useNavigate();
+  const { t } = useTranslation(['common', 'inventory']);
 
   const [data, setData] = useState<Row[]>([]);
   const [searchText, setSearchText] = useState<string>(
@@ -96,10 +98,10 @@ const InventoryTable: React.FC<InventoryTableProps> = (props) => {
       setConfirmButtonLoading(true);
       await deleteItem(deletedItem?._id)
         .then(() => {
-          enqueueSnackbar('Item successfully deleted!');
+          enqueueSnackbar(t('inventory:itemDeletedSuccess'));
         })
         .catch(() => {
-          enqueueSnackbar('Error when deleting item, please try again.', { variant: 'error' });
+          enqueueSnackbar(t('inventory:itemDeletedError'), { variant: 'error' });
         })
         .finally(() => {
           onCancel();
@@ -123,10 +125,10 @@ const InventoryTable: React.FC<InventoryTableProps> = (props) => {
       .then((res) => {
         const content = res.headers['content-type'];
         download(res.data, 'Cart.pdf', content);
-        enqueueSnackbar('Download Complete!');
+        enqueueSnackbar(t('common:downloadComplete'));
       })
       .catch(() => {
-        enqueueSnackbar('Error when downloading, please try again.', { variant: 'error' });
+        enqueueSnackbar(t('common:downloadError'), { variant: 'error' });
       })
       .finally(() => {
         setDownloadingCart(false);
@@ -144,11 +146,11 @@ const InventoryTable: React.FC<InventoryTableProps> = (props) => {
     <ModifyItemProvider>
       <MemoizedConfirmDialog
         open={confirmDelete}
-        title="Delete Item"
-        subtitle="Are you sure you want to delete this item?"
+        title={t('inventory:deleteItemTitle')}
+        subtitle={t('inventory:deleteItemSubtitle')}
         onConfirm={onDelete}
         onCancel={onCancel}
-        confirmButtonText="Delete"
+        confirmButtonText={t('common:delete')}
         confirmButtonLoading={confirmButtonLoading}
       />
       <Container disableGutters={isMobile}>
@@ -173,7 +175,7 @@ const InventoryTable: React.FC<InventoryTableProps> = (props) => {
                   >
                     <TextField
                       fullWidth={isMobile}
-                      label="Search"
+                      label={t('common:search')}
                       sx={{ width: isMobile ? '100%' : '400px', mt: isMobile ? 3 : 0 }}
                       onChange={(e) => setSearchText(e.target.value)}
                       value={searchText}
@@ -199,7 +201,7 @@ const InventoryTable: React.FC<InventoryTableProps> = (props) => {
                       onClick={onDownloadCart}
                       variant="contained"
                     >
-                      Download Cart
+                      {t('inventory:downloadCart')}
                     </LoadingButton>
                   </Grid>
                 </RenderComponent.Content>
