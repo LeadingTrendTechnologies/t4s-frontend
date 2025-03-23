@@ -128,7 +128,7 @@ export default function Router() {
 }
 
 // AUTHENTICATION
-const Login = Loadable(lazy(() => import('../pages/auth/Login')));
+const Login = Loadable(lazy(() => import('../pages/login')));
 
 const PrivacyPolicy = Loadable(lazy(() => import('../pages/PrivacyPolicy')));
 

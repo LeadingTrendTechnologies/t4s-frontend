@@ -1,0 +1,14 @@
+{
+  "tabTitle": "Login",
+  "title": "Sign in to {{name}}",
+  "description": "Enter your credentials below.",
+  "username": "Username",
+  "password": "Password",
+  "login": "Login",
+  "adminOnlySignin": "This is an admin sign in only, teachers do not have a sign in.",
+  "ifTeacher": "If you are teacher trying to create a reservation. Please visit the <LinkComponent><BoldComponent>Reservation Page</BoldComponent></LinkComponent>",
+  "validation": {
+    "username": "Username is required",
+    "password": "Password is required"
+  }
+}

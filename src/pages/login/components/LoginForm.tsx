@@ -1,22 +1,17 @@
 import * as Yup from 'yup';
 import { useState } from 'react';
-// form
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-// @mui
 import { Stack, Alert, IconButton, InputAdornment, Typography, Grid, Link } from '@mui/material';
 import { LoadingButton } from '@mui/lab';
-// hooks
 import useAuth from '../../../hooks/useAuth';
 import useIsMountedRef from '../../../hooks/useIsMountedRef';
-// components
 import Iconify from '../../../components/Iconify';
 import { FormProvider, RHFTextField } from '../../../components/hook-form';
 import appIcons from '../../../appIcons';
 import { PATH_PAGE } from 'src/routes/paths';
 import { Link as RouterLink } from 'react-router-dom';
-
-// ----------------------------------------------------------------------
+import { Trans, useTranslation } from 'react-i18next';
 
 type FormValuesProps = {
   username: string;
@@ -24,18 +19,19 @@ type FormValuesProps = {
   afterSubmit?: string;
 };
 
-const LoginSchema = Yup.object().shape({
-  username: Yup.string().required('Email is required'),
-  password: Yup.string().required('Password is required'),
-});
-
 const defaultValues = {
   username: '',
   password: '',
 };
 
 export default function LoginForm() {
+  const { t } = useTranslation(['login']);
   const { login } = useAuth();
+
+  const LoginSchema = Yup.object().shape({
+    username: Yup.string().required(t('login:validation.username')),
+    password: Yup.string().required(t('login:validation.password')),
+  });
 
   const isMountedRef = useIsMountedRef();
 
@@ -73,7 +69,7 @@ export default function LoginForm() {
 
         <RHFTextField
           name="username"
-          label="Username"
+          label={t('login:username')}
           inputProps={{
             autoCapitalize: 'none',
           }}
@@ -81,7 +77,7 @@ export default function LoginForm() {
 
         <RHFTextField
           name="password"
-          label="Password"
+          label={t('login:password')}
           type={showPassword ? 'text' : 'password'}
           InputProps={{
             endAdornment: (
@@ -97,13 +93,18 @@ export default function LoginForm() {
       </Stack>
       <Grid sx={{ mt: -3, mb: 3 }}>
         <Typography variant="body2">
-          <b>This is an admin sign in only, teachers do not have a sign in.</b>
+          <b>{t('login:adminOnlySignin')}</b>
         </Typography>
         <Typography variant="body2" sx={{ my: 1 }}>
-          If you are teacher trying to create a reservation. Please visit the{' '}
-          <Link component={RouterLink} to={PATH_PAGE.reservation} color="primary">
-            <b>Reservation Page</b>
-          </Link>
+          <Trans
+            i18nKey="login:ifTeacher"
+            components={{
+              LinkComponent: (
+                <Link component={RouterLink} to={PATH_PAGE.reservation} color="primary" />
+              ),
+              BoldComponent: <b />,
+            }}
+          />
         </Typography>
       </Grid>
 
@@ -114,7 +115,7 @@ export default function LoginForm() {
         variant="contained"
         loading={isSubmitting}
       >
-        Login
+        {t('login:login')}
       </LoadingButton>
     </FormProvider>
   );
