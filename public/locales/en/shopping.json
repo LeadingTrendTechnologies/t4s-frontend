@@ -1,6 +1,6 @@
 {
   "tabTitle": "Shop",
-  "rackId": "Rack ID",
+  "rackId": "Location ID",
   "userInfo": {
     "userCode": {
       "description": "Input shopping code below.",
@@ -18,9 +18,9 @@
   "scanBin": {
     "scanCode": "Scan QR Code",
     "cantScanCode": "Can't Scan Code",
-    "unableToLoadScanner": "Unable to load scanner, please input the rack ID manually",
+    "unableToLoadScanner": "Unable to load scanner, please input the location ID manually",
     "getItems": "Get Items",
-    "rackRequired": "Rack ID is required",
+    "rackRequired": "Location ID is required",
     "selectItems": {
       "title": "Select Items",
       "moreThanLimit": "More than limit"
@@ -31,6 +31,12 @@
     "cartIsEmpty": "Cart is empty",
     "cartIsEmptyDescription": "Looks like you have no items in your shopping cart.",
     "quitShopping": "Quit Shopping",
-    "confirmQuitShopping": "Are you sure you want to quit shopping?"
+    "confirmQuitShopping": "Are you sure you want to quit shopping?",
+    "itemName": "Item Name",
+    "checkout": "Checkout",
+    "saving": "Saving",
+    "confirmCheckout": "Are you sure you want to checkout?",
+    "checkoutError": "Error when checking out",
+    "bin": "Bin"
   }
 }

@@ -1,38 +1,43 @@
 import { Grid, Typography } from '@mui/material';
 import React, { FC } from 'react';
+import { useTranslation } from 'react-i18next';
 import { BinItem } from 'src/@types/item';
 
 interface CheckoutCartItemsProps {
   items: BinItem[];
 }
 
-export const CheckoutCartItems: FC<CheckoutCartItemsProps> = ({ items }) => (
-  <Grid sx={{ mt: 3 }}>
-    <Grid
-      display="flex"
-      direction="row"
-      alignItems="center"
-      justifyContent="space-between"
-      sx={{ pb: 2 }}
-    >
-      <Typography variant="h5">Item</Typography>
-      <Typography variant="h5">Qty</Typography>
-    </Grid>
+export const CheckoutCartItems: FC<CheckoutCartItemsProps> = ({ items }) => {
+  const { t } = useTranslation(['checkoutSuccess']);
 
-    {items.map((item) => (
+  return (
+    <Grid sx={{ mt: 3 }}>
       <Grid
         display="flex"
         direction="row"
-        alignItems="flex-start"
+        alignItems="center"
         justifyContent="space-between"
-        key={item._id}
-        sx={{ pb: 1 }}
+        sx={{ pb: 2 }}
       >
-        <Typography variant="body1" sx={{ pr: 4 }}>
-          {item.name}
-        </Typography>
-        <Typography variant="body1">{item.takeAmount}</Typography>
+        <Typography variant="h5">{t('checkoutSuccess:item')}</Typography>
+        <Typography variant="h5">Qty</Typography>
       </Grid>
-    ))}
-  </Grid>
-);
+
+      {items.map((item) => (
+        <Grid
+          display="flex"
+          direction="row"
+          alignItems="flex-start"
+          justifyContent="space-between"
+          key={item._id}
+          sx={{ pb: 1 }}
+        >
+          <Typography variant="body1" sx={{ pr: 4 }}>
+            {item.name}
+          </Typography>
+          <Typography variant="body1">{item.takeAmount}</Typography>
+        </Grid>
+      ))}
+    </Grid>
+  );
+};

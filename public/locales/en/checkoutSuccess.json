@@ -1,0 +1,19 @@
+{
+  "title": "Thanks for shopping with us!",
+  "nextSteps": "<BoldComponent>Next step:</BoldComponent> Show your cart at checkout!",
+  "receipt": "Receipt",
+  "totalItems": "Total Items: {{count}}",
+  "noInfoAvailable": "No checkout info available",
+  "noInfoMessage": "Looks like we don't have any info about your shopping experience",
+  "notifyWorker": "Notify a worker if you are seeing this message.",
+  "shopNow": "Shop Now",
+  "item": "Item",
+  "feedBack": {
+    "rateApp": "Rate Our App!",
+    "title": "How was your experience?",
+    "useStars": "Use the stars to rate the app!",
+    "describeExperience": "Describe your experience here",
+    "makeFeedbackAnonymous": "Make feedback anonymous",
+    "thankYouForFeedback": "Thank you for your feedback!"
+  }
+}

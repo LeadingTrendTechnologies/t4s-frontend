@@ -10,8 +10,11 @@ import { PATH_PAGE } from 'src/routes/paths';
 import { CartItemDisplay } from './CartItemDisplay';
 import { ConfirmCheckoutDialog } from './ConfirmCheckoutDialog';
 import storageKeys from 'src/constants/storageKeys';
+import { useTranslation } from 'react-i18next';
 
 export const CartDisplay = () => {
+  const { t } = useTranslation(['common', 'shopping']);
+
   const { cart, shopper } = useContext(ShoppingContext);
   const { mutateAsync, isLoading, status } = useMutateData<CheckoutBody>(checkout);
   const { enqueueSnackbar } = useSnackbar();
@@ -45,7 +48,7 @@ export const CartDisplay = () => {
 
   useEffect(() => {
     if (status === QueryStatus.error) {
-      enqueueSnackbar('Error when checking out', { variant: 'error' });
+      enqueueSnackbar(t('shopping:shoppingCart.checkoutError'), { variant: 'error' });
     }
   }, [status]);
 
@@ -60,7 +63,7 @@ export const CartDisplay = () => {
       >
         <Grid container direction="column" justifyContent="center" alignItems="center">
           <CircularProgress color="inherit" />
-          <Typography sx={{ mt: 1 }}>Saving...</Typography>
+          <Typography sx={{ mt: 1 }}>{t('shopping:shoppingCart.saving')}...</Typography>
         </Grid>
       </Backdrop>
 
@@ -68,8 +71,10 @@ export const CartDisplay = () => {
 
       <Grid sx={{ width: '100%', mt: 2, paddingBottom: '96px' }}>
         <Grid container justifyContent="space-between" sx={{ width: '100%' }}>
-          <Typography sx={{ fontSize: '1.25rem' }}>Item Name</Typography>
-          <Typography sx={{ fontSize: '1.25rem' }}>Amount</Typography>
+          <Typography sx={{ fontSize: '1.25rem' }}>
+            {t('shopping:shoppingCart.itemName')}
+          </Typography>
+          <Typography sx={{ fontSize: '1.25rem' }}>{t('common:amount')}</Typography>
         </Grid>
         {cart.map((item) => (
           <CartItemDisplay key={item._id} item={item} />
@@ -92,7 +97,7 @@ export const CartDisplay = () => {
           variant="contained"
           sx={{ my: 3, width: '60%' }}
         >
-          Checkout
+          {t('shopping:shoppingCart.checkout')}
         </Button>
       </Paper>
     </>

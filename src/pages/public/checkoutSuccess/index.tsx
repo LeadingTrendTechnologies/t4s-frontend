@@ -9,6 +9,7 @@ import { Feedback } from 'src/pages/public/checkoutSuccess/components/Feedback';
 import { PATH_PAGE } from 'src/routes/paths';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
 import storageKeys from 'src/constants/storageKeys';
+import { Trans, useTranslation } from 'react-i18next';
 
 const RootStyle = styled('div')(({ theme }) => ({
   paddingTop: '64px',
@@ -19,6 +20,7 @@ const RootStyle = styled('div')(({ theme }) => ({
 
 const CheckoutSuccess = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation(['checkoutSuccess']);
   const { clearShoppingData } = useContext(ShoppingContext);
 
   const [checkoutInfo, setCheckoutInfo] = useState<Transaction | undefined>(undefined);
@@ -37,15 +39,22 @@ const CheckoutSuccess = () => {
       <RootStyle sx={{ mb: 4 }}>
         {checkoutInfo ? (
           <Grid container justifyContent="center">
-            <Typography variant="h3">Thanks for shopping with us!</Typography>
+            <Typography variant="h3">{t('checkoutSuccess:title')}</Typography>
             <Typography variant="body1" sx={{ mt: 1 }}>
-              <b>Next step:</b> Show your cart at checkout!
+              <Trans
+                i18nKey="checkoutSuccess:nextSteps"
+                components={{
+                  BoldComponent: <b />,
+                }}
+              />
             </Typography>
             <Card square sx={{ width: '90%', borderRadius: '0', mt: 3 }}>
               <CardContent>
                 <Grid container direction="row" alignItems="center" justifyContent="space-between">
-                  <Typography variant="h5">Receipt</Typography>
-                  <Typography variant="body1">Total Items: {checkoutInfo?.totalCount}</Typography>
+                  <Typography variant="h5">{t('checkoutSuccess:receipt')}</Typography>
+                  <Typography variant="body1">
+                    {t('checkoutSuccess:totalItems', { count: checkoutInfo?.totalCount })}
+                  </Typography>
                 </Grid>
 
                 <CheckoutCartItems items={checkoutInfo.items} />
@@ -64,13 +73,15 @@ const CheckoutSuccess = () => {
           <Grid>
             <Paper elevation={1} sx={{ mx: 3 }}>
               <Grid sx={{ p: 3 }}>
-                <Typography variant="h6">No checkout info available</Typography>
+                <Typography variant="h6">{t('checkoutSuccess:noInfoAvailable')}</Typography>
+                <Typography>{t('checkoutSuccess:noInfoMessage')}</Typography>
+                <Typography sx={{ mt: 2 }}>{t('checkoutSuccess:notifyWorker')}</Typography>
                 <Button
                   variant="contained"
                   sx={{ mt: 2 }}
                   onClick={() => navigate(PATH_PAGE.shop, { replace: true })}
                 >
-                  Shop Now
+                  {t('checkoutSuccess:shopNow')}
                 </Button>
               </Grid>
             </Paper>
