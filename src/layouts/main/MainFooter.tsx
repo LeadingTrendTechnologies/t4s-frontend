@@ -1,37 +1,48 @@
-import { Link as RouterLink } from 'react-router-dom';
 import { styled } from '@mui/material/styles';
 import { Grid, Link, Divider, Container, Typography, Stack } from '@mui/material';
 import { PATH_PAGE } from '../../routes/paths';
 import Logo from '../../components/Logo';
-import SocialsButton from '../../components/SocialsButton';
 import { email } from 'src/utils/getBaseInfo';
 import useAddress from 'src/hooks/useAddress';
+import { useTranslation } from 'react-i18next';
 
 const RootStyle = styled('div')(({ theme }) => ({
   position: 'relative',
   backgroundColor: theme.palette.background.default,
 }));
 
-export default function MainFooter() {
-  const { address } = useAddress();
+interface Links {
+  name: string;
+  href: string;
+  isExternal?: boolean;
+}
 
-  const LINKS = [
+interface Sections {
+  headline: string;
+  children: Links[];
+}
+
+export default function MainFooter() {
+  const { address, link } = useAddress();
+  const { t } = useTranslation(['common', 'footer']);
+
+  const LINKS: Sections[] = [
     {
-      headline: 'Tools-4-Schools',
+      headline: t('common:name'),
       children: [
-        { name: 'Contact us', href: PATH_PAGE.contact },
-        { name: 'FAQs', href: PATH_PAGE.faqs },
+        { name: t('footer:contactUs'), href: PATH_PAGE.contact },
+        { name: t('footer:faq'), href: PATH_PAGE.faqs },
       ],
     },
     {
-      headline: 'Legal',
-      children: [{ name: 'Privacy Policy', href: PATH_PAGE.privacy }],
+      headline: t('footer:legal'),
+      children: [{ name: t('footer:privacyPolicy'), href: PATH_PAGE.privacy }],
     },
     {
-      headline: 'Contact',
+      headline: t('footer:contact'),
       children: [
-        { name: email, href: '#' },
-        { name: address, href: '#' },
+        { name: email, href: `mailto:${email}`, isExternal: true },
+        { name: address, href: link, isExternal: true },
       ],
     },
   ];
@@ -49,16 +60,8 @@ export default function MainFooter() {
           </Grid>
           <Grid item xs={8} md={3}>
             <Typography variant="body2" sx={{ pr: { md: 5 } }}>
-              Supporting local teachers with the tools to help children succeed in the classroom.
+              {t('common:mission')}
             </Typography>
-
-            <Stack
-              direction="row"
-              justifyContent={{ xs: 'center', md: 'flex-start' }}
-              sx={{ mt: 5, mb: { xs: 5, md: 0 } }}
-            >
-              <SocialsButton sx={{ mx: 0.5 }} />
-            </Stack>
           </Grid>
 
           <Grid item xs={12} md={7}>
@@ -74,11 +77,12 @@ export default function MainFooter() {
                   </Typography>
                   {list.children.map((link) => (
                     <Link
-                      to={link.href}
+                      href={link.href}
+                      target={!!link?.isExternal ? '_blank' : '_self'}
+                      rel="noopener"
                       key={link.name}
                       color="inherit"
                       variant="body2"
-                      component={RouterLink}
                       sx={{ display: 'block' }}
                     >
                       {link.name}
@@ -100,7 +104,7 @@ export default function MainFooter() {
             textAlign: { xs: 'center', md: 'left' },
           }}
         >
-          © 2022. All rights reserved
+          © 2022. {t('footer:allRightsReserved')}
         </Typography>
       </Container>
     </RootStyle>

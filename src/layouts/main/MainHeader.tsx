@@ -1,24 +1,15 @@
 import { useLocation } from 'react-router-dom';
-// @mui
 import { styled, useTheme } from '@mui/material/styles';
-import { Box, Button, AppBar, Toolbar, Container } from '@mui/material';
-// hooks
+import { Box, AppBar, Toolbar, Container } from '@mui/material';
 import useOffSetTop from '../../hooks/useOffSetTop';
 import useResponsive from '../../hooks/useResponsive';
-// utils
 import cssStyles from '../../utils/cssStyles';
-// config
 import { HEADER } from '../../config';
-// components
 import Logo from '../../components/Logo';
-import Label from '../../components/Label';
-//
 import MenuDesktop from './MenuDesktop';
 import MenuMobile from './MenuMobile';
 import useNavMenu from './MenuConfig';
 import { PATH_PAGE } from 'src/routes/paths';
-
-// ----------------------------------------------------------------------
 
 const ToolbarStyle = styled(Toolbar)(({ theme }) => ({
   height: HEADER.MOBILE_HEIGHT,
