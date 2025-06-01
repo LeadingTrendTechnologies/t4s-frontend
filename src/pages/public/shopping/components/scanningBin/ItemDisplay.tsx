@@ -1,4 +1,13 @@
-import { Dialog, AppBar, Toolbar, Typography, Button, Grid, Slide } from '@mui/material';
+import {
+  Dialog,
+  AppBar,
+  Toolbar,
+  Typography,
+  Button,
+  Grid,
+  Slide,
+  IconButton,
+} from '@mui/material';
 import { TransitionProps } from '@mui/material/transitions';
 import React, { FC, useContext, useEffect, useState } from 'react';
 import { BinItem } from 'src/@types/item';
@@ -69,7 +78,9 @@ export const ItemDisplay: FC<ItemDisplayProps> = (props) => {
     >
       <AppBar sx={{ py: 1 }}>
         <Toolbar>
-          <Iconify onClick={onClose} sx={{ mx: 1 }} icon={appIcons.close} height={30} width={30} />
+          <IconButton onClick={onClose} id="close-bin-search">
+            <Iconify sx={{ mx: 1 }} icon={appIcons.close} height={30} width={30} />
+          </IconButton>
           <Typography sx={{ ml: 2, flex: 1 }} variant="h5" component="div">
             {t('shopping:scanBin.selectItems.title')}
           </Typography>

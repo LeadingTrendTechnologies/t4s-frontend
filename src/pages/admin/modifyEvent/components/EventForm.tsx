@@ -77,12 +77,14 @@ export const EventForm: FC<EventFormProps> = (props) => {
     } else {
       setEndDateError('');
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [values.start, values.end]);
 
   useEffect(() => {
     if (values.start && values.end && values.start > values.end) {
       handleChange(values.start, false);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [values.start]);
 
   useEffect(() => {
