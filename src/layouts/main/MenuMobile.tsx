@@ -114,7 +114,12 @@ export default function MenuMobile({ isOffset, isHome, navConfig }: MenuProps) {
             </Grid>
           </IconButtonAnimate>
           {!showScanner && (
-            <IconButtonAnimate onClick={() => toggleScanner(true)} size="large" color="primary">
+            <IconButtonAnimate
+              onClick={() => toggleScanner(true)}
+              size="large"
+              color="primary"
+              id="scan-bin-button"
+            >
               <Iconify icon={appIcons.qrCode} />
             </IconButtonAnimate>
           )}

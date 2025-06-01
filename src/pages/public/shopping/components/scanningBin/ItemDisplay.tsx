@@ -78,7 +78,7 @@ export const ItemDisplay: FC<ItemDisplayProps> = (props) => {
     >
       <AppBar sx={{ py: 1 }}>
         <Toolbar>
-          <IconButton onClick={onClose} id="close-bin-search">
+          <IconButton onClick={onClose} id="close-bin-search" color="inherit">
             <Iconify sx={{ mx: 1 }} icon={appIcons.close} height={30} width={30} />
           </IconButton>
           <Typography sx={{ ml: 2, flex: 1 }} variant="h5" component="div">
