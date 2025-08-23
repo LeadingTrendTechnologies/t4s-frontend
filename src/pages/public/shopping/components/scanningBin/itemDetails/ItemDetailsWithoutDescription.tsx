@@ -12,10 +12,19 @@ interface ItemDetailsWithoutDescriptionProps {
   amount: string;
   onChange: (event: any) => void;
   error: string;
+  displayLimit: boolean;
 }
 
 export const ItemDetailsWithoutDescription: FC<ItemDetailsWithoutDescriptionProps> = (props) => {
-  const { item, decreaseAmount, increaseAmount, amount, onChange, error } = props;
+  const {
+    item,
+    decreaseAmount,
+    increaseAmount,
+    amount,
+    onChange,
+    error,
+    displayLimit = true,
+  } = props;
 
   const { t } = useTranslation(['common']);
 
@@ -33,14 +42,16 @@ export const ItemDetailsWithoutDescription: FC<ItemDetailsWithoutDescriptionProp
         }}
       >
         <Typography variant="h6">{item.name}</Typography>
-        <Typography
-          sx={{
-            mt: 1,
-          }}
-          variant="subtitle1"
-        >
-          {t('common:limit')}: {item.limit}
-        </Typography>
+        {displayLimit && (
+          <Typography
+            sx={{
+              mt: 1,
+            }}
+            variant="subtitle1"
+          >
+            {t('common:limit')}: {item.limit}
+          </Typography>
+        )}
       </Grid>
       <Grid display="flex" alignItems="center">
         <Button sx={{ mr: -1, minWidth: 'auto', color: 'black' }}>

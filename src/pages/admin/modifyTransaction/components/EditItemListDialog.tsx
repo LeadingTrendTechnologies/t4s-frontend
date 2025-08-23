@@ -11,16 +11,16 @@ import {
   TextField,
   Divider,
   styled,
-  Checkbox,
   CircularProgress,
 } from '@mui/material';
 import { TransitionProps } from '@mui/material/transitions';
 import React, { FC, useEffect, useMemo, useState } from 'react';
-import { AddItem, BinItem, Item } from 'src/@types/item';
+import { BinItem, Item } from 'src/@types/item';
 import { getAdminInventory } from 'src/api/inventory';
 import Iconify from 'src/components/Iconify';
 import useResponsive from 'src/hooks/useResponsive';
 import appIcons from 'src/appIcons';
+import { ItemDetails } from 'src/pages/public/shopping/components/scanningBin/itemDetails';
 
 interface EditItemListDialogProps {
   open: boolean;
@@ -61,7 +61,7 @@ export const EditItemListDialog: FC<EditItemListDialogProps> = (props) => {
   const { open, handleClose, onSave, currentList } = props;
   const isMobile = useResponsive('down', 'sm');
 
-  const [items, setItems] = useState<AddItem[]>([]);
+  const [items, setItems] = useState<BinItem[]>([]);
   const [searchInput, setSearchInput] = useState<string>('');
   const [disableSaveButton, setDisableSaveButton] = useState<boolean>(true);
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -78,13 +78,14 @@ export const EditItemListDialog: FC<EditItemListDialogProps> = (props) => {
             return !itemAlreadyExists && Object.keys(item.locations).length > 0;
           });
 
-          const itemList: AddItem[] = filteredList
+          const itemList: BinItem[] = filteredList
             .map((item) => ({
               ...item,
-              isChecked: false,
+              takeAmount: 0,
+              bin: Object.keys(item.locations).sort().join(', '),
             }))
-            .sort((a: AddItem, b: AddItem) =>
-              a.name.toLowerCase() > b.name.toLowerCase() ? 1 : -1
+            .sort((a: BinItem, b: BinItem) =>
+              a.name.trim().toLowerCase() > b.name.trim().toLowerCase() ? 1 : -1
             );
           setItems(itemList);
         })
@@ -98,7 +99,7 @@ export const EditItemListDialog: FC<EditItemListDialogProps> = (props) => {
   }, [open]);
 
   useEffect(() => {
-    const itemIndx = items.findIndex((item) => item.isChecked);
+    const itemIndx = items.findIndex((item) => item.takeAmount > 0);
     setDisableSaveButton(itemIndx === -1);
   }, [items]);
 
@@ -108,35 +109,35 @@ export const EditItemListDialog: FC<EditItemListDialogProps> = (props) => {
 
   const handleSave = () => {
     const checkedItems = items
-      .filter((item) => item.isChecked)
-      .map((item) => {
-        const locationsArray = Object.entries(item.locations).sort((a, b) => b[1] - a[1]);
+      .filter((item: BinItem) => item.takeAmount > 0)
+      .map((item: BinItem) => {
         return {
           _id: item._id,
           description: item.description,
           limit: item.limit,
           name: item.name,
-          takeAmount: 0,
-          bin: locationsArray[0][0],
+          takeAmount: item.takeAmount,
+          bin: item.bin,
         };
       });
 
     onSave(checkedItems);
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
   };
 
-  const handleOnCheck = (id: string, value: boolean) => {
-    setItems((prevItems) => {
-      const idx = prevItems.findIndex((item) => item._id === id);
-      let newItems = [...prevItems];
-      newItems[idx].isChecked = value;
-      return newItems;
+  const updateTakeAmount = (amount: number, _index: number, id: string) => {
+    setItems((oldItems) => {
+      const itemsArray = [...oldItems];
+      const itemIndex = itemsArray.findIndex((item) => item._id === id);
+      itemsArray[itemIndex].takeAmount = amount;
+      return itemsArray;
     });
   };
 
   const itemList = useMemo(
     () =>
       items.filter(
-        (item) => !searchInput || item.name.toLowerCase().includes(searchInput.toLowerCase())
+        (item) => !searchInput || item.name.trim().toLowerCase().includes(searchInput.toLowerCase())
       ),
     [items, searchInput]
   );
@@ -242,15 +243,15 @@ export const EditItemListDialog: FC<EditItemListDialogProps> = (props) => {
             <ResponsiveDialogContent sx={{ pt: 2 }}>
               <Grid>
                 {!!items.length ? (
-                  itemList.map((item) => (
-                    <Grid container alignItems="center" key={item._id}>
-                      <Checkbox
-                        checked={item.isChecked}
-                        onChange={() => handleOnCheck(item._id, !item.isChecked)}
-                        id={item._id}
-                      />
-                      <Typography>{item.name}</Typography>
-                    </Grid>
+                  itemList.map((item, index) => (
+                    <ItemDetails
+                      key={item._id}
+                      item={item}
+                      index={index}
+                      updateTakeAmount={updateTakeAmount}
+                      displayDescription={false}
+                      displayLimit={false}
+                    />
                   ))
                 ) : (
                   <Grid container justifyContent="center" sx={{ mt: 5 }}>

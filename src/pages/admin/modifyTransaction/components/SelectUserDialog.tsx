@@ -57,10 +57,12 @@ export const SelectUserDialog: FC<SelectUserDialogProps> = (props) => {
   useEffect(() => {
     setUsersList(() =>
       users
-        ? users.map((userInfo: User) => ({
-            ...userInfo,
-            label: `${userInfo.firstName} ${userInfo.lastName}`,
-          }))
+        ? users
+            .map((userInfo: User) => ({
+              ...userInfo,
+              label: `${userInfo.firstName} ${userInfo.lastName}`,
+            }))
+            .sort((a, b) => a.label.localeCompare(b.label))
         : []
     );
   }, [users]);

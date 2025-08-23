@@ -47,6 +47,8 @@ const ModifyTransaction = () => {
   useEffect(() => {
     if (!isNew) {
       getTransaction(id).then((response) => {
+        const transaction = response;
+        transaction.items = response.items.sort((a: any, b: any) => a.name.localeCompare(b.name));
         setTransaction(response);
         setIsLoading(false);
       });

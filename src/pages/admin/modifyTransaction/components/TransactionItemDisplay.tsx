@@ -18,8 +18,15 @@ interface TransactionItemDisplayProps {
 }
 
 export const TransactionItemDisplay: FC<TransactionItemDisplayProps> = (props) => {
-  const { items, setTransactionInfo, toggleEdit, editItems, onCancel: onCancelChanges, onSave: onSaveChanges } = props;
-  
+  const {
+    items,
+    setTransactionInfo,
+    toggleEdit,
+    editItems,
+    onCancel: onCancelChanges,
+    onSave: onSaveChanges,
+  } = props;
+
   const [itemList, setItemList] = useState<BinItem[]>([]);
   const [addItems, setAddItems] = useState<boolean>(false);
 
