@@ -6,12 +6,14 @@ import { useTranslation } from 'react-i18next';
 
 interface ItemDetailsProps {
   item: BinItem;
-  updateTakeAmount: (amount: number, index: number) => void;
+  updateTakeAmount: (amount: number, index: number, id: string) => void;
   index: number;
+  displayDescription?: boolean;
+  displayLimit?: boolean;
 }
 
 export const ItemDetails: FC<ItemDetailsProps> = (props) => {
-  const { item, updateTakeAmount, index } = props;
+  const { item, updateTakeAmount, index, displayDescription = true, displayLimit = true } = props;
   const { t } = useTranslation(['shopping']);
 
   const [amount, setAmount] = useState<string>('');
@@ -27,17 +29,17 @@ export const ItemDetails: FC<ItemDetailsProps> = (props) => {
     setAmount(event.target.value);
     if (event.target.value) {
       const newAmount = +event.target.value;
-      updateTakeAmount(newAmount, index);
+      updateTakeAmount(newAmount, index, item._id);
     } else {
-      updateTakeAmount(0, index);
+      updateTakeAmount(0, index, item._id);
     }
   };
 
   const increaseAmount = () => {
     let numberAmount = +amount;
     numberAmount += 1;
-    if (item.takeAmount < item.limit) {
-      updateTakeAmount(numberAmount, index);
+    if (!displayLimit || item.takeAmount < item.limit) {
+      updateTakeAmount(numberAmount, index, item._id);
       setAmount(numberAmount.toString());
     }
   };
@@ -47,13 +49,13 @@ export const ItemDetails: FC<ItemDetailsProps> = (props) => {
 
     if (numberAmount !== 0) {
       numberAmount -= 1;
-      updateTakeAmount(numberAmount, index);
+      updateTakeAmount(numberAmount, index, item._id);
       setAmount(numberAmount.toString());
     }
   };
 
   useEffect(() => {
-    if (amount && +amount > item.limit) {
+    if (displayLimit && amount && +amount > item.limit) {
       setError(t('shopping:scanBin.selectItems.moreThanLimit'));
     } else {
       setError('');
@@ -62,7 +64,7 @@ export const ItemDetails: FC<ItemDetailsProps> = (props) => {
 
   return (
     <>
-      {item.description ? (
+      {item.description && displayDescription ? (
         <ItemDetailsWithDescription
           item={item}
           decreaseAmount={decreaseAmount}
@@ -79,6 +81,7 @@ export const ItemDetails: FC<ItemDetailsProps> = (props) => {
           amount={amount}
           onChange={onChange}
           error={error}
+          displayLimit={displayLimit}
         />
       )}
 
