@@ -175,7 +175,7 @@ export const EditItemListDialog: FC<EditItemListDialogProps> = (props) => {
               autoFocus
               color="inherit"
             >
-              Save
+              Add
             </Button>
           </Toolbar>
         </AppBar>
@@ -207,7 +207,7 @@ export const EditItemListDialog: FC<EditItemListDialogProps> = (props) => {
               autoFocus
               color="primary"
             >
-              Save
+              Add
             </Button>
           </Grid>
         )}
