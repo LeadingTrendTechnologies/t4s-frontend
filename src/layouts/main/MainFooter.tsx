@@ -104,7 +104,7 @@ export default function MainFooter() {
             textAlign: { xs: 'center', md: 'left' },
           }}
         >
-          © 2022. {t('footer:allRightsReserved')}
+          © {new Date().getFullYear()} All rights reserved
         </Typography>
       </Container>
     </RootStyle>
