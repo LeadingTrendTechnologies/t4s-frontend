@@ -1,7 +1,7 @@
 import { Grid, styled, Typography } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
-import { ReservationBody, ReservationDetails } from 'src/@types/reservation';
+import { ReservationDetails } from 'src/@types/reservation';
 import { User } from 'src/@types/user';
 import { getUserReservations } from 'src/api/reservation';
 import { Header } from 'src/components/Header';

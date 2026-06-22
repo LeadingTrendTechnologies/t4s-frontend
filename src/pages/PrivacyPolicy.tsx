@@ -108,7 +108,7 @@ const PrivacyPolicy = () => {
                   <strong>Website</strong> refers to Tools-4-Schools, accessible from{' '}
                   <a
                     href="https://tools-4-schools.com/"
-                    rel="external nofollow noopener"
+                    rel="external nofollow noopener noreferrer"
                     target="_blank"
                   >
                     https://tools-4-schools.com/
@@ -216,6 +216,7 @@ const PrivacyPolicy = () => {
                     <a
                       href="https://www.termsfeed.com/blog/cookies/#What_Are_Cookies"
                       target="_blank"
+                      rel="noopener noreferrer"
                     >
                       TermsFeed website
                     </a>{' '}
@@ -562,7 +563,7 @@ const PrivacyPolicy = () => {
                   By visiting this page on our website:{' '}
                   <a
                     href="https://tools-4-schools.com/contact-us"
-                    rel="external nofollow noopener"
+                    rel="external nofollow noopener noreferrer"
                     target="_blank"
                   >
                     https://tools-4-schools.com/contact-us

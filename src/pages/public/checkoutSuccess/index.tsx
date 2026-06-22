@@ -32,6 +32,7 @@ const CheckoutSuccess = () => {
       setCheckoutInfo(JSON.parse(info));
       clearShoppingData();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

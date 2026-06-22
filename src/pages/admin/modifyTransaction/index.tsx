@@ -1,6 +1,6 @@
 import { Button, Container, Grid } from '@mui/material';
 import { useEffect, useState } from 'react';
-import { useLocation, useParams } from 'react-router';
+import { useLocation, useParams, useNavigate } from 'react-router';
 import { Transaction } from 'src/@types/transactions';
 import { getTransaction } from 'src/api/transactions';
 import { getUsers } from 'src/api/user';
@@ -11,7 +11,6 @@ import Page from 'src/components/Page';
 import { useGetData, QueryKey } from 'src/hooks/useQueryHook';
 import useSettings from 'src/hooks/useSettings';
 import { PATH_DASHBOARD } from 'src/routes/paths';
-import { useNavigate } from 'react-router';
 import useResponsive from 'src/hooks/useResponsive';
 import { TransactionDetails } from './components/TransactionDetails';
 
@@ -55,6 +54,7 @@ const ModifyTransaction = () => {
     } else {
       setTransaction(defaultTransaction);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isNew]);
 
   return (

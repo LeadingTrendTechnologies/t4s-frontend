@@ -1,5 +1,5 @@
 import React from 'react';
-import { Grid, Skeleton, useMediaQuery, useTheme } from '@mui/material';
+import { Grid, useMediaQuery, useTheme } from '@mui/material';
 import BaseSkeleton from './BaseSkeleton';
 
 const TableContentsLoadingScreen = () => {

@@ -11,7 +11,6 @@ import Page from 'src/components/Page';
 import HeaderBreadcrumbs from 'src/components/HeaderBreadcrumbs';
 import { getItem } from 'src/api/inventory';
 import { AdminItem } from 'src/@types/item';
-import useResponsive from 'src/hooks/useResponsive';
 import Iconify from 'src/components/Iconify';
 import appIcons from 'src/appIcons';
 import ProductNewEditForm from './components/ProductNewEditForm';
@@ -20,7 +19,6 @@ export default function ModifyInventory() {
   const { themeStretch } = useSettings();
   const { pathname } = useLocation();
   const { id = '' } = useParams();
-  const isMobile = useResponsive('down', 'sm');
   const navigate = useNavigate();
 
   const isNew = pathname.includes('new');
@@ -55,6 +53,7 @@ export default function ModifyInventory() {
         need: false,
       });
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isNew]);
 
   return (

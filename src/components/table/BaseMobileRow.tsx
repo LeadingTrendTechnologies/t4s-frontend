@@ -14,8 +14,7 @@ interface BaseMobileRowProps {
   deleteOnly: boolean;
   rowLength: number;
 }
-const BaseMobileRow: FC<BaseMobileRowProps> = (props) => {
-  return (
+const BaseMobileRow: FC<BaseMobileRowProps> = (props) => (
     <>
     {props.columns.map((column, columnIdx) => (
       <TableRow
@@ -66,7 +65,6 @@ const BaseMobileRow: FC<BaseMobileRowProps> = (props) => {
       </TableRow>
     )}
   </>
-  )
-}
+)
 
 export default BaseMobileRow

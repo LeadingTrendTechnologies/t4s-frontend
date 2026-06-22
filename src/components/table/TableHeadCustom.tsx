@@ -60,7 +60,7 @@ export default function TableHeadCustom({ order, orderBy, headLabel, onSort, sx 
             )}
           </TableCell>
         ))}
-        <TableCell align={'left'} sx={{ width: '10px' }}></TableCell>
+        <TableCell align={'left'} sx={{ width: '10px' }} />
       </TableRow>
     </TableHead>
   );

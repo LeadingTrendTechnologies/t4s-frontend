@@ -24,6 +24,7 @@ export const DisplayItem: FC<DisplayItemProps> = (props) => {
     if (item.takeAmount > 0) {
       setAmount(item.takeAmount.toString());
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const updateTakeAmount = (amount: number) => {

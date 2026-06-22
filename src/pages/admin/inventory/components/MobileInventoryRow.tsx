@@ -16,8 +16,7 @@ export const MobileInventoryRow: FC<MobileInventoryRowProps> = ({
   onModify,
   isEditable,
   isAdmin,
-}) => {
-  return (
+}) => (
     <TableRow
       sx={{
         borderBottom: 'thin solid rgba(0, 0, 0, 0.12)',
@@ -48,4 +47,3 @@ export const MobileInventoryRow: FC<MobileInventoryRowProps> = ({
       </Grid>
     </TableRow>
   );
-};

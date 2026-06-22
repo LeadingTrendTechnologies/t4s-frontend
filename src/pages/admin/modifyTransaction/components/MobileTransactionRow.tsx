@@ -9,8 +9,7 @@ interface MobileTransactionRowProps {
   onModify?: (modifyType: ModifyType, row: any) => void;
 }
 
-const MobileTransactionRow: FC<MobileTransactionRowProps> = ({ row, onModify }) => {
-  return (
+const MobileTransactionRow: FC<MobileTransactionRowProps> = ({ row, onModify }) => (
     <TableRow
       sx={{
         borderBottom: 'thin solid rgba(0, 0, 0, 0.12)',
@@ -40,6 +39,5 @@ const MobileTransactionRow: FC<MobileTransactionRowProps> = ({ row, onModify }) 
       </Grid>
     </TableRow>
   );
-};
 
 export default MobileTransactionRow;

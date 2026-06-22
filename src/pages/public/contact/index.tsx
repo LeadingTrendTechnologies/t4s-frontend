@@ -43,9 +43,10 @@ export default function Contact() {
               <m.div variants={varFade().inRight}>
                 <Typography variant="body1">
                   <a
-                    onClick={() => window.open(link)}
+                    href={link}
                     style={{ textDecoration: 'underline', cursor: 'pointer' }}
                     target="_blank"
+                    rel="noopener noreferrer"
                   >
                     <Trans
                       i18nKey="contact:address"

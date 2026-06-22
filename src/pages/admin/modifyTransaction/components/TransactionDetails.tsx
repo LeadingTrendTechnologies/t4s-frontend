@@ -36,6 +36,7 @@ export const TransactionDetails: FC<TransactionDetailsProps> = (props) => {
 
   useEffect(() => {
     onReset();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [transaction]);
 
   useEffect(() => {
@@ -54,6 +55,7 @@ export const TransactionDetails: FC<TransactionDetailsProps> = (props) => {
           JSON.stringify(transaction.items) === JSON.stringify(transactionInfo.items)
       );
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [transactionInfo]);
 
   useEffect(() => {

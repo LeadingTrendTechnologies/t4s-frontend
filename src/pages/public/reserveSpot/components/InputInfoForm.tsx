@@ -59,6 +59,7 @@ export const InputInfoForm: FC<InputInfoFormProps> = ({
       } as Shopper);
       setMessage(`Welcome ${watcher.firstName}!`);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [watcher]);
 
   return (
