@@ -10,9 +10,6 @@ import 'mapbox-gl/dist/mapbox-gl.css';
 
 import 'react-quill/dist/quill.snow.css';
 
-import 'slick-carousel/slick/slick.css';
-import 'slick-carousel/slick/slick-theme.css';
-
 import 'react-lazy-load-image-component/src/effects/blur.css';
 import 'react-lazy-load-image-component/src/effects/opacity.css';
 import 'react-lazy-load-image-component/src/effects/black-and-white.css';
