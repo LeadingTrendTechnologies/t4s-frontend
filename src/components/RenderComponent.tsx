@@ -33,18 +33,16 @@ interface CompoundComponentProps {
 const RenderComponent: FC<RenderComponentProps> & CompoundComponentProps = ({
   children,
   status = Status.success,
-}) => {
-  return (
-    <RenderComponentContext.Provider
-      value={{
-        status,
-        isWithInRenderComponent: true,
-      }}
-    >
-      {children}
-    </RenderComponentContext.Provider>
-  );
-};
+}) => (
+  <RenderComponentContext.Provider
+    value={{
+      status,
+      isWithInRenderComponent: true,
+    }}
+  >
+    {children}
+  </RenderComponentContext.Provider>
+);
 
 const ContentsScreen: FC = ({ children }) => {
   const { status } = useRenderComponentContext();

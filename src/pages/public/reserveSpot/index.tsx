@@ -59,9 +59,7 @@ const ReserveSpot = () => {
           setReservationSaved(true);
           return '';
         })
-        .catch((error: any) => {
-          return error.message;
-        });
+        .catch((error: any) => error.message);
 
       return response;
     }

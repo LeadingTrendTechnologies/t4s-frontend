@@ -121,7 +121,7 @@ const ShoppingProvider: FC<ShoppingProviderProps> = ({ children }) => {
   };
 
   const deleteItem = (id: string) => {
-    const cart = state.cart;
+    const { cart } = state;
     const idx = cart.findIndex((item) => item._id === id);
     cart.splice(idx, 1);
 
@@ -180,6 +180,7 @@ const ShoppingProvider: FC<ShoppingProviderProps> = ({ children }) => {
       },
     });
     setShopper(shopperDetails);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const value = {

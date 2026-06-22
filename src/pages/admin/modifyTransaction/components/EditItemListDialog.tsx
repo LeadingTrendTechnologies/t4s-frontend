@@ -96,6 +96,7 @@ export const EditItemListDialog: FC<EditItemListDialogProps> = (props) => {
           setIsLoading(false);
         });
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
   useEffect(() => {
@@ -110,16 +111,14 @@ export const EditItemListDialog: FC<EditItemListDialogProps> = (props) => {
   const handleSave = () => {
     const checkedItems = items
       .filter((item: BinItem) => item.takeAmount > 0)
-      .map((item: BinItem) => {
-        return {
-          _id: item._id,
-          description: item.description,
-          limit: item.limit,
-          name: item.name,
-          takeAmount: item.takeAmount,
-          bin: item.bin,
-        };
-      });
+      .map((item: BinItem) => ({
+        _id: item._id,
+        description: item.description,
+        limit: item.limit,
+        name: item.name,
+        takeAmount: item.takeAmount,
+        bin: item.bin,
+      }));
 
     onSave(checkedItems);
     window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });

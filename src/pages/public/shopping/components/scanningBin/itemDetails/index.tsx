@@ -23,6 +23,7 @@ export const ItemDetails: FC<ItemDetailsProps> = (props) => {
     if (item.takeAmount > 0) {
       setAmount(item.takeAmount.toString());
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const onChange = (event: any) => {
@@ -60,6 +61,7 @@ export const ItemDetails: FC<ItemDetailsProps> = (props) => {
     } else {
       setError('');
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [amount]);
 
   return (

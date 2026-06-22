@@ -1,4 +1,4 @@
-export default {
+const socketIOEvents = {
   event: {
     update: 'UPDATE_EVENT',
     create: 'INSERT_EVENT',
@@ -35,3 +35,5 @@ export default {
     delete: 'DELETE_USER',
   },
 };
+
+export default socketIOEvents;

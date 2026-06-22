@@ -1,4 +1,4 @@
-export default {
+const appIcons = {
   arrow: {
     empty: {
       right: 'eva:chevron-right-fill',
@@ -138,3 +138,5 @@ export default {
   verticalDots: 'eva:more-vertical-fill',
   video: 'eva:video-fill'
 };
+
+export default appIcons;

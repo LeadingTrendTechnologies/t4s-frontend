@@ -38,7 +38,9 @@
       1,
       {
         "vars": "all",
-        "args": "none"
+        "args": "none",
+        "varsIgnorePattern": "^_",
+        "ignoreRestSiblings": true
       }
     ],
     "prefer-destructuring": [

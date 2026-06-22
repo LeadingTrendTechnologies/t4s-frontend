@@ -99,6 +99,7 @@ export default function ProductNewEditForm({ isEdit, currentProduct, isLoading }
 
   useEffect(() => {
     setLocationsModified(JSON.stringify(locations) !== JSON.stringify(currentProduct.locations));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [locations]);
 
   const methods = useForm<AdminItem>({

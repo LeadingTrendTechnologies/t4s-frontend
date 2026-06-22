@@ -50,6 +50,7 @@ export const CartDisplay = () => {
     if (status === QueryStatus.error) {
       enqueueSnackbar(t('shopping:shoppingCart.checkoutError'), { variant: 'error' });
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status]);
 
   return (

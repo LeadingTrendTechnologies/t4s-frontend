@@ -59,8 +59,8 @@ const StyledCalendar = styled(Calendar)(({ theme }) => ({
   },
 }));
 
-export const getEventAtDate = (firstDate: Date, events: Event[]) => {
-  return events.filter((event) => {
+export const getEventAtDate = (firstDate: Date, events: Event[]) =>
+  events.filter((event) => {
     const convertedDate = new Date(event.start);
     return (
       firstDate.getDate() === convertedDate.getDate() &&
@@ -68,7 +68,6 @@ export const getEventAtDate = (firstDate: Date, events: Event[]) => {
       firstDate.getFullYear() === convertedDate.getFullYear()
     );
   });
-};
 
 export const MobileCalendar: FC<MobileCalendarProps> = (props) => {
   const { events, isAdmin = false } = props;

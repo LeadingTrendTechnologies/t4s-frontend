@@ -23,6 +23,5 @@ export const checkout = async (checkoutBody: CheckoutBody) => {
   return response.data;
 };
 
-export const getItemsInCart = (bin: string) => {
-  return axiosInstance.get(`/shopping/bin/${bin}`);
-};
+export const getItemsInCart = (bin: string) =>
+  axiosInstance.get(`/shopping/bin/${bin}`);

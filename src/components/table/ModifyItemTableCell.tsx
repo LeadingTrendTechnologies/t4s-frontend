@@ -1,4 +1,4 @@
-import { MenuItem, TableCell } from '@mui/material';
+import { MenuItem } from '@mui/material';
 import React, { useContext, useEffect, useState } from 'react';
 import { ModifyType, Row } from 'src/@types/table';
 import appIcons from 'src/appIcons';
@@ -38,6 +38,7 @@ export const ModifyItemTableCell: React.FC<ModifyItemTableCellProps> = (props) =
     if (!showModify) {
       handleCloseMenu();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [showModify]);
 
   return (

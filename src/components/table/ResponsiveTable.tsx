@@ -1,5 +1,5 @@
 import { useMediaQuery, useTheme } from '@mui/material';
-import React, { useState } from 'react';
+import React from 'react';
 import { ModifyType, ResponsiveTableProps, Row } from 'src/@types/table';
 import { DesktopTable } from './DesktopTable';
 import { MobileTable } from './MobileTable';

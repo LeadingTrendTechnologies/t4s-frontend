@@ -6,12 +6,12 @@ import { DesktopCalendar } from 'src/pages/admin/calendar/components/DesktopCale
 import { Event } from 'src/@types/calendar';
 import { MobileCalendar } from './MobileCalendar';
 
-interface EventCalendar {
+interface EventCalendarProps {
   events: Event[];
   isAdmin?: boolean;
 }
 
-export const EventCalendar: FC<EventCalendar> = (props) => {
+export const EventCalendar: FC<EventCalendarProps> = (props) => {
   const { events, isAdmin = false } = props;
 
   const theme = useTheme();

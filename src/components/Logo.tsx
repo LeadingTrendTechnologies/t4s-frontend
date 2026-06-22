@@ -12,7 +12,7 @@ interface Props extends BoxProps {
 export default function Logo({ disabledLink = false, sx }: Props) {
   const logo = (
     <Box sx={{ width: 50, height: 50, ...sx }}>
-      <img src={LogoImage} />
+      <img src={LogoImage} alt="Tools 4 Schools logo" />
     </Box>
   );
 
