@@ -1,19 +1,20 @@
 import { Button, Container } from '@mui/material';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import HeaderBreadcrumbs from 'src/components/HeaderBreadcrumbs';
 import Iconify from 'src/components/Iconify';
 import Page from 'src/components/Page';
 import useSettings from 'src/hooks/useSettings';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import { Link as RouterLink } from 'react-router-dom';
-import { getAdminInventory } from 'src/api/inventory';
+import { getInventory } from 'src/api/inventory';
 import InventoryTable from 'src/pages/admin/inventory/components/InventoryTable';
-import { socket } from 'src/socket';
-import socketIO from 'src/models/socketIO';
 import appIcons from 'src/appIcons';
 import { Status } from 'src/components/RenderComponent';
+import { Column } from 'src/@types/table';
+import { Item } from 'src/@types/item';
+import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
 
-const columns = [
+const columns: Column<Item>[] = [
   {
     name: 'Item Name',
     key: 'name',
@@ -28,7 +29,7 @@ const columns = [
   },
   {
     name: 'Location(s)',
-    key: 'locationString',
+    value: (row) => row?.locationKeys?.join(', '),
   },
   {
     name: 'Description',
@@ -39,62 +40,7 @@ const columns = [
 const InventoryList = () => {
   const { themeStretch } = useSettings();
 
-  const [items, setItems] = useState<any[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [status, setStatus] = useState<Status>(() => Status.loading);
-
-  const onInventoryChange = (operationType: string, document: any) => {
-    if (document) {
-      switch (operationType) {
-        case socketIO.item.create:
-          setItems((totalItems) => {
-            const itemList = [...totalItems];
-            itemList.push(document);
-            return itemList;
-          });
-          break;
-
-        case socketIO.item.delete:
-          setItems((totalItems) => {
-            const itemList = [...totalItems];
-
-            const index = itemList.findIndex((item) => item._id === document._id);
-            itemList.splice(index, 1);
-            return itemList;
-          });
-          break;
-
-        case socketIO.item.update:
-          setItems((totalItems) => {
-            const itemList = [...totalItems];
-
-            const index = itemList.findIndex((item) => item._id === document._id);
-            itemList[index] = document;
-            return itemList;
-          });
-          break;
-        default:
-          break;
-      }
-    }
-  };
-
-  useEffect(() => {
-    setStatus(Status.loading);
-    getAdminInventory()
-      .then((response) => {
-        setItems(response);
-        setIsLoading(false);
-        setStatus(Status.success);
-      })
-      .catch((error) => {
-        setStatus(Status.error);
-      });
-
-    socket.on('itemUpdate', (data) => {
-      onInventoryChange(data.operationType, data.document);
-    });
-  }, []);
+  const { data: items, isLoading, status } = useGetData(QueryKey.adminInventory, () => getInventory({ onlyInStock: false }));
 
   return (
     <Page title="Inventory: List">
@@ -112,14 +58,14 @@ const InventoryList = () => {
               New Item
             </Button>
           }
-        />
+        />  
         <InventoryTable
-          status={status}
+          rows={items ?? []}
+          columns={columns}
+          status={status as Status}
           isEditable
           isAdmin
           isLoading={isLoading}
-          columns={columns}
-          rows={items}
           storageKey="inventory-search"
         />
       </Container>

@@ -1,15 +1,14 @@
 import { useMediaQuery, useTheme } from '@mui/material';
-import React from 'react';
 import { ModifyType, ResponsiveTableProps, Row } from 'src/@types/table';
 import { DesktopTable } from './DesktopTable';
 import { MobileTable } from './MobileTable';
 
-export const ResponsiveTable: React.FC<ResponsiveTableProps> = (props) => {
+export function ResponsiveTable<T extends Row = Row>(props: ResponsiveTableProps<T>) {
   const { onModify } = props;
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.only('xs'));
 
-  const onModifyItem = (modifyType: ModifyType, row: Row) => {
+  const onModifyItem = (modifyType: ModifyType, row: T) => {
     onModify && onModify(modifyType, row);
   };
 
@@ -18,4 +17,4 @@ export const ResponsiveTable: React.FC<ResponsiveTableProps> = (props) => {
   ) : (
     <DesktopTable {...props} onModify={onModifyItem} />
   );
-};
+}

@@ -1,9 +1,15 @@
 import { ActionMap } from './auth';
 import { BinItem } from './item';
 
+export interface ShopperResponse {
+  shopper: Shopper;
+  needsUpdated?: boolean;
+  shoppingTimeInMinutes?: number;
+}
+
 export type Shopper = {
   _id: string;
-  userId: string;
+  shopperId: string;
   firstName: string;
   lastName: string;
   grade: string;

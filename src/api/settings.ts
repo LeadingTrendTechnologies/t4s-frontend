@@ -1,4 +1,4 @@
-import axiosInstance from 'src/utils/axios';
+import {axiosInstance} from 'src/utils/axios';
 
 export const getEmailText = async () => {
   const response = await axiosInstance.get(`/settings/email/text`);

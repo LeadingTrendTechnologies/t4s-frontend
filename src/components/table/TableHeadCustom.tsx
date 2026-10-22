@@ -33,14 +33,14 @@ export default function TableHeadCustom({ order, orderBy, headLabel, onSort, sx 
   return (
     <TableHead sx={sx}>
       <TableRow>
-        {headLabel.map((headCell) => (
+        {headLabel.map((headCell, index) => (
           <TableCell
-            key={headCell.key}
+            key={headCell.key ?? index}
             align={'left'}
             sortDirection={orderBy === headCell.key ? order : false}
             sx={{ width: '10px' }}
           >
-            {onSort ? (
+            {onSort && headCell.key ? (
               <TableSortLabel
                 hideSortIcon
                 active={orderBy === headCell.key}

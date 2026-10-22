@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useCallback } from 'react';
 
 export enum QueryKey {
   schools = 'schools',
@@ -25,11 +26,23 @@ interface MutateDataProps<T extends object> {
   data?: T;
 }
 
+export const useInvalidateQueries = (invalidateKey?: QueryKey[]) => {
+  const queryClient = useQueryClient();
+  return useCallback(async () => {
+    if (invalidateKey) {
+      for (const key of invalidateKey) {
+        await queryClient.invalidateQueries(key);
+        await queryClient.invalidateQueries(key, { refetchInactive: true });
+      }
+    }
+  }, [queryClient, invalidateKey]);
+};
+
 export const useMutateData = <T extends object>(
   api: (param0?: any, param1?: any) => any,
   invalidateKey?: QueryKey[]
 ) => {
-  const queryClient = useQueryClient();
+  const invalidateQueries = useInvalidateQueries(invalidateKey);
 
   return useMutation(
     async (data: MutateDataProps<T>) => {
@@ -39,9 +52,8 @@ export const useMutateData = <T extends object>(
       return api(data.data);
     },
     {
-      onSuccess: () => {
-        queryClient.removeQueries(invalidateKey);
-        queryClient.invalidateQueries(invalidateKey);
+      onSuccess: async () => {
+        await invalidateQueries();
       },
     }
   );

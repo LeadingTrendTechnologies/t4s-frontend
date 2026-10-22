@@ -16,7 +16,7 @@ const baseDefaultValues: ShopperInfoProps = {
   school: '',
   grade: '',
   classLoad: '',
-  userId: '',
+  shopperId: '',
 };
 
 export const useUserInfoInput = () => {

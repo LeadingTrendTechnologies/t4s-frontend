@@ -7,7 +7,7 @@ import useIsMountedRef from 'src/hooks/useIsMountedRef';
 import { FormProvider, RHFTextField } from '../../../../components/hook-form';
 import { useForm } from 'react-hook-form';
 import { LoadingButton } from '@mui/lab';
-import axios from '../../../../utils/axios';
+import { axiosInstance } from '../../../../utils/axios';
 import React, { FC, ReactNode, useEffect, useState } from 'react';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
 import { getSchools } from 'src/api/schools';
@@ -67,7 +67,7 @@ export const ContactForm: FC<ContactFormProps> = (props) => {
   } = methods;
 
   const onSubmit = async (data: ContactValuesProps) => {
-    await axios
+    await axiosInstance
       .post('/contact', data)
       .then(() => {
         reset();

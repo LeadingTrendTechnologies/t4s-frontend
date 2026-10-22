@@ -20,6 +20,7 @@ import { fDateTimeWithoutTime } from 'src/utils/formatTime';
 import { SelectTime } from '../../reserveSpot/components/SelectTime';
 import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
 import appIcons from 'src/appIcons';
+import { AvailableSpots } from 'src/@types/calendar';
 
 const ResponsiveGrid = styled(Grid)(({ theme }) => ({
   [theme.breakpoints.down('sm')]: {
@@ -36,7 +37,7 @@ export const ReservationInfo: React.FC<ReservationInfoProps> = ({
   reservation,
   removeReservation,
 }) => {
-  const [spots, setSpots] = useState<string[]>([]);
+  const [spots, setSpots] = useState<AvailableSpots>({});
   const [open, setOpen] = useState<boolean>(false);
   const [isLoadingTimes, setIsLoadingTimes] = useState<boolean>(false);
   const [isSaving, setIsSaving] = useState<boolean>(false);

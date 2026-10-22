@@ -35,7 +35,7 @@ export const CartDisplay = () => {
             grade: shopper.grade,
             lastName: shopper.lastName,
             school: shopper.school,
-            userId: shopper.userId,
+            userId: shopper.shopperId,
           },
           items: cart,
         },

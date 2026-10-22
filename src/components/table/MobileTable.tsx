@@ -15,7 +15,7 @@ import TableContentsLoadingScreen from '../loadingScreens/TableContentsLoadingSc
 import BaseMobileRow from './BaseMobileRow';
 import { useTranslation } from 'react-i18next';
 
-export const MobileTable: React.FC<TableProps> = (props) => {
+export function MobileTable<T extends Row = Row>(props: TableProps<T>) {
   const {
     rows,
     columns,
@@ -54,7 +54,7 @@ export const MobileTable: React.FC<TableProps> = (props) => {
                 <TableBody>
                   {rows
                     .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                    .map((row: Row, rowIdx) =>
+                    .map((row, rowIdx) =>
                       !!CustomMobileRow ? (
                         <CustomMobileRow row={row} />
                       ) : (
@@ -103,4 +103,4 @@ export const MobileTable: React.FC<TableProps> = (props) => {
       />
     </>
   );
-};
+}

@@ -118,10 +118,17 @@ export function descendingComparator<T>(a: T, b: T, orderBy: keyof T) {
   var timestamp = Date.parse(`${new Date().toLocaleDateString()} ${a[orderBy]}`);
 
   if (isNaN(timestamp)) {
-    if (b[orderBy] < a[orderBy]) {
+    const aValue = a[orderBy];
+    const bValue = b[orderBy];
+
+    if (typeof aValue === 'string' && typeof bValue === 'string') {
+      return bValue.localeCompare(aValue, undefined, { sensitivity: 'base' });
+    }
+
+    if (bValue < aValue) {
       return -1;
     }
-    if (b[orderBy] > a[orderBy]) {
+    if (bValue > aValue) {
       return 1;
     }
     return 0;

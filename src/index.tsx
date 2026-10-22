@@ -23,8 +23,7 @@ import { SettingsProvider } from './contexts/SettingsContext';
 import { CollapseDrawerProvider } from './contexts/CollapseDrawerContext';
 import './index.css';
 
-import { AuthProvider } from './contexts/JWTContext';
-// import { AuthProvider } from './contexts/AwsCognitoContext';
+import { AuthProvider } from './contexts/AwsCognitoContext';
 
 import App from './App';
 import * as serviceWorkerRegistration from './serviceWorkerRegistration';

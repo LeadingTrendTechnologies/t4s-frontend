@@ -10,7 +10,7 @@ import useSettings from 'src/hooks/useSettings';
 import Page from 'src/components/Page';
 import HeaderBreadcrumbs from 'src/components/HeaderBreadcrumbs';
 import { getItem } from 'src/api/inventory';
-import { AdminItem } from 'src/@types/item';
+import { AdminInputItem } from 'src/@types/item';
 import Iconify from 'src/components/Iconify';
 import appIcons from 'src/appIcons';
 import ProductNewEditForm from './components/ProductNewEditForm';
@@ -24,7 +24,7 @@ export default function ModifyInventory() {
   const isNew = pathname.includes('new');
 
   const [isLoading, setIsLoading] = useState<boolean>(!isNew);
-  const [item, setItem] = useState<AdminItem>({
+  const [item, setItem] = useState<AdminInputItem>({
     _id: '',
     description: '',
     limit: null,

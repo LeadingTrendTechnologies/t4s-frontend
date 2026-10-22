@@ -1,27 +1,32 @@
-import { AdminItem, Locations } from 'src/@types/item';
-import axiosInstance from 'src/utils/axios';
+import { AdminInputItem, Item, Locations } from 'src/@types/item';
+import { awsAxiosInstance, axiosInstance } from 'src/utils/axios';
 
-export const getUserInventory = async () => {
-  const response = await axiosInstance.get('/item/list');
-  return response.data;
-};
-
-export const getAdminInventory = async () => {
-  const response = await axiosInstance.get('/item/admin/list');
+export const getInventory = async ({ onlyInStock = false, location, showAdminFields = false }: { onlyInStock?: boolean, location?: string, showAdminFields?: boolean }): Promise<Item[]> => {
+  let url = '/item/list';
+  if (onlyInStock) {
+    url += `?onlyInStock=${onlyInStock}`;
+  }
+  if (location) {
+    url += `&location=${location}`;
+  }
+  if (showAdminFields) {
+    url += `&showAdminFields=${showAdminFields}`;
+  }
+  const response = await awsAxiosInstance.get(url);
   return response.data;
 };
 
 export const deleteItem = async (id: string) => {
-  await axiosInstance.delete(`/item/${id}`);
+  await awsAxiosInstance.delete(`/item/${id}`);
 };
 
 export const getItem = async (id: string) => {
-  const response = await axiosInstance.get(`/item/${id}`);
+  const response = await awsAxiosInstance.get(`/item/${id}`);
   return response.data;
 };
 
-export const createItem = async (item: AdminItem, locations: Locations) => {
-  const response = await axiosInstance.post(`/item`, {
+export const createItem = async (item: AdminInputItem, locations: Locations): Promise<string> => {
+  const response = await awsAxiosInstance.post(`/item`, {
     description: item.description,
     limit: item.limit || 0,
     locations,
@@ -29,11 +34,11 @@ export const createItem = async (item: AdminItem, locations: Locations) => {
     retail: item.retail || 0,
     minimum: item.minimum || 0,
   });
-  return response.data;
+  return response.data.itemId as string;
 };
 
-export const updateItem = async (item: AdminItem, locations: Locations) => {
-  await axiosInstance.put(`/item/${item._id}`, {
+export const updateItem = async (item: AdminInputItem, locations: Locations) => {
+  await awsAxiosInstance.put(`/item/${item._id}`, {
     description: item.description,
     limit: item.limit || 0,
     locations,

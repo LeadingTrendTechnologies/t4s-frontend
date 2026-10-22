@@ -1,4 +1,4 @@
-import axiosInstance from 'src/utils/axios';
+import { axiosInstance } from 'src/utils/axios';
 import { BinItem } from 'src/@types/item';
 import { CheckoutUserBody } from 'src/@types/user';
 

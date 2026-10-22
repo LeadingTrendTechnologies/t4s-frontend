@@ -6,13 +6,13 @@ import { ModifyItemContext } from 'src/contexts/ModifyItemContext';
 import Iconify from '../Iconify';
 import TableMoreMenu from './TableMoreMenu';
 
-interface ModifyItemTableCellProps {
+interface ModifyItemTableCellProps<T extends Row = Row> {
   index?: number;
-  onModify?: (arg0: ModifyType, arg1: Row) => void;
-  row: Row;
+  onModify?: (arg0: ModifyType, arg1: T) => void;
+  row: T;
 }
 
-export const ModifyItemTableCell: React.FC<ModifyItemTableCellProps> = (props) => {
+export function ModifyItemTableCell<T extends Row = Row>(props: ModifyItemTableCellProps<T>) {
   const { onModify, row } = props;
 
   const { showModify, setModifyBool } = useContext(ModifyItemContext);
@@ -60,4 +60,4 @@ export const ModifyItemTableCell: React.FC<ModifyItemTableCellProps> = (props) =
       }
     />
   );
-};
+}

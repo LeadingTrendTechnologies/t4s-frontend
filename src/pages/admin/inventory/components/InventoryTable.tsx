@@ -1,4 +1,3 @@
-import * as React from 'react';
 import { styled } from '@mui/material/styles';
 import {
   Container,
@@ -27,6 +26,8 @@ import RenderComponent from '../../../../components/RenderComponent';
 import TableWithSearchLoadingScreen from '../../../../components/loadingScreens/TableWithSearchLoadingScreen';
 import { MobileInventoryRow } from './MobileInventoryRow';
 import { useTranslation } from 'react-i18next';
+import { QueryKey, useInvalidateQueries } from 'src/hooks/useQueryHook';
+import { useQueryClient } from 'react-query';
 
 const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props} />)(
   ({ theme }) => ({
@@ -39,26 +40,28 @@ const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props}
   })
 );
 
-interface InventoryTableProps extends ResponsiveTableProps {
+interface InventoryTableProps<T extends Row = Row> extends ResponsiveTableProps<T> {
   isAdmin?: boolean;
 }
 
-const InventoryTable: React.FC<InventoryTableProps> = (props) => {
+function InventoryTable<T extends Row = Row>(props: InventoryTableProps<T>) {
   // eslint-disable-next-line
   const { isAdmin = false, ...restProps } = props;
   const theme = useTheme();
+  const queryClient = useQueryClient();
   const isMobile = useMediaQuery(theme.breakpoints.only('xs'));
   const { enqueueSnackbar } = useSnackbar();
   const navigate = useNavigate();
   const { t } = useTranslation(['common', 'inventory']);
+  const invalidateQueries = useInvalidateQueries([QueryKey.adminInventory, QueryKey.userInventory]);
 
-  const [data, setData] = useState<Row[]>([]);
+  const [data, setData] = useState<T[]>([]);
   const [searchText, setSearchText] = useState<string>(
     props.storageKey ? sessionStorage.getItem(props.storageKey) ?? '' : ''
   );
   const [confirmDelete, setConfirmDelete] = useState<boolean>(false);
   const [downloadingCart, setDownloadingCart] = useState<boolean>(false);
-  const [deletedItem, setDeletedItem] = useState<Row>();
+  const [deletedItem, setDeletedItem] = useState<T>();
   const [confirmButtonLoading, setConfirmButtonLoading] = useState<boolean>(false);
 
   useEffect(() => {
@@ -81,7 +84,7 @@ const InventoryTable: React.FC<InventoryTableProps> = (props) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchText, props.rows]);
 
-  const onModify = (modifyType: ModifyType, row: Row) => {
+  const onModify = (modifyType: ModifyType, row: T) => {
     if (modifyType === ModifyType.Delete) {
       setDeletedItem(row);
       toggleConfirmDialog();
@@ -96,8 +99,9 @@ const InventoryTable: React.FC<InventoryTableProps> = (props) => {
   const onDelete = async () => {
     if (deletedItem) {
       setConfirmButtonLoading(true);
-      await deleteItem(deletedItem?._id)
-        .then(() => {
+      await deleteItem(deletedItem._id)
+        .then(async () => {
+          await invalidateQueries();
           enqueueSnackbar(t('inventory:itemDeletedSuccess'));
         })
         .catch(() => {
@@ -229,6 +233,6 @@ const InventoryTable: React.FC<InventoryTableProps> = (props) => {
       </Container>
     </ModifyItemProvider>
   );
-};
+}
 
 export default InventoryTable;

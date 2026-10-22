@@ -1,12 +1,12 @@
 import { Box, Button, Container, Grid, styled, Typography } from '@mui/material';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Header } from 'src/components/Header';
 import { TextAnimate, varFade } from 'src/components/animate';
 import { getEvent } from 'src/api/calendar';
 import { useGetData, QueryKey } from 'src/hooks/useQueryHook';
 import { fDateTime, formatTime } from 'src/utils/formatTime';
 import { useNavigate, useParams } from 'react-router';
-import { createReservation, getSpots } from 'src/api/reservation';
+import { createReservation } from 'src/api/reservation';
 import { MakeReservation } from 'src/pages/public/reserveSpot/components/MakeReservation';
 import { Shopper } from 'src/@types/shopping';
 import { ReservationBody } from 'src/@types/reservation';
@@ -16,6 +16,7 @@ import { PATH_PAGE } from 'src/routes/paths';
 import Page from 'src/components/Page';
 import appIcons from 'src/appIcons';
 import { useTranslation } from 'react-i18next';
+import { AvailableSpots, Event } from 'src/@types/calendar';
 
 const RootStyle = styled('div')(({ theme }) => ({
   paddingTop: theme.spacing(8),
@@ -30,20 +31,17 @@ const ReserveSpot = () => {
 
   const { t } = useTranslation(['reservation']);
 
-  const { data } = useGetData(`${QueryKey.event}/${params.eventId}`, () =>
-    getEvent(params.eventId || '')
-  );
-
   const [reservationSaved, setReservationSaved] = useState<boolean>(false);
-  const [spotsList, setSpotsList] = useState<string[]>([]);
+  const [spotsList, setSpotsList] = useState<AvailableSpots>({});
 
-  useEffect(() => {
-    if (data?.spotId) {
-      getSpots(data.spotId).then((response) => {
-        setSpotsList(response);
-      });
+  const { data } = useGetData(`${QueryKey.event}/${params.eventId}`, () =>
+    getEvent(params.eventId || ''),
+    {
+      onSuccess: (data: Event) => {
+        setSpotsList(data?.availableSpots ?? {} as AvailableSpots);
+      },
     }
-  }, [data]);
+  );
 
   const makeReservation = async (user: Shopper | null, selectedTime: string): Promise<string> => {
     if (user) {

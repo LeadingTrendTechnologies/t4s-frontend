@@ -52,7 +52,7 @@ export const EventForm: FC<EventFormProps> = (props) => {
   const defaultValues = useMemo(
     () => ({
       _id: event._id,
-      spotId: event.spotId,
+      spot: event.spot,
       name: event.name,
       description: event.description,
       start: event.start,
@@ -115,7 +115,7 @@ export const EventForm: FC<EventFormProps> = (props) => {
         start: data.start?.toISOString() || '',
         end: data.end?.toISOString() || '',
         description: data.description,
-        spotId: event.spotId,
+        spot: event.spot,
       })
         .then(() => {
           requestComplete('Event successfully saved!');
@@ -131,7 +131,7 @@ export const EventForm: FC<EventFormProps> = (props) => {
         start: data.start?.toISOString() || '',
         end: data.end?.toISOString() || '',
         description: data.description,
-        spotId: event.spotId,
+        spot: event.spot,
       })
         .then(() => {
           requestComplete('Event successfully saved!');

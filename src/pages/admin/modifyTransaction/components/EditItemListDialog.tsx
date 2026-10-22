@@ -16,7 +16,7 @@ import {
 import { TransitionProps } from '@mui/material/transitions';
 import React, { FC, useEffect, useMemo, useState } from 'react';
 import { BinItem, Item } from 'src/@types/item';
-import { getAdminInventory } from 'src/api/inventory';
+import { getInventory } from 'src/api/inventory';
 import Iconify from 'src/components/Iconify';
 import useResponsive from 'src/hooks/useResponsive';
 import appIcons from 'src/appIcons';
@@ -69,20 +69,20 @@ export const EditItemListDialog: FC<EditItemListDialogProps> = (props) => {
   useEffect(() => {
     if (open) {
       setIsLoading(true);
-      getAdminInventory()
+      getInventory({ showAdminFields: true })
         .then((response: Item[]) => {
           const filteredList = response.filter((item) => {
             const itemAlreadyExists = currentList.find(
               (currentListItem) => currentListItem._id === item._id
             );
-            return !itemAlreadyExists && Object.keys(item.locations).length > 0;
+            return !itemAlreadyExists && Object.keys(item.locations!).length > 0;
           });
 
           const itemList: BinItem[] = filteredList
             .map((item) => ({
               ...item,
               takeAmount: 0,
-              bin: Object.keys(item.locations).sort().join(', '),
+              bin: Object.keys(item.locations!).sort().join(', '),
             }))
             .sort((a: BinItem, b: BinItem) =>
               a.name.trim().toLowerCase() > b.name.trim().toLowerCase() ? 1 : -1

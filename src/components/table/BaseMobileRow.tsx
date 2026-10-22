@@ -3,22 +3,22 @@ import { Column, ModifyType, Row } from 'src/@types/table'
 import appIcons from 'src/appIcons'
 import Iconify from '../Iconify'
 import { ModifyItemTableCell } from './ModifyItemTableCell'
-import { FC } from 'react'
 
-interface BaseMobileRowProps {
-  columns: Column[];
-  row: Row;
+interface BaseMobileRowProps<T extends Row = Row> {
+  columns: Column<T>[];
+  row: T;
   rowIdx: number;
   isEditable: boolean;
-  onModify?: (modifyType: ModifyType, row: any) => void;
+  onModify?: (modifyType: ModifyType, row: T) => void;
   deleteOnly: boolean;
   rowLength: number;
 }
-const BaseMobileRow: FC<BaseMobileRowProps> = (props) => (
+function BaseMobileRow<T extends Row = Row>(props: BaseMobileRowProps<T>) {
+  return (
     <>
     {props.columns.map((column, columnIdx) => (
       <TableRow
-        key={column.key}
+        key={column.key ?? columnIdx}
         sx={{
           borderBottom:
             columnIdx === props.columns.length - 1 &&
@@ -33,7 +33,7 @@ const BaseMobileRow: FC<BaseMobileRowProps> = (props) => (
         </TableCell>
         <TableCell align="right" sx={{
           paddingLeft: '0px !important',
-        }}>{props.row[column.key]}</TableCell>
+        }}>{column.key ? props.row[column.key] : column.value ? column.value(props.row) : ''}</TableCell>
       </TableRow>
     ))}
     {props.isEditable && props.onModify && !props.deleteOnly && (
@@ -65,6 +65,7 @@ const BaseMobileRow: FC<BaseMobileRowProps> = (props) => (
       </TableRow>
     )}
   </>
-)
+  );
+}
 
 export default BaseMobileRow

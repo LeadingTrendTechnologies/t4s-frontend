@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import VerifyCode from 'src/components/VerifyCode';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
 import { FormValuesProps, useCodeInput } from 'src/hooks/useCodeInput';
-import axiosInstance from 'src/utils/axios';
+import {axiosInstance} from 'src/utils/axios';
 
 interface InputReservationNumberProps {
   setError: any;

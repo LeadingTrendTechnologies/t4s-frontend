@@ -7,7 +7,7 @@ import {
   AuthenticationDetails,
 } from 'amazon-cognito-identity-js';
 // utils
-import axios from '../utils/axios';
+import { setSession } from '../utils/jwt';
 // routes
 import { PATH_AUTH } from '../routes/paths';
 // @types
@@ -103,11 +103,24 @@ function AuthProvider({ children }: AuthProviderProps) {
           user.getSession(async (err: Error | null, session: CognitoUserSession | null) => {
             if (err) {
               reject(err);
-            } else {
+              return;
+            }
+            if (!session) {
+              setSession(null);
+              dispatch({
+                type: Types.auth,
+                payload: {
+                  isAuthenticated: false,
+                  user: null,
+                },
+              });
+              resolve({ user: null, session: null, headers: {} });
+              return;
+            }
+            try {
               const attributes = await getUserAttributes(user);
-              const token = session?.getIdToken().getJwtToken();
-              // use the token or Bearer depend on the wait BE handle, by default amplify API only need to token.
-              axios.defaults.headers.common.Authorization = token as string;
+              const token = session.getAccessToken().getJwtToken();
+              setSession(token);
               dispatch({
                 type: Types.auth,
                 payload: { isAuthenticated: true, user: attributes },
@@ -115,11 +128,14 @@ function AuthProvider({ children }: AuthProviderProps) {
               resolve({
                 user,
                 session,
-                headers: { Authorization: token },
+                headers: { Authorization: `Bearer ${token}` },
               });
+            } catch (error) {
+              reject(error);
             }
           });
         } else {
+          setSession(null);
           dispatch({
             type: Types.auth,
             payload: {
@@ -127,6 +143,7 @@ function AuthProvider({ children }: AuthProviderProps) {
               user: null,
             },
           });
+          resolve({ user: null, session: null, headers: {} });
         }
       }),
     [getUserAttributes]
@@ -167,16 +184,19 @@ function AuthProvider({ children }: AuthProviderProps) {
         });
 
         user.authenticateUser(authDetails, {
-          onSuccess: (data) => {
-            getSession();
-            resolve(data);
+          onSuccess: async (data) => {
+            try {
+              await getSession();
+              resolve(data);
+            } catch (error) {
+              reject(error);
+            }
           },
           onFailure: (err) => {
             reject(err);
           },
           newPasswordRequired: () => {
-            // Handle this on login page for update password.
-            resolve({ message: 'newPasswordRequired' });
+            reject(new Error('A new password is required before you can sign in.'));
           },
         });
       }),
@@ -188,8 +208,9 @@ function AuthProvider({ children }: AuthProviderProps) {
     const user = UserPool.getCurrentUser();
     if (user) {
       user.signOut();
-      dispatch({ type: Types.logout });
     }
+    setSession(null);
+    dispatch({ type: Types.logout });
   };
 
   const register = (email: string, password: string, firstName: string, lastName: string) =>

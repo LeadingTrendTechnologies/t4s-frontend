@@ -3,13 +3,15 @@ import Page from '../../../components/Page';
 import InventoryTable from 'src/pages/admin/inventory/components/InventoryTable';
 import { Header } from 'src/components/Header';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
-import { getUserInventory } from 'src/api/inventory';
+import { getInventory } from 'src/api/inventory';
 import { Grid, Stack } from '@mui/material';
 import { Status } from '../../../components/RenderComponent';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MotionViewport, varFade } from 'src/components/animate';
 import { m } from 'framer-motion';
+import { Item } from 'src/@types/item';
+import { Column } from 'src/@types/table';
 
 const RootStyle = styled('div')(({ theme }) => ({
   paddingTop: theme.spacing(8),
@@ -21,7 +23,7 @@ const RootStyle = styled('div')(({ theme }) => ({
 export default function Inventory() {
   const { t } = useTranslation(['inventory']);
 
-  const columns = [
+  const columns: Column<Item>[] = [
     {
       name: t('inventory:table.name'),
       key: 'name',
@@ -36,7 +38,7 @@ export default function Inventory() {
     },
     {
       name: t('inventory:table.location'),
-      key: 'locationString',
+      value: (row) => row?.locationKeys?.join(', '),
     },
     {
       name: t('inventory:table.description'),
@@ -44,7 +46,7 @@ export default function Inventory() {
     },
   ];
 
-  const { data, status: inventoryStatus } = useGetData(QueryKey.userInventory, getUserInventory);
+  const { data, status: inventoryStatus } = useGetData(QueryKey.userInventory, () => getInventory({ onlyInStock: true }));
 
   const [status, setStatus] = useState<Status>(() => Status.loading);
 
@@ -59,7 +61,7 @@ export default function Inventory() {
         <Grid sx={{ mt: 7 }}>
           <Stack component={MotionViewport} spacing={5}>
             <m.div variants={varFade().inUp}>
-              <InventoryTable
+              <InventoryTable<Item>
                 status={status}
                 isLoading={inventoryStatus === 'loading'}
                 columns={columns}

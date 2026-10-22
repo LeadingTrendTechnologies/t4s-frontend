@@ -1,5 +1,5 @@
 import { Transaction, TransactionBody } from 'src/@types/transactions';
-import axiosInstance from 'src/utils/axios';
+import {axiosInstance} from 'src/utils/axios';
 
 export const getTransactions = async (eventId: string) => {
   const response = await axiosInstance.get(`/transaction/${eventId}/list`);

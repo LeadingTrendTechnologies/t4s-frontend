@@ -1,6 +1,6 @@
 import axios from 'axios';
 // config
-import { HOST_API } from '../config';
+import { HOST_API, AWS_API, AWS_API_KEY } from '../config';
 
 // ----------------------------------------------------------------------
 
@@ -13,4 +13,17 @@ axiosInstance.interceptors.response.use(
   (error) => Promise.reject((error.response && error.response.data) || 'Something went wrong')
 );
 
-export default axiosInstance;
+const awsAxiosInstance = axios.create({
+  baseURL: AWS_API,
+  headers: {
+    'Content-Type': 'application/json',
+    'x-api-key': AWS_API_KEY,
+  },
+});
+
+awsAxiosInstance.interceptors.response.use(
+  (response) => response,
+  (error) => Promise.reject((error.response && error.response.data) || 'Something went wrong')
+);
+
+export { axiosInstance, awsAxiosInstance };

@@ -13,13 +13,18 @@ export type CalendarState = {
   selectedRange: null | { start: Date; end: Date };
 };
 
+export interface AvailableSpots {
+  [key: string]: number;
+}
+
 export interface Event {
   _id: string;
-  description: string;
-  end: string;
   name: string;
-  spotId: string;
+  description: string;
   start: string;
+  end: string;
+  spot: string;
+  availableSpots?: AvailableSpots;
 }
 
 export interface ModifyEvent extends Omit<Event, 'start' | 'end'> {

@@ -1,13 +1,13 @@
 import { Grid, Typography, Button, styled } from '@mui/material';
 import React, { FC, useState } from 'react';
 import { UseFormReturn } from 'react-hook-form';
-import { Shopper } from 'src/@types/shopping';
-import axiosInstance from 'src/utils/axios';
+import { Shopper, ShopperResponse } from 'src/@types/shopping';
 import { InputCode } from '../InputCode';
 import { InputInfoForm } from '../InputInfoForm';
 import { disableButton } from '../MakeReservation';
 import { UpdateUserInfo } from './UpdateUserInfo';
 import { useTranslation } from 'react-i18next';
+import { getUser } from 'src/api/user';
 
 interface FirstStepProps {
   showInputInfo: boolean;
@@ -58,22 +58,21 @@ export const FirstStep: FC<FirstStepProps> = (props) => {
   };
 
   const getUserInfo = async (code: string) => {
-    axiosInstance
-      .get(`/user/account/${code}`)
-      .then((data) => {
-        const { hasUpdatedAccount, ...restData } = data.data;
-        setUpdateInfo(!hasUpdatedAccount);
+    getUser({ shopperId: code, checkLastUpdated: true })
+      .then((data: ShopperResponse) => {
+        const { needsUpdated, shopper } = data;
+        setUpdateInfo(needsUpdated ?? false);
         setGotInfoSuccessfully(true);
 
         setMessage(
           t('reservation:reserveSpot.firstStep.inputCode.successMessage', {
-            user: data.data.firstName,
+            user: shopper.firstName,
           })
         );
-        setUser(restData as Shopper);
+        setUser(shopper);
 
-        if (!hasUpdatedAccount) {
-          setTempUser(restData as Shopper);
+        if (!needsUpdated) {
+          setTempUser(shopper);
         }
       })
       .catch((error) => {

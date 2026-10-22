@@ -50,12 +50,12 @@ export const InputInfoForm: FC<InputInfoFormProps> = ({
       data.school
     ) {
       setGotInfoSuccessfully(true);
-      const { classLoad, _id, userId, ...restData } = data;
+      const { classLoad, _id, shopperId: _shopperId, ...restData } = data;
       setUser({
         ...restData,
         classLoad: +classLoad,
         _id: '',
-        userId: '',
+        shopperId: '',
       } as Shopper);
       setMessage(`Welcome ${watcher.firstName}!`);
     }

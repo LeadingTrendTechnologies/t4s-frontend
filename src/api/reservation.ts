@@ -1,5 +1,5 @@
 import { ReservationBody, UpdateReservation } from 'src/@types/reservation';
-import axiosInstance from 'src/utils/axios';
+import { axiosInstance } from 'src/utils/axios';
 
 export const getSpots = async (id: string) => {
   const response: any = await axiosInstance.get(`/spot/${id}`);

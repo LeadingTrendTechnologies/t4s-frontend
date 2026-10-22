@@ -1,13 +1,13 @@
 import { Event, PastEvent } from 'src/@types/calendar';
-import axiosInstance from 'src/utils/axios';
+import { awsAxiosInstance, axiosInstance } from 'src/utils/axios';
 
-export const getEvents = async () => {
-  const response: any = await axiosInstance.get('/events');
+export const getEvents = async (): Promise<Event[]> => {
+  const response: any = await awsAxiosInstance.get('/event/list');
   return response.data;
 };
 
-export const getEvent = async (id: string) => {
-  const response: any = await axiosInstance.get(`/events/${id}`);
+export const getEvent = async (id: string): Promise<Event> => {
+  const response: any = await awsAxiosInstance.get(`/event/${id}`);
   return response.data;
 };
 

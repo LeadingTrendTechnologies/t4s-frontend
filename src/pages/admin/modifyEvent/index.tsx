@@ -30,7 +30,7 @@ const ModifyEvent = () => {
     name: '',
     start: new Date(),
     end: new Date(),
-    spotId: '',
+    spot: '',
   });
 
   const requestComplete = (message: string) => {

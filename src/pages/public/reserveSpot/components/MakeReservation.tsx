@@ -16,9 +16,10 @@ import { useCodeInput } from 'src/hooks/useCodeInput';
 import { FirstStep } from './steps/FirstStep';
 import { SecondStep } from './steps/SecondStep';
 import { useTranslation } from 'react-i18next';
+import { AvailableSpots } from 'src/@types/calendar';
 
 interface MakeReservationProps {
-  spots: string[];
+  spots: AvailableSpots;
   makeReservation: (user: Shopper | null, selectedTime: string) => Promise<string>;
 }
 

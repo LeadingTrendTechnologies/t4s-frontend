@@ -1,6 +1,6 @@
 import jwtDecode from 'jwt-decode';
 //
-import axios from './axios';
+import { axiosInstance, awsAxiosInstance } from './axios';
 import storageKeys from 'src/constants/storageKeys';
 
 // ----------------------------------------------------------------------
@@ -31,13 +31,15 @@ const isValidToken = (accessToken: string) => {
 const setSession = (accessToken: string | null) => {
   if (accessToken) {
     localStorage.setItem(storageKeys.accessToken, accessToken);
-    axios.defaults.headers.common.Authorization = `Bearer ${accessToken}`;
+    axiosInstance.defaults.headers.common.Authorization = `Bearer ${accessToken}`;
+    awsAxiosInstance.defaults.headers.common.Authorization = `Bearer ${accessToken}`;
     // This function below will handle when token is expired
     // const { exp } = jwtDecode(accessToken);
     // handleTokenExpired(exp);
   } else {
     localStorage.removeItem(storageKeys.accessToken);
-    delete axios.defaults.headers.common.Authorization;
+    delete axiosInstance.defaults.headers.common.Authorization;
+    delete awsAxiosInstance.defaults.headers.common.Authorization;
   }
 };
 
