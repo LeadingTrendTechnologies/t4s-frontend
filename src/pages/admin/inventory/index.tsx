@@ -40,7 +40,7 @@ const columns: Column<Item>[] = [
 const InventoryList = () => {
   const { themeStretch } = useSettings();
 
-  const { data: items, isLoading, status } = useGetData(QueryKey.adminInventory, () => getInventory({ onlyInStock: false }));
+  const { data: items = [], isLoading, status } = useGetData<Item[]>(QueryKey.adminInventory, () => getInventory({ onlyInStock: false }));
 
   return (
     <Page title="Inventory: List">
@@ -60,7 +60,7 @@ const InventoryList = () => {
           }
         />  
         <InventoryTable
-          rows={items ?? []}
+          rows={items}
           columns={columns}
           status={status as Status}
           isEditable

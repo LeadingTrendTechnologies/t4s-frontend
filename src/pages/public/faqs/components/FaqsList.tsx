@@ -8,7 +8,7 @@ import { m } from 'framer-motion';
 import { useGetFaq } from '../hooks/useGetFaq';
 
 export default function FaqsList() {
-  const { data: schools } = useGetData(QueryKey.schools, getSchools);
+  const { data: schools = [] } = useGetData<string[]>(QueryKey.schools, getSchools);
   const questions = useGetFaq(schools);
   return (
     <Stack component={MotionViewport} spacing={5}>

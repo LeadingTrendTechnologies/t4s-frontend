@@ -11,7 +11,7 @@ import { User, UserRequestBody } from 'src/@types/user';
 import { FormProvider, RHFSelect, RHFTextField } from 'src/components/hook-form';
 import { QueryKey, useGetData, useMutateData } from 'src/hooks/useQueryHook';
 import { getSchools } from 'src/api/schools';
-import { createUser, deleteUser, updateUser } from 'src/api/user';
+import { createUser, deleteUser, updateUser } from 'src/api/shopper';
 import useResponsive from 'src/hooks/useResponsive';
 import appIcons from 'src/appIcons';
 import Iconify from 'src/components/Iconify';
@@ -56,16 +56,16 @@ const grades = [
 export default function UserNewEditForm({ isEdit, currentUser, isLoading }: Props) {
   const navigate = useNavigate();
   const { enqueueSnackbar } = useSnackbar();
-  const { data } = useGetData(QueryKey.schools, getSchools);
+  const { data } = useGetData<string[]>(QueryKey.schools, getSchools);
   const isMobile = useResponsive('down', 'sm');
 
-  const { mutateAsync: modifyUser } = useMutateData<UserRequestBody>(updateUser, [QueryKey.users]);
+  const { mutateAsync: modifyUser } = useMutateData<UserRequestBody>(updateUser, [QueryKey.shoppers]);
   const { mutateAsync: createUserMutation } = useMutateData<UserRequestBody>(createUser, [
-    QueryKey.users,
+    QueryKey.shoppers,
   ]);
-  const { mutateAsync: deleteUserMutation } = useMutateData<any>(deleteUser, [QueryKey.users]);
+  const { mutateAsync: deleteUserMutation } = useMutateData<any>(deleteUser, [QueryKey.shoppers]);
 
-  const [schools, setSchools] = useState([]);
+  const [schools, setSchools] = useState<string[]>([]);
   const [confirmDelete, setConfirmDelete] = useState<boolean>(false);
   const [confirmButtonLoading, setConfirmButtonLoading] = useState<boolean>(false);
 
@@ -133,7 +133,7 @@ export default function UserNewEditForm({ isEdit, currentUser, isLoading }: Prop
 
       await makeApiRequest(body, restData.userId);
       enqueueSnackbar(!isEdit ? 'User created successfully!' : 'User updated successfully!');
-      navigate(PATH_DASHBOARD.user.list, { replace: true });
+      navigate(PATH_DASHBOARD.shopper.list, { replace: true });
     } catch (error) {
       console.log(error);
     }
@@ -144,7 +144,7 @@ export default function UserNewEditForm({ isEdit, currentUser, isLoading }: Prop
     deleteUserMutation({ id: currentUser?.userId ?? '' })
       .then(() => {
         enqueueSnackbar('Delete success!');
-        navigate(PATH_DASHBOARD.user.list);
+        navigate(PATH_DASHBOARD.shopper.list);
       })
       .catch(() => {
         enqueueSnackbar('Error when trying to delete user. Please try again.', {

@@ -24,11 +24,11 @@ export const InputInfoForm: FC<InputInfoFormProps> = ({
   setUser,
 }) => {
   const { methods } = useUserInfoInput();
-  const { data } = useGetData(QueryKey.schools, getSchools);
+  const { data } = useGetData<string[]>(QueryKey.schools, getSchools);
 
   const watcher = useWatch({ control: methods.control });
 
-  const [schools, setSchools] = useState([]);
+  const [schools, setSchools] = useState<string[]>([]);
 
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.only('xs'));

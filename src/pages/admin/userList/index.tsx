@@ -4,19 +4,17 @@ import { PATH_DASHBOARD } from 'src/routes/paths';
 import Page from 'src/components/Page';
 import Iconify from 'src/components/Iconify';
 import HeaderBreadcrumbs from 'src/components/HeaderBreadcrumbs';
-import { getUsers } from 'src/api/user';
-import { useEffect, useState } from 'react';
-import { User } from 'src/@types/user';
-import socketIO from 'src/models/socketIO';
-import { socket } from 'src/socket';
+import { getShoppers } from 'src/api/shopper';
 import appIcons from 'src/appIcons';
 import { Status } from 'src/components/RenderComponent';
-import { UserTable } from './components/UserTable';
+import { ShopperTable } from './components/ShopperTable';
+import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
+import { Shopper } from 'src/@types/shopping';
 
 const columns = [
   {
     name: 'ID',
-    key: 'userId',
+    key: 'shopperId',
   },
   {
     name: 'First Name',
@@ -40,84 +38,29 @@ const columns = [
   },
 ];
 
-export default function UserList() {
-  const [data, setData] = useState<User[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(false);
-  const [status, setStatus] = useState<Status>(() => Status.loading);
-
-  const onUserChange = (operationType: string, document: any) => {
-    if (document) {
-      switch (operationType) {
-        case socketIO.user.create:
-          setData((totalItems) => {
-            const userList = [...totalItems];
-            userList.push(document);
-            return userList;
-          });
-          break;
-
-        case socketIO.user.delete:
-          setData((totalItems) => {
-            const userList = [...totalItems];
-
-            const index = userList.findIndex((item) => item._id === document._id);
-            userList.splice(index, 1);
-            return userList;
-          });
-          break;
-
-        case socketIO.user.update:
-          setData((totalItems) => {
-            const userList = [...totalItems];
-
-            const index = userList.findIndex((item) => item._id === document._id);
-            userList[index] = document;
-            return userList;
-          });
-          break;
-        default:
-          break;
-      }
-    }
-  };
-
-  useEffect(() => {
-    setStatus(Status.loading);
-    setIsLoading(true);
-    getUsers()
-      .then((res) => {
-        setData(res);
-        setStatus(Status.success);
-      })
-      .catch(() => {
-        setStatus(Status.error);
-      });
-
-    socket.on('userUpdate', (data) => {
-      onUserChange(data.operationType, data.document);
-    });
-  }, []);
+export default function ShopperList() {
+  const { data = [], isLoading, status } = useGetData<Shopper[]>(QueryKey.shoppers, getShoppers);
 
   return (
-    <Page title="User: List">
+    <Page title="Shopper: List">
       <Container>
         <HeaderBreadcrumbs
-          heading="User List"
-          links={[{ name: 'Dashboard', href: PATH_DASHBOARD.root }, { name: 'User' }]}
+          heading="Shopper List"
+          links={[{ name: 'Dashboard', href: PATH_DASHBOARD.root }, { name: 'Shopper' }]}
           action={
             <Button
               variant="contained"
               component={RouterLink}
-              to={PATH_DASHBOARD.user.new}
+              to={PATH_DASHBOARD.shopper.new}
               startIcon={<Iconify icon={appIcons.plus} />}
             >
-              New User
+              New Shopper
             </Button>
           }
         />
 
-        <UserTable
-          status={status}
+        <ShopperTable
+          status={status as Status}
           isLoading={isLoading}
           columns={columns}
           rows={data}

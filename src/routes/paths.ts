@@ -45,11 +45,11 @@ export const PATH_DASHBOARD = {
     event: path(ROOTS_DASHBOARD, '/calendar/event'),
     new: path(ROOTS_DASHBOARD, '/calendar/event/new'),
   },
-  user: {
-    root: path(ROOTS_DASHBOARD, '/user'),
-    new: path(ROOTS_DASHBOARD, '/user/new'),
-    list: path(ROOTS_DASHBOARD, '/user/list'),
-    edit: (userId: string) => path(ROOTS_DASHBOARD, `/user/${userId}/edit`),
+  shopper: {
+    root: path(ROOTS_DASHBOARD, '/shopper'),
+    new: path(ROOTS_DASHBOARD, '/shopper/new'),
+    list: path(ROOTS_DASHBOARD, '/shopper/list'),
+    edit: (shopperId: string) => path(ROOTS_DASHBOARD, `/shopper/${shopperId}/edit`),
   },
   transaction: {
     root: path(ROOTS_DASHBOARD, '/transaction'),

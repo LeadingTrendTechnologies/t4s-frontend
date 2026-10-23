@@ -7,7 +7,7 @@ import { InputInfoForm } from '../InputInfoForm';
 import { disableButton } from '../MakeReservation';
 import { UpdateUserInfo } from './UpdateUserInfo';
 import { useTranslation } from 'react-i18next';
-import { getUser } from 'src/api/user';
+import { getUser } from 'src/api/shopper';
 
 interface FirstStepProps {
   showInputInfo: boolean;

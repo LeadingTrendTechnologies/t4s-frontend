@@ -3,24 +3,24 @@ import { useSnackbar } from 'notistack';
 import { FC, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Transaction } from 'src/@types/transactions';
-import { User } from 'src/@types/user';
 import { createTransaction, deleteTransaction, updateTransaction } from 'src/api/transactions';
 import useResponsive from 'src/hooks/useResponsive';
 import { defaultTransaction } from 'src/pages/admin/modifyTransaction';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import { ConfirmDeleteTransaction } from './ConfirmDeleteTransaction';
 import { TransactionItemDisplay } from './TransactionItemDisplay';
-import { TransactionUserInfo } from './TransactionUserInfo';
+import { TransactionShopperInfo } from './TransactionShopperInfo';
+import { Shopper } from 'src/@types/shopping';
 
 interface TransactionDetailsProps {
   isNew: boolean;
   transaction: Transaction;
-  users: User[];
+  shoppers: Shopper[];
   isLoading: boolean;
 }
 
 export const TransactionDetails: FC<TransactionDetailsProps> = (props) => {
-  const { isNew, transaction, users, isLoading } = props;
+  const { isNew, transaction, shoppers, isLoading } = props;
   const isMobile = useResponsive('down', 'sm');
   const { enqueueSnackbar } = useSnackbar();
   const navigate = useNavigate();
@@ -28,7 +28,7 @@ export const TransactionDetails: FC<TransactionDetailsProps> = (props) => {
   const [transactionInfo, setTransactionInfo] = useState<Transaction>(defaultTransaction);
   const [showUpdateOptions, setShowUpdateOptions] = useState<boolean>(false);
   const [confirmDelete, setConfirmDelete] = useState<boolean>(false);
-  const [selectedUser, setSelectedUser] = useState<User | null>(null);
+  const [selectedShopper, setSelectedShopper] = useState<Shopper | null>(null);
   const [editItems, setEditItems] = useState<boolean>(false);
   const [disableSaveButton, setDisableSaveButton] = useState<boolean>(true);
   const [isDeleting, setIsDeleting] = useState<boolean>(false);
@@ -109,7 +109,7 @@ export const TransactionDetails: FC<TransactionDetailsProps> = (props) => {
   const onCancel = () => {
     onReset();
     setShowUpdateOptions(false);
-    setSelectedUser(null);
+    setSelectedShopper(null);
     setEditItems(false);
     setConfirmDelete(false);
   };
@@ -164,8 +164,8 @@ export const TransactionDetails: FC<TransactionDetailsProps> = (props) => {
             <Skeleton sx={{ width: isMobile ? '100%' : '50%', height: 300 }} />
           </Grid>
         ) : (
-          <TransactionUserInfo
-            users={users}
+          <TransactionShopperInfo
+            shoppers={shoppers}
             transactionInfo={transactionInfo}
             setTransactionInfo={setTransactionInfo}
             isNew={isNew}
@@ -173,8 +173,8 @@ export const TransactionDetails: FC<TransactionDetailsProps> = (props) => {
             onSave={onSave}
             onCancel={onCancel}
             onDelete={onToggleConfirmDialog}
-            selectedUser={selectedUser}
-            setSelectedUser={setSelectedUser}
+            selectedShopper={selectedShopper}
+            setSelectedShopper={setSelectedShopper}
             disableSaveButton={disableSaveButton}
             isSaving={isSaving}
           />

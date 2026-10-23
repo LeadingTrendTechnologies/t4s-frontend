@@ -1,4 +1,3 @@
-// @mui
 import { Box, Card, CardHeader, Grid, MenuItem, TextField } from '@mui/material';
 import Iconify from 'src/components/Iconify';
 import { getEvents } from 'src/api/calendar';
@@ -11,12 +10,8 @@ import download from 'downloadjs';
 import { useSnackbar } from 'notistack';
 import appIcons from '../../../../appIcons';
 
-// ----------------------------------------------------------------------
-
-// ----------------------------------------------------------------------
-
 export default function DownloadReservations() {
-  const { data } = useGetData(QueryKey.events, getEvents);
+  const { data = [] } = useGetData<Event[]>(QueryKey.events, getEvents);
 
   const [selectedEvent, setSelectedEvent] = useState<string>('');
   const [isGettingDetails, setIsGettingDetails] = useState<boolean>(false);

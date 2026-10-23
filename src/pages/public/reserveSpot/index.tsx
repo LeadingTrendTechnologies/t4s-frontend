@@ -34,7 +34,7 @@ const ReserveSpot = () => {
   const [reservationSaved, setReservationSaved] = useState<boolean>(false);
   const [spotsList, setSpotsList] = useState<AvailableSpots>({});
 
-  const { data } = useGetData(`${QueryKey.event}/${params.eventId}`, () =>
+  const { data } = useGetData<Event>(`${QueryKey.event}/${params.eventId}`, () =>
     getEvent(params.eventId || ''),
     {
       onSuccess: (data: Event) => {
@@ -49,7 +49,7 @@ const ReserveSpot = () => {
 
       const response = await createReservation({
         ...resetUser,
-        spotId: data?.spotId || '',
+        spotId: data?.spot || '',
         eventId: params.eventId || '',
         timeSlot: selectedTime.split('(')[0].trim(),
       } as ReservationBody)

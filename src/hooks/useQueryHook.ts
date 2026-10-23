@@ -5,8 +5,9 @@ export enum QueryKey {
   schools = 'schools',
   userInventory = 'user-Inventory',
   adminInventory = 'admin-Inventory',
-  users = 'users',
+  shoppers = 'shoppers',
   events = 'events',
+  adminEvents = 'admin-events',
   event = 'event',
   spots = 'spots',
   transaction = 'transaction',
@@ -14,8 +15,8 @@ export enum QueryKey {
   pastEvents = 'past-events',
 }
 
-export const useGetData = (key: any, api: (params?: any) => any, settings?: any) =>
-  useQuery(key, api, {
+export const useGetData = <T>(key: any, api: (params?: any) => any, settings?: any) =>
+  useQuery<T>(key, api, {
     refetchOnWindowFocus: false,
     refetchOnMount: false,
     ...settings,

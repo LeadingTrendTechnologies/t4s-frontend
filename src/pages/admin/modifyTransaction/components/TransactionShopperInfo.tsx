@@ -2,16 +2,16 @@ import { LoadingButton } from '@mui/lab';
 import { Button, Divider, Stack, Typography } from '@mui/material';
 import React, { FC, useState } from 'react';
 import { Transaction } from 'src/@types/transactions';
-import { User } from 'src/@types/user';
 import appIcons from 'src/appIcons';
 import Iconify from 'src/components/Iconify';
 import useResponsive from 'src/hooks/useResponsive';
 import { formatTime } from 'src/utils/formatTime';
-import { SelectUserDialog } from './SelectUserDialog';
+import { SelectShopperDialog } from './SelectShopperDialog';
+import { Shopper } from 'src/@types/shopping';
 
 interface TransactionUserInfosProps {
   isNew: boolean;
-  users: User[];
+  shoppers: Shopper[];
   transactionInfo: Transaction;
   setTransactionInfo: React.Dispatch<React.SetStateAction<Transaction>>;
   showUpdateOptions: boolean;
@@ -19,32 +19,32 @@ interface TransactionUserInfosProps {
   onSave: () => void;
   onCancel: () => void;
   onDelete: () => void;
-  selectedUser: User | null;
-  setSelectedUser: React.Dispatch<React.SetStateAction<User | null>>;
+  selectedShopper: Shopper | null;
+  setSelectedShopper: React.Dispatch<React.SetStateAction<Shopper | null>>;
   isSaving: boolean;
 }
 
-export const TransactionUserInfo: FC<TransactionUserInfosProps> = (props) => {
+export const TransactionShopperInfo: FC<TransactionUserInfosProps> = (props) => {
   const {
     isNew,
-    users,
+    shoppers,
     transactionInfo,
     setTransactionInfo,
     showUpdateOptions,
     onSave,
     onCancel,
     onDelete,
-    selectedUser,
+    selectedShopper,
     disableSaveButton,
-    setSelectedUser,
+    setSelectedShopper,
     isSaving,
   } = props;
   const isMobile = useResponsive('down', 'sm');
 
-  const [addUser, setAddUser] = useState<boolean>(false);
+  const [addShopper, setAddShopper] = useState<boolean>(false);
 
   const toggleOpen = () => {
-    setAddUser((oldState) => !oldState);
+    setAddShopper((oldState) => !oldState);
   };
 
   const addUserClick = () => {
@@ -55,28 +55,28 @@ export const TransactionUserInfo: FC<TransactionUserInfosProps> = (props) => {
     }
   };
 
-  const onUserChange = (user: User) => {
+  const onShopperChange = (shopper: Shopper) => {
     setTransactionInfo((oldState) => ({
       ...oldState,
-      name: `${user.firstName} ${user.lastName}`,
-      email: user.email,
-      school: user.school,
-      grade: user.grade,
-      userId: user.userId,
-      classLoad: user.classLoad || 0,
+      name: `${shopper.firstName} ${shopper.lastName}`,
+      email: shopper.email,
+      school: shopper.school,
+      grade: shopper.grade,
+      userId: shopper.shopperId,
+      classLoad: shopper.classLoad || 0,
     }));
     toggleOpen();
   };
 
   return (
     <>
-      <SelectUserDialog
-        openDialog={addUser}
+      <SelectShopperDialog
+        openDialog={addShopper}
         handleClose={toggleOpen}
-        users={users}
-        onUserChange={onUserChange}
-        selectedUser={selectedUser}
-        setSelectedUser={setSelectedUser}
+        shoppers={shoppers}
+        onShopperChange={onShopperChange}
+        selectedShopper={selectedShopper}
+        setSelectedShopper={setSelectedShopper}
       />
       <Stack
         spacing={{ md: 5 }}

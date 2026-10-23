@@ -14,7 +14,7 @@ import { useSnackbar } from 'notistack';
 import { FC, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { ModifyType, Row } from 'src/@types/table';
-import { TransactionDisplay } from 'src/@types/transactions';
+import { Transaction } from 'src/@types/transactions';
 import { deleteTransaction } from 'src/api/transactions';
 import { ResponsiveTable } from 'src/components/table/ResponsiveTable';
 import { ModifyItemProvider } from 'src/contexts/ModifyItemContext';
@@ -26,7 +26,7 @@ import { TableWithSearchLoadingScreen } from 'src/components/loadingScreens';
 import MobileTransactionRow from '../../modifyTransaction/components/MobileTransactionRow';
 
 interface TransactionTableProps {
-  transactions: TransactionDisplay[];
+  transactions: Transaction[];
   isLoading: boolean;
   status: Status;
 }

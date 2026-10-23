@@ -20,7 +20,7 @@ import { getSchools } from '../../../../../api/schools';
 import { FormProvider, RHFTextField } from '../../../../../components/hook-form';
 import { useUserInfoInput } from '../../../../../hooks/useUserInfoInput';
 import { LoadingButton } from '@mui/lab';
-import { updateUser } from '../../../../../api/user';
+import { updateUser } from '../../../../../api/shopper';
 import { UserRequestBody } from '../../../../../@types/user';
 import { useTranslation } from 'react-i18next';
 
@@ -39,8 +39,8 @@ export const UpdateUserInfo: FC<UpdateUserInfoProps> = (props) => {
 
   const { reset, handleSubmit } = methods;
 
-  const { data } = useGetData(QueryKey.schools, getSchools);
-  const [schools, setSchools] = useState([]);
+  const { data } = useGetData<string[]>(QueryKey.schools, getSchools);
+  const [schools, setSchools] = useState<string[]>([]);
 
   const onSubmit = (data: any) => {
     updateUser(data.userId, data as UserRequestBody);

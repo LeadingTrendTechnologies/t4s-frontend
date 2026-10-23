@@ -17,13 +17,13 @@ import { ModifyType, ResponsiveTableProps, Row } from 'src/@types/table';
 import { useNavigate } from 'react-router';
 import { ROOTS_DASHBOARD, path } from 'src/routes/paths';
 import { QueryKey, useMutateData } from 'src/hooks/useQueryHook';
-import { deleteUser } from 'src/api/user';
+import { deleteUser } from 'src/api/shopper';
 import { useSnackbar } from 'notistack';
 import RenderComponent from 'src/components/RenderComponent';
 import TableWithSearchLoadingScreen from 'src/components/loadingScreens/TableWithSearchLoadingScreen';
-import { UserMobileRow } from './UserMobileRow';
-import { User } from 'src/@types/user';
+import { ShopperMobileRow } from './ShopperMobileRow';
 import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
+import { Shopper } from 'src/@types/shopping';
 
 const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props} />)(
   ({ theme }) => ({
@@ -33,12 +33,12 @@ const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props}
   })
 );
 
-export const UserTable: React.FC<ResponsiveTableProps> = (props) => {
+export const ShopperTable: React.FC<ResponsiveTableProps> = (props) => {
   const theme = useTheme();
   const navigate = useNavigate();
   const isMobile = useMediaQuery(theme.breakpoints.only('xs'));
 
-  const { mutateAsync } = useMutateData<{}>(deleteUser, [QueryKey.users]);
+  const { mutateAsync } = useMutateData<{}>(deleteUser, [QueryKey.shoppers]);
   const { enqueueSnackbar } = useSnackbar();
 
   const [data, setData] = useState<Row[]>([]);
@@ -106,8 +106,8 @@ export const UserTable: React.FC<ResponsiveTableProps> = (props) => {
     <>
       <MemoizedConfirmDialog
         open={!!deleteItemId}
-        title="Delete User"
-        subtitle="Are you sure you want to delete this user?"
+        title="Delete Shopper"
+        subtitle="Are you sure you want to delete this shopper?"
         onConfirm={onDelete}
         onCancel={onCancelDelete}
         confirmButtonText="Delete"
@@ -162,7 +162,7 @@ export const UserTable: React.FC<ResponsiveTableProps> = (props) => {
               rows={data}
               onModify={onModify}
               CustomMobileRow={(row: Row) => (
-                <UserMobileRow user={{ ...(row.row as User) }} onModify={onModify} />
+                <ShopperMobileRow shopper={{ ...(row.row as Shopper) }} onModify={onModify} />
               )}
             />
           </Card>

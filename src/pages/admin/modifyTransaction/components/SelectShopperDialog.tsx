@@ -11,7 +11,7 @@ import {
 } from '@mui/material';
 import React, { FC, useEffect, useState } from 'react';
 import { TransitionProps } from 'react-transition-group/Transition';
-import { User } from 'src/@types/user';
+import { Shopper } from 'src/@types/shopping';
 import useResponsive from 'src/hooks/useResponsive';
 
 const Transition = React.forwardRef(function Transition(
@@ -23,59 +23,59 @@ const Transition = React.forwardRef(function Transition(
   return <Slide direction="up" ref={ref} {...props} />;
 });
 
-interface DisplayUser extends User {
+interface DisplayShopper extends Shopper {
   label: string;
 }
 
-interface SelectUserDialogProps {
+interface SelectShopperDialogProps {
   openDialog: boolean;
   handleClose: () => void;
-  users: User[];
-  onUserChange: (user: User) => void;
-  selectedUser: User | null;
-  setSelectedUser: React.Dispatch<React.SetStateAction<User | null>>;
+  shoppers: Shopper[];
+  onShopperChange: (shopper: Shopper) => void;
+  selectedShopper: Shopper | null;
+  setSelectedShopper: React.Dispatch<React.SetStateAction<Shopper | null>>;
 }
 
-export const SelectUserDialog: FC<SelectUserDialogProps> = (props) => {
-  const { openDialog, handleClose, users, onUserChange, selectedUser, setSelectedUser } = props;
+export const SelectShopperDialog: FC<SelectShopperDialogProps> = (props) => {
+  const { openDialog, handleClose, shoppers, onShopperChange, selectedShopper, setSelectedShopper } = props;
   const isMobile = useResponsive('down', 'sm');
 
-  const [userSelected, setUserSelected] = useState<DisplayUser | null>(null);
-  const [usersList, setUsersList] = useState<DisplayUser[]>([]);
+  const [shopperSelected, setShopperSelected] = useState<DisplayShopper | null>(null);
+  const [shoppersList, setShoppersList] = useState<DisplayShopper[]>([]);
 
   useEffect(() => {
-    setUserSelected(
-      selectedUser
+    setShopperSelected(
+      selectedShopper
         ? {
-            ...selectedUser,
-            label: `${selectedUser?.firstName} ${selectedUser?.lastName}`,
+            ...selectedShopper,
+            label: `${selectedShopper?.firstName} ${selectedShopper?.lastName}`,
           }
         : null
     );
-  }, [selectedUser]);
+  }, [selectedShopper]);
 
   useEffect(() => {
-    setUsersList(() =>
-      users
-        ? users
-            .map((userInfo: User) => ({
-              ...userInfo,
-              label: `${userInfo.firstName} ${userInfo.lastName}`,
+    setShoppersList(() =>
+      shoppers
+        ? shoppers
+            .map((shopper: Shopper) => ({
+              ...shopper,
+              label: `${shopper.firstName} ${shopper.lastName}`,
             }))
             .sort((a, b) => a.label.localeCompare(b.label))
         : []
     );
-  }, [users]);
+  }, [shoppers]);
 
   const onCancel = () => {
-    setSelectedUser(null);
+    setSelectedShopper(null);
     handleClose();
   };
 
   const onSave = () => {
-    if (userSelected) {
-      const { label, ...restUser } = userSelected;
-      onUserChange(restUser);
+    if (shopperSelected) {
+      const { label, ...restShopper } = shopperSelected;
+      onShopperChange(restShopper);
     }
   };
 
@@ -91,11 +91,13 @@ export const SelectUserDialog: FC<SelectUserDialogProps> = (props) => {
           <DialogTitle id="form-dialog-title">Select a User</DialogTitle>
           <DialogContent>
             <Autocomplete
-              value={userSelected}
-              onChange={(event: any, newValue: DisplayUser | null) => {
-                setUserSelected(newValue);
+              value={shopperSelected}
+              onChange={(event: any, newValue: DisplayShopper | null) => {
+                if (newValue) {
+                  setShopperSelected(newValue);
+                }
               }}
-              options={usersList}
+              options={shoppersList}
               renderInput={(params) => (
                 <TextField {...params} label="User" fullWidth sx={{ mt: 2 }} />
               )}

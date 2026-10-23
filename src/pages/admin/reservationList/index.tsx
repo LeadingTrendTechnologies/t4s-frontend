@@ -94,7 +94,7 @@ const ReservationList = () => {
   useEffect(() => {
     // eslint-disable-next-line
     let mounted = true;
-    getEvents().then((res) => {
+    getEvents({}).then((res) => {
       setEvents(res);
       if (res && res.length > 0) {
         setSelectedEvent(res[0]._id);

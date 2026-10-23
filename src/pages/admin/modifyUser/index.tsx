@@ -7,7 +7,7 @@ import Page from 'src/components/Page';
 import HeaderBreadcrumbs from 'src/components/HeaderBreadcrumbs';
 import { useEffect, useState } from 'react';
 import { User, UserWithTransactions } from 'src/@types/user';
-import { getUserWithPastTransactions } from 'src/api/user';
+import { getUserWithPastTransactions } from 'src/api/shopper';
 import { UserPastTransactions } from 'src/pages/admin/modifyUser/components/UserPastTransactions';
 import { Transaction } from 'src/@types/transactions';
 import appIcons from 'src/appIcons';
@@ -77,14 +77,14 @@ export default function UserCreate() {
   }, [userId]);
 
   return (
-    <Page title="User: Create a new user">
+    <Page title="Shopper: Create a new shopper">
       <Container maxWidth={themeStretch ? false : 'lg'}>
         <HeaderBreadcrumbs
-          heading={!isEdit ? 'Create a new user' : 'Edit user'}
+          heading={!isEdit ? 'Create a new shopper' : 'Edit shopper'}
           links={[
             { name: 'Dashboard', href: PATH_DASHBOARD.root },
-            { name: 'User', href: PATH_DASHBOARD.user.list },
-            { name: !isEdit ? 'New user' : capitalCase(name) },
+            { name: 'Shopper', href: PATH_DASHBOARD.shopper.list },
+            { name: !isEdit ? 'New shopper' : capitalCase(name) },
           ]}
         />
         <Grid
@@ -92,7 +92,7 @@ export default function UserCreate() {
             pb: 3,
           }}
         >
-          <Button variant="contained" onClick={() => navigate(PATH_DASHBOARD.user.list)}>
+          <Button variant="contained" onClick={() => navigate(PATH_DASHBOARD.shopper.list)}>
             <Iconify icon={appIcons.arrow.filled.left} width={20} height={20} />
             Back
           </Button>

@@ -19,8 +19,8 @@ export const getUserWithPastTransactions = async (userId: string) => {
   return response.data;
 };
 
-export const getUsers = async () => {
-  const response = await axiosInstance.get(`/user/all`);
+export const getShoppers = async () => {
+  const response = await awsAxiosInstance.get(`/shopper/list`);
   return response.data;
 };
 

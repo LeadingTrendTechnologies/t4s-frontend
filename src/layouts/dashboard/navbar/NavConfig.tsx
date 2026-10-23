@@ -45,8 +45,8 @@ const navConfig = [
     items: [
       // USER
       {
-        title: 'users',
-        path: PATH_DASHBOARD.user.list,
+        title: 'shoppers',
+        path: PATH_DASHBOARD.shopper.list,
         icon: ICONS.user,
       },
 

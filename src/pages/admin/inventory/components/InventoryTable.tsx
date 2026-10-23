@@ -27,7 +27,6 @@ import TableWithSearchLoadingScreen from '../../../../components/loadingScreens/
 import { MobileInventoryRow } from './MobileInventoryRow';
 import { useTranslation } from 'react-i18next';
 import { QueryKey, useInvalidateQueries } from 'src/hooks/useQueryHook';
-import { useQueryClient } from 'react-query';
 
 const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props} />)(
   ({ theme }) => ({
@@ -48,7 +47,6 @@ function InventoryTable<T extends Row = Row>(props: InventoryTableProps<T>) {
   // eslint-disable-next-line
   const { isAdmin = false, ...restProps } = props;
   const theme = useTheme();
-  const queryClient = useQueryClient();
   const isMobile = useMediaQuery(theme.breakpoints.only('xs'));
   const { enqueueSnackbar } = useSnackbar();
   const navigate = useNavigate();

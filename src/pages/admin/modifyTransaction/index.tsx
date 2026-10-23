@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useLocation, useParams, useNavigate } from 'react-router';
 import { Transaction } from 'src/@types/transactions';
 import { getTransaction } from 'src/api/transactions';
-import { getUsers } from 'src/api/user';
+import { getShoppers } from 'src/api/shopper';
 import appIcons from 'src/appIcons';
 import HeaderBreadcrumbs from 'src/components/HeaderBreadcrumbs';
 import Iconify from 'src/components/Iconify';
@@ -13,6 +13,7 @@ import useSettings from 'src/hooks/useSettings';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import useResponsive from 'src/hooks/useResponsive';
 import { TransactionDetails } from './components/TransactionDetails';
+import { Shopper } from 'src/@types/shopping';
 
 export const defaultTransaction: Transaction = {
   _id: '',
@@ -39,7 +40,7 @@ const ModifyTransaction = () => {
   const [transaction, setTransaction] = useState<Transaction | undefined>();
   const [isLoading, setIsLoading] = useState<boolean>(!isNew);
 
-  const { data: users } = useGetData(QueryKey.users, getUsers, {
+  const { data: shoppers = [] } = useGetData<Shopper[]>(QueryKey.shoppers, getShoppers, {
     enabled: isNew,
   });
 
@@ -84,7 +85,7 @@ const ModifyTransaction = () => {
         <TransactionDetails
           isNew={isNew}
           transaction={transaction || defaultTransaction}
-          users={users || []}
+          shoppers={shoppers}
           isLoading={isLoading}
         />
       </Container>

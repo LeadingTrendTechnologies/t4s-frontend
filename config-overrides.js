@@ -17,5 +17,13 @@ module.exports = function override(config) {
     })
   );
 
+  // stylis-plugin-rtl ships a source map that points at unpublished TypeScript.
+  const sourceMapRule = config.module.rules.find(
+    (rule) => rule && rule.loader && String(rule.loader).includes('source-map-loader')
+  );
+  if (sourceMapRule) {
+    sourceMapRule.exclude = [sourceMapRule.exclude, /stylis-plugin-rtl/].filter(Boolean);
+  }
+
   return config;
 };

@@ -1,21 +1,24 @@
-// @mui
 import { Box, Card, CardHeader, Grid, MenuItem, TextField } from '@mui/material';
 import Iconify from 'src/components/Iconify';
-import { downloadPastEvent, pastEvents } from 'src/api/calendar';
+import { downloadPastEvent, getEvents } from 'src/api/calendar';
 import { useGetData, QueryKey } from 'src/hooks/useQueryHook';
 import { LoadingButton } from '@mui/lab';
 import { useState } from 'react';
 import download from 'downloadjs';
 import { useSnackbar } from 'notistack';
 import appIcons from '../../../../appIcons';
-import { PastEvent } from '../../../../@types/calendar';
+import { Event } from '../../../../@types/calendar';
 
-// ----------------------------------------------------------------------
-
-// ----------------------------------------------------------------------
 
 export default function DownloadTransactions() {
-  const { data } = useGetData(QueryKey.pastEvents, pastEvents);
+  const toDateOnly = (date: Date) => date.toISOString().slice(0, 10);
+  const { data = [] } = useGetData<Event[]>(QueryKey.pastEvents, () =>
+    getEvents({
+      after: toDateOnly(new Date(Date.now() - 2 * 365 * 24 * 60 * 60 * 1000)),
+      before: toDateOnly(new Date(Date.now() - 24 * 60 * 60 * 1000)),
+      sort: 'desc',
+    })
+  );
 
   const [selectedEvent, setSelectedEvent] = useState<string>('');
   const [isGettingDetails, setIsGettingDetails] = useState<boolean>(false);
@@ -27,7 +30,13 @@ export default function DownloadTransactions() {
   };
 
   const onClick = () => {
-    const event = data.find((event: PastEvent) => event.date === selectedEvent);
+    const event = data.find((event: Event) => event._id === selectedEvent);
+    if (!event) {
+      enqueueSnackbar('Event not found', {
+        variant: 'error',
+      });
+      return;
+    }
     setIsGettingDetails(true);
     downloadPastEvent(event)
       .then((res) => {
@@ -60,9 +69,9 @@ export default function DownloadTransactions() {
               fullWidth
               label="Past Event"
             >
-              {data.map((event: PastEvent) => (
-                <MenuItem key={event.date} value={event.date}>
-                  {event.date}
+              {data.map((event: Event) => (
+                <MenuItem key={event._id} value={event._id}>
+                  {new Date(event.start).toLocaleDateString()}
                 </MenuItem>
               ))}
             </TextField>

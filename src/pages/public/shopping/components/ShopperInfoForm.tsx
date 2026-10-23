@@ -22,10 +22,10 @@ export const ShopperInfoForm = () => {
   const { setShopper } = useContext(ShoppingContext);
 
   const { methods } = useUserInfoInput();
-  const { data } = useGetData(QueryKey.schools, getSchools);
+  const { data } = useGetData<string[]>(QueryKey.schools, getSchools);
   const { enqueueSnackbar } = useSnackbar();
 
-  const [schools, setSchools] = useState([]);
+  const [schools, setSchools] = useState<string[]>([]);
   const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {

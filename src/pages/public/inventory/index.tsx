@@ -46,7 +46,7 @@ export default function Inventory() {
     },
   ];
 
-  const { data, status: inventoryStatus } = useGetData(QueryKey.userInventory, () => getInventory({ onlyInStock: true }));
+  const { data = [], status: inventoryStatus } = useGetData<Item[]>(QueryKey.userInventory, () => getInventory({ onlyInStock: true }));
 
   const [status, setStatus] = useState<Status>(() => Status.loading);
 
@@ -65,7 +65,7 @@ export default function Inventory() {
                 status={status}
                 isLoading={inventoryStatus === 'loading'}
                 columns={columns}
-                rows={data || []}
+                rows={data}
               />
             </m.div>
           </Stack>
