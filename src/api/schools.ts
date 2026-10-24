@@ -1,6 +1,6 @@
-import {axiosInstance} from 'src/utils/axios';
+import { awsAxiosInstance } from 'src/utils/axios';
 
-export const getSchools = async () => {
-  const response = await axiosInstance.get('/school/list/names');
+export const getSchoolsNames = async () => {
+  const response = await awsAxiosInstance.get('/school/names');
   return response.data;
 };

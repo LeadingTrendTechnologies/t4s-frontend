@@ -125,8 +125,8 @@ function InventoryTable<T extends Row = Row>(props: InventoryTableProps<T>) {
     setDownloadingCart(true);
     downloadCart()
       .then((res) => {
-        const content = res.headers['content-type'];
-        download(res.data, 'Cart.pdf', content);
+        // const content = res.headers['content-type'];
+        // download(res.data, 'Cart.pdf', content);
         enqueueSnackbar(t('common:downloadComplete'));
       })
       .catch(() => {

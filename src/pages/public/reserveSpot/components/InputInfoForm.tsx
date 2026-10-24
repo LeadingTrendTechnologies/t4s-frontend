@@ -1,7 +1,7 @@
 import { Alert, MenuItem, Stack, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { m } from 'framer-motion';
 import React, { FC, useEffect, useState } from 'react';
-import { getSchools } from 'src/api/schools';
+import { getSchoolsNames } from 'src/api/schools';
 import { varFade } from 'src/components/animate';
 import { FormProvider, RHFTextField } from 'src/components/hook-form';
 import { useGetData, QueryKey } from 'src/hooks/useQueryHook';
@@ -24,7 +24,7 @@ export const InputInfoForm: FC<InputInfoFormProps> = ({
   setUser,
 }) => {
   const { methods } = useUserInfoInput();
-  const { data } = useGetData<string[]>(QueryKey.schools, getSchools);
+  const { data } = useGetData<string[]>(QueryKey.schools, getSchoolsNames);
 
   const watcher = useWatch({ control: methods.control });
 

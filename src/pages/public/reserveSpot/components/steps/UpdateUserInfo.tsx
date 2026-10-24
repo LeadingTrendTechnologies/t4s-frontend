@@ -16,7 +16,7 @@ import { varFade } from 'src/components/animate';
 import { grades } from 'src/models/userFormModels';
 import { Shopper } from '../../../../../@types/shopping';
 import { QueryKey, useGetData } from '../../../../../hooks/useQueryHook';
-import { getSchools } from '../../../../../api/schools';
+import { getSchoolsNames } from '../../../../../api/schools';
 import { FormProvider, RHFTextField } from '../../../../../components/hook-form';
 import { useUserInfoInput } from '../../../../../hooks/useUserInfoInput';
 import { LoadingButton } from '@mui/lab';
@@ -39,7 +39,7 @@ export const UpdateUserInfo: FC<UpdateUserInfoProps> = (props) => {
 
   const { reset, handleSubmit } = methods;
 
-  const { data } = useGetData<string[]>(QueryKey.schools, getSchools);
+  const { data } = useGetData<string[]>(QueryKey.schools, getSchoolsNames);
   const [schools, setSchools] = useState<string[]>([]);
 
   const onSubmit = (data: any) => {

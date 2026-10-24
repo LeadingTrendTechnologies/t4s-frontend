@@ -1,5 +1,5 @@
 import { ReservationBody, UpdateReservation } from 'src/@types/reservation';
-import { axiosInstance } from 'src/utils/axios';
+import { awsAxiosInstance, axiosInstance } from 'src/utils/axios';
 
 export const getSpots = async (id: string) => {
   const response: any = await axiosInstance.get(`/spot/${id}`);
@@ -7,7 +7,7 @@ export const getSpots = async (id: string) => {
 };
 
 export const createReservation = async (reservationBody: ReservationBody) => {
-  const response: any = await axiosInstance.post(`/reservation`, reservationBody);
+  const response: any = await awsAxiosInstance.post(`/event/${reservationBody.eventId}/reservation`, reservationBody);
   return response.data;
 };
 

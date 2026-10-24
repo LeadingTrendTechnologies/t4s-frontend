@@ -10,7 +10,7 @@ import { PATH_DASHBOARD } from 'src/routes/paths';
 import { User, UserRequestBody } from 'src/@types/user';
 import { FormProvider, RHFSelect, RHFTextField } from 'src/components/hook-form';
 import { QueryKey, useGetData, useMutateData } from 'src/hooks/useQueryHook';
-import { getSchools } from 'src/api/schools';
+import { getSchoolsNames } from 'src/api/schools';
 import { createUser, deleteUser, updateUser } from 'src/api/shopper';
 import useResponsive from 'src/hooks/useResponsive';
 import appIcons from 'src/appIcons';
@@ -56,7 +56,7 @@ const grades = [
 export default function UserNewEditForm({ isEdit, currentUser, isLoading }: Props) {
   const navigate = useNavigate();
   const { enqueueSnackbar } = useSnackbar();
-  const { data } = useGetData<string[]>(QueryKey.schools, getSchools);
+  const { data } = useGetData<string[]>(QueryKey.schools, getSchoolsNames);
   const isMobile = useResponsive('down', 'sm');
 
   const { mutateAsync: modifyUser } = useMutateData<UserRequestBody>(updateUser, [QueryKey.shoppers]);

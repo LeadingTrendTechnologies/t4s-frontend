@@ -1,6 +1,11 @@
 import { AdminInputItem, Item, Locations } from 'src/@types/item';
 import { awsAxiosInstance, axiosInstance } from 'src/utils/axios';
 
+interface CartLocation {
+  name: string;
+  items: string[];
+}
+
 export const getInventory = async ({ onlyInStock = false, location, showAdminFields = false }: { onlyInStock?: boolean, location?: string, showAdminFields?: boolean }): Promise<Item[]> => {
   let url = '/item/list';
   if (onlyInStock) {
@@ -58,9 +63,7 @@ export const generateItemReport = async (startDate: string, endDate: string) => 
   return response;
 };
 
-export const downloadCart = async () => {
-  const response = await axiosInstance.get(`/generate/cart`, {
-    responseType: 'blob',
-  });
-  return response;
+export const downloadCart = async (): Promise<CartLocation[]> => {
+  const response = await awsAxiosInstance.get<CartLocation[]>(`/generate/cart`);
+  return response.data;
 };

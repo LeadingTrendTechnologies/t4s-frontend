@@ -2,7 +2,7 @@ import { ShopperResponse } from 'src/@types/shopping';
 import { UserRequestBody } from 'src/@types/user';
 import { awsAxiosInstance, axiosInstance } from 'src/utils/axios';
 
-export const getUser = async ({ shopperId, checkLastUpdated = false, getShoppingTimer = false }:{ shopperId: string, checkLastUpdated?: boolean, getShoppingTimer?: boolean }): Promise<ShopperResponse> => {
+export const getShopper = async ({ shopperId, checkLastUpdated = false, getShoppingTimer = false }:{ shopperId: string, checkLastUpdated?: boolean, getShoppingTimer?: boolean }): Promise<ShopperResponse> => {
   let url = `/shopper/${shopperId}`;
   if (checkLastUpdated) {
     url += `?checkLastUpdated=${checkLastUpdated}`;

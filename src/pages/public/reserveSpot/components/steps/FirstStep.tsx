@@ -7,7 +7,7 @@ import { InputInfoForm } from '../InputInfoForm';
 import { disableButton } from '../MakeReservation';
 import { UpdateUserInfo } from './UpdateUserInfo';
 import { useTranslation } from 'react-i18next';
-import { getUser } from 'src/api/shopper';
+import { getShopper } from 'src/api/shopper';
 
 interface FirstStepProps {
   showInputInfo: boolean;
@@ -57,8 +57,8 @@ export const FirstStep: FC<FirstStepProps> = (props) => {
     setUpdateInfo(!updateInfo);
   };
 
-  const getUserInfo = async (code: string) => {
-    getUser({ shopperId: code, checkLastUpdated: true })
+  const getShopperInfo = async (code: string) => {
+    getShopper({ shopperId: code, checkLastUpdated: true })
       .then((data: ShopperResponse) => {
         const { needsUpdated, shopper } = data;
         setUpdateInfo(needsUpdated ?? false);
@@ -108,7 +108,7 @@ export const FirstStep: FC<FirstStepProps> = (props) => {
             ) : (
               <InputCode
                 methods={methods}
-                onMaxInputHit={getUserInfo}
+                onMaxInputHit={getShopperInfo}
                 gotInfoSuccessfully={gotInfoSuccessfully}
                 message={message}
               />
