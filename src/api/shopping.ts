@@ -1,9 +1,9 @@
-import { axiosInstance } from 'src/utils/axios';
+import { awsAxiosInstance } from 'src/utils/axios';
 import { BinItem } from 'src/@types/item';
-import { CheckoutUserBody } from 'src/@types/user';
+import { CheckoutShopperBody } from 'src/@types/shopping';
 
 export interface CheckoutBody {
-  user: CheckoutUserBody;
+  shopper: CheckoutShopperBody;
   items: BinItem[];
 }
 
@@ -14,14 +14,11 @@ export interface Transaction {
   school: string;
   classLoad: number;
   totalCount: number;
-  userId: string;
+  shopperId: string;
   items: BinItem[];
 }
 
 export const checkout = async (checkoutBody: CheckoutBody) => {
-  const response: any = await axiosInstance.post('/shopping/checkout', checkoutBody);
+  const response = await awsAxiosInstance.post('/shopping/checkout', checkoutBody);
   return response.data;
 };
-
-export const getItemsInCart = (bin: string) =>
-  axiosInstance.get(`/shopping/bin/${bin}`);

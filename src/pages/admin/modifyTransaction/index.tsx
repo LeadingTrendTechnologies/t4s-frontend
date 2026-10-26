@@ -23,7 +23,7 @@ export const defaultTransaction: Transaction = {
   school: '',
   classLoad: 0,
   totalCount: 0,
-  userId: '',
+  shopperId: '',
   items: [],
   createdAt: '',
 };

@@ -8,7 +8,7 @@ export interface Transaction {
   school: string;
   classLoad: number;
   totalCount: number;
-  userId: string;
+  shopperId: string;
   items: BinItem[];
   createdAt: string;
 }
@@ -23,6 +23,6 @@ export interface TransactionBody {
   grade: string;
   school: string;
   classLoad: number;
-  userId: string;
+  shopperId: string;
   items: BinItem[];
 }

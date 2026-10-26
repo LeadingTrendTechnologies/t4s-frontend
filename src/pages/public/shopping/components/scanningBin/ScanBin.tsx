@@ -1,11 +1,11 @@
 import { useContext, useEffect, useState } from 'react';
-import { BinItem } from 'src/@types/item';
-import { getItemsInCart } from 'src/api/shopping';
+import { BinItem, Item } from 'src/@types/item';
 import { InputBinManually } from './InputBinManually';
 import { QrCodeReader } from './QrCodeReader';
 import { useSnackbar } from 'notistack';
 import { ItemDisplay } from './ItemDisplay';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
+import { getInventory } from 'src/api/inventory';
 
 export const ScanBin = () => {
   const [result, setResult] = useState<string | null>('');
@@ -22,19 +22,15 @@ export const ScanBin = () => {
 
   useEffect(() => {
     if (result) {
-      getItemsInCart(result)
-        .then((res) => {
-          const binItems = res.data
-            .map((item: BinItem) => {
-              const itemInCart = cart.find((cartItem: BinItem) => cartItem._id === item._id);
-              if (itemInCart) {
-                return itemInCart;
-              }
-              return item;
-            })
-            .sort((a: BinItem, b: BinItem) =>
-              a.name.toLowerCase() > b.name.toLowerCase() ? 1 : -1
-            );
+      getInventory({ location: result, onlyInStock: true })
+        .then((items) => {
+          const binItems: BinItem[] = items
+            .map((item: Item) => ({
+                ...item,
+                takeAmount: cart.find((cartItem: BinItem) => cartItem._id === item._id)?.takeAmount ?? 0,
+                bin: result,
+              }))
+            .sort((a: Item, b: Item) => a.name.toLowerCase() > b.name.toLowerCase() ? 1 : -1);
           setItems(binItems);
         })
         .catch((err: any) => {
@@ -48,11 +44,12 @@ export const ScanBin = () => {
     <>
       <ItemDisplay open={!!items.length} onClose={closeDisplay} items={items} />
 
-      {shouldShowScanner ? (
-        <QrCodeReader setData={setResult} showReader={setShouldShowScanner} />
-      ) : (
-        <InputBinManually setData={setResult} />
-      )}
+      {items.length === 0 &&
+        (shouldShowScanner ? (
+          <QrCodeReader setData={setResult} showReader={setShouldShowScanner} />
+        ) : (
+          <InputBinManually setData={setResult} />
+        ))}
     </>
   );
 };

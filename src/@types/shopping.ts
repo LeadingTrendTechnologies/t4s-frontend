@@ -8,15 +8,17 @@ export interface ShopperResponse {
 }
 
 export type Shopper = {
-  _id: string;
   shopperId: string;
   firstName: string;
-  lastName: string;
-  grade: string;
-  classLoad: number;
-  school: string;
-  email: string;
+  lastName?: string;
+  grade?: string;
+  classLoad?: number;
+  school?: string;
+  email?: string;
+  _id?: string;
 };
+
+export type CheckoutShopperBody = Omit<Shopper, '_id' | 'createdAt' | 'updatedAt' | '__v'>;
 
 export interface ShoppingState {
   cart: BinItem[];

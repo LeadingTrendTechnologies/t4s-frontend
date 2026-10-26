@@ -23,21 +23,23 @@ export const CheckoutCartItems: FC<CheckoutCartItemsProps> = ({ items }) => {
         <Typography variant="h5">Qty</Typography>
       </Grid>
 
-      {items.map((item) => (
-        <Grid
-          display="flex"
-          direction="row"
-          alignItems="flex-start"
-          justifyContent="space-between"
-          key={item._id}
-          sx={{ pb: 1 }}
-        >
-          <Typography variant="body1" sx={{ pr: 4 }}>
-            {item.name}
-          </Typography>
-          <Typography variant="body1">{item.takeAmount}</Typography>
-        </Grid>
-      ))}
+      {[...items]
+        .sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()))
+        .map((item) => (
+          <Grid
+            display="flex"
+            direction="row"
+            alignItems="flex-start"
+            justifyContent="space-between"
+            key={item._id}
+            sx={{ pb: 1 }}
+          >
+            <Typography variant="body1" sx={{ pr: 4 }}>
+              {item.name}
+            </Typography>
+            <Typography variant="body1">{item.takeAmount}</Typography>
+          </Grid>
+        ))}
     </Grid>
   );
 };

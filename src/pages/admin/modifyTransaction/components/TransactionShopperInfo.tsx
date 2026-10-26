@@ -59,10 +59,10 @@ export const TransactionShopperInfo: FC<TransactionUserInfosProps> = (props) => 
     setTransactionInfo((oldState) => ({
       ...oldState,
       name: `${shopper.firstName} ${shopper.lastName}`,
-      email: shopper.email,
-      school: shopper.school,
-      grade: shopper.grade,
-      userId: shopper.shopperId,
+      email: shopper.email ?? '',
+      school: shopper.school ?? '',
+      grade: shopper.grade ?? '',
+      shopperId: shopper.shopperId,
       classLoad: shopper.classLoad || 0,
     }));
     toggleOpen();
@@ -104,7 +104,7 @@ export const TransactionShopperInfo: FC<TransactionUserInfosProps> = (props) => 
               {isNew ? 'Select User' : 'Delete Transaction'}
             </Button>
           </Stack>
-          {transactionInfo.userId !== undefined ? (
+          {transactionInfo.shopperId !== undefined ? (
             <>
               {transactionInfo.createdAt && (
                 <Typography variant="subtitle2">

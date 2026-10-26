@@ -28,7 +28,7 @@ export const CartItemDisplay: FC<CartItemDisplayProps> = (props) => {
         <Grid>
           <Typography variant="body1">{item.name}</Typography>
           <Typography variant="body2" sx={{ pt: 1 }}>
-            {t('common:location')}: {item.bin}
+            {t('common:location')}: {item.bin.toUpperCase()}
           </Typography>
         </Grid>
         <Grid display="flex" alignItems="center" sx={{ pl: 3 }}>

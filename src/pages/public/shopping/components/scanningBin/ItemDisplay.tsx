@@ -52,16 +52,14 @@ export const ItemDisplay: FC<ItemDisplayProps> = (props) => {
   }, [itemsList]);
 
   const onSave = () => {
-    updateCart(itemsList.filter((item) => item.takeAmount > 0));
+    updateCart(itemsList);
     onClose();
   };
 
-  const updateTakeAmount = (amount: number, index: number) => {
-    setItemsList((oldItems) => {
-      const itemsArray = [...oldItems];
-      itemsArray[index].takeAmount = amount;
-      return itemsArray;
-    });
+  const updateTakeAmount = (amount: number, _index: number, id: string) => {
+    setItemsList((oldItems) =>
+      oldItems.map((item) => (item._id === id ? { ...item, takeAmount: amount } : item))
+    );
   };
 
   return (

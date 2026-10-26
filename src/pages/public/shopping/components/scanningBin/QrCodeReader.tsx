@@ -24,7 +24,9 @@ export const QrCodeReader: FC<QrCodeReaderProps> = (props) => {
   };
 
   const handleScan = (scanData: string | null) => {
-    setData(scanData);
+    if (scanData) {
+      setData(scanData);
+    }
   };
 
   return (

@@ -93,7 +93,7 @@ const ShoppingProvider: FC<ShoppingProviderProps> = ({ children }) => {
         } else {
           updatedCart.splice(idx, 1);
         }
-      } else {
+      } else if (item.takeAmount > 0) {
         updatedCart.unshift(item);
       }
     });

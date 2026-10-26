@@ -3,10 +3,10 @@ import { Box } from '@mui/material';
 import { useSnackbar } from 'notistack';
 import React, { useContext, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { getShopper } from 'src/api/shopper';
 import VerifyCode from 'src/components/VerifyCode';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
 import { FormValuesProps, useCodeInput } from 'src/hooks/useCodeInput';
-import {axiosInstance} from 'src/utils/axios';
 
 interface InputReservationNumberProps {
   setError: any;
@@ -24,11 +24,10 @@ export const InputReservationNumber: React.FC<InputReservationNumberProps> = (pr
 
   const onSubmit = async (data: FormValuesProps) => {
     props.setError('');
-    await axiosInstance
-      .get(`/user/${Object.values(data).join('')}`)
+    getShopper({ shopperId: Object.values(data).join('') })
       .then((data) => {
-        setShopper(data.data);
-        enqueueSnackbar(`Welcome ${data.data.firstName}!`);
+        setShopper(data.shopper);
+        enqueueSnackbar(`Welcome ${data.shopper.firstName}!`);
         toggleScanner(true);
       })
       .catch((error) => {

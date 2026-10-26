@@ -50,7 +50,7 @@ export const UpdateUserInfo: FC<UpdateUserInfoProps> = (props) => {
   useEffect(() => {
     if (user) {
       const { classLoad, ...restUser } = user;
-      reset({ ...restUser, classLoad: classLoad.toString() });
+      reset({ ...restUser, classLoad: classLoad?.toString() ?? '' });
     }
   }, [user, methods, reset]);
 

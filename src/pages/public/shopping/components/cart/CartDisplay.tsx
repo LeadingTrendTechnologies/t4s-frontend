@@ -26,21 +26,23 @@ export const CartDisplay = () => {
     setConfirmSave(false);
 
     if (save && shopper) {
-      await mutateAsync({
-        data: {
-          user: {
-            classLoad: shopper.classLoad,
-            email: shopper.email,
-            firstName: shopper.firstName,
-            grade: shopper.grade,
-            lastName: shopper.lastName,
-            school: shopper.school,
-            userId: shopper.shopperId,
-          },
-          items: cart,
+      const checkoutBody: CheckoutBody = {
+        shopper: {
+          classLoad: shopper.classLoad,
+          email: shopper.email ?? '',
+          firstName: shopper.firstName,
+          grade: shopper.grade ?? '',
+          lastName: shopper.lastName ?? '',
+          school: shopper.school ?? '',
+          shopperId: shopper.shopperId,
         },
-      }).then((result) => {
-        localStorage.setItem(storageKeys.checkoutInfo, JSON.stringify(result));
+        items: cart,
+      };
+
+      await mutateAsync({
+        data: checkoutBody,
+      }).then(() => {
+        localStorage.setItem(storageKeys.checkoutInfo, JSON.stringify(checkoutBody));
         navigate(PATH_PAGE.checkoutSuccess, { replace: true });
       });
     }
@@ -77,9 +79,11 @@ export const CartDisplay = () => {
           </Typography>
           <Typography sx={{ fontSize: '1.25rem' }}>{t('common:amount')}</Typography>
         </Grid>
-        {cart.map((item) => (
-          <CartItemDisplay key={item._id} item={item} />
-        ))}
+        {[...cart]
+          .sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()))
+          .map((item) => (
+            <CartItemDisplay key={item._id} item={item} />
+          ))}
       </Grid>
       <Paper
         elevation={10}
