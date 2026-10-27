@@ -13,7 +13,7 @@ import {
 import { useSnackbar } from 'notistack';
 import { FC, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { ModifyType, Row } from 'src/@types/table';
+import { ModifyType } from 'src/@types/table';
 import { Transaction } from 'src/@types/transactions';
 import { deleteTransaction } from 'src/api/transactions';
 import { ResponsiveTable } from 'src/components/table/ResponsiveTable';
@@ -24,6 +24,8 @@ import { ConfirmDeleteTransaction } from '../../modifyTransaction/components/Con
 import RenderComponent, { Status } from 'src/components/RenderComponent';
 import { TableWithSearchLoadingScreen } from 'src/components/loadingScreens';
 import MobileTransactionRow from '../../modifyTransaction/components/MobileTransactionRow';
+import { formatTime } from 'src/utils/formatTime';
+import usePermissions from 'src/hooks/usePermissions';
 
 interface TransactionTableProps {
   transactions: Transaction[];
@@ -34,11 +36,11 @@ interface TransactionTableProps {
 const columns = [
   {
     name: 'Time',
-    key: 'time',
+    value: (row: Transaction) => formatTime(row.createdAt),
   },
   {
     name: 'Name',
-    key: 'name',
+    key: 'fullName',
   },
   {
     name: 'School',
@@ -78,12 +80,13 @@ export const TransactionTable: FC<TransactionTableProps> = ({
   const { enqueueSnackbar } = useSnackbar();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.only('xs'));
+  const { isDirector } = usePermissions();
 
   const [confirmDelete, setConfirmDelete] = useState<boolean>(false);
   const [transactionId, setTransactionId] = useState<string>('');
   const [isDeleting, setIsDeleting] = useState<boolean>(false);
   const [searchText, setSearchText] = useState<string>('');
-  const [data, setData] = useState<Row[]>([]);
+  const [data, setData] = useState<Transaction[]>([]);
 
   useEffect(() => {
     if (transactions) {
@@ -111,12 +114,12 @@ export const TransactionTable: FC<TransactionTableProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchText]);
 
-  const onModify = (type: ModifyType, transaction: Row) => {
+  const onModify = (type: ModifyType, transaction: Transaction) => {
     if (type === ModifyType.Edit) {
       navigate(`${PATH_DASHBOARD.transaction.root}/${transaction._id}`, {
         replace: true,
       });
-    } else {
+    } else if (!isDirector) {
       setTransactionId(transaction._id);
       onToggleConfirmDialog();
     }
@@ -199,17 +202,18 @@ export const TransactionTable: FC<TransactionTableProps> = ({
                 </RenderComponent.Loading>
               </RenderComponent>
             </Grid>
-            <ResponsiveTable
+            <ResponsiveTable<Transaction>
               status={status}
               isEditable
+              canDelete={!isDirector}
               columns={columns}
               rows={data}
               isLoading={isLoading}
               defaultOrderBy="time"
               onModify={onModify}
               defaultOrder="asc"
-              CustomMobileRow={(row: Row) => (
-                <MobileTransactionRow row={row.row} onModify={onModify} />
+              CustomMobileRow={({ row }) => (
+                <MobileTransactionRow row={row} onModify={onModify} />
               )}
             />
           </Card>

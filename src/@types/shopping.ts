@@ -1,10 +1,12 @@
 import { ActionMap } from './auth';
 import { BinItem } from './item';
+import { Transaction } from './transactions';
 
 export interface ShopperResponse {
   shopper: Shopper;
   needsUpdated?: boolean;
   shoppingTimeInMinutes?: number;
+  transactions?: Transaction[];
 }
 
 export type Shopper = {

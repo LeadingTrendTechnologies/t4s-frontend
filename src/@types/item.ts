@@ -16,7 +16,7 @@ export interface Item {
 }
 
 export interface BinItem extends Omit<Item, 'retail' | 'locations' | 'minimum' | 'need' | 'locationKeys' | 'amount'> {
-  takeAmount: number;
+  quantity: number;
   bin: string;
 }
 

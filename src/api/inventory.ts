@@ -7,17 +7,17 @@ interface CartLocation {
 }
 
 export const getInventory = async ({ onlyInStock = false, location, showAdminFields = false }: { onlyInStock?: boolean, location?: string, showAdminFields?: boolean }): Promise<Item[]> => {
-  let url = '/item/list';
+  const params = new URLSearchParams();
   if (onlyInStock) {
-    url += `?onlyInStock=${onlyInStock}`;
+    params.set('onlyInStock', 'true');
   }
   if (location) {
-    url += `&location=${location}`;
+    params.set('location', location);
   }
   if (showAdminFields) {
-    url += `&showAdminFields=${showAdminFields}`;
+    params.set('showAdminFields', 'true');
   }
-  const response = await awsAxiosInstance.get(url);
+  const response = await awsAxiosInstance.get<Item[]>(`/item/list`, { params });
   return response.data;
 };
 

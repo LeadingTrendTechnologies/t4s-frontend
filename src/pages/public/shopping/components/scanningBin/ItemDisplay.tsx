@@ -48,7 +48,7 @@ export const ItemDisplay: FC<ItemDisplayProps> = (props) => {
   }, [items]);
 
   useEffect(() => {
-    setDisableSave(itemsList.some((item) => item.takeAmount > item.limit));
+    setDisableSave(itemsList.some((item) => item.quantity > item.limit));
   }, [itemsList]);
 
   const onSave = () => {

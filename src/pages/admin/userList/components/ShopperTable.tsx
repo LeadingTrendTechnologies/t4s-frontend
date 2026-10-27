@@ -13,11 +13,11 @@ import {
 import { Icon } from '@iconify/react';
 import React, { useState, useEffect } from 'react';
 import { ResponsiveTable } from 'src/components/table/ResponsiveTable';
-import { ModifyType, ResponsiveTableProps, Row } from 'src/@types/table';
+import { ModifyType, ResponsiveTableProps } from 'src/@types/table';
 import { useNavigate } from 'react-router';
-import { ROOTS_DASHBOARD, path } from 'src/routes/paths';
+import { PATH_DASHBOARD } from 'src/routes/paths';
 import { QueryKey, useMutateData } from 'src/hooks/useQueryHook';
-import { deleteUser } from 'src/api/shopper';
+import { deleteShopper } from 'src/api/shopper';
 import { useSnackbar } from 'notistack';
 import RenderComponent from 'src/components/RenderComponent';
 import TableWithSearchLoadingScreen from 'src/components/loadingScreens/TableWithSearchLoadingScreen';
@@ -33,15 +33,15 @@ const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props}
   })
 );
 
-export const ShopperTable: React.FC<ResponsiveTableProps> = (props) => {
+export const ShopperTable: React.FC<ResponsiveTableProps<Shopper>> = (props) => {
   const theme = useTheme();
   const navigate = useNavigate();
   const isMobile = useMediaQuery(theme.breakpoints.only('xs'));
 
-  const { mutateAsync } = useMutateData<{}>(deleteUser, [QueryKey.shoppers]);
+  const { mutateAsync } = useMutateData<{}>(deleteShopper, [QueryKey.shoppers]);
   const { enqueueSnackbar } = useSnackbar();
 
-  const [data, setData] = useState<Row[]>([]);
+  const [data, setData] = useState<Shopper[]>([]);
   const [searchText, setSearchText] = useState<string>('');
   const [deleteItemId, setDeleteItemId] = useState<string>('');
   const [confirmButtonLoading, setConfirmButtonLoading] = useState<boolean>(false);
@@ -72,11 +72,11 @@ export const ShopperTable: React.FC<ResponsiveTableProps> = (props) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchText]);
 
-  const onModify = async (modifyType: ModifyType, item: Row) => {
+  const onModify = async (modifyType: ModifyType, item: Shopper) => {
     if (modifyType === ModifyType.Edit) {
-      navigate(path(ROOTS_DASHBOARD, `/user/${item.userId}/edit`), { replace: true });
+      navigate(PATH_DASHBOARD.shopper.edit(item.shopperId), { replace: true });
     } else {
-      setDeleteItemId(item.userId);
+      setDeleteItemId(item.shopperId);
     }
   };
 
@@ -157,12 +157,12 @@ export const ShopperTable: React.FC<ResponsiveTableProps> = (props) => {
               </RenderComponent>
             </Grid>
 
-            <ResponsiveTable
+            <ResponsiveTable<Shopper>
               {...props}
               rows={data}
               onModify={onModify}
-              CustomMobileRow={(row: Row) => (
-                <ShopperMobileRow shopper={{ ...(row.row as Shopper) }} onModify={onModify} />
+              CustomMobileRow={({ row }: { row: Shopper }) => (
+                <ShopperMobileRow shopper={row} onModify={onModify} />
               )}
             />
           </Card>

@@ -1,5 +1,6 @@
 import { Grid, TableRow, Typography } from '@mui/material';
 import { FC } from 'react';
+import { formatTime } from 'src/utils/formatTime';
 import { ModifyType, Row } from 'src/@types/table';
 import appIcons from 'src/appIcons';
 import Iconify from 'src/components/Iconify';
@@ -24,9 +25,9 @@ const MobileTransactionRow: FC<MobileTransactionRowProps> = ({ row, onModify }) 
         sx={{ p: 3 }}
       >
         <Grid>
-          <Typography variant="caption">{row.time}</Typography>
+          <Typography variant="caption">{formatTime(row.createdAt)}</Typography>
           <Typography variant="h6" sx={{ mr: 2 }}>
-            {row.name}
+            {row.fullName}
           </Typography>
           <Typography variant="subtitle1" style={{ marginBottom: '-4px' }}>
             {row.school}

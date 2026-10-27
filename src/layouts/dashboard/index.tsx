@@ -7,6 +7,7 @@ import { Box } from '@mui/material';
 import useSettings from '../../hooks/useSettings';
 import useResponsive from '../../hooks/useResponsive';
 import useCollapseDrawer from '../../hooks/useCollapseDrawer';
+import usePermissions from '../../hooks/usePermissions';
 // config
 import { HEADER, NAVBAR } from '../../config';
 //
@@ -52,7 +53,34 @@ export default function DashboardLayout() {
 
   const [open, setOpen] = useState(false);
 
+  const { isDirector } = usePermissions();
+
   const verticalLayout = themeLayout === 'vertical';
+
+  if (isDirector) {
+    return (
+      <>
+        <DashboardHeader onOpenSidebar={() => {}} verticalLayout hideNavbar />
+
+        <Box
+          component="main"
+          sx={{
+            px: { lg: 2 },
+            pt: {
+              xs: `${HEADER.MOBILE_HEIGHT + 24}px`,
+              lg: `${HEADER.DASHBOARD_DESKTOP_OFFSET_HEIGHT + 24}px`,
+            },
+            pb: {
+              xs: `${HEADER.MOBILE_HEIGHT + 24}px`,
+              lg: `${HEADER.DASHBOARD_DESKTOP_HEIGHT + 24}px`,
+            },
+          }}
+        >
+          <Outlet />
+        </Box>
+      </>
+    );
+  }
 
   if (verticalLayout) {
     return (

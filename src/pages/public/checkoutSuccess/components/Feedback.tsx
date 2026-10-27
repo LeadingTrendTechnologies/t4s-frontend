@@ -12,9 +12,9 @@ import { useSnackbar } from 'notistack';
 import React, { FC, useState } from 'react';
 import { TransitionProps } from 'react-transition-group/Transition';
 import Iconify from 'src/components/Iconify';
-import {axiosInstance} from 'src/utils/axios';
 import appIcons from '../../../../appIcons';
 import { useTranslation } from 'react-i18next';
+import { sendFeedbackEmail } from 'src/api/email';
 
 const Transition = React.forwardRef(function Transition(
   props: TransitionProps & {
@@ -26,14 +26,11 @@ const Transition = React.forwardRef(function Transition(
 });
 
 interface FeedbackProps {
-  email: string;
-  name: string;
-  school: string;
   id: string;
 }
 
 export const Feedback: FC<FeedbackProps> = (props) => {
-  const { email, name, school, id } = props;
+  const { id } = props;
 
   const { t } = useTranslation(['common', 'checkoutSuccess']);
 
@@ -59,21 +56,10 @@ export const Feedback: FC<FeedbackProps> = (props) => {
   };
 
   const onSubmit = () => {
-    const user = checkboxState
-      ? undefined
-      : {
-          email,
-          name,
-          school,
-          id,
-        };
-
-    axiosInstance.post('/shopping/feedback', {
-      user,
-      feedback: {
-        rating,
-        response: feedbackText,
-      },
+    sendFeedbackEmail({
+      shopperId: checkboxState ? undefined : id,
+      rating: rating ?? 0,
+      feedback: feedbackText ?? '',
     });
 
     enqueueSnackbar(t('checkoutSuccess:feedBack.thankYouForFeedback'));

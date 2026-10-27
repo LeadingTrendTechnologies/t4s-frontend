@@ -37,7 +37,7 @@ export const CheckoutCartItems: FC<CheckoutCartItemsProps> = ({ items }) => {
             <Typography variant="body1" sx={{ pr: 4 }}>
               {item.name}
             </Typography>
-            <Typography variant="body1">{item.takeAmount}</Typography>
+            <Typography variant="body1">{item.quantity}</Typography>
           </Grid>
         ))}
     </Grid>

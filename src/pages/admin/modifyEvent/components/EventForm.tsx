@@ -20,6 +20,7 @@ import { createEvent, updateEvent } from 'src/api/calendar';
 import { useSnackbar } from 'notistack';
 import { useNavigate } from 'react-router';
 import { PATH_DASHBOARD } from 'src/routes/paths';
+import { QueryKey, useInvalidateQueries } from 'src/hooks/useQueryHook';
 
 const EventSchema = Yup.object().shape({
   name: Yup.string().required('Name is required'),
@@ -44,6 +45,11 @@ export const EventForm: FC<EventFormProps> = (props) => {
 
   const navigate = useNavigate();
   const { enqueueSnackbar } = useSnackbar();
+  const invalidateQueries = useInvalidateQueries([
+    QueryKey.adminEvents,
+    QueryKey.events,
+    QueryKey.pastEvents,
+  ]);
 
   const handleChange = (newValue: Date | null, isStart: boolean) => {
     setValue(isStart ? 'start' : 'end', newValue);
@@ -97,7 +103,8 @@ export const EventForm: FC<EventFormProps> = (props) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isNew, event]);
 
-  const requestComplete = (message: string) => {
+  const requestComplete = async (message: string) => {
+    await invalidateQueries();
     enqueueSnackbar(message);
     navigate(PATH_DASHBOARD.calendar.root);
   };
@@ -176,19 +183,21 @@ export const EventForm: FC<EventFormProps> = (props) => {
               label="Start Date*"
               value={values.start}
               onChange={(date: any) => handleChange(date, true)}
+              disabled={!isNew}
               renderInput={(params) => <TextField {...params} />}
             />
             <DateTimePicker
               label="End Date*"
               value={values.end}
               onChange={(date: any) => handleChange(date, false)}
+              disabled={!isNew}
               renderInput={(params) => (
                 <TextField {...params} error={!!endDateError} helperText={endDateError} />
               )}
             />
             {!isNew && (
               <Typography variant="subtitle2">
-                Changing times will clear all reservations
+                Reservations: {event.reservationCount ?? 0}
               </Typography>
             )}
           </Stack>

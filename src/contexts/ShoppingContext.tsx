@@ -88,12 +88,12 @@ const ShoppingProvider: FC<ShoppingProviderProps> = ({ children }) => {
     items.forEach((item) => {
       const idx = updatedCart.findIndex((cartItem: BinItem) => cartItem._id === item._id);
       if (idx >= 0) {
-        if (item.takeAmount > 0) {
+        if (item.quantity > 0) {
           updatedCart.splice(idx, 1, item);
         } else {
           updatedCart.splice(idx, 1);
         }
-      } else if (item.takeAmount > 0) {
+      } else if (item.quantity > 0) {
         updatedCart.unshift(item);
       }
     });

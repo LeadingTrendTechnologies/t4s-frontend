@@ -25,7 +25,14 @@ const Transition = React.forwardRef(function Transition(
 
 interface DisplayShopper extends Shopper {
   label: string;
+  key: string;
 }
+
+const toDisplayShopper = (shopper: Shopper): DisplayShopper => ({
+  ...shopper,
+  label: `${shopper.firstName} ${shopper.lastName}`,
+  key: shopper.shopperId ?? `${shopper.firstName} ${shopper.lastName}-${shopper.grade}`,
+});
 
 interface SelectShopperDialogProps {
   openDialog: boolean;
@@ -44,37 +51,26 @@ export const SelectShopperDialog: FC<SelectShopperDialogProps> = (props) => {
   const [shoppersList, setShoppersList] = useState<DisplayShopper[]>([]);
 
   useEffect(() => {
-    setShopperSelected(
-      selectedShopper
-        ? {
-            ...selectedShopper,
-            label: `${selectedShopper?.firstName} ${selectedShopper?.lastName}`,
-          }
-        : null
-    );
+    setShopperSelected(selectedShopper ? toDisplayShopper(selectedShopper) : null);
   }, [selectedShopper]);
 
   useEffect(() => {
     setShoppersList(() =>
       shoppers
-        ? shoppers
-            .map((shopper: Shopper) => ({
-              ...shopper,
-              label: `${shopper.firstName} ${shopper.lastName}`,
-            }))
-            .sort((a, b) => a.label.localeCompare(b.label))
+        ? shoppers.map(toDisplayShopper).sort((a, b) => a.label.localeCompare(b.label))
         : []
     );
   }, [shoppers]);
 
   const onCancel = () => {
-    setSelectedShopper(null);
+    setShopperSelected(selectedShopper ? toDisplayShopper(selectedShopper) : null);
     handleClose();
   };
 
   const onSave = () => {
     if (shopperSelected) {
-      const { label, ...restShopper } = shopperSelected;
+      const { label, key, ...restShopper } = shopperSelected;
+      setSelectedShopper(restShopper);
       onShopperChange(restShopper);
     }
   };
@@ -88,7 +84,7 @@ export const SelectShopperDialog: FC<SelectShopperDialogProps> = (props) => {
         aria-labelledby="form-dialog-title"
       >
         <Grid sx={{ width: isMobile ? '90vw' : '500px' }}>
-          <DialogTitle id="form-dialog-title">Select a User</DialogTitle>
+          <DialogTitle id="form-dialog-title">Select a Shopper</DialogTitle>
           <DialogContent>
             <Autocomplete
               value={shopperSelected}
@@ -98,8 +94,14 @@ export const SelectShopperDialog: FC<SelectShopperDialogProps> = (props) => {
                 }
               }}
               options={shoppersList}
+              isOptionEqualToValue={(option, value) => option.key === value.key}
+              renderOption={(optionProps, option) => (
+                <li {...optionProps} key={option.key}>
+                  {option.label}
+                </li>
+              )}
               renderInput={(params) => (
-                <TextField {...params} label="User" fullWidth sx={{ mt: 2 }} />
+                <TextField {...params} label="Shopper" fullWidth sx={{ mt: 2 }} />
               )}
             />
           </DialogContent>

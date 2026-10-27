@@ -1,5 +1,7 @@
 // routes
 import { PATH_DASHBOARD } from '../../../routes/paths';
+// hooks
+import usePermissions from '../../../hooks/usePermissions';
 // components
 import SvgIconStyle from '../../../components/SvgIconStyle';
 
@@ -76,5 +78,20 @@ const navConfig = [
   // APP
   // ----------------------------------------------------------------------
 ];
+
+export function useNavConfig() {
+  const { isDirector } = usePermissions();
+
+  if (!isDirector) {
+    return navConfig;
+  }
+
+  return navConfig
+    .map((group) => ({
+      ...group,
+      items: group.items.filter((item) => item.path === PATH_DASHBOARD.transaction.list),
+    }))
+    .filter((group) => group.items.length > 0);
+}
 
 export default navConfig;

@@ -1,29 +1,27 @@
 import { Container } from '@mui/material';
-import { useCallback, useEffect, useState } from 'react';
+import { useState } from 'react';
 import HeaderBreadcrumbs from 'src/components/HeaderBreadcrumbs';
 import useSettings from 'src/hooks/useSettings';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import Page from 'src/components/Page';
 import { ReservationTable } from 'src/pages/public/reserveSpot/components/ReservationTable';
-import { Reservation } from 'src/@types/reservation';
-import { getEvents } from 'src/api/calendar';
-import { deleteReservation, getReservations } from 'src/api/reservation';
-import { Event } from 'src/@types/calendar';
-import { ModifyType, Row } from 'src/@types/table';
+import { deleteEventReservation, getEventReservationList, getEvents } from 'src/api/calendar';
+import { Event, EventReservation } from 'src/@types/calendar';
+import { ModifyType } from 'src/@types/table';
 import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
-import { socket } from 'src/socket';
-import socketIO from 'src/models/socketIO';
 import { useSnackbar } from 'notistack';
 import { Status } from 'src/components/RenderComponent';
+import { formatTime } from 'src/utils/formatTime';
+import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
 
 const columns = [
   {
     name: 'ID',
-    key: 'userId',
+    key: 'shopperId',
   },
   {
     name: 'Time Slot',
-    key: 'timeSlot',
+    value: (row: EventReservation) => `${formatTime(row.createdAt)}`
   },
   {
     name: 'First Name',
@@ -47,91 +45,36 @@ const ReservationList = () => {
   const { themeStretch } = useSettings();
   const { enqueueSnackbar } = useSnackbar();
 
-  const [events, setEvents] = useState<Event[]>([]);
-  const [selectedEvent, setSelectedEvent] = useState<string>('');
-  const [reservations, setReservations] = useState<Reservation[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<boolean>(false);
   const [confirmButtonLoading, setConfirmButtonLoading] = useState<boolean>(false);
   const [deleteId, setDeleteId] = useState<string>('');
 
-  const onReservationChange = (operationType: string, document: any) => {
-    if (document) {
-      switch (operationType) {
-        case socketIO.reservation.create:
-          setReservations((totalItems) => {
-            const reservationList = [...totalItems];
-            reservationList.push(document);
-            return reservationList;
-          });
-          break;
-
-        case socketIO.reservation.delete:
-          setReservations((totalItems) => {
-            const reservationList = [...totalItems];
-
-            const index = reservationList.findIndex((item) => item._id === document._id);
-            reservationList.splice(index, 1);
-            return reservationList;
-          });
-          break;
-
-        case socketIO.reservation.update:
-          setReservations((totalItems) => {
-            const reservationList = [...totalItems];
-
-            const index = reservationList.findIndex((item) => item._id === document._id);
-            reservationList[index] = document;
-            return reservationList;
-          });
-          break;
-        default:
-          break;
+  const { data: events = [], isLoading: isEventsLoading } = useGetData<Event[]>(QueryKey.events, getEvents,
+    {onSuccess: (data: Event[]) => {
+      if (data && data.length > 0) {
+        setSelectedEvent(data[0] ?? null);
       }
-    }
+    }}
+  );
+  const selectedEventId = selectedEvent?._id ?? '';
+  const {
+    data: reservations = [],
+    isLoading: isReservationsLoading,
+    refetch: refetchReservations,
+  } = useGetData<EventReservation[]>(
+    [QueryKey.reservations, selectedEventId],
+    () => getEventReservationList(selectedEventId),
+    { enabled: !!selectedEventId, staleTime: Infinity }
+  );
+
+  const updateSelectedEvent = (eventId: string) => {
+    setSelectedEvent(() => events.find((event) => event._id === eventId) ?? null);
   };
 
-  useEffect(() => {
-    // eslint-disable-next-line
-    let mounted = true;
-    getEvents({}).then((res) => {
-      setEvents(res);
-      if (res && res.length > 0) {
-        setSelectedEvent(res[0]._id);
-      } else {
-        setIsLoading(false);
-      }
-    });
-
-    socket.on('reservationUpdate', (data) => {
-      onReservationChange(data.operationType, data.document);
-    });
-
-    return () => {
-      // eslint-disable-next-line
-      mounted = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    if (selectedEvent) {
-      setIsLoading(true);
-      getReservations(selectedEvent).then((res) => {
-        if (res) {
-          setReservations(res);
-          setIsLoading(false);
-        }
-      });
-    }
-  }, [selectedEvent]);
-
-  const updateSelectedEvent = useCallback((eventId: string) => {
-    setSelectedEvent(() => eventId);
-  }, []);
-
-  const onModifyItem = (modifyType: ModifyType, row: Row) => {
+  const onModifyItem = (modifyType: ModifyType, row: EventReservation) => {
     if (modifyType === ModifyType.Delete) {
-      setDeleteId(row._id);
+      setDeleteId(row.shopperId);
       setConfirmDelete(true);
     }
   };
@@ -144,8 +87,9 @@ const ReservationList = () => {
 
   const onDelete = () => {
     setConfirmButtonLoading(true);
-    deleteReservation(deleteId)
-      .then(() => {
+    deleteEventReservation(selectedEventId, deleteId)
+      .then(async () => {
+        await refetchReservations();
         enqueueSnackbar('Delete success!');
       })
       .catch(() => {
@@ -179,9 +123,9 @@ const ReservationList = () => {
             status={Status.success}
             columns={columns}
             rows={reservations}
-            isLoading={isLoading}
+            isLoading={isEventsLoading || isReservationsLoading}
             events={events}
-            selectedEvent={selectedEvent}
+            selectedEvent={selectedEvent?._id ?? ''}
             updateSelectedEvent={updateSelectedEvent}
             deleteOnly={true}
             onModify={onModifyItem}

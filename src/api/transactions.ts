@@ -1,22 +1,26 @@
 import { Transaction, TransactionBody } from 'src/@types/transactions';
-import {axiosInstance} from 'src/utils/axios';
+import { awsAxiosInstance } from 'src/utils/axios';
 
-export const getTransactions = async (eventId: string) => {
-  const response = await axiosInstance.get(`/transaction/${eventId}/list`);
+export const getTransactions = async ({ includeItems = false }: { includeItems?: boolean } = {}): Promise<Transaction[]> => {
+  const params = new URLSearchParams();
+  if (includeItems) {
+    params.set('includeItems', 'true');
+  }
+  const response = await awsAxiosInstance.get<Transaction[]>(`/transaction/list`, { params });
   return response.data;
 };
 
 export const getTransaction = async (transactionId: string) => {
-  const response = await axiosInstance.get(`/transaction/${transactionId}`);
+  const response = await awsAxiosInstance.get<Transaction>(`/transaction/${transactionId}`);
   return response.data;
 };
 
 export const deleteTransaction = async (transactionId: string) => {
-  await axiosInstance.delete(`/transaction/${transactionId}`);
+  await awsAxiosInstance.delete(`/transaction/${transactionId}`);
 };
 
 export const createTransaction = async (transactionBody: TransactionBody) => {
-  const response = await axiosInstance.post(`/transaction`, transactionBody);
+  const response = await awsAxiosInstance.post<string>(`/transaction`, transactionBody);
   return response.data;
 };
 
@@ -25,7 +29,7 @@ export const updateTransaction = async (
   oldTransaction: Transaction,
   newTransaction: Transaction
 ) => {
-  await axiosInstance.put(`/transaction/${id}`, {
+  await awsAxiosInstance.put(`/transaction/${id}`, {
     oldTransaction,
     newTransaction,
   });

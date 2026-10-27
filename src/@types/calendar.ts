@@ -1,7 +1,5 @@
 import { EventInput } from '@fullcalendar/common';
 
-// ----------------------------------------------------------------------
-
 export type CalendarView = 'dayGridMonth' | 'timeGridWeek' | 'timeGridDay' | 'listWeek';
 
 export type CalendarState = {
@@ -25,6 +23,16 @@ export interface Event {
   end: string;
   spot: string;
   availableSpots?: AvailableSpots;
+  reservationCount?: number;
+}
+
+export interface EventReservation {
+  createdAt: string;
+  shopperId: string;
+  firstName: string;
+  lastName: string;
+  school: string;
+  email: string;
 }
 
 export interface ModifyEvent extends Omit<Event, 'start' | 'end'> {

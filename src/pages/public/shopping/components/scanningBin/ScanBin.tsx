@@ -27,7 +27,7 @@ export const ScanBin = () => {
           const binItems: BinItem[] = items
             .map((item: Item) => ({
                 ...item,
-                takeAmount: cart.find((cartItem: BinItem) => cartItem._id === item._id)?.takeAmount ?? 0,
+                quantity: cart.find((cartItem: BinItem) => cartItem._id === item._id)?.quantity ?? 0,
                 bin: result,
               }))
             .sort((a: Item, b: Item) => a.name.toLowerCase() > b.name.toLowerCase() ? 1 : -1);

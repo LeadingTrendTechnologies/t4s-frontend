@@ -15,7 +15,7 @@ import {
   Tooltip,
 } from '@mui/material';
 import { FC, useMemo, useState } from 'react';
-import { Event } from 'src/@types/calendar';
+import { Event, EventReservation } from 'src/@types/calendar';
 import { ResponsiveTableProps } from 'src/@types/table';
 import { ResponsiveTable } from 'src/components/table/ResponsiveTable';
 import { Icon } from '@iconify/react';
@@ -28,7 +28,7 @@ const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props}
   })
 );
 
-interface ReservationTableProps extends ResponsiveTableProps {
+interface ReservationTableProps extends ResponsiveTableProps<EventReservation> {
   events: Event[];
   selectedEvent: string;
   updateSelectedEvent: (eventId: string) => void;
@@ -46,7 +46,7 @@ export const ReservationTable: FC<ReservationTableProps> = (props) => {
 
   const rows = useMemo(() => {
     if (searchText) {
-      return props.rows.filter((row) => {
+      return props.rows.filter((row: EventReservation) => {
         const rowValues = Object.values(row);
         for (let index = 0; index < rowValues.length; index++) {
           if (JSON.stringify(rowValues[index]).toLowerCase().includes(searchText.toLowerCase())) {
@@ -153,7 +153,7 @@ export const ReservationTable: FC<ReservationTableProps> = (props) => {
             )}
           </Grid>
 
-          <ResponsiveTable {...props} rows={rows} />
+          <ResponsiveTable<EventReservation> {...props} rows={rows} />
         </Card>
       </ContentStyle>
     </Container>

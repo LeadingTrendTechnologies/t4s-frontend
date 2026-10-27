@@ -59,6 +59,7 @@ export function DesktopTable<T extends Row = Row>(props: TableProps<T>) {
     rows,
     defaultOrder = 'asc',
     deleteOnly = false,
+    canDelete = true,
   } = props;
   const { t } = useTranslation(['common']);
   const { page, order, orderBy, rowsPerPage, selected, onSort, onChangePage, onChangeRowsPerPage } =
@@ -106,10 +107,15 @@ export function DesktopTable<T extends Row = Row>(props: TableProps<T>) {
                         ))}
                         {isEditable && onModify && !deleteOnly && (
                           <TableCell align="right">
-                            <ModifyItemTableCell index={idx} onModify={onModify} row={row} />
+                            <ModifyItemTableCell
+                              index={idx}
+                              onModify={onModify}
+                              row={row}
+                              canDelete={canDelete}
+                            />
                           </TableCell>
                         )}
-                        {onModify && deleteOnly && (
+                        {onModify && deleteOnly && canDelete && (
                           <TableCell>
                             <Tooltip title="Delete">
                               <Button

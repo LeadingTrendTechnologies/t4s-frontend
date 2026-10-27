@@ -23,6 +23,7 @@ export function MobileTable<T extends Row = Row>(props: TableProps<T>) {
     isEditable = false,
     onModify,
     deleteOnly = false,
+    canDelete = true,
     CustomMobileRow,
   } = props;
   const { t } = useTranslation(['common']);
@@ -64,6 +65,7 @@ export function MobileTable<T extends Row = Row>(props: TableProps<T>) {
                           rowIdx={rowIdx}
                           isEditable={isEditable}
                           deleteOnly={deleteOnly}
+                          canDelete={canDelete}
                           rowLength={rows.length}
                           onModify={onModify}
                           key={`row-${rowIdx}`}

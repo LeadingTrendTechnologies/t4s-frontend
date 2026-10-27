@@ -9,6 +9,7 @@ import LogoOnlyLayout from '../layouts/LogoOnlyLayout';
 // guards
 import GuestGuard from '../guards/GuestGuard';
 import AuthGuard from '../guards/AuthGuard';
+import AdminAccessGuard from '../guards/AdminAccessGuard';
 // import RoleBasedGuard from '../guards/RoleBasedGuard';
 // config
 import { PATH_AFTER_LOGIN } from '../config';
@@ -40,7 +41,9 @@ export default function Router() {
       path: 'admin',
       element: (
         <AuthGuard>
-          <DashboardLayout />
+          <AdminAccessGuard>
+            <DashboardLayout />
+          </AdminAccessGuard>
         </AuthGuard>
       ),
       children: [
@@ -50,9 +53,9 @@ export default function Router() {
         { path: 'reservation', element: <ReservationList /> },
 
         {
-          path: 'user',
+          path: 'shopper',
           children: [
-            { element: <Navigate to="/admin/user/profile" replace />, index: true },
+            { element: <Navigate to="/admin/shopper/list" replace />, index: true },
             { path: 'list', element: <UserList /> },
             { path: 'new', element: <UserCreate /> },
             { path: ':userId/edit', element: <UserCreate /> },

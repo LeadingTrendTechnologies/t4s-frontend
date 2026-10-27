@@ -4,6 +4,8 @@ import { styled } from '@mui/material/styles';
 import { Box, Link, Typography } from '@mui/material';
 // routes
 import { PATH_DASHBOARD } from '../../../routes/paths';
+// hooks
+import usePermissions from '../../../hooks/usePermissions';
 // components
 import MyAvatar from '../../../components/MyAvatar';
 
@@ -27,12 +29,14 @@ type Props = {
 };
 
 export default function NavbarAccount({ isCollapse }: Props) {
+  const { isDirector } = usePermissions();
+
   return (
     <Link
       underline="none"
       color="inherit"
       component={RouterLink}
-      to={PATH_DASHBOARD.general.settings}
+      to={isDirector ? PATH_DASHBOARD.transaction.list : PATH_DASHBOARD.general.settings}
     >
       <RootStyle
         sx={{

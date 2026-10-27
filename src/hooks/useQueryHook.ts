@@ -13,6 +13,8 @@ export enum QueryKey {
   transaction = 'transaction',
   getTransactions = 'get-transactions',
   pastEvents = 'past-events',
+  shopper = 'shopper',
+  reservations = 'reservations',
 }
 
 export const useGetData = <T>(key: any, api: (params?: any) => any, settings?: any) =>

@@ -1,5 +1,4 @@
 import { Button, Container, Stack } from '@mui/material';
-import { useEffect, useState } from 'react';
 import HeaderBreadcrumbs from 'src/components/HeaderBreadcrumbs';
 import Iconify from 'src/components/Iconify';
 import Page from 'src/components/Page';
@@ -7,11 +6,8 @@ import useSettings from 'src/hooks/useSettings';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import { Link as RouterLink } from 'react-router-dom';
 import { Transaction } from 'src/@types/transactions';
-import { getEvents } from 'src/api/calendar';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
-import { Event } from 'src/@types/calendar';
 import { getTransactions } from 'src/api/transactions';
-import { formatTime } from 'src/utils/formatTime';
 import appIcons from 'src/appIcons';
 import { Status } from '../../../components/RenderComponent';
 import { TransactionTable } from './components/TransactionTable';
@@ -19,65 +15,14 @@ import { TransactionTable } from './components/TransactionTable';
 const TransactionList = () => {
   const { themeStretch } = useSettings();
 
-  const [transactions, setTransactions] = useState<Transaction[]>([]);
-  const [event, setEvent] = useState<Event | null>(null);
-  const [status, setStatus] = useState<Status>(Status.loading);
-
   const {
-    data: events,
-    isLoading: isLoadingEvents,
-    status: eventStatus,
-  } = useGetData<Event[]>(QueryKey.events, getEvents);
-  const {
-    data: transactionsData,
-    isLoading: isLoadingTransactions,
-    status: transactionStatus,
+    data: transactions = [],
+    isLoading,
+    status,
     refetch: refetchTransactions,
-    isFetching: isFetchingTransactions,
-  } = useGetData<Transaction[]>(
-    [QueryKey.getTransactions, event?._id || 'needs-event'],
-    () => getTransactions(event?._id || 'needs-event'),
-    {
-      enabled: !isLoadingEvents,
-      select: (data: Transaction[]) => {
-        if (!data) return [];
-
-        return data.map((transaction: Transaction) => {
-          const { createdAt, ...restTransaction } = transaction;
-          return {
-            ...restTransaction,
-            time: formatTime(createdAt),
-          };
-        });
-      },
-    }
-  );
-
-  useEffect(() => {
-    if (events) {
-      setEvent(events[0]);
-    }
-  }, [events]);
-
-  useEffect(() => {
-    if (transactionsData) {
-      setTransactions(transactionsData);
-    }
-  }, [transactionsData]);
-
-  useEffect(() => {
-    if (
-      eventStatus === Status.loading ||
-      transactionStatus === Status.loading ||
-      isFetchingTransactions
-    ) {
-      setStatus(Status.loading);
-    } else if (eventStatus === Status.success && transactionStatus === Status.success) {
-      setStatus(Status.success);
-    } else if (eventStatus === Status.error || transactionStatus === Status.error) {
-      setStatus(Status.error);
-    }
-  }, [eventStatus, transactionStatus, isFetchingTransactions]);
+  } = useGetData<Transaction[]>(QueryKey.getTransactions, getTransactions, {
+    refetchOnWindowFocus: true,
+  });
 
   return (
     <Page title="Transaction: List">
@@ -106,9 +51,9 @@ const TransactionList = () => {
           }
         />
         <TransactionTable
-          status={status}
+          status={status as Status}
           transactions={transactions}
-          isLoading={isLoadingEvents || isLoadingTransactions}
+          isLoading={isLoading}
         />
       </Container>
     </Page>

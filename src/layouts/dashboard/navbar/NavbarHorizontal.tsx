@@ -7,7 +7,7 @@ import { HEADER } from '../../../config';
 // components
 import { NavSectionHorizontal } from '../../../components/nav-section';
 //
-import navConfig from './NavConfig';
+import { useNavConfig } from './NavConfig';
 
 // ----------------------------------------------------------------------
 
@@ -28,6 +28,8 @@ const RootStyle = styled(AppBar)(({ theme }) => ({
 // ----------------------------------------------------------------------
 
 function NavbarHorizontal() {
+  const navConfig = useNavConfig();
+
   return (
     <RootStyle>
       <Container maxWidth={false}>

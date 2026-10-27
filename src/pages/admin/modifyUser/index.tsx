@@ -5,14 +5,13 @@ import { PATH_DASHBOARD } from 'src/routes/paths';
 import useSettings from 'src/hooks/useSettings';
 import Page from 'src/components/Page';
 import HeaderBreadcrumbs from 'src/components/HeaderBreadcrumbs';
-import { useEffect, useState } from 'react';
-import { User, UserWithTransactions } from 'src/@types/user';
-import { getUserWithPastTransactions } from 'src/api/shopper';
 import { UserPastTransactions } from 'src/pages/admin/modifyUser/components/UserPastTransactions';
-import { Transaction } from 'src/@types/transactions';
 import appIcons from 'src/appIcons';
 import Iconify from 'src/components/Iconify';
 import UserNewEditForm from './components/UserNewEditForm';
+import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
+import { ShopperResponse } from 'src/@types/shopping';
+import { getShopper } from 'src/api/shopper';
 
 export default function UserCreate() {
   const { themeStretch } = useSettings();
@@ -23,58 +22,24 @@ export default function UserCreate() {
 
   const isEdit = pathname.includes('edit');
 
-  const [user, setUser] = useState<User>({
-    _id: '',
-    userId: '',
-    firstName: '',
-    lastName: '',
-    grade: '',
-    classLoad: undefined,
-    school: '',
-    email: '',
-    createdAt: '',
-    updatedAt: '',
-    __v: '',
-  });
-
-  const [transactions, setTransactions] = useState<Transaction[]>([]);
-  const [name, setName] = useState<string>('');
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-
   const navigate = useNavigate();
 
-  useEffect(() => {
-    if (userId) {
-      setIsLoading(true);
-      getUserWithPastTransactions(userId)
-        .then((userResponse: UserWithTransactions) => {
-          setName(`${userResponse.user.firstName} ${userResponse.user.lastName}`);
-          setUser(userResponse.user);
-          setTransactions(userResponse.transactions);
-        })
-        .catch((err: any) => {
-          console.log(err);
-        })
-        .finally(() => {
-          setIsLoading(false);
-        });
-    } else {
-      setIsLoading(false);
-      setUser({
+  const { data, isLoading } = useGetData<ShopperResponse>([QueryKey.shopper, userId], () => getShopper({ shopperId: userId, showAdminFields: true }), {
+    enabled: !!userId,
+    defaultData: {
+      shopper: {
         _id: '',
-        userId: '',
+        shopperId: '',
         firstName: '',
         lastName: '',
         grade: '',
         classLoad: undefined,
         school: '',
         email: '',
-        createdAt: '',
-        updatedAt: '',
-        __v: '',
-      });
-    }
-  }, [userId]);
+      },
+      transactions: [],
+    },
+  });
 
   return (
     <Page title="Shopper: Create a new shopper">
@@ -84,7 +49,7 @@ export default function UserCreate() {
           links={[
             { name: 'Dashboard', href: PATH_DASHBOARD.root },
             { name: 'Shopper', href: PATH_DASHBOARD.shopper.list },
-            { name: !isEdit ? 'New shopper' : capitalCase(name) },
+            { name: !isEdit ? 'New shopper' : capitalCase(data?.shopper?.firstName ?? '') + ' ' + capitalCase(data?.shopper?.lastName ?? '') },
           ]}
         />
         <Grid
@@ -97,8 +62,8 @@ export default function UserCreate() {
             Back
           </Button>
         </Grid>
-        <UserNewEditForm isEdit={isEdit} currentUser={user} isLoading={isLoading} />
-        {isEdit && <UserPastTransactions transactions={transactions} />}
+        <UserNewEditForm isEdit={isEdit} currentShopper={isEdit ? data?.shopper : undefined} isLoading={isLoading} />
+        {isEdit && <UserPastTransactions transactions={data?.transactions ?? []} />}
       </Container>
     </Page>
   );

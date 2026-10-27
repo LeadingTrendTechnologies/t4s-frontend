@@ -119,11 +119,13 @@ function AuthProvider({ children }: AuthProviderProps) {
             }
             try {
               const attributes = await getUserAttributes(user);
-              const token = session.getAccessToken().getJwtToken();
+              const accessToken = session.getAccessToken();
+              const token = accessToken.getJwtToken();
+              const groups: string[] = accessToken.payload['cognito:groups'] ?? [];
               setSession(token);
               dispatch({
                 type: Types.auth,
-                payload: { isAuthenticated: true, user: attributes },
+                payload: { isAuthenticated: true, user: { ...attributes, groups } },
               });
               resolve({
                 user,

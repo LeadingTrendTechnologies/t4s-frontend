@@ -63,9 +63,6 @@ const CheckoutSuccess = () => {
             </Card>
             <Grid sx={{ mt: 3 }}>
               <Feedback
-                name={checkoutInfo.shopper.firstName}
-                school={checkoutInfo.shopper.school ?? ''}
-                email={checkoutInfo.shopper.email ?? ''}
                 id={checkoutInfo.shopper.shopperId}
               />
             </Grid>

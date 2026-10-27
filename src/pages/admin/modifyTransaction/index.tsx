@@ -1,5 +1,4 @@
 import { Button, Container, Grid } from '@mui/material';
-import { useEffect, useState } from 'react';
 import { useLocation, useParams, useNavigate } from 'react-router';
 import { Transaction } from 'src/@types/transactions';
 import { getTransaction } from 'src/api/transactions';
@@ -12,12 +11,13 @@ import { useGetData, QueryKey } from 'src/hooks/useQueryHook';
 import useSettings from 'src/hooks/useSettings';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import useResponsive from 'src/hooks/useResponsive';
+import usePermissions from 'src/hooks/usePermissions';
 import { TransactionDetails } from './components/TransactionDetails';
 import { Shopper } from 'src/@types/shopping';
 
 export const defaultTransaction: Transaction = {
   _id: '',
-  name: '',
+  fullName: '',
   email: '',
   grade: '',
   school: '',
@@ -34,29 +34,20 @@ const ModifyTransaction = () => {
   const { themeStretch } = useSettings();
   const navigate = useNavigate();
   const isMobile = useResponsive('down', 'sm');
+  const { isDirector } = usePermissions();
 
   const isNew = pathname.includes('new');
-
-  const [transaction, setTransaction] = useState<Transaction | undefined>();
-  const [isLoading, setIsLoading] = useState<boolean>(!isNew);
 
   const { data: shoppers = [] } = useGetData<Shopper[]>(QueryKey.shoppers, getShoppers, {
     enabled: isNew,
   });
 
-  useEffect(() => {
-    if (!isNew) {
-      getTransaction(id).then((response) => {
-        const transaction = response;
-        transaction.items = response.items.sort((a: any, b: any) => a.name.localeCompare(b.name));
-        setTransaction(response);
-        setIsLoading(false);
-      });
-    } else {
-      setTransaction(defaultTransaction);
+  const { data: transaction, isLoading } = useGetData<Transaction>([QueryKey.transaction, id ?? ''], () => getTransaction(id ?? ''), {
+      enabled: !!id && !isNew,
+      defaultData: defaultTransaction,
+      refetchOnWindowFocus: true,
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isNew]);
+  );
 
   return (
     <Page title={`Transaction: ${isNew ? 'Create a transaction' : 'Edit transaction'}`}>
@@ -66,10 +57,10 @@ const ModifyTransaction = () => {
           links={[
             { name: 'Dashboard', href: PATH_DASHBOARD.root },
             { name: 'Transaction', href: PATH_DASHBOARD.transaction.list },
-            { name: isNew ? 'New Transaction' : transaction?.name || 'Edit Transaction' },
+            { name: isNew ? 'New Transaction' : transaction?.fullName || 'Edit Transaction' },
           ]}
         />
-        {isMobile && (
+        {(isMobile || isDirector) && (
           <Grid
             sx={{
               pb: 3,

@@ -1,3 +1,4 @@
+import { Shopper } from './shopping';
 import { Transaction } from './transactions';
 
 export type User = {
@@ -19,4 +20,4 @@ export type UserWithTransactions = {
   transactions: Transaction[];
 };
 
-export type UserRequestBody = Omit<User, '_id' | 'userId' | 'createdAt' | 'updatedAt' | '__v'>;
+export type ShopperRequestBody = Omit<Shopper, '_id' | 'shopperId' | 'createdAt' | 'updatedAt' | '__v'>;

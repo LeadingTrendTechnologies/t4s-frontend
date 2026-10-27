@@ -33,7 +33,7 @@ export const CartItemDisplay: FC<CartItemDisplayProps> = (props) => {
         </Grid>
         <Grid display="flex" alignItems="center" sx={{ pl: 3 }}>
           <Chip
-            label={item.takeAmount}
+            label={item.quantity}
             sx={{ mr: 1, borderRadius: '5px', backgroundColor: '#D7AB4E', color: 'white' }}
           />
           <Button sx={{ color: 'black' }}>

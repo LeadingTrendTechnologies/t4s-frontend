@@ -1,6 +1,6 @@
 import { Accordion, AccordionSummary, Typography, AccordionDetails, Grid } from '@mui/material';
 import { FC } from 'react';
-import { Transaction } from 'src/@types/transactions';
+import { Transaction, TransactionItem } from 'src/@types/transactions';
 import Iconify from 'src/components/Iconify';
 import { fDateTimeWithoutTime } from 'src/utils/formatTime';
 
@@ -9,7 +9,7 @@ interface PastTransactionProps {
 }
 
 export const PastTransaction: FC<PastTransactionProps> = ({ transaction }) => {
-  const items = transaction.items.sort((a: any, b: any) => (a.name < b.name ? -1 : 1));
+  const items = transaction.items?.sort((a: any, b: any) => (a.name < b.name ? -1 : 1)) ?? [];
   const half = Math.ceil(items.length / 2);
   const firstHalf = items.slice(0, half);
   const secondHalf = items.slice(half);
@@ -24,16 +24,16 @@ export const PastTransaction: FC<PastTransactionProps> = ({ transaction }) => {
       <AccordionDetails>
         <Grid container>
           <Grid item xs={12} sm={6}>
-            {firstHalf.map((item) => (
+            {firstHalf.map((item: TransactionItem) => (
               <Typography sx={{ my: 1 }} key={item._id}>
-                {item.name} x{item.takeAmount}
+                {item.name} x{item.quantity}
               </Typography>
             ))}
           </Grid>
           <Grid item xs={12} sm={6}>
             {secondHalf.map((item) => (
               <Typography sx={{ my: 1 }} key={item._id}>
-                {item.name} x{item.takeAmount}
+                {item.name} x{item.quantity}
               </Typography>
             ))}
           </Grid>

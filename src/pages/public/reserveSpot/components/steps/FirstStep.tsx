@@ -51,7 +51,7 @@ export const FirstStep: FC<FirstStepProps> = (props) => {
   const { t } = useTranslation(['reservation']);
 
   const [updateInfo, setUpdateInfo] = useState<boolean>(false);
-  const [tempUser, setTempUser] = useState<Shopper>();
+  const [tempShopper, setTempShopper] = useState<Shopper>();
 
   const toggleUpdateInfo = () => {
     setUpdateInfo(!updateInfo);
@@ -72,7 +72,7 @@ export const FirstStep: FC<FirstStepProps> = (props) => {
         setUser(shopper);
 
         if (!needsUpdated) {
-          setTempUser(shopper);
+          setTempShopper(shopper);
         }
       })
       .catch((error) => {
@@ -84,7 +84,7 @@ export const FirstStep: FC<FirstStepProps> = (props) => {
 
   return (
     <>
-      <UpdateUserInfo toggleOpen={toggleUpdateInfo} open={updateInfo} user={tempUser} />
+      <UpdateUserInfo toggleOpen={toggleUpdateInfo} open={updateInfo} shopper={tempShopper} />
       <Grid sx={{ mt: 4 }}>
         <InfoContainer
           container

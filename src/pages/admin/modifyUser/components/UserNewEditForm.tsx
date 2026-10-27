@@ -7,15 +7,16 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { LoadingButton } from '@mui/lab';
 import { Box, Button, Card, Grid, Skeleton, Stack } from '@mui/material';
 import { PATH_DASHBOARD } from 'src/routes/paths';
-import { User, UserRequestBody } from 'src/@types/user';
+import { User, ShopperRequestBody } from 'src/@types/user';
 import { FormProvider, RHFSelect, RHFTextField } from 'src/components/hook-form';
 import { QueryKey, useGetData, useMutateData } from 'src/hooks/useQueryHook';
 import { getSchoolsNames } from 'src/api/schools';
-import { createUser, deleteUser, updateUser } from 'src/api/shopper';
+import { createUser, deleteShopper, updateUser } from 'src/api/shopper';
 import useResponsive from 'src/hooks/useResponsive';
 import appIcons from 'src/appIcons';
 import Iconify from 'src/components/Iconify';
 import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
+import { Shopper } from 'src/@types/shopping';
 
 interface FormValuesProps extends Omit<User, 'classLoad'> {
   classLoad: string;
@@ -23,7 +24,7 @@ interface FormValuesProps extends Omit<User, 'classLoad'> {
 
 type Props = {
   isEdit: boolean;
-  currentUser?: User;
+  currentShopper?: Shopper;
   isLoading: boolean;
 };
 
@@ -53,17 +54,20 @@ const grades = [
   '12th',
 ];
 
-export default function UserNewEditForm({ isEdit, currentUser, isLoading }: Props) {
+export default function UserNewEditForm({ isEdit, currentShopper, isLoading }: Props) {
   const navigate = useNavigate();
   const { enqueueSnackbar } = useSnackbar();
   const { data } = useGetData<string[]>(QueryKey.schools, getSchoolsNames);
   const isMobile = useResponsive('down', 'sm');
 
-  const { mutateAsync: modifyUser } = useMutateData<UserRequestBody>(updateUser, [QueryKey.shoppers]);
-  const { mutateAsync: createUserMutation } = useMutateData<UserRequestBody>(createUser, [
+  const { mutateAsync: modifyUser } = useMutateData<ShopperRequestBody>(updateUser, [
+    QueryKey.shoppers,
+    QueryKey.shopper,
+  ]);
+  const { mutateAsync: createUserMutation } = useMutateData<ShopperRequestBody>(createUser, [
     QueryKey.shoppers,
   ]);
-  const { mutateAsync: deleteUserMutation } = useMutateData<any>(deleteUser, [QueryKey.shoppers]);
+  const { mutateAsync: deleteUserMutation } = useMutateData<any>(deleteShopper, [QueryKey.shoppers]);
 
   const [schools, setSchools] = useState<string[]>([]);
   const [confirmDelete, setConfirmDelete] = useState<boolean>(false);
@@ -71,17 +75,17 @@ export default function UserNewEditForm({ isEdit, currentUser, isLoading }: Prop
 
   const defaultValues = useMemo(
     () => ({
-      firstName: currentUser?.firstName || '',
-      lastName: currentUser?.lastName || '',
-      email: currentUser?.email || '',
-      _id: currentUser?._id || '',
-      userId: currentUser?.userId || '',
-      grade: currentUser?.grade || '',
-      classLoad: currentUser?.classLoad?.toString() || '',
-      school: currentUser?.school || '',
+      firstName: currentShopper?.firstName || '',
+      lastName: currentShopper?.lastName || '',
+      email: currentShopper?.email || '',
+      _id: currentShopper?._id || '',
+      shopperId: currentShopper?.shopperId || '',
+      grade: currentShopper?.grade || '',
+      classLoad: currentShopper?.classLoad?.toString() || '',
+      school: currentShopper?.school || '',
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [currentUser]
+    [currentShopper]
   );
 
   const methods = useForm<FormValuesProps>({
@@ -102,16 +106,16 @@ export default function UserNewEditForm({ isEdit, currentUser, isLoading }: Prop
   }, [data]);
 
   useEffect(() => {
-    if (isEdit && currentUser) {
+    if (isEdit && currentShopper) {
       reset(defaultValues);
     }
     if (!isEdit) {
       reset(defaultValues);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isEdit, currentUser]);
+  }, [isEdit, currentShopper]);
 
-  const makeApiRequest = async (data: UserRequestBody, id: string) => {
+  const makeApiRequest = async (data: ShopperRequestBody, id: string) => {
     if (id) {
       await modifyUser({ id, data });
     } else {
@@ -122,7 +126,7 @@ export default function UserNewEditForm({ isEdit, currentUser, isLoading }: Prop
   const onSubmit = async (data: FormValuesProps) => {
     try {
       const { classLoad, ...restData } = data;
-      const body: UserRequestBody = {
+      const body: ShopperRequestBody = {
         firstName: restData.firstName,
         lastName: restData.lastName,
         grade: restData.grade,
@@ -131,8 +135,8 @@ export default function UserNewEditForm({ isEdit, currentUser, isLoading }: Prop
         email: restData.email,
       };
 
-      await makeApiRequest(body, restData.userId);
-      enqueueSnackbar(!isEdit ? 'User created successfully!' : 'User updated successfully!');
+      await makeApiRequest(body, isEdit ? currentShopper?.shopperId ?? '' : '');
+      enqueueSnackbar(!isEdit ? 'Shopper created successfully!' : 'Shopper updated successfully!');
       navigate(PATH_DASHBOARD.shopper.list, { replace: true });
     } catch (error) {
       console.log(error);
@@ -141,13 +145,13 @@ export default function UserNewEditForm({ isEdit, currentUser, isLoading }: Prop
 
   const onDelete = () => {
     setConfirmButtonLoading(true);
-    deleteUserMutation({ id: currentUser?.userId ?? '' })
+    deleteUserMutation({ id: currentShopper?.shopperId ?? '' })
       .then(() => {
         enqueueSnackbar('Delete success!');
         navigate(PATH_DASHBOARD.shopper.list);
       })
       .catch(() => {
-        enqueueSnackbar('Error when trying to delete user. Please try again.', {
+        enqueueSnackbar('Error when trying to delete shopper. Please try again.', {
           variant: 'error',
         });
       })
@@ -165,8 +169,8 @@ export default function UserNewEditForm({ isEdit, currentUser, isLoading }: Prop
     <>
       <MemoizedConfirmDialog
         open={confirmDelete}
-        title="Delete User"
-        subtitle="Are you sure you want to delete this user?"
+        title="Delete Shopper"
+        subtitle="Are you sure you want to delete this shopper?"
         onConfirm={onDelete}
         onCancel={onCancelDelete}
         confirmButtonText="Delete"
@@ -262,7 +266,7 @@ export default function UserNewEditForm({ isEdit, currentUser, isLoading }: Prop
                       variant="contained"
                       loading={isSubmitting}
                     >
-                      {!isEdit ? 'Create User' : 'Save Changes'}
+                      {!isEdit ? 'Create Shopper' : 'Save Changes'}
                     </LoadingButton>
                   </Stack>
                 </Grid>

@@ -35,7 +35,7 @@ const ReserveSpot = () => {
   const [spotsList, setSpotsList] = useState<AvailableSpots>({});
 
   const { data } = useGetData<Event>(`${QueryKey.event}/${params.eventId}`, () =>
-    getEvent(params.eventId || ''),
+    getEvent({ id: params.eventId || '' }),
     {
       onSuccess: (data: Event) => {
         setSpotsList(data?.availableSpots ?? {} as AvailableSpots);

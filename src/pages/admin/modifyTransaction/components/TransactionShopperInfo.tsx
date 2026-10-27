@@ -5,6 +5,7 @@ import { Transaction } from 'src/@types/transactions';
 import appIcons from 'src/appIcons';
 import Iconify from 'src/components/Iconify';
 import useResponsive from 'src/hooks/useResponsive';
+import usePermissions from 'src/hooks/usePermissions';
 import { formatTime } from 'src/utils/formatTime';
 import { SelectShopperDialog } from './SelectShopperDialog';
 import { Shopper } from 'src/@types/shopping';
@@ -40,6 +41,7 @@ export const TransactionShopperInfo: FC<TransactionUserInfosProps> = (props) => 
     isSaving,
   } = props;
   const isMobile = useResponsive('down', 'sm');
+  const { isDirector } = usePermissions();
 
   const [addShopper, setAddShopper] = useState<boolean>(false);
 
@@ -93,18 +95,20 @@ export const TransactionShopperInfo: FC<TransactionUserInfosProps> = (props) => 
         <Stack sx={{ width: isMobile ? '100%' : '50%' }}>
           <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1 }}>
             <Typography variant="h6" sx={{ color: 'text.disabled' }}>
-              User:
+              Shopper:
             </Typography>
 
-            <Button
-              size="small"
-              startIcon={<Iconify icon={isNew ? appIcons.editPencil : appIcons.trash} />}
-              onClick={addUserClick}
-            >
-              {isNew ? 'Select User' : 'Delete Transaction'}
-            </Button>
+            {(isNew || !isDirector) && (
+              <Button
+                size="small"
+                startIcon={<Iconify icon={isNew ? appIcons.editPencil : appIcons.trash} />}
+                onClick={addUserClick}
+              >
+                {isNew ? 'Select Shopper' : 'Delete Transaction'}
+              </Button>
+            )}
           </Stack>
-          {transactionInfo.shopperId !== undefined ? (
+          {!!selectedShopper?.shopperId ? (
             <>
               {transactionInfo.createdAt && (
                 <Typography variant="subtitle2">
@@ -113,21 +117,21 @@ export const TransactionShopperInfo: FC<TransactionUserInfosProps> = (props) => 
               )}
 
               <Typography variant="subtitle2" sx={{ mt: 0.5 }}>
-                <b>Name:</b> {transactionInfo.name}
+                <b>Name:</b> {selectedShopper.firstName} {selectedShopper.lastName}
               </Typography>
               <Typography variant="body2" sx={{ mt: 0.5 }}>
-                <b>Email:</b> {transactionInfo.email}
+                <b>Email:</b> {selectedShopper.email}
               </Typography>
               <Typography variant="body2" sx={{ mt: 0.5 }}>
-                <b>School:</b> {transactionInfo.school}
+                <b>School:</b> {selectedShopper.school}
               </Typography>
 
               <Typography variant="body2" sx={{ mt: 0.5 }}>
-                <b>Grade:</b> {transactionInfo.grade}
+                <b>Grade:</b> {selectedShopper.grade}
               </Typography>
             </>
           ) : (
-            <Typography>No user data</Typography>
+            <Typography>No shopper data</Typography>
           )}
         </Stack>
         <Stack sx={{ width: '50%' }} alignItems="flex-end">

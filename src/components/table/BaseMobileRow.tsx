@@ -11,6 +11,7 @@ interface BaseMobileRowProps<T extends Row = Row> {
   isEditable: boolean;
   onModify?: (modifyType: ModifyType, row: T) => void;
   deleteOnly: boolean;
+  canDelete?: boolean;
   rowLength: number;
 }
 function BaseMobileRow<T extends Row = Row>(props: BaseMobileRowProps<T>) {
@@ -44,11 +45,16 @@ function BaseMobileRow<T extends Row = Row>(props: BaseMobileRowProps<T>) {
       >
         <TableCell component="th" scope="row" />
         <TableCell align="right">
-          <ModifyItemTableCell index={props.rowIdx} onModify={props.onModify} row={props.row} />
+          <ModifyItemTableCell
+            index={props.rowIdx}
+            onModify={props.onModify}
+            row={props.row}
+            canDelete={props.canDelete}
+          />
         </TableCell>
       </TableRow>
     )}
-    {props.onModify && props.deleteOnly && (
+    {props.onModify && props.deleteOnly && props.canDelete !== false && (
       <TableRow
         sx={{
           borderBottom: 'thin solid rgba(0, 0, 0, 0.12)',

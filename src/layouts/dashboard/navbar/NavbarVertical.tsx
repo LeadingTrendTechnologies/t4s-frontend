@@ -15,7 +15,7 @@ import Logo from '../../../components/Logo';
 import Scrollbar from '../../../components/Scrollbar';
 import { NavSectionVertical } from '../../../components/nav-section';
 //
-import navConfig from './NavConfig';
+import { useNavConfig } from './NavConfig';
 import NavbarAccount from './NavbarAccount';
 import CollapseButton from './CollapseButton';
 
@@ -41,6 +41,8 @@ export default function NavbarVertical({ isOpenSidebar, onCloseSidebar }: Props)
   const theme = useTheme();
 
   const { pathname } = useLocation();
+
+  const navConfig = useNavConfig();
 
   const isDesktop = useResponsive('up', 'lg');
 

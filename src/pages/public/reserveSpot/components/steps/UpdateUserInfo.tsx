@@ -21,16 +21,16 @@ import { FormProvider, RHFTextField } from '../../../../../components/hook-form'
 import { useUserInfoInput } from '../../../../../hooks/useUserInfoInput';
 import { LoadingButton } from '@mui/lab';
 import { updateUser } from '../../../../../api/shopper';
-import { UserRequestBody } from '../../../../../@types/user';
+import { ShopperRequestBody } from '../../../../../@types/user';
 import { useTranslation } from 'react-i18next';
 
 interface UpdateUserInfoProps {
   open: boolean;
-  user?: Shopper;
+  shopper?: Shopper;
   toggleOpen: () => void;
 }
 export const UpdateUserInfo: FC<UpdateUserInfoProps> = (props) => {
-  const { open, user, toggleOpen } = props;
+  const { open, shopper, toggleOpen } = props;
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.only('xs'));
   const { t } = useTranslation(['common', 'reservation']);
@@ -43,16 +43,16 @@ export const UpdateUserInfo: FC<UpdateUserInfoProps> = (props) => {
   const [schools, setSchools] = useState<string[]>([]);
 
   const onSubmit = (data: any) => {
-    updateUser(data.userId, data as UserRequestBody);
+    updateUser(data.userId, data as ShopperRequestBody);
     toggleOpen();
   };
 
   useEffect(() => {
-    if (user) {
-      const { classLoad, ...restUser } = user;
-      reset({ ...restUser, classLoad: classLoad?.toString() ?? '' });
+    if (shopper) {
+      const { classLoad, ...restShopper } = shopper;
+      reset({ ...restShopper, classLoad: classLoad?.toString() ?? '' });
     }
-  }, [user, methods, reset]);
+  }, [shopper, methods, reset]);
 
   useEffect(() => {
     if (data) {
