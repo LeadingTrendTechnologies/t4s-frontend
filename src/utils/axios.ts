@@ -23,4 +23,24 @@ awsAxiosInstance.interceptors.response.use(
   (error) => Promise.reject((error.response && error.response.data) || 'Something went wrong')
 );
 
+export const getApiErrorMessage = (error: unknown, fallback = 'Something went wrong') => {
+  if (typeof error === 'string') {
+    return error || fallback;
+  }
+
+  if (error && typeof error === 'object') {
+    const body = error as { error?: unknown; message?: unknown };
+
+    if (typeof body.error === 'string' && body.error) {
+      return body.error;
+    }
+
+    if (typeof body.message === 'string' && body.message) {
+      return body.message;
+    }
+  }
+
+  return fallback;
+};
+
 export { axiosInstance, awsAxiosInstance };

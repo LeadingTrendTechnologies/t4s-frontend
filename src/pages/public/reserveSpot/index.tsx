@@ -7,6 +7,7 @@ import { useGetData, QueryKey } from 'src/hooks/useQueryHook';
 import { fDateTime, formatTime } from 'src/utils/formatTime';
 import { useNavigate, useParams } from 'react-router';
 import { createReservation } from 'src/api/reservation';
+import { getApiErrorMessage } from 'src/utils/axios';
 import { MakeReservation } from 'src/pages/public/reserveSpot/components/MakeReservation';
 import { Shopper } from 'src/@types/shopping';
 import { ReservationBody } from 'src/@types/reservation';
@@ -57,7 +58,9 @@ const ReserveSpot = () => {
           setReservationSaved(true);
           return '';
         })
-        .catch((error: any) => error.message);
+        .catch((error: unknown) =>
+          getApiErrorMessage(error, 'Error when making reservation. Please try again.')
+        );
 
       return response;
     }

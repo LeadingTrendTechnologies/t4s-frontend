@@ -75,10 +75,13 @@ export const MakeReservation: FC<MakeReservationProps> = (props) => {
       setActiveStep((prevActiveStep) => prevActiveStep + 1);
     } else {
       setIsSaving(true);
-      const response = await makeReservation(user, selectedTime);
-      if (response) {
-        setMessage(response);
-        setGotInfoSuccessfully(false);
+      try {
+        const response = await makeReservation(user, selectedTime);
+        if (response) {
+          setMessage(response);
+          setGotInfoSuccessfully(false);
+        }
+      } finally {
         setIsSaving(false);
       }
     }
