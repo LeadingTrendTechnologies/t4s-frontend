@@ -1,40 +1,21 @@
 {
   "name": "Tools-4-Schools",
-  "author": "minimals.cc",
-  "version": "3.4.2",
+  "author": "Logan Troyer",
+  "version": "4.0.0",
   "description": "Supporting local teachers with the tools to help children succeed in the classroom.",
   "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
-    "start": "react-app-rewired start",
-    "build": "react-app-rewired build",
-    "eject": "react-scripts eject",
+    "start": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
     "lint": "eslint --ext .ts,.tsx ./src",
     "lint:fix": "eslint --fix --ext .ts,.tsx ./src",
     "clear-all": "rm -rf build node_modules",
-    "re-start": "rm -rf build node_modules && yarn install && yarn start",
-    "re-build": "rm -rf build node_modules && yarn install && yarn build"
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app"
-    ]
-  },
-  "babel": {
-    "presets": [
-      "@babel/preset-react"
-    ]
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+    "re-start": "rm -rf build node_modules && npm install && npm start",
+    "re-build": "rm -rf build node_modules && npm install && npm run build"
   },
   "dependencies": {
     "@emotion/cache": "^11.7.1",
@@ -55,9 +36,7 @@
     "@types/react-qr-reader": "^2.1.4",
     "amazon-cognito-identity-js": "^5.2.8",
     "apexcharts": "^3.33.2",
-    "assert": "^2.0.0",
     "axios": "^0.26.1",
-    "browserify-zlib": "^0.2.0",
     "buffer": "^6.0.3",
     "caniuse-lite": "^1.0.30001819",
     "change-case": "^4.1.2",
@@ -78,10 +57,8 @@
     "mapbox-gl": "^2.7.0",
     "notistack": "^2.0.3",
     "nprogress": "^0.2.0",
-    "process": "^0.11.10",
     "qrcode.react": "^4.2.0",
     "react": "^17.0.2",
-    "react-app-rewired": "^2.2.1",
     "react-calendar": "^3.7.0",
     "react-dom": "^17.0.2",
     "react-helmet-async": "^1.2.3",
@@ -94,14 +71,11 @@
     "react-quill": "^2.0.0-beta.4",
     "react-router": "^6.2.2",
     "react-router-dom": "^6.2.2",
-    "react-scripts": "^5.0.0",
     "simplebar": "^5.3.6",
     "simplebar-react": "^2.3.6",
     "socket.io-client": "^4.5.1",
-    "stream-browserify": "^3.0.0",
     "stylis": "^4.0.13",
     "stylis-plugin-rtl": "^2.1.1",
-    "util": "^0.12.4",
     "web-vitals": "^2.1.4",
     "yup": "^0.32.11"
   },
@@ -118,6 +92,7 @@
     "@types/react-lazy-load-image-component": "^1.5.2",
     "@typescript-eslint/eslint-plugin": "^5.12.1",
     "@typescript-eslint/parser": "^5.12.1",
+    "@vitejs/plugin-react": "^6.1.2",
     "eslint": "^8.9.0",
     "eslint-config-airbnb": "19.0.4",
     "eslint-config-airbnb-typescript": "^16.1.0",
@@ -131,6 +106,8 @@
     "eslint-plugin-react": "^7.28.0",
     "eslint-plugin-react-hooks": "4.3.0",
     "prettier": "^2.5.1",
-    "typescript": "^4.5.5"
+    "typescript": "^4.5.5",
+    "vite": "^8.3.5",
+    "vite-plugin-node-polyfills": "^0.28.0"
   }
 }

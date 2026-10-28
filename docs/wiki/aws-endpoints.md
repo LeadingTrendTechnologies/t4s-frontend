@@ -4,8 +4,8 @@ The app talks to two hosts.
 
 | Client | Base URL | Auth | Defined in |
 | --- | --- | --- | --- |
-| `axiosInstance` | `REACT_APP_HOST_API_KEY` (`HOST_API`) | `Authorization: Bearer <access_token>` after login | `src/utils/axios.ts` |
-| `awsAxiosInstance` | `REACT_APP_AWS_API` (`AWS_API`) | `x-api-key: REACT_APP_AWS_API_KEY` | `src/utils/axios.ts` |
+| `axiosInstance` | `VITE_HOST_API_KEY` (`HOST_API`) | `Authorization: Bearer <access_token>` after login | `src/utils/axios.ts` |
+| `awsAxiosInstance` | `VITE_AWS_API` (`AWS_API`) | `x-api-key: VITE_AWS_API_KEY` | `src/utils/axios.ts` |
 
 Login (`src/utils/jwt.ts`) writes the bearer token onto `axiosInstance` only. A call switched to `awsAxiosInstance` keeps the API key and drops the JWT unless that header is added there too.
 

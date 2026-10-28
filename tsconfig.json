@@ -1,10 +1,11 @@
 {
   "compilerOptions": {
     "baseUrl": ".",
-    "target": "es5",
+    "target": "es2020",
     "lib": [
-      "es6",
-      "dom"
+      "es2020",
+      "dom",
+      "dom.iterable"
     ],
     "strict": true,
     "noEmit": true,
@@ -23,6 +24,7 @@
     "useUnknownInCatchVariables": false,
     "allowSyntheticDefaultImports": true,
     "forceConsistentCasingInFileNames": true,
+    "types": ["vite/client"],
   },
   "include": [
     "src/**/*.ts",

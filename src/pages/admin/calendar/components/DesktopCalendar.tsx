@@ -1,3 +1,5 @@
+// Must load before any @fullcalendar plugin, or the plugins throw under Vite.
+import '@fullcalendar/react/dist/vdom';
 import FullCalendar, { EventClickArg, EventDropArg } from '@fullcalendar/react';
 import { Card, Container, Stack, StackProps, styled } from '@mui/material';
 import React, { FC, useEffect, useRef, useState } from 'react';
