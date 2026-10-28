@@ -4,7 +4,6 @@ import Router from './routes';
 import ThemeProvider from './theme';
 // components
 import RtlLayout from './components/RtlLayout';
-import { ChartStyle } from './components/chart';
 import ScrollToTop from './components/ScrollToTop';
 import { ProgressBarStyle } from './components/ProgressBar';
 import NotistackProvider from './components/NotistackProvider';
@@ -27,7 +26,6 @@ export default function App() {
               <NotistackProvider>
                 <MotionLazyContainer>
                   <ProgressBarStyle />
-                  <ChartStyle />
                   <ScrollToTop />
                   <ShoppingProvider>
                     <Router />

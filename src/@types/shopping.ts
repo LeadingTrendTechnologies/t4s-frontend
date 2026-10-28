@@ -3,6 +3,8 @@ import { BinItem } from './item';
 import { Shopper } from './shopper';
 import { Transaction } from './transactions';
 
+export type { Shopper };
+
 export interface ShopperResponse {
   shopper: Shopper;
   needsUpdated?: boolean;
@@ -17,11 +19,6 @@ export interface ShoppingState {
   timer: string | null;
   shopper: Shopper | null;
   showScanner: boolean;
-}
-
-export interface TimerState {
-  minutes: number;
-  seconds: number;
 }
 
 export interface ShoppingContextType extends ShoppingState {

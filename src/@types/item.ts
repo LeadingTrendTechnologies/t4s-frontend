@@ -20,10 +20,6 @@ export interface BinItem extends Omit<Item, 'retail' | 'locations' | 'minimum' |
   bin: string;
 }
 
-export interface AddItem extends Item {
-  isChecked: boolean;
-}
-
 export interface AdminInputItem extends Omit<Item, 'limit' | 'retail' | 'minimum' | 'locationKeys' | 'amount'> {
   minimum: number | null;
   limit: number | null;

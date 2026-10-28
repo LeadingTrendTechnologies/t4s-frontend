@@ -2,25 +2,6 @@ import { useState } from 'react';
 
 // ----------------------------------------------------------------------
 
-export type UseTableProps = {
-  dense: boolean;
-  page: number;
-  setPage: React.Dispatch<React.SetStateAction<number>>;
-  rowsPerPage: number;
-  order: 'asc' | 'desc';
-  orderBy: string;
-  //
-  selected: string[];
-  setSelected: React.Dispatch<React.SetStateAction<string[]>>;
-  onSelectRow: (id: string) => void;
-  onSelectAllRows: (checked: boolean, newSelecteds: string[]) => void;
-  //
-  onSort: (id: string) => void;
-  onChangePage: (event: unknown, newPage: number) => void;
-  onChangeRowsPerPage: (event: React.ChangeEvent<HTMLInputElement>) => void;
-  onChangeDense: (event: React.ChangeEvent<HTMLInputElement>) => void;
-};
-
 export type Props = {
   defaultDense?: boolean;
   defaultOrder?: 'asc' | 'desc';
@@ -147,8 +128,4 @@ export function getComparator<Key extends keyof any>(
   return order === 'desc'
     ? (a, b) => descendingComparator(a, b, orderBy)
     : (a, b) => -descendingComparator(a, b, orderBy);
-}
-
-export function emptyRows(page: number, rowsPerPage: number, arrayLength: number) {
-  return page > 0 ? Math.max(0, (1 + page) * rowsPerPage - arrayLength) : 0;
 }

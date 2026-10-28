@@ -14,11 +14,6 @@ export const COGNITO_API = {
   clientId: import.meta.env.VITE_AWS_COGNITO_CLIENT_ID,
 };
 
-export const AUTH0_API = {
-  clientId: import.meta.env.VITE_AUTH0_CLIENT_ID,
-  domain: import.meta.env.VITE_AUTH0_DOMAIN,
-};
-
 export const GOOGLE_MAPS = import.meta.env.VITE_GOOGLE_MAPS;
 
 // ROOT PATH AFTER LOGIN SUCCESSFUL

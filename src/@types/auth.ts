@@ -33,12 +33,3 @@ export type AWSCognitoContextType = {
   ) => Promise<unknown>;
   logout: VoidFunction;
 };
-
-export type Auth0ContextType = {
-  isAuthenticated: boolean;
-  isInitialized: boolean;
-  user: AuthUser;
-  method: 'auth0';
-  login: () => Promise<void>;
-  logout: VoidFunction;
-};

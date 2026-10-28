@@ -15,11 +15,6 @@ export interface Column<T extends Row = Row> {
   value?: (row: T) => string;
 }
 
-export interface EditProps<T extends Row = Row> {
-  item: T;
-  onModify: (arg0: ModifyType, arg1: T) => void;
-}
-
 export interface ResponsiveTableProps<T extends Row = Row> {
   columns: Column<T>[];
   rows: T[];

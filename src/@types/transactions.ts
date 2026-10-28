@@ -15,10 +15,6 @@ export interface Transaction {
   shopperDetails?: Shopper;
 }
 
-export interface TransactionDisplay extends Omit<Transaction, 'createdAt'> {
-  time: string;
-}
-
 export interface TransactionItem extends Omit<BinItem, 'bin' | 'description'> {
   itemId: string;
   _id: string;
