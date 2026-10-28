@@ -136,7 +136,7 @@ const InventoryList = Loadable(lazy(() => import('../pages/admin/inventory')));
 const ModifyInventory = Loadable(lazy(() => import('../pages/admin/modifyItem')));
 
 // USER
-const ShopperList = Loadable(lazy(() => import('../pages/admin/modifyShopper')));
+const ShopperList = Loadable(lazy(() => import('../pages/admin/shopperList')));
 const ShopperCreate = Loadable(lazy(() => import('../pages/admin/modifyShopper')));
 
 // APP
