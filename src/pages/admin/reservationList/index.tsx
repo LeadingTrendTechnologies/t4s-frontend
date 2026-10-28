@@ -51,11 +51,13 @@ const ReservationList = () => {
   const [deleteId, setDeleteId] = useState<string>('');
 
   const { data: events = [], isLoading: isEventsLoading } = useGetData<Event[]>(QueryKey.events, getEvents,
-    {onSuccess: (data: Event[]) => {
+    {
+      onSuccess: (data: Event[]) => {
       if (data && data.length > 0) {
         setSelectedEvent(data[0] ?? null);
       }
-    }}
+    },
+  }
   );
   const selectedEventId = selectedEvent?._id ?? '';
   const {

@@ -45,21 +45,13 @@ export const TransactionDetails: FC<TransactionDetailsProps> = (props) => {
   }, [transaction]);
 
   useEffect(() => {
-    const itemWithAmount: boolean = transactionInfo.items?.every(
-      (currentItem) => currentItem.quantity && currentItem.quantity > 0
-    ) ?? false;
+    const hasItemWithAmount: boolean =
+      transactionInfo.items?.some((currentItem) => currentItem.quantity > 0) ?? false;
 
-    if (isNew) {
-      setDisableSaveButton(
-        !itemWithAmount ||
-          JSON.stringify(transaction.items) === JSON.stringify(transactionInfo.items)
-      );
-    } else {
-      setDisableSaveButton(
-        !itemWithAmount ||
-          JSON.stringify(transaction.items) === JSON.stringify(transactionInfo.items)
-      );
-    }
+    setDisableSaveButton(
+      !hasItemWithAmount ||
+        JSON.stringify(transaction.items) === JSON.stringify(transactionInfo.items)
+    );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [transactionInfo]);
 
@@ -74,16 +66,19 @@ export const TransactionDetails: FC<TransactionDetailsProps> = (props) => {
   };
 
   const onSave = async () => {
-    setIsSaving(true);
     const { items, ...resetTransaction } = transactionInfo;
 
     const itemsWithAmounts = items?.filter((item) => item.quantity > 0) ?? [];
 
+    if (!itemsWithAmounts.length) {
+      requestFailed('Transaction must have at least one item with an amount.');
+      return;
+    }
+
+    setIsSaving(true);
+
     if (transactionInfo._id) {
-      await updateTransaction(transactionInfo._id, transaction, {
-        ...resetTransaction,
-        items: itemsWithAmounts,
-      })
+      await updateTransaction(transactionInfo._id, itemsWithAmounts)
         .then(async () => {
           requestComplete('Transaction successfully updated!');
           await invalidateQueries();

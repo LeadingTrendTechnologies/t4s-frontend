@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { useCallback } from 'react';
 
 export enum QueryKey {
+  reservationEmailText = 'reservation-email-text',
   schools = 'schools',
   userInventory = 'user-Inventory',
   adminInventory = 'admin-Inventory',

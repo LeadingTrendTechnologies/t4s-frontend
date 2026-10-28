@@ -45,7 +45,6 @@ const ModifyTransaction = () => {
   const { data: transaction, isLoading } = useGetData<Transaction>([QueryKey.transaction, id ?? ''], () => getTransaction(id ?? ''), {
       enabled: !!id && !isNew,
       defaultData: defaultTransaction,
-      refetchOnWindowFocus: true,
     }
   );
 

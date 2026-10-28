@@ -1,4 +1,4 @@
-import { Transaction, TransactionBody } from 'src/@types/transactions';
+import { Transaction, TransactionBody, TransactionItem } from 'src/@types/transactions';
 import { awsAxiosInstance } from 'src/utils/axios';
 
 export const getTransactions = async ({ includeItems = false }: { includeItems?: boolean } = {}): Promise<Transaction[]> => {
@@ -26,11 +26,9 @@ export const createTransaction = async (transactionBody: TransactionBody) => {
 
 export const updateTransaction = async (
   id: string,
-  oldTransaction: Transaction,
-  newTransaction: Transaction
+  items: TransactionItem[],
 ) => {
   await awsAxiosInstance.put(`/transaction/${id}`, {
-    oldTransaction,
-    newTransaction,
+    items,
   });
 };

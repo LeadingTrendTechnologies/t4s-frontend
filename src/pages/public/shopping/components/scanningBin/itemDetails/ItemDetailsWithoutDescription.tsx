@@ -54,9 +54,8 @@ export const ItemDetailsWithoutDescription: FC<ItemDetailsWithoutDescriptionProp
         )}
       </Grid>
       <Grid display="flex" alignItems="center">
-        <Button sx={{ mr: -1, minWidth: 'auto', color: 'black' }}>
+        <Button sx={{ mr: -1, minWidth: 'auto', color: 'black' }} onClick={decreaseAmount}>
           <Iconify
-            onClick={decreaseAmount}
             icon={appIcons.minus}
             height={27}
             width={27}
@@ -80,9 +79,8 @@ export const ItemDetailsWithoutDescription: FC<ItemDetailsWithoutDescriptionProp
           error={!!error}
           helperText={error}
         />
-        <Button sx={{ ml: -1, minWidth: 'auto', color: 'black' }}>
+        <Button sx={{ ml: -1, minWidth: 'auto', color: 'black' }} onClick={increaseAmount}>
           <Iconify
-            onClick={increaseAmount}
             icon={appIcons.plus}
             height={27}
             width={27}

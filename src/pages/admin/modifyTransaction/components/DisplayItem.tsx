@@ -21,46 +21,34 @@ export const DisplayItem: FC<DisplayItemProps> = (props) => {
 
   useEffect(() => {
     if (editItems) {
-      setAmount(item.quantity > 0 ? item.quantity.toString() : '');
+      // Keep an empty input empty while the user is typing, since '' and 0 are equivalent.
+      setAmount((oldAmount) => (+oldAmount === item.quantity ? oldAmount : item.quantity.toString()));
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [editItems, item.quantity]);
 
-  const updateTakeAmount = (amount: number) => {
-    setTransactionInfo((oldState) => {
-      const itemIdx = (oldState.items ?? []).findIndex((currentItem) => currentItem._id === item._id);
-      const updatedItems = (oldState.items ?? []).slice();
-      updatedItems[itemIdx] = { ...updatedItems[itemIdx], quantity: amount };
-
-      return {
-        ...oldState,
-        items: updatedItems,
-      };
-    });
+  const updateTakeAmount = (getAmount: (currentAmount: number) => number) => {
+    setTransactionInfo((oldState) => ({
+      ...oldState,
+      items: (oldState.items ?? []).map((currentItem) =>
+        currentItem._id === item._id
+          ? { ...currentItem, quantity: Math.max(0, getAmount(currentItem.quantity ?? 0)) }
+          : currentItem
+      ),
+    }));
   };
 
   const increaseAmount = () => {
-    let numberAmount = +amount;
-    numberAmount += 1;
-    updateTakeAmount(numberAmount);
-    setAmount(numberAmount.toString());
+    updateTakeAmount((currentAmount) => currentAmount + 1);
   };
 
   const decreaseAmount = () => {
-    let numberAmount = +amount;
-    if (numberAmount !== 0) {
-      numberAmount -= 1;
-      updateTakeAmount(numberAmount);
-      setAmount(numberAmount.toString());
-    }
+    updateTakeAmount((currentAmount) => currentAmount - 1);
   };
 
   const onChange = (event: any) => {
-    setAmount(event.target.value);
-    if (event.target.value) {
-      const newAmount = +event.target.value;
-      updateTakeAmount(newAmount);
-    }
+    const { value } = event.target;
+    setAmount(value);
+    updateTakeAmount(() => (value ? +value : 0));
   };
 
   const onDelete = () => {
