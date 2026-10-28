@@ -21,7 +21,7 @@ import { useNavigate } from 'react-router';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import { ModifyItemProvider } from 'src/contexts/ModifyItemContext';
 import { LoadingButton } from '@mui/lab';
-import download from 'downloadjs';
+// import download from 'downloadjs';
 import RenderComponent from '../../../../components/RenderComponent';
 import TableWithSearchLoadingScreen from '../../../../components/loadingScreens/TableWithSearchLoadingScreen';
 import { MobileInventoryRow } from './MobileInventoryRow';
