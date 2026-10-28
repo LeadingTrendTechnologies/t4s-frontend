@@ -7,7 +7,7 @@ import { createTransaction, deleteTransaction, updateTransaction } from 'src/api
 import useResponsive from 'src/hooks/useResponsive';
 import usePermissions from 'src/hooks/usePermissions';
 import { QueryKey, useInvalidateQueries } from 'src/hooks/useQueryHook';
-import { defaultTransaction } from 'src/pages/admin/modifyTransaction';
+import { defaultTransaction } from '../defaultTransaction';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import { ConfirmDeleteTransaction } from './ConfirmDeleteTransaction';
 import { TransactionItemDisplay } from './TransactionItemDisplay';

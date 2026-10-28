@@ -5,15 +5,15 @@ import { PATH_DASHBOARD } from 'src/routes/paths';
 import useSettings from 'src/hooks/useSettings';
 import Page from 'src/components/Page';
 import HeaderBreadcrumbs from 'src/components/HeaderBreadcrumbs';
-import { UserPastTransactions } from 'src/pages/admin/modifyUser/components/UserPastTransactions';
+import { ShopperPastTransactions } from 'src/pages/admin/modifyShopper/components/ShopperPastTransactions';
 import appIcons from 'src/appIcons';
 import Iconify from 'src/components/Iconify';
-import UserNewEditForm from './components/UserNewEditForm';
+import UserNewEditForm from './components/ShopperNewEditForm';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
 import { ShopperResponse } from 'src/@types/shopping';
 import { getShopper } from 'src/api/shopper';
 
-export default function UserCreate() {
+export default function ShopperCreate() {
   const { themeStretch } = useSettings();
 
   const { pathname } = useLocation();
@@ -63,7 +63,7 @@ export default function UserCreate() {
           </Button>
         </Grid>
         <UserNewEditForm isEdit={isEdit} currentShopper={isEdit ? data?.shopper : undefined} isLoading={isLoading} />
-        {isEdit && <UserPastTransactions transactions={data?.transactions ?? []} />}
+        {isEdit && <ShopperPastTransactions transactions={data?.transactions ?? []} />}
       </Container>
     </Page>
   );

@@ -21,7 +21,7 @@ import { FormProvider, RHFTextField } from '../../../../../components/hook-form'
 import { useUserInfoInput } from '../../../../../hooks/useUserInfoInput';
 import { LoadingButton } from '@mui/lab';
 import { updateUser } from '../../../../../api/shopper';
-import { ShopperRequestBody } from '../../../../../@types/user';
+import { ShopperRequestBody } from '../../../../../@types/shopper';
 import { useTranslation } from 'react-i18next';
 
 interface UpdateUserInfoProps {

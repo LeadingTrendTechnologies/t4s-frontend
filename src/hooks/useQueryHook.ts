@@ -16,6 +16,8 @@ export enum QueryKey {
   pastEvents = 'past-events',
   shopper = 'shopper',
   reservations = 'reservations',
+  shopperReservations = 'shopper-reservations',
+  eventAvailableSpots = 'event-available-spots',
 }
 
 export const useGetData = <T>(key: any, api: (params?: any) => any, settings?: any) =>
@@ -35,8 +37,9 @@ export const useInvalidateQueries = (invalidateKey?: QueryKey[]) => {
   return useCallback(async () => {
     if (invalidateKey) {
       for (const key of invalidateKey) {
-        await queryClient.invalidateQueries(key);
+        // String keys and [key, ...] query keys are matched separately in react-query v3.
         await queryClient.invalidateQueries(key, { refetchInactive: true });
+        await queryClient.invalidateQueries([key], { refetchInactive: true });
       }
     }
   }, [queryClient, invalidateKey]);
@@ -44,7 +47,8 @@ export const useInvalidateQueries = (invalidateKey?: QueryKey[]) => {
 
 export const useMutateData = <T extends object>(
   api: (param0?: any, param1?: any) => any,
-  invalidateKey?: QueryKey[]
+  invalidateKey?: QueryKey[],
+  options?: any
 ) => {
   const invalidateQueries = useInvalidateQueries(invalidateKey);
 
@@ -56,8 +60,10 @@ export const useMutateData = <T extends object>(
       return api(data.data);
     },
     {
+      ...options,
       onSuccess: async () => {
         await invalidateQueries();
+        options?.onSuccess?.();
       },
     }
   );

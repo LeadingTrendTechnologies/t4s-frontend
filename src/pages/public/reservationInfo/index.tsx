@@ -1,11 +1,10 @@
 import { Grid, styled, Typography } from '@mui/material';
-import { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
-import { ReservationDetails } from 'src/@types/reservation';
-import { User } from 'src/@types/user';
-import { getUserReservations } from 'src/api/reservation';
+import { ShopperReservationsResponse } from 'src/@types/shopper';
+import { getShopperReservations } from 'src/api/shopper';
 import { Header } from 'src/components/Header';
 import Page from 'src/components/Page';
+import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
 import { ReservationDisplay } from 'src/pages/public/reservationInfo/components/ReservationDisplay';
 
 const RootStyle = styled('div')(({ theme }) => ({
@@ -17,21 +16,9 @@ const RootStyle = styled('div')(({ theme }) => ({
 
 const ReservationInfo = () => {
   const { id = '' } = useParams();
-
-  const [user, setUser] = useState<User | undefined>();
-  const [reservations, setReservations] = useState<ReservationDetails[]>([]);
-  const [error, setError] = useState<string>('');
-
-  useEffect(() => {
-    getUserReservations(id)
-      .then((response) => {
-        setUser(response.user);
-        setReservations(response.reservations);
-      })
-      .catch((err) => {
-        setError(err.message);
-      });
-  }, [id]);
+  const { data, isError } = useGetData<ShopperReservationsResponse>([QueryKey.shopperReservations, id], () => getShopperReservations(id), {
+    enabled: !!id,
+  })
 
   return (
     <Page title="Reservation">
@@ -44,7 +31,7 @@ const ReservationInfo = () => {
                 color: 'common.white',
               }}
             >
-              {error ? error : user && `${user.firstName} ${user.lastName}'s Reservations`}
+              {isError ? 'Error fetching reservations' : data?.firstName && `${data?.firstName}'s Reservations`}
             </Typography>
           }
           subtitle={
@@ -56,13 +43,13 @@ const ReservationInfo = () => {
                 fontWeight: 'fontWeightMedium',
               }}
             >
-              {error
+              {isError
                 ? 'Make sure that your code is correct in the url above.'
                 : 'Need to change the time or delete a reservation? We can help!'}
             </Typography>
           }
         />
-        {!error && (
+        {!isError && (
           <Grid
             container
             direction="column"
@@ -73,7 +60,7 @@ const ReservationInfo = () => {
             <Typography variant="h3" sx={{ my: 3 }}>
               Upcoming Reservations
             </Typography>
-            <ReservationDisplay reservations={reservations} />
+            <ReservationDisplay reservations={data?.reservations ?? []} shopperId={id} />
           </Grid>
         )}
       </RootStyle>

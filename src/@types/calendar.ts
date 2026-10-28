@@ -15,6 +15,7 @@ export interface AvailableSpots {
   [key: string]: number;
 }
 
+
 export interface Event {
   _id: string;
   name: string;

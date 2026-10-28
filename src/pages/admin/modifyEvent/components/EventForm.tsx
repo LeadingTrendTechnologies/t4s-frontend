@@ -16,7 +16,7 @@ import { ModifyEvent } from 'src/@types/calendar';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useForm } from 'react-hook-form';
 import { FormProvider, RHFTextField } from 'src/components/hook-form';
-import { createEvent, updateEvent } from 'src/api/calendar';
+import { createEvent, updateEvent } from 'src/api/events';
 import { useSnackbar } from 'notistack';
 import { useNavigate } from 'react-router';
 import { PATH_DASHBOARD } from 'src/routes/paths';

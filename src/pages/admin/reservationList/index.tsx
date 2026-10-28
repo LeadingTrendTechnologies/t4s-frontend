@@ -5,7 +5,7 @@ import useSettings from 'src/hooks/useSettings';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import Page from 'src/components/Page';
 import { ReservationTable } from 'src/pages/public/reserveSpot/components/ReservationTable';
-import { deleteEventReservation, getEventReservationList, getEvents } from 'src/api/calendar';
+import { deleteEventReservation, getEventReservationList, getEvents } from 'src/api/events';
 import { Event, EventReservation } from 'src/@types/calendar';
 import { ModifyType } from 'src/@types/table';
 import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';

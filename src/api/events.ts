@@ -1,4 +1,4 @@
-import { Event, EventReservation } from 'src/@types/calendar';
+import { AvailableSpots, Event, EventReservation } from 'src/@types/calendar';
 import { awsAxiosInstance } from 'src/utils/axios';
 
 export const getEvents = async ({ after, before, sort = 'asc' }: { after?: string, before?: string, sort?: 'asc' | 'desc' }): Promise<Event[]> => {
@@ -40,6 +40,21 @@ export const getEventReservationList = async (eventId: string): Promise<EventRes
 
 export const deleteEventReservation = async (eventId: string, shopperId: string) => {
   await awsAxiosInstance.delete(`/event/${eventId}/reservation/${shopperId}`);
+};
+
+export const getEventAvailableSpots = async (eventId: string): Promise<{ availableSpots: AvailableSpots }> => {
+  const response: any = await awsAxiosInstance.get(`/event/${eventId}/available-spots`);
+  return response.data;
+};
+
+export const updateEventReservation = async ({eventId, shopperId, timeSlot}: {eventId: string, shopperId: string, timeSlot: string}): Promise<{
+  shopperId: string;
+  timeSlot: string;
+}> => {
+  const response: any = await awsAxiosInstance.put(`/event/${eventId}/reservation/${shopperId}`, {
+    timeSlot,
+  });
+  return response.data;
 };
 
 export const downloadPastEvent = async (event: Event) => {

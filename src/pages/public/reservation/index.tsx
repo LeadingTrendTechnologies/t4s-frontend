@@ -4,7 +4,7 @@ import { Header } from 'src/components/Header';
 import { Typography } from '@mui/material';
 import { EventCalendar } from 'src/pages/admin/calendar/components';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
-import { getEvents } from 'src/api/calendar';
+import { getEvents } from 'src/api/events';
 import { Event } from 'src/@types/calendar';
 import Page from 'src/components/Page';
 import { Trans, useTranslation } from 'react-i18next';

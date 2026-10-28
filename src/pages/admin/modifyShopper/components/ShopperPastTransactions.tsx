@@ -3,11 +3,11 @@ import { FC } from 'react';
 import { Transaction } from 'src/@types/transactions';
 import { PastTransaction } from './PastTransaction';
 
-interface UserPastTransactionsProps {
+interface ShopperPastTransactionsProps {
   transactions: Transaction[];
 }
 
-export const UserPastTransactions: FC<UserPastTransactionsProps> = ({ transactions }) => (
+export const ShopperPastTransactions: FC<ShopperPastTransactionsProps> = ({ transactions }) => (
   <Grid xs={12} md={8} sx={{ mt: 6 }}>
     <Typography variant="h3">Past Transactions</Typography>
     <Typography variant="subtitle1">Within the last two years</Typography>

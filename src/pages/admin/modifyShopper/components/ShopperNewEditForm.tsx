@@ -7,7 +7,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { LoadingButton } from '@mui/lab';
 import { Box, Button, Card, Grid, Skeleton, Stack } from '@mui/material';
 import { PATH_DASHBOARD } from 'src/routes/paths';
-import { User, ShopperRequestBody } from 'src/@types/user';
+import { Shopper, ShopperRequestBody } from 'src/@types/shopper';
 import { FormProvider, RHFSelect, RHFTextField } from 'src/components/hook-form';
 import { QueryKey, useGetData, useMutateData } from 'src/hooks/useQueryHook';
 import { getSchoolsNames } from 'src/api/schools';
@@ -16,9 +16,8 @@ import useResponsive from 'src/hooks/useResponsive';
 import appIcons from 'src/appIcons';
 import Iconify from 'src/components/Iconify';
 import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
-import { Shopper } from 'src/@types/shopping';
 
-interface FormValuesProps extends Omit<User, 'classLoad'> {
+interface FormValuesProps extends Omit<Shopper, 'classLoad'> {
   classLoad: string;
 }
 

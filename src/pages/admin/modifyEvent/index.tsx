@@ -1,9 +1,9 @@
-import { Button, Container } from '@mui/material';
+import { Button, Container, Grid } from '@mui/material';
 import { useSnackbar } from 'notistack';
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Event, ModifyEvent as ModifyEventInterface } from 'src/@types/calendar';
-import { deleteEvent, getEvent } from 'src/api/calendar';
+import { deleteEvent, getEvent } from 'src/api/events';
 import appIcons from 'src/appIcons';
 import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
 import HeaderBreadcrumbs from 'src/components/HeaderBreadcrumbs';
@@ -122,6 +122,16 @@ const ModifyEvent = () => {
               )
             }
           />
+          <Grid
+            sx={{
+              pb: 3,
+            }}
+          >
+            <Button variant="contained" onClick={() => navigate(PATH_DASHBOARD.calendar.root)}>
+              <Iconify icon={appIcons.arrow.filled.left} width={20} height={20} />
+              Back
+            </Button>
+          </Grid>
           <EventForm event={event} isNew={isNew} />
         </Container>
       </Page>

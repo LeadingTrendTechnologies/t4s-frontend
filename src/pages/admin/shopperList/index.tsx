@@ -9,7 +9,7 @@ import appIcons from 'src/appIcons';
 import { Status } from 'src/components/RenderComponent';
 import { ShopperTable } from './components/ShopperTable';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
-import { Shopper } from 'src/@types/shopping';
+import { Shopper } from 'src/@types/shopper';
 
 const columns = [
   {

@@ -1,10 +1,11 @@
 import { Grid, styled, Typography } from '@mui/material';
 import React, { useEffect, useState } from 'react';
-import { ReservationDetails } from 'src/@types/reservation';
 import { ReservationInfo } from './ReservationInfo';
+import { ShopperReservation } from 'src/@types/shopper';
 
 interface ReservationDisplayProps {
-  reservations: ReservationDetails[];
+  reservations: ShopperReservation[];
+  shopperId: string;
 }
 
 const ResponsiveContainer = styled(Grid)(({ theme }) => ({
@@ -15,27 +16,21 @@ const ResponsiveContainer = styled(Grid)(({ theme }) => ({
 }));
 
 export const ReservationDisplay: React.FC<ReservationDisplayProps> = (props) => {
-  const { reservations } = props;
-  const [reservationList, setReservationList] = useState<ReservationDetails[]>(reservations);
+  const { reservations, shopperId } = props;
+  const [reservationList, setReservationList] = useState<ShopperReservation[]>(reservations);
 
   useEffect(() => {
     setReservationList(reservations);
   }, [reservations]);
-
-  const removeReservation = (reservationId: string) => {
-    setReservationList((oldData) =>
-      oldData.filter((reservationInfo) => reservationInfo.id !== reservationId)
-    );
-  };
 
   return (
     <ResponsiveContainer>
       {reservationList.length > 0 ? (
         reservationList.map((reservation) => (
           <ReservationInfo
-            key={reservation.id}
+            key={reservation.eventId}
+            shopperId={shopperId}
             reservation={reservation}
-            removeReservation={removeReservation}
           />
         ))
       ) : (

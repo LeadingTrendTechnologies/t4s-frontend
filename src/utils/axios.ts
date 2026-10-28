@@ -1,8 +1,5 @@
 import axios from 'axios';
-// config
 import { HOST_API, AWS_API, AWS_API_KEY } from '../config';
-
-// ----------------------------------------------------------------------
 
 const axiosInstance = axios.create({
   baseURL: HOST_API,

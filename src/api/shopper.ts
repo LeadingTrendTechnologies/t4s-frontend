@@ -1,6 +1,6 @@
 import { Shopper, ShopperResponse } from 'src/@types/shopping';
-import { ShopperRequestBody } from 'src/@types/user';
-import { awsAxiosInstance, axiosInstance } from 'src/utils/axios';
+import { ShopperRequestBody } from 'src/@types/shopper';
+import { awsAxiosInstance } from 'src/utils/axios';
 
 export const getShopper = async ({ shopperId, checkLastUpdated = false, getShoppingTimer = false, showAdminFields = false }:{ shopperId: string, checkLastUpdated?: boolean, getShoppingTimer?: boolean, showAdminFields?: boolean }): Promise<ShopperResponse> => {
   const params = new URLSearchParams();
@@ -14,11 +14,6 @@ export const getShopper = async ({ shopperId, checkLastUpdated = false, getShopp
     params.set('showAdminFields', 'true');
   }
   const response = await awsAxiosInstance.get<ShopperResponse>(`/shopper/${shopperId}`, { params });
-  return response.data;
-};
-
-export const getUserWithPastTransactions = async (userId: string) => {
-  const response = await axiosInstance.get(`/user/${userId}/transactions`);
   return response.data;
 };
 
@@ -39,5 +34,10 @@ export const createUser = async (modifiedUser: ShopperRequestBody) => {
 
 export const deleteShopper = async (shopperId: string) => {
   const response = await awsAxiosInstance.delete(`/shopper/${shopperId}`);
+  return response.data;
+};
+
+export const getShopperReservations = async (shopperId: string) => {
+  const response = await awsAxiosInstance.get(`/shopper/${shopperId}/reservation/list`);
   return response.data;
 };

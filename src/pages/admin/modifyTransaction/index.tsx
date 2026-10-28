@@ -10,31 +10,15 @@ import Page from 'src/components/Page';
 import { useGetData, QueryKey } from 'src/hooks/useQueryHook';
 import useSettings from 'src/hooks/useSettings';
 import { PATH_DASHBOARD } from 'src/routes/paths';
-import useResponsive from 'src/hooks/useResponsive';
-import usePermissions from 'src/hooks/usePermissions';
 import { TransactionDetails } from './components/TransactionDetails';
 import { Shopper } from 'src/@types/shopping';
-
-export const defaultTransaction: Transaction = {
-  _id: '',
-  fullName: '',
-  email: '',
-  grade: '',
-  school: '',
-  classLoad: 0,
-  totalCount: 0,
-  shopperId: '',
-  items: [],
-  createdAt: '',
-};
+import { defaultTransaction } from './defaultTransaction';
 
 const ModifyTransaction = () => {
   const { pathname } = useLocation();
   const { id = '' } = useParams();
   const { themeStretch } = useSettings();
   const navigate = useNavigate();
-  const isMobile = useResponsive('down', 'sm');
-  const { isDirector } = usePermissions();
 
   const isNew = pathname.includes('new');
 
@@ -59,18 +43,16 @@ const ModifyTransaction = () => {
             { name: isNew ? 'New Transaction' : transaction?.fullName || 'Edit Transaction' },
           ]}
         />
-        {(isMobile || isDirector) && (
-          <Grid
-            sx={{
-              pb: 3,
-            }}
-          >
-            <Button variant="contained" onClick={() => navigate(PATH_DASHBOARD.transaction.list)}>
-              <Iconify icon={appIcons.arrow.filled.left} width={20} height={20} />
-              Back
-            </Button>
-          </Grid>
-        )}
+        <Grid
+          sx={{
+            pb: 3,
+          }}
+        >
+          <Button variant="contained" onClick={() => navigate(PATH_DASHBOARD.transaction.list)}>
+            <Iconify icon={appIcons.arrow.filled.left} width={20} height={20} />
+            Back
+          </Button>
+        </Grid>
 
         <TransactionDetails
           isNew={isNew}

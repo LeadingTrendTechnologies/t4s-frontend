@@ -1,5 +1,6 @@
 import { ActionMap } from './auth';
 import { BinItem } from './item';
+import { Shopper } from './shopper';
 import { Transaction } from './transactions';
 
 export interface ShopperResponse {
@@ -8,17 +9,6 @@ export interface ShopperResponse {
   shoppingTimeInMinutes?: number;
   transactions?: Transaction[];
 }
-
-export type Shopper = {
-  shopperId: string;
-  firstName: string;
-  lastName?: string;
-  grade?: string;
-  classLoad?: number;
-  school?: string;
-  email?: string;
-  _id?: string;
-};
 
 export type CheckoutShopperBody = Omit<Shopper, '_id' | 'createdAt' | 'updatedAt' | '__v'>;
 

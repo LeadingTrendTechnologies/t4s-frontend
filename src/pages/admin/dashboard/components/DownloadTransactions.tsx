@@ -1,6 +1,6 @@
 import { Box, Card, CardHeader, Grid, MenuItem, TextField } from '@mui/material';
 import Iconify from 'src/components/Iconify';
-import { downloadPastEvent, getEvents } from 'src/api/calendar';
+import { downloadPastEvent, getEvents } from 'src/api/events';
 import { useGetData, QueryKey } from 'src/hooks/useQueryHook';
 import { LoadingButton } from '@mui/lab';
 import { useState } from 'react';

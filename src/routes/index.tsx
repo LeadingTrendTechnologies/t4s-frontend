@@ -1,30 +1,18 @@
 import { Suspense, lazy, ElementType } from 'react';
 import { Navigate, useRoutes, useLocation } from 'react-router-dom';
-// guards
 import useAuth from '../hooks/useAuth';
-// layouts
 import MainLayout from '../layouts/main';
 import DashboardLayout from '../layouts/dashboard';
 import LogoOnlyLayout from '../layouts/LogoOnlyLayout';
-// guards
 import GuestGuard from '../guards/GuestGuard';
 import AuthGuard from '../guards/AuthGuard';
 import AdminAccessGuard from '../guards/AdminAccessGuard';
-// import RoleBasedGuard from '../guards/RoleBasedGuard';
-// config
 import { PATH_AFTER_LOGIN } from '../config';
-// components
 import LoadingScreen from '../components/LoadingScreen';
-// AuthGuard renders Login directly, so lazy-loading it here would not split it out.
 import Login from '../pages/login';
 
-// ----------------------------------------------------------------------
-
 const Loadable = (Component: ElementType) => (props: any) => {
-  // eslint-disable-next-line react-hooks/rules-of-hooks
   const { pathname } = useLocation();
-
-  // eslint-disable-next-line react-hooks/rules-of-hooks
   const { isAuthenticated } = useAuth();
 
   const isDashboard = pathname.includes('/admin') && isAuthenticated;
@@ -58,9 +46,9 @@ export default function Router() {
           path: 'shopper',
           children: [
             { element: <Navigate to="/admin/shopper/list" replace />, index: true },
-            { path: 'list', element: <UserList /> },
-            { path: 'new', element: <UserCreate /> },
-            { path: ':userId/edit', element: <UserCreate /> },
+            { path: 'list', element: <ShopperList /> },
+            { path: 'new', element: <ShopperCreate /> },
+            { path: ':userId/edit', element: <ShopperCreate /> },
           ],
         },
         {
@@ -113,7 +101,7 @@ export default function Router() {
         { path: 'reservation', element: <Reservation /> },
         { path: 'shop', element: <Shopping /> },
         { path: 'reserve/:eventId', element: <ReserveSpot /> },
-        { path: 'user-reservations/:id', element: <ReservationInfo /> },
+        { path: 'shopper-reservations/:id', element: <ReservationInfo /> },
         { path: 'checkout-success', element: <CheckoutSuccess /> },
         { path: 'contact-us', element: <Contact /> },
         { path: 'faqs', element: <Faqs /> },
@@ -148,8 +136,8 @@ const InventoryList = Loadable(lazy(() => import('../pages/admin/inventory')));
 const ModifyInventory = Loadable(lazy(() => import('../pages/admin/modifyItem')));
 
 // USER
-const UserList = Loadable(lazy(() => import('../pages/admin/userList')));
-const UserCreate = Loadable(lazy(() => import('../pages/admin/modifyUser')));
+const ShopperList = Loadable(lazy(() => import('../pages/admin/modifyShopper')));
+const ShopperCreate = Loadable(lazy(() => import('../pages/admin/modifyShopper')));
 
 // APP
 const Calendar = Loadable(lazy(() => import('../pages/admin/calendar')));

@@ -2,7 +2,7 @@ import { Box, Button, Container, Grid, styled, Typography } from '@mui/material'
 import { useState } from 'react';
 import { Header } from 'src/components/Header';
 import { TextAnimate, varFade } from 'src/components/animate';
-import { getEvent } from 'src/api/calendar';
+import { getEvent } from 'src/api/events';
 import { useGetData, QueryKey } from 'src/hooks/useQueryHook';
 import { fDateTime, formatTime } from 'src/utils/formatTime';
 import { useNavigate, useParams } from 'react-router';
