@@ -6,7 +6,6 @@ import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
 import { getInventory } from 'src/api/inventory';
 import { Grid, Stack } from '@mui/material';
 import { Status } from '../../../components/RenderComponent';
-import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MotionViewport, varFade } from 'src/components/animate';
 import { m } from 'framer-motion';
@@ -38,6 +37,7 @@ export default function Inventory() {
     },
     {
       name: t('inventory:table.location'),
+      key: 'locationKeys',
       value: (row) => row?.locationKeys?.join(', '),
     },
     {
@@ -46,13 +46,7 @@ export default function Inventory() {
     },
   ];
 
-  const { data = [], status: inventoryStatus } = useGetData<Item[]>(QueryKey.userInventory, () => getInventory({ onlyInStock: true }));
-
-  const [status, setStatus] = useState<Status>(() => Status.loading);
-
-  useEffect(() => {
-    setStatus(inventoryStatus === 'idle' ? Status.success : (inventoryStatus as Status));
-  }, [inventoryStatus]);
+  const { data = [], status, isLoading } = useGetData<Item[]>(QueryKey.userInventory, () => getInventory({ onlyInStock: true }));
 
   return (
     <Page title={t('inventory:title')}>
@@ -61,9 +55,9 @@ export default function Inventory() {
         <Grid sx={{ mt: 7 }}>
           <Stack component={MotionViewport} spacing={5}>
             <m.div variants={varFade().inUp}>
-              <InventoryTable<Item>
-                status={status}
-                isLoading={inventoryStatus === 'loading'}
+              <InventoryTable
+                status={status as Status}
+                isLoading={isLoading}
                 columns={columns}
                 rows={data}
               />

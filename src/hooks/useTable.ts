@@ -1,6 +1,45 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 
 // ----------------------------------------------------------------------
+
+const PRESET_ROWS_PER_PAGE = [10, 30];
+const TABLE_PREFS_PREFIX = 'table-prefs:';
+
+type StoredRowsPerPage = number | 'all';
+
+type StoredTablePrefs = {
+  rowsPerPage?: StoredRowsPerPage;
+  order?: 'asc' | 'desc';
+  orderBy?: string;
+  page?: number;
+};
+
+function readTablePrefs(key: string): StoredTablePrefs {
+  if (typeof sessionStorage === 'undefined') {
+    return {};
+  }
+
+  try {
+    const raw = sessionStorage.getItem(key);
+    if (!raw) {
+      return {};
+    }
+
+    const parsed = JSON.parse(raw) as StoredTablePrefs;
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeTablePrefs(key: string, partial: StoredTablePrefs) {
+  if (typeof sessionStorage === 'undefined') {
+    return;
+  }
+
+  sessionStorage.setItem(key, JSON.stringify({ ...readTablePrefs(key), ...partial }));
+}
 
 export type Props = {
   defaultDense?: boolean;
@@ -9,26 +48,57 @@ export type Props = {
   defaultSelected?: string[];
   defaultRowsPerPage?: number;
   defaultCurrentPage?: number;
+  rowCount?: number;
 };
 
 export default function useTable(props?: Props) {
+  const { pathname } = useLocation();
+  const prefsKey = `${TABLE_PREFS_PREFIX}${pathname}`;
+
   const [dense, setDense] = useState(props?.defaultDense || false);
 
-  const [orderBy, setOrderBy] = useState(props?.defaultOrderBy || 'name');
+  const [orderBy, setOrderBy] = useState(() => {
+    const storedOrderBy = readTablePrefs(prefsKey).orderBy;
+    return storedOrderBy || props?.defaultOrderBy || 'name';
+  });
 
-  const [order, setOrder] = useState<'asc' | 'desc'>(props?.defaultOrder || 'asc');
+  const [order, setOrder] = useState<'asc' | 'desc'>(() => {
+    const storedOrder = readTablePrefs(prefsKey).order;
+    return storedOrder === 'asc' || storedOrder === 'desc'
+      ? storedOrder
+      : props?.defaultOrder || 'asc';
+  });
 
-  const [page, setPage] = useState(props?.defaultCurrentPage || 0);
+  const [page, setPage] = useState(() => {
+    const storedPage = readTablePrefs(prefsKey).page;
+    if (typeof storedPage === 'number' && storedPage >= 0) {
+      return storedPage;
+    }
+    return props?.defaultCurrentPage || 0;
+  });
 
-  const [rowsPerPage, setRowsPerPage] = useState(props?.defaultRowsPerPage || 10);
+  const [showAll, setShowAll] = useState(() => readTablePrefs(prefsKey).rowsPerPage === 'all');
+
+  const [rowsPerPagePreference, setRowsPerPagePreference] = useState(() => {
+    const storedRowsPerPage = readTablePrefs(prefsKey).rowsPerPage;
+    if (typeof storedRowsPerPage === 'number' && storedRowsPerPage > 0) {
+      return storedRowsPerPage;
+    }
+    return props?.defaultRowsPerPage || 10;
+  });
+
+  const rowCount = props?.rowCount ?? 0;
+  const rowsPerPage = showAll && rowCount > 0 ? rowCount : rowsPerPagePreference;
 
   const [selected, setSelected] = useState<string[]>(props?.defaultSelected || []);
 
   const onSort = (id: string) => {
     const isAsc = orderBy === id && order === 'asc';
     if (id !== '') {
-      setOrder(isAsc ? 'desc' : 'asc');
+      const nextOrder = isAsc ? 'desc' : 'asc';
+      setOrder(nextOrder);
       setOrderBy(id);
+      writeTablePrefs(prefsKey, { order: nextOrder, orderBy: id });
     }
   };
 
@@ -62,12 +132,31 @@ export default function useTable(props?: Props) {
 
   const onChangePage = (event: unknown, newPage: number) => {
     setPage(newPage);
+    writeTablePrefs(prefsKey, { page: newPage });
   };
 
   const onChangeRowsPerPage = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setRowsPerPage(parseInt(event.target.value, 10));
+    const value = parseInt(event.target.value, 10);
+    const next = Number.isNaN(value) || value <= 0 ? rowsPerPagePreference : value;
+    const isAll = rowCount > 0 && next === rowCount && !PRESET_ROWS_PER_PAGE.includes(next);
+
+    setShowAll(isAll);
+    setRowsPerPagePreference(next);
     setPage(0);
+    writeTablePrefs(prefsKey, { rowsPerPage: isAll ? 'all' : next, page: 0 });
   };
+
+  useEffect(() => {
+    if (rowCount <= 0 || rowsPerPage <= 0) {
+      return;
+    }
+
+    const maxPage = Math.max(0, Math.ceil(rowCount / rowsPerPage) - 1);
+    if (page > maxPage) {
+      setPage(maxPage);
+      writeTablePrefs(prefsKey, { page: maxPage });
+    }
+  }, [page, prefsKey, rowCount, rowsPerPage]);
 
   const onChangeDense = (event: React.ChangeEvent<HTMLInputElement>) => {
     setDense(event.target.checked);
@@ -99,8 +188,8 @@ export function descendingComparator<T>(a: T, b: T, orderBy: keyof T) {
   var timestamp = Date.parse(`${new Date().toLocaleDateString()} ${a[orderBy]}`);
 
   if (isNaN(timestamp)) {
-    const aValue = a[orderBy];
-    const bValue = b[orderBy];
+    const aValue = Array.isArray(a[orderBy]) ? a[orderBy].join(', ') : a[orderBy];
+    const bValue = Array.isArray(b[orderBy]) ? b[orderBy].join(', ') : b[orderBy];
 
     if (typeof aValue === 'string' && typeof bValue === 'string') {
       return bValue.localeCompare(aValue, undefined, { sensitivity: 'base' });

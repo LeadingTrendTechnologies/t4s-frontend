@@ -66,6 +66,7 @@ export function DesktopTable<T extends Row = Row>(props: TableProps<T>) {
     useTable({
       defaultOrderBy,
       defaultOrder,
+      rowCount: rows.length,
     });
 
   const [filterName] = useState('');
@@ -98,10 +99,10 @@ export function DesktopTable<T extends Row = Row>(props: TableProps<T>) {
                       <TableRow key={idx}>
                         {props.columns.map((column, columnIdx) => (
                           <TableCell key={column.key ?? columnIdx}>
-                            {column.key
-                              ? row[column.key]
-                              : column.value
-                                ? column.value(row)
+                            {column.value
+                              ? column.value(row)
+                              : column.key
+                                ? row[column.key]
                                 : ''}
                           </TableCell>
                         ))}

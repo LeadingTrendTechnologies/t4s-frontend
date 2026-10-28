@@ -25,7 +25,8 @@
   "cancel": "Cancel",
   "table": {
     "all": "All",
-    "rowsPerPage": "Rows per page:"
+    "rowsPerPage": "Rows per page:",
+    "backToTop": "Back to top"
   },
   "user": {
     "name": "Name",

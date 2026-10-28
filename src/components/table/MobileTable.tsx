@@ -7,13 +7,13 @@ import {
   TableRow,
   Grid,
 } from '@mui/material';
-import React, { useState } from 'react';
 import { Row, TableProps } from 'src/@types/table';
 import NoDataImage from '../../assets/nodata-found.png';
 import RenderComponent from '../RenderComponent';
 import TableContentsLoadingScreen from '../loadingScreens/TableContentsLoadingScreen';
 import BaseMobileRow from './BaseMobileRow';
 import { useTranslation } from 'react-i18next';
+import useTable from 'src/hooks/useTable';
 
 export function MobileTable<T extends Row = Row>(props: TableProps<T>) {
   const {
@@ -27,18 +27,9 @@ export function MobileTable<T extends Row = Row>(props: TableProps<T>) {
     CustomMobileRow,
   } = props;
   const { t } = useTranslation(['common']);
-
-  const [rowsPerPage, setRowsPerPage] = useState(10);
-  const [page, setPage] = useState(0);
-
-  const handleChangePage = (event: unknown, newPage: number) => {
-    setPage(newPage);
-  };
-
-  const handleChangeRowsPerPage = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setRowsPerPage(parseInt(event.target.value, 10));
-    setPage(0);
-  };
+  const { page, rowsPerPage, onChangePage, onChangeRowsPerPage } = useTable({
+    rowCount: rows.length,
+  });
 
   return (
     <>
@@ -99,8 +90,8 @@ export function MobileTable<T extends Row = Row>(props: TableProps<T>) {
         count={rows.length}
         rowsPerPage={rowsPerPage}
         page={page}
-        onPageChange={handleChangePage}
-        onRowsPerPageChange={handleChangeRowsPerPage}
+        onPageChange={onChangePage}
+        onRowsPerPageChange={onChangeRowsPerPage}
         sx={{ width: '100%' }}
       />
     </>

@@ -27,6 +27,7 @@ import TableWithSearchLoadingScreen from '../../../../components/loadingScreens/
 import { MobileInventoryRow } from './MobileInventoryRow';
 import { useTranslation } from 'react-i18next';
 import { QueryKey, useInvalidateQueries } from 'src/hooks/useQueryHook';
+import { Item } from 'src/@types/item';
 
 const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props} />)(
   ({ theme }) => ({
@@ -39,12 +40,11 @@ const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props}
   })
 );
 
-interface InventoryTableProps<T extends Row = Row> extends ResponsiveTableProps<T> {
+interface InventoryTableProps extends ResponsiveTableProps<Item> {
   isAdmin?: boolean;
 }
 
-function InventoryTable<T extends Row = Row>(props: InventoryTableProps<T>) {
-  // eslint-disable-next-line
+function InventoryTable(props: InventoryTableProps) {
   const { isAdmin = false, ...restProps } = props;
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.only('xs'));
@@ -53,19 +53,19 @@ function InventoryTable<T extends Row = Row>(props: InventoryTableProps<T>) {
   const { t } = useTranslation(['common', 'inventory']);
   const invalidateQueries = useInvalidateQueries([QueryKey.adminInventory, QueryKey.userInventory]);
 
-  const [data, setData] = useState<T[]>([]);
+  const [data, setData] = useState<Item[]>([]);
   const [searchText, setSearchText] = useState<string>(
     props.storageKey ? sessionStorage.getItem(props.storageKey) ?? '' : ''
   );
   const [confirmDelete, setConfirmDelete] = useState<boolean>(false);
   const [downloadingCart, setDownloadingCart] = useState<boolean>(false);
-  const [deletedItem, setDeletedItem] = useState<T>();
+  const [deletedItem, setDeletedItem] = useState<Item>();
   const [confirmButtonLoading, setConfirmButtonLoading] = useState<boolean>(false);
 
   useEffect(() => {
     if (searchText) {
       setData(
-        props.rows.filter((row) => {
+        props.rows.filter((row: Item) => {
           const rowValues = Object.values(row);
           for (let index = 0; index < rowValues.length; index++) {
             if (JSON.stringify(rowValues[index]).toLowerCase().includes(searchText.toLowerCase())) {
@@ -82,7 +82,7 @@ function InventoryTable<T extends Row = Row>(props: InventoryTableProps<T>) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchText, props.rows]);
 
-  const onModify = (modifyType: ModifyType, row: T) => {
+  const onModify = (modifyType: ModifyType, row: Item) => {
     if (modifyType === ModifyType.Delete) {
       setDeletedItem(row);
       toggleConfirmDialog();
@@ -217,9 +217,9 @@ function InventoryTable<T extends Row = Row>(props: InventoryTableProps<T>) {
               {...restProps}
               rows={data}
               onModify={onModify}
-              CustomMobileRow={(row: Row) => (
+              CustomMobileRow={({ row }: { row: Item }) => (
                 <MobileInventoryRow
-                  row={row.row}
+                  row={row}
                   onModify={onModify}
                   isAdmin={isAdmin}
                   isEditable={!!restProps.isEditable}

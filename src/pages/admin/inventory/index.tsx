@@ -29,11 +29,13 @@ const columns: Column<Item>[] = [
   },
   {
     name: 'Location(s)',
+    key: 'locationKeys',
     value: (row) => row?.locationKeys?.join(', '),
   },
   {
     name: 'Description',
     key: 'description',
+    disableSort: true,
   },
 ];
 

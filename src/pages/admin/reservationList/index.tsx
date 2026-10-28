@@ -11,7 +11,6 @@ import { ModifyType } from 'src/@types/table';
 import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
 import { useSnackbar } from 'notistack';
 import { Status } from 'src/components/RenderComponent';
-import { formatTime } from 'src/utils/formatTime';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
 
 const columns = [
@@ -21,7 +20,7 @@ const columns = [
   },
   {
     name: 'Time Slot',
-    value: (row: EventReservation) => `${formatTime(row.createdAt)}`
+    key: 'timeSlot',
   },
   {
     name: 'First Name',
@@ -45,33 +44,31 @@ const ReservationList = () => {
   const { themeStretch } = useSettings();
   const { enqueueSnackbar } = useSnackbar();
 
-  const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
+  const [selectedEventId, setSelectedEventId] = useState<string>('');
   const [confirmDelete, setConfirmDelete] = useState<boolean>(false);
   const [confirmButtonLoading, setConfirmButtonLoading] = useState<boolean>(false);
   const [deleteId, setDeleteId] = useState<string>('');
 
-  const { data: events = [], isLoading: isEventsLoading } = useGetData<Event[]>(QueryKey.events, getEvents,
-    {
-      onSuccess: (data: Event[]) => {
-      if (data && data.length > 0) {
-        setSelectedEvent(data[0] ?? null);
-      }
-    },
-  }
+  const { data: events = [], isLoading: isEventsLoading } = useGetData<Event[]>(
+    QueryKey.events,
+    getEvents
   );
-  const selectedEventId = selectedEvent?._id ?? '';
+  const activeEventId =
+    selectedEventId && events.some((event) => event._id === selectedEventId)
+      ? selectedEventId
+      : (events[0]?._id ?? '');
   const {
     data: reservations = [],
     isLoading: isReservationsLoading,
     refetch: refetchReservations,
   } = useGetData<EventReservation[]>(
-    [QueryKey.reservations, selectedEventId],
-    () => getEventReservationList(selectedEventId),
-    { enabled: !!selectedEventId, staleTime: Infinity }
+    [QueryKey.reservations, activeEventId],
+    () => getEventReservationList(activeEventId),
+    { enabled: !!activeEventId, staleTime: Infinity }
   );
 
   const updateSelectedEvent = (eventId: string) => {
-    setSelectedEvent(() => events.find((event) => event._id === eventId) ?? null);
+    setSelectedEventId(eventId);
   };
 
   const onModifyItem = (modifyType: ModifyType, row: EventReservation) => {
@@ -89,7 +86,7 @@ const ReservationList = () => {
 
   const onDelete = () => {
     setConfirmButtonLoading(true);
-    deleteEventReservation(selectedEventId, deleteId)
+    deleteEventReservation(activeEventId, deleteId)
       .then(async () => {
         await refetchReservations();
         enqueueSnackbar('Delete success!');
@@ -127,7 +124,9 @@ const ReservationList = () => {
             rows={reservations}
             isLoading={isEventsLoading || isReservationsLoading}
             events={events}
-            selectedEvent={selectedEvent?._id ?? ''}
+            defaultOrderBy="timeSlot"
+            defaultOrder="asc"
+            selectedEvent={activeEventId}
             updateSelectedEvent={updateSelectedEvent}
             deleteOnly={true}
             onModify={onModifyItem}

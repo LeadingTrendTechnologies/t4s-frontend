@@ -1,11 +1,12 @@
 import { Grid, TableRow, Typography } from '@mui/material';
 import { FC } from 'react';
+import { Item } from 'src/@types/item';
 import { ModifyType, Row } from 'src/@types/table';
 import appIcons from 'src/appIcons';
 import Iconify from 'src/components/Iconify';
 
 interface MobileInventoryRowProps {
-  row: Row;
+  row: Item;
   onModify?: (modifyType: ModifyType, row: any) => void;
   isEditable: boolean;
   isAdmin: boolean;
@@ -36,7 +37,7 @@ export const MobileInventoryRow: FC<MobileInventoryRowProps> = ({
             {row.name}
           </Typography>
           <Typography variant="subtitle1">In Stock: {row.amount}</Typography>
-          <Typography variant="subtitle1">Location(s): {row.locationString}</Typography>
+          <Typography variant="subtitle1">Location(s): {row.locationKeys?.join(', ')}</Typography>
           <Typography variant="subtitle2">{row.description}</Typography>
         </Grid>
         {isEditable && (

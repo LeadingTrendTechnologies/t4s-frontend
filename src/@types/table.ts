@@ -13,6 +13,7 @@ export interface Column<T extends Row = Row> {
   name: string;
   key?: string;
   value?: (row: T) => string;
+  disableSort?: boolean;
 }
 
 export interface ResponsiveTableProps<T extends Row = Row> {

@@ -28,7 +28,6 @@ const navConfig = [
     subheader: 'general',
     items: [
       { title: 'Dashboard', path: PATH_DASHBOARD.general.app, icon: ICONS.dashboard },
-      { title: 'calendar', path: PATH_DASHBOARD.calendar.root, icon: ICONS.calendar },
       { title: 'settings', path: PATH_DASHBOARD.general.settings, icon: ICONS.settings },
     ],
   },
@@ -38,32 +37,30 @@ const navConfig = [
   {
     subheader: 'management',
     items: [
-      // USER
       {
-        title: 'shoppers',
-        path: PATH_DASHBOARD.shopper.list,
-        icon: ICONS.user,
+        title: 'calendar',
+        path: PATH_DASHBOARD.calendar.root,
+        icon: ICONS.calendar,
       },
-
-      // E-COMMERCE
       {
         title: 'inventory',
         path: PATH_DASHBOARD.inventory.list,
         icon: ICONS.cart,
       },
-
-      // TRANSACTIONS
-      {
-        title: 'transactions',
-        path: PATH_DASHBOARD.transaction.list,
-        icon: ICONS.invoice,
-      },
-
-      // BLOG
       {
         title: 'reservations',
         path: PATH_DASHBOARD.reservation.root,
         icon: ICONS.blog,
+      },
+      {
+        title: 'shoppers',
+        path: PATH_DASHBOARD.shopper.list,
+        icon: ICONS.user,
+      },
+      {
+        title: 'transactions',
+        path: PATH_DASHBOARD.transaction.list,
+        icon: ICONS.invoice,
       },
     ],
   },

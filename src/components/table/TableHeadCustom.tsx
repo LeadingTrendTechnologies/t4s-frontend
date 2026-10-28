@@ -40,7 +40,7 @@ export default function TableHeadCustom({ order, orderBy, headLabel, onSort, sx 
             sortDirection={orderBy === headCell.key ? order : false}
             sx={{ width: '10px' }}
           >
-            {onSort && headCell.key ? (
+            {onSort && headCell.key && !headCell.disableSort ? (
               <TableSortLabel
                 hideSortIcon
                 active={orderBy === headCell.key}

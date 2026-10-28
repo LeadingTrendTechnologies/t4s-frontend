@@ -17,7 +17,7 @@ export interface Event {
 }
 
 export interface EventReservation {
-  createdAt: string;
+  timeSlot: string;
   shopperId: string;
   firstName: string;
   lastName: string;

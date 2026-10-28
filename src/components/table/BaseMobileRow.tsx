@@ -34,7 +34,7 @@ function BaseMobileRow<T extends Row = Row>(props: BaseMobileRowProps<T>) {
         </TableCell>
         <TableCell align="right" sx={{
           paddingLeft: '0px !important',
-        }}>{column.key ? props.row[column.key] : column.value ? column.value(props.row) : ''}</TableCell>
+        }}>{column.value ? column.value(props.row) : column.key ? props.row[column.key] : ''}</TableCell>
       </TableRow>
     ))}
     {props.isEditable && props.onModify && !props.deleteOnly && (
