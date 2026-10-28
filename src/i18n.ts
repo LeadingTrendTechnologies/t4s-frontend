@@ -12,7 +12,11 @@ i18n
   .use(ChainedBackend)
   .init({
     fallbackLng: 'en',
-    // ... your i18next config
+    // Only base-language folders exist under public/locales (e.g. en, not en-US).
+    load: 'languageOnly',
+    // There is no translation.json; every page already loads common.
+    ns: ['common'],
+    defaultNS: 'common',
     backend: {
       backends: [HttpBackend],
       backendOptions: [

@@ -15,6 +15,8 @@ import AdminAccessGuard from '../guards/AdminAccessGuard';
 import { PATH_AFTER_LOGIN } from '../config';
 // components
 import LoadingScreen from '../components/LoadingScreen';
+// AuthGuard renders Login directly, so lazy-loading it here would not split it out.
+import Login from '../pages/login';
 
 // ----------------------------------------------------------------------
 
@@ -129,9 +131,6 @@ export default function Router() {
     { path: '*', element: <Navigate to="/404" replace /> },
   ]);
 }
-
-// AUTHENTICATION
-const Login = Loadable(lazy(() => import('../pages/login')));
 
 const PrivacyPolicy = Loadable(lazy(() => import('../pages/PrivacyPolicy')));
 

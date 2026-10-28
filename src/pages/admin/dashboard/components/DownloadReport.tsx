@@ -46,7 +46,7 @@ export default function DownloadReport() {
       setIsGettingDetails(true);
       generateItemReport(startDateString, endDateString)
         .then((res) => {
-          const content = res.headers['content-type'];
+          const content = res.headers['content-type']?.toString();
           download(res.data, 'Report.xlsx', content);
           enqueueSnackbar('Download Complete!');
         })

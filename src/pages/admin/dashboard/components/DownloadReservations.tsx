@@ -26,7 +26,7 @@ export default function DownloadReservations() {
     setIsGettingDetails(true);
     downloadReservationList(selectedEvent)
       .then((res) => {
-        const content = res.headers['content-type'];
+        const content = res.headers['content-type']?.toString();
         download(res.data, 'Reservation.pdf', content);
         enqueueSnackbar('Download Complete!');
       })

@@ -160,25 +160,11 @@ Checkout body: `{ user, items }`. `user` is `userId`, `firstName`, `lastName`, `
 | --- | --- | --- | --- | --- |
 | POST | `/contact` | inline in `src/pages/public/contact/components/ContactForm.tsx` | `{ name, email, school, phone, message }` | Public contact form |
 
-## Socket.IO (same old host)
-
-`src/socket.ts` opens a websocket to `HOST_API` (`transports: ['websocket']`). These listeners expect the server to push updates:
-
-| Event | Listener |
-| --- | --- |
-| `itemUpdate` | Admin inventory |
-| `userUpdate` | Admin user list |
-| `transactionUpdate` | Admin transaction list |
-| `reservationUpdate` | Admin reservation list |
-
-API Gateway HTTP APIs do not replace this. Those four screens need another push mechanism (or a refetch) when the REST calls move.
-
 ## Suggested move order
 
-Public reads are the smallest cut, then public writes, then admin, then files and sockets.
+Public reads are the smallest cut, then public writes, then admin, then files.
 
 1. Schools, spots, events list/detail, reservation lookup. No auth header today beyond whatever the old host required.
 2. Shopping checkout, bin lookup, feedback, contact, create reservation, reservation update/delete, `GET /user/:code` and `GET /user/account/:code`.
 3. Admin CRUD: users, items, events, transactions, reservations, email text.
 4. File downloads: item report, cart, event transactions, reservation list. Confirm API Gateway binary handling before switching these.
-5. Socket events, or replace them with a refetch after each admin mutation.

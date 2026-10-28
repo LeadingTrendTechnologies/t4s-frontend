@@ -6,8 +6,6 @@ import 'simplebar/src/simplebar.css';
 
 import 'react-image-lightbox/style.css';
 
-import 'mapbox-gl/dist/mapbox-gl.css';
-
 import 'react-quill/dist/quill.snow.css';
 
 import 'react-lazy-load-image-component/src/effects/blur.css';
