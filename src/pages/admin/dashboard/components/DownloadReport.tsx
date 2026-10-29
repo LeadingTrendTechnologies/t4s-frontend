@@ -8,6 +8,8 @@ import { generateItemReport } from 'src/api/inventory';
 import appIcons from 'src/appIcons';
 import { buildItemReportWorkbook } from 'src/utils/itemReportWorkbook';
 
+const MONTH_YEAR_MASK = '__/____';
+
 const toReportDate = (date: Date) => {
   const month = String(date.getMonth() + 1).padStart(2, '0');
   return `${month}/${date.getFullYear()}`;
@@ -77,6 +79,8 @@ export default function DownloadReport() {
             views={['year', 'month']}
             label="Start Date"
             inputFormat="MM/yyyy"
+            mask={MONTH_YEAR_MASK}
+            disableMaskedInput={false}
             value={startDate}
             onChange={(date: Date | null) => handleChange(date, true)}
             renderInput={(params) => <TextField {...params} fullWidth />}
@@ -85,6 +89,8 @@ export default function DownloadReport() {
             views={['year', 'month']}
             label="End Date"
             inputFormat="MM/yyyy"
+            mask={MONTH_YEAR_MASK}
+            disableMaskedInput={false}
             value={endDate}
             onChange={(date: Date | null) => handleChange(date, false)}
             renderInput={(params) => (
