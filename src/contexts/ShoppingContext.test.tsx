@@ -5,6 +5,12 @@ import { ShoppingContextType } from 'src/@types/shopping';
 import storageKeys from 'src/constants/storageKeys';
 import { ShoppingContext, ShoppingProvider } from 'src/contexts/ShoppingContext';
 import { buildBinItem, buildShopper } from 'src/test/shoppingFixtures';
+import { reloadPage } from 'src/utils/reloadPage';
+import { vi } from 'vitest';
+
+vi.mock('src/utils/reloadPage', () => ({
+  reloadPage: vi.fn(),
+}));
 
 function Probe({ onReady }: { onReady: (context: ShoppingContextType) => void }) {
   const context = useContext(ShoppingContext);
@@ -17,6 +23,7 @@ function Probe({ onReady }: { onReady: (context: ShoppingContextType) => void })
     <>
       <div data-testid="cart">{JSON.stringify(context.cart)}</div>
       <div data-testid="shopper">{JSON.stringify(context.shopper)}</div>
+      <div data-testid="scanner">{String(context.showScanner)}</div>
     </>
   );
 }
@@ -158,6 +165,43 @@ describe('ShoppingContext', () => {
     });
 
     expect(localStorage.getItem(storageKeys.timer)).toBe(JSON.stringify(deadline));
+  });
+
+  it('startTimer_expiredStoredTimer_keepsDeadlineAndHidesScanner', async () => {
+    const deadline = new Date(Date.now() - 60 * 1000).toISOString();
+    localStorage.setItem(storageKeys.timer, JSON.stringify(deadline));
+    const view = renderShopping();
+
+    expect(screen.getByTestId('scanner')).toHaveTextContent('false');
+
+    await act(async () => {
+      view.context.startTimer();
+    });
+
+    expect(localStorage.getItem(storageKeys.timer)).toBe(JSON.stringify(deadline));
+    expect(screen.getByTestId('scanner')).toHaveTextContent('false');
+    expect(reloadPage).not.toHaveBeenCalled();
+  });
+
+  it('startTimer_deadlineReached_closesScannerAndReloads', async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-06-01T12:00:00.000Z'));
+
+    try {
+      const view = renderShopping();
+
+      await act(async () => {
+        view.context.startTimer();
+      });
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(30 * 60 * 1000);
+      });
+
+      expect(reloadPage).toHaveBeenCalledTimes(1);
+      expect(screen.getByTestId('scanner')).toHaveTextContent('false');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('clearShoppingData_activeSession_clearsCartShopperAndTimer', async () => {

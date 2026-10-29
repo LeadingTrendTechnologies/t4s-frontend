@@ -1,16 +1,31 @@
 import { Grid } from '@mui/material';
-import { useContext, useEffect } from 'react';
+import { useSnackbar } from 'notistack';
+import { useContext, useEffect, useRef } from 'react';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
+import { CHECKOUT_TIME_MESSAGE } from 'src/hooks/useCountdown';
 import { ScanBin } from './scanningBin/ScanBin';
 import { ShoppingCart } from './ShoppingCart';
 
 export const ShoppingContainer = () => {
-  const { showScanner, startTimer } = useContext(ShoppingContext);
+  const { showScanner, startTimer, timer } = useContext(ShoppingContext);
+  const { enqueueSnackbar } = useSnackbar();
+  const notifiedExpiry = useRef(false);
 
   useEffect(() => {
     startTimer();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    if (notifiedExpiry.current || !timer || new Date(timer).getTime() > Date.now()) {
+      return;
+    }
+    notifiedExpiry.current = true;
+    enqueueSnackbar(CHECKOUT_TIME_MESSAGE, {
+      variant: 'error',
+      persist: true,
+    });
+  }, [enqueueSnackbar, timer]);
 
   return (
     <Grid

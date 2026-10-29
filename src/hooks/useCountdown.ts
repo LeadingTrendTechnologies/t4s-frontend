@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from 'react';
 
 const FIVE_MINUTES_MS = 5 * 60 * 1000;
 
+export const CHECKOUT_TIME_MESSAGE = 'Time to checkout! Thank you for shopping with us!';
+
 const ZERO_COUNTDOWN = {
   days: '00',
   hours: '00',
@@ -52,7 +54,7 @@ export default function useCountdown(date: Date) {
         setCountdown(ZERO_COUNTDOWN);
         if (previousDistance !== null && previousDistance > 0 && !warnedAtExpiry) {
           warnedAtExpiry = true;
-          enqueueSnackbarRef.current('Time to checkout! Thank you for shopping with us!', {
+          enqueueSnackbarRef.current(CHECKOUT_TIME_MESSAGE, {
             variant: 'error',
             persist: true,
           });

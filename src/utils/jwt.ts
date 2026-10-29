@@ -5,37 +5,33 @@ import storageKeys from 'src/constants/storageKeys';
 
 // ----------------------------------------------------------------------
 
-const isValidToken = (accessToken: string) => {
+const getTokenExpiration = (accessToken: string) => {
   if (!accessToken) {
-    return false;
+    return null;
   }
-  const decoded = jwtDecode<{ exp: number }>(accessToken);
-  const currentTime = Date.now() / 1000;
 
-  return decoded.exp > currentTime;
+  try {
+    const decoded = jwtDecode<{ exp?: number }>(accessToken);
+    return typeof decoded.exp === 'number' ? decoded.exp : null;
+  } catch {
+    return null;
+  }
 };
 
-//  const handleTokenExpired = (exp) => {
-//   let expiredTimer;
+const isValidToken = (accessToken: string) => {
+  const expiresAt = getTokenExpiration(accessToken);
+  if (!expiresAt) {
+    return false;
+  }
 
-//   window.clearTimeout(expiredTimer);
-//   const currentTime = Date.now();
-//   const timeLeft = exp * 1000 - currentTime;
-//   console.log(timeLeft);
-//   expiredTimer = window.setTimeout(() => {
-//     console.log('expired');
-//     // You can do what ever you want here, like show a notification
-//   }, timeLeft);
-// };
+  return expiresAt > Date.now() / 1000;
+};
 
 const setSession = (accessToken: string | null) => {
   if (accessToken) {
     localStorage.setItem(storageKeys.accessToken, accessToken);
     axiosInstance.defaults.headers.common.Authorization = `Bearer ${accessToken}`;
     awsAxiosInstance.defaults.headers.common.Authorization = `Bearer ${accessToken}`;
-    // This function below will handle when token is expired
-    // const { exp } = jwtDecode(accessToken);
-    // handleTokenExpired(exp);
   } else {
     localStorage.removeItem(storageKeys.accessToken);
     delete axiosInstance.defaults.headers.common.Authorization;
@@ -43,4 +39,4 @@ const setSession = (accessToken: string | null) => {
   }
 };
 
-export { isValidToken, setSession };
+export { getTokenExpiration, isValidToken, setSession };
