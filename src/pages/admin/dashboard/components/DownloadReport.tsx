@@ -6,6 +6,12 @@ import download from 'downloadjs';
 import { useSnackbar } from 'notistack';
 import { generateItemReport } from 'src/api/inventory';
 import appIcons from 'src/appIcons';
+import { buildItemReportWorkbook } from 'src/utils/itemReportWorkbook';
+
+const toReportDate = (date: Date) => {
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  return `${month}/${date.getFullYear()}`;
+};
 
 export default function DownloadReport() {
   const [isGettingDetails, setIsGettingDetails] = useState<boolean>(false);
@@ -41,16 +47,16 @@ export default function DownloadReport() {
 
   const onClick = () => {
     if (startDate && endDate) {
-      const startDateString = `${startDate.getFullYear()}-${startDate.getMonth() + 1}`;
-      const endDateString = `${endDate.getFullYear()}-${endDate.getMonth() + 1}`;
+      const startDateString = toReportDate(startDate);
+      const endDateString = toReportDate(endDate);
       setIsGettingDetails(true);
       generateItemReport(startDateString, endDateString)
-        .then((res) => {
-          const content = res.headers['content-type']?.toString();
-          download(res.data, 'Report.xlsx', content);
+        .then((report) => buildItemReportWorkbook(report))
+        .then((file) => {
+          download(file, 'Report.xlsx', file.type);
           enqueueSnackbar('Download Complete!');
         })
-        .catch((err) => {
+        .catch(() => {
           enqueueSnackbar('Error when downloading, please try again.', { variant: 'error' });
         })
         .finally(() => {

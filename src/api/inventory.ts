@@ -1,12 +1,20 @@
 import { AdminInputItem, Item, Locations } from 'src/@types/item';
-import { awsAxiosInstance, axiosInstance } from 'src/utils/axios';
+import { awsAxiosInstance } from 'src/utils/axios';
 
 interface CartLocation {
   name: string;
   items: string[];
 }
 
-export const getInventory = async ({ onlyInStock = false, location, showAdminFields = false }: { onlyInStock?: boolean, location?: string, showAdminFields?: boolean }): Promise<Item[]> => {
+export const getInventory = async ({
+  onlyInStock = false,
+  location,
+  showAdminFields = false,
+}: {
+  onlyInStock?: boolean;
+  location?: string;
+  showAdminFields?: boolean;
+}): Promise<Item[]> => {
   const params = new URLSearchParams();
   if (onlyInStock) {
     params.set('onlyInStock', 'true');
@@ -53,14 +61,23 @@ export const updateItem = async (item: AdminInputItem, locations: Locations) => 
   });
 };
 
-export const generateItemReport = async (startDate: string, endDate: string) => {
-  const response = await axiosInstance.get(
-    `/generate/report?startDate=${startDate}&endDate=${endDate}`,
-    {
-      responseType: 'blob',
-    }
-  );
-  return response;
+export interface ItemReport {
+  startDate: string;
+  endDate: string;
+  items: { name: string; amount: number }[];
+  totalCost: number;
+  schools: { name: string; teachers: number }[];
+  studentsImpacted: number;
+}
+
+export const generateItemReport = async (
+  startDate: string,
+  endDate: string
+): Promise<ItemReport> => {
+  const response = await awsAxiosInstance.get<ItemReport>('/generate/report', {
+    params: { startDate, endDate },
+  });
+  return response.data;
 };
 
 export const downloadCart = async (): Promise<CartLocation[]> => {
