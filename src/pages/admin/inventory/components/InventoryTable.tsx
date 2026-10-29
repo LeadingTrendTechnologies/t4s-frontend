@@ -28,6 +28,7 @@ import { MobileInventoryRow } from './MobileInventoryRow';
 import { useTranslation } from 'react-i18next';
 import { QueryKey, useInvalidateQueries } from 'src/hooks/useQueryHook';
 import { Item } from 'src/@types/item';
+import { isConnectionError } from 'src/utils/axios';
 
 const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props} />)(
   ({ theme }) => ({
@@ -102,8 +103,10 @@ function InventoryTable(props: InventoryTableProps) {
           await invalidateQueries();
           enqueueSnackbar(t('inventory:itemDeletedSuccess'));
         })
-        .catch(() => {
-          enqueueSnackbar(t('inventory:itemDeletedError'), { variant: 'error' });
+        .catch((error: unknown) => {
+          if (!isConnectionError(error)) {
+            enqueueSnackbar(t('inventory:itemDeletedError'), { variant: 'error' });
+          }
         })
         .finally(() => {
           onCancel();
@@ -129,8 +132,10 @@ function InventoryTable(props: InventoryTableProps) {
         // download(res.data, 'Cart.pdf', content);
         enqueueSnackbar(t('common:downloadComplete'));
       })
-      .catch(() => {
-        enqueueSnackbar(t('common:downloadError'), { variant: 'error' });
+      .catch((error: unknown) => {
+        if (!isConnectionError(error)) {
+          enqueueSnackbar(t('common:downloadError'), { variant: 'error' });
+        }
       })
       .finally(() => {
         setDownloadingCart(false);

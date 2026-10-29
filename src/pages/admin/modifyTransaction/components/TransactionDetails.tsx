@@ -13,6 +13,7 @@ import { ConfirmDeleteTransaction } from './ConfirmDeleteTransaction';
 import { TransactionItemDisplay } from './TransactionItemDisplay';
 import { TransactionShopperInfo } from './TransactionShopperInfo';
 import { Shopper } from 'src/@types/shopping';
+import { isConnectionError } from 'src/utils/axios';
 
 interface TransactionDetailsProps {
   isNew: boolean;
@@ -83,8 +84,10 @@ export const TransactionDetails: FC<TransactionDetailsProps> = (props) => {
           requestComplete('Transaction successfully updated!');
           await invalidateQueries();
         })
-        .catch((error) => {
-          requestFailed('Error when updating transaction, please try again.');
+        .catch((error: unknown) => {
+          if (!isConnectionError(error)) {
+            requestFailed('Error when updating transaction, please try again.');
+          }
         })
         .finally(() => {
           setIsSaving(false);
@@ -98,8 +101,10 @@ export const TransactionDetails: FC<TransactionDetailsProps> = (props) => {
             replace: true,
           });
         })
-        .catch((error) => {
-          requestFailed('Error when creating transaction, please try again.');
+        .catch((error: unknown) => {
+          if (!isConnectionError(error)) {
+            requestFailed('Error when creating transaction, please try again.');
+          }
         })
         .finally(() => {
           setIsSaving(false);
@@ -145,8 +150,10 @@ export const TransactionDetails: FC<TransactionDetailsProps> = (props) => {
         onCancel();
         onToggleConfirmDialog();
       })
-      .catch((error) => {
-        requestFailed('Error when deleting transaction, please try again.');
+      .catch((error: unknown) => {
+        if (!isConnectionError(error)) {
+          requestFailed('Error when deleting transaction, please try again.');
+        }
       })
       .finally(() => {
         setIsDeleting(false);

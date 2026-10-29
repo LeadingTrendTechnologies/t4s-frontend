@@ -7,6 +7,7 @@ import { ReservationEmailSettings } from 'src/@types/settings';
 import { getSetting, saveSetting } from 'src/api/settings';
 import Editor from 'src/components/editor';
 import { useGetData, QueryKey } from 'src/hooks/useQueryHook';
+import { isConnectionError } from 'src/utils/axios';
 
 export const UpdatedEmailText = () => {
   const { enqueueSnackbar } = useSnackbar();
@@ -42,8 +43,10 @@ export const UpdatedEmailText = () => {
         });
         enqueueSnackbar('Email text saved successfully!');
       })
-      .catch(() => {
-        enqueueSnackbar('Error when saving email text. Please try again.', { variant: 'error' });
+      .catch((error: unknown) => {
+        if (!isConnectionError(error)) {
+          enqueueSnackbar('Error when saving email text. Please try again.', { variant: 'error' });
+        }
       })
       .finally(() => {
         setIsSaving(false);

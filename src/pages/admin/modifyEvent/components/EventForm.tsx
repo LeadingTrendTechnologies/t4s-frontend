@@ -21,6 +21,7 @@ import { useSnackbar } from 'notistack';
 import { useNavigate } from 'react-router';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import { QueryKey, useInvalidateQueries } from 'src/hooks/useQueryHook';
+import { isConnectionError } from 'src/utils/axios';
 
 const EventSchema = Yup.object().shape({
   name: Yup.string().required('Name is required'),
@@ -127,8 +128,10 @@ export const EventForm: FC<EventFormProps> = (props) => {
         .then(() => {
           requestComplete('Event successfully saved!');
         })
-        .catch(() => {
-          requestFailed('Error when saving event, please try again.');
+        .catch((error: unknown) => {
+          if (!isConnectionError(error)) {
+            requestFailed('Error when saving event, please try again.');
+          }
           setIsSaving(false);
         });
     } else {
@@ -143,8 +146,10 @@ export const EventForm: FC<EventFormProps> = (props) => {
         .then(() => {
           requestComplete('Event successfully saved!');
         })
-        .catch(() => {
-          requestFailed('Error when saving event, please try again.');
+        .catch((error: unknown) => {
+          if (!isConnectionError(error)) {
+            requestFailed('Error when saving event, please try again.');
+          }
           setIsSaving(false);
         });
     }

@@ -6,6 +6,7 @@ import { Header } from 'src/components/Header';
 import Page from 'src/components/Page';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
 import { ReservationDisplay } from 'src/pages/public/reservationInfo/components/ReservationDisplay';
+import { getConnectionErrorMessage, isConnectionError } from 'src/utils/axios';
 
 const RootStyle = styled('div')(({ theme }) => ({
   paddingTop: theme.spacing(8),
@@ -16,9 +17,10 @@ const RootStyle = styled('div')(({ theme }) => ({
 
 const ReservationInfo = () => {
   const { id = '' } = useParams();
-  const { data, isError } = useGetData<ShopperReservationsResponse>([QueryKey.shopperReservations, id], () => getShopperReservations(id), {
+  const { data, isError, error } = useGetData<ShopperReservationsResponse>([QueryKey.shopperReservations, id], () => getShopperReservations(id), {
     enabled: !!id,
   })
+  const connectionFailure = isError && isConnectionError(error);
 
   return (
     <Page title="Reservation">
@@ -31,7 +33,11 @@ const ReservationInfo = () => {
                 color: 'common.white',
               }}
             >
-              {isError ? 'Error fetching reservations' : data?.firstName && `${data?.firstName}'s Reservations`}
+              {connectionFailure
+                ? "Couldn't load reservations"
+                : isError
+                  ? 'Error fetching reservations'
+                  : data?.firstName && `${data?.firstName}'s Reservations`}
             </Typography>
           }
           subtitle={
@@ -43,9 +49,11 @@ const ReservationInfo = () => {
                 fontWeight: 'fontWeightMedium',
               }}
             >
-              {isError
-                ? 'Make sure that your code is correct in the url above.'
-                : 'Need to change the time or delete a reservation? We can help!'}
+              {connectionFailure
+                ? getConnectionErrorMessage()
+                : isError
+                  ? 'Make sure that your code is correct in the url above.'
+                  : 'Need to change the time or delete a reservation? We can help!'}
             </Typography>
           }
         />

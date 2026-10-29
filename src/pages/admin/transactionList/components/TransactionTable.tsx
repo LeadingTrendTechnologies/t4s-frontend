@@ -26,6 +26,7 @@ import { TableWithSearchLoadingScreen } from 'src/components/loadingScreens';
 import MobileTransactionRow from '../../modifyTransaction/components/MobileTransactionRow';
 import { formatTime } from 'src/utils/formatTime';
 import usePermissions from 'src/hooks/usePermissions';
+import { isConnectionError } from 'src/utils/axios';
 
 interface TransactionTableProps {
   transactions: Transaction[];
@@ -141,8 +142,10 @@ export const TransactionTable: FC<TransactionTableProps> = ({
         enqueueSnackbar('Transaction successfully deleted!');
         onCancel();
       })
-      .catch((error) => {
-        enqueueSnackbar('Error when deleting transaction, please try again.', { variant: 'error' });
+      .catch((error: unknown) => {
+        if (!isConnectionError(error)) {
+          enqueueSnackbar('Error when deleting transaction, please try again.', { variant: 'error' });
+        }
       })
       .finally(() => {
         setIsDeleting(false);

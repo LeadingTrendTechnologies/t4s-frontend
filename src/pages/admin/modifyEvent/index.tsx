@@ -12,6 +12,7 @@ import Page from 'src/components/Page';
 import useSettings from 'src/hooks/useSettings';
 import { QueryKey, useInvalidateQueries } from 'src/hooks/useQueryHook';
 import { PATH_DASHBOARD } from 'src/routes/paths';
+import { isConnectionError } from 'src/utils/axios';
 import { EventForm } from './components/EventForm';
 
 const ModifyEvent = () => {
@@ -68,8 +69,10 @@ const ModifyEvent = () => {
       .then(() => {
         requestComplete('Event successfully deleted!');
       })
-      .catch(() => {
-        requestFailed('Error when deleting event, please try again.');
+      .catch((error: unknown) => {
+        if (!isConnectionError(error)) {
+          requestFailed('Error when deleting event, please try again.');
+        }
       });
   };
 

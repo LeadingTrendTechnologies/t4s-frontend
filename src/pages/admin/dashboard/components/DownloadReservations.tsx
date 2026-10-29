@@ -9,6 +9,7 @@ import { downloadReservationList } from 'src/api/reservation';
 import download from 'downloadjs';
 import { useSnackbar } from 'notistack';
 import appIcons from '../../../../appIcons';
+import { isConnectionError } from 'src/utils/axios';
 
 export default function DownloadReservations() {
   const { data = [] } = useGetData<Event[]>(QueryKey.events, getEvents);
@@ -30,8 +31,10 @@ export default function DownloadReservations() {
         download(res.data, 'Reservation.pdf', content);
         enqueueSnackbar('Download Complete!');
       })
-      .catch((err) => {
-        enqueueSnackbar('Error when downloading, please try again.', { variant: 'error' });
+      .catch((error: unknown) => {
+        if (!isConnectionError(error)) {
+          enqueueSnackbar('Error when downloading, please try again.', { variant: 'error' });
+        }
       })
       .finally(() => {
         setIsGettingDetails(false);

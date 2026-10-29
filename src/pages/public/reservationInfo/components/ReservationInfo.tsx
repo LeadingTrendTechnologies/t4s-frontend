@@ -22,7 +22,7 @@ import { AvailableSpots } from 'src/@types/calendar';
 import { ShopperReservation } from 'src/@types/shopper';
 import { deleteEventReservation, getEventAvailableSpots, updateEventReservation } from 'src/api/events';
 import { QueryKey, useGetData, useInvalidateQueries, useMutateData } from 'src/hooks/useQueryHook';
-import { getApiErrorMessage } from 'src/utils/axios';
+import { getApiErrorMessage, isConnectionError } from 'src/utils/axios';
 
 const ResponsiveGrid = styled(Grid)(({ theme }) => ({
   [theme.breakpoints.down('sm')]: {
@@ -59,6 +59,7 @@ export const ReservationInfo: React.FC<ReservationInfoProps> = ({
       setSelectedTime('');
     },
     onError: (error: unknown) => {
+      if (isConnectionError(error)) return;
       enqueueSnackbar(getApiErrorMessage(error, 'Error when updating reservation. Please try again.'), {
         variant: 'error',
       });
@@ -87,6 +88,7 @@ export const ReservationInfo: React.FC<ReservationInfoProps> = ({
         enqueueSnackbar('Reservation successfully deleted!');
       })
       .catch((err) => {
+        if (isConnectionError(err)) return;
         enqueueSnackbar(getApiErrorMessage(err, 'Error when deleting reservation. Please try again.'), {
           variant: 'error',
         });

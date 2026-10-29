@@ -11,12 +11,13 @@ import { CartItemDisplay } from './CartItemDisplay';
 import { ConfirmCheckoutDialog } from './ConfirmCheckoutDialog';
 import storageKeys from 'src/constants/storageKeys';
 import { useTranslation } from 'react-i18next';
+import { isConnectionError } from 'src/utils/axios';
 
 export const CartDisplay = () => {
   const { t } = useTranslation(['common', 'shopping']);
 
   const { cart, shopper } = useContext(ShoppingContext);
-  const { mutateAsync, isLoading, status } = useMutateData<CheckoutBody>(checkout);
+  const { mutateAsync, isLoading, status, error } = useMutateData<CheckoutBody>(checkout);
   const { enqueueSnackbar } = useSnackbar();
   const navigate = useNavigate();
 
@@ -49,7 +50,7 @@ export const CartDisplay = () => {
   };
 
   useEffect(() => {
-    if (status === QueryStatus.error) {
+    if (status === QueryStatus.error && !isConnectionError(error)) {
       enqueueSnackbar(t('shopping:shoppingCart.checkoutError'), { variant: 'error' });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -7,6 +7,7 @@ import { useSnackbar } from 'notistack';
 import { generateItemReport } from 'src/api/inventory';
 import appIcons from 'src/appIcons';
 import { buildItemReportWorkbook } from 'src/utils/itemReportWorkbook';
+import { isConnectionError } from 'src/utils/axios';
 
 const MONTH_YEAR_MASK = '__/____';
 
@@ -58,8 +59,10 @@ export default function DownloadReport() {
           download(file, 'Report.xlsx', file.type);
           enqueueSnackbar('Download Complete!');
         })
-        .catch(() => {
-          enqueueSnackbar('Error when downloading, please try again.', { variant: 'error' });
+        .catch((error: unknown) => {
+          if (!isConnectionError(error)) {
+            enqueueSnackbar('Error when downloading, please try again.', { variant: 'error' });
+          }
         })
         .finally(() => {
           setIsGettingDetails(false);

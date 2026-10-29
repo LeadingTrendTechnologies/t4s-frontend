@@ -16,6 +16,7 @@ import useResponsive from 'src/hooks/useResponsive';
 import appIcons from 'src/appIcons';
 import Iconify from 'src/components/Iconify';
 import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
+import { isConnectionError } from 'src/utils/axios';
 
 interface FormValuesProps extends Omit<Shopper, 'classLoad'> {
   classLoad: string;
@@ -149,10 +150,12 @@ export default function UserNewEditForm({ isEdit, currentShopper, isLoading }: P
         enqueueSnackbar('Delete success!');
         navigate(PATH_DASHBOARD.shopper.list);
       })
-      .catch(() => {
-        enqueueSnackbar('Error when trying to delete shopper. Please try again.', {
-          variant: 'error',
-        });
+      .catch((error: unknown) => {
+        if (!isConnectionError(error)) {
+          enqueueSnackbar('Error when trying to delete shopper. Please try again.', {
+            variant: 'error',
+          });
+        }
       })
       .finally(() => {
         onCancelDelete();

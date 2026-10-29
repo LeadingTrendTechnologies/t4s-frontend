@@ -12,6 +12,7 @@
   "submit": "Submit",
   "downloadComplete": "Download Complete!",
   "downloadError": "Error when downloading, please try again.",
+  "connectionError": "Could not reach the server. Check your connection and try again.",
   "classLoad": "Class Load",
   "classLoadDescription": "This helps us know how many students we are helping!",
   "back": "Back",

@@ -28,6 +28,7 @@ import appIcons from 'src/appIcons';
 import Iconify from 'src/components/Iconify';
 import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
 import { QueryKey, useInvalidateQueries, useMutateData } from 'src/hooks/useQueryHook';
+import { isConnectionError } from 'src/utils/axios';
 
 // ----------------------------------------------------------------------
 
@@ -142,8 +143,10 @@ export default function ProductNewEditForm({ isEdit, currentProduct, isLoading }
           setLocationsModified(false);
           window.location.reload();
         })
-        .catch((err: any) => {
-          requestFailed('Error when saving item, please try again.');
+        .catch((err: unknown) => {
+          if (!isConnectionError(err)) {
+            requestFailed('Error when saving item, please try again.');
+          }
         })
         .finally(() => {
           setIsSubmitting(false);
@@ -158,8 +161,10 @@ export default function ProductNewEditForm({ isEdit, currentProduct, isLoading }
             replace: true,
           });
         })
-        .catch((err: any) => {
-          requestFailed('Error when saving item, please try again.');
+        .catch((err: unknown) => {
+          if (!isConnectionError(err)) {
+            requestFailed('Error when saving item, please try again.');
+          }
         })
         .finally(() => {
           setIsSubmitting(false);
@@ -229,8 +234,10 @@ export default function ProductNewEditForm({ isEdit, currentProduct, isLoading }
 
         navigate(PATH_DASHBOARD.inventory.list);
       })
-      .catch(() => {
-        enqueueSnackbar('Error when deleting item, please try again.', { variant: 'error' });
+      .catch((error: unknown) => {
+        if (!isConnectionError(error)) {
+          enqueueSnackbar('Error when deleting item, please try again.', { variant: 'error' });
+        }
       })
       .finally(() => {
         onCancelDelete();

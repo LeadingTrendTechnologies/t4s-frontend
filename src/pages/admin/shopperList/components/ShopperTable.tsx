@@ -24,6 +24,7 @@ import TableWithSearchLoadingScreen from 'src/components/loadingScreens/TableWit
 import { ShopperMobileRow } from './ShopperMobileRow';
 import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
 import { Shopper } from 'src/@types/shopping';
+import { isConnectionError } from 'src/utils/axios';
 
 const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props} />)(
   ({ theme }) => ({
@@ -87,10 +88,12 @@ export const ShopperTable: React.FC<ResponsiveTableProps<Shopper>> = (props) => 
         enqueueSnackbar('Delete success!');
         setSearchText('');
       })
-      .catch(() => {
-        enqueueSnackbar('Error when trying to delete user. Please try again.', {
-          variant: 'error',
-        });
+      .catch((error: unknown) => {
+        if (!isConnectionError(error)) {
+          enqueueSnackbar('Error when trying to delete user. Please try again.', {
+            variant: 'error',
+          });
+        }
       })
       .finally(() => {
         onCancelDelete();

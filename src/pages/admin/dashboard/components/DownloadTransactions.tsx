@@ -8,6 +8,7 @@ import download from 'downloadjs';
 import { useSnackbar } from 'notistack';
 import appIcons from '../../../../appIcons';
 import { Event } from '../../../../@types/calendar';
+import { isConnectionError } from 'src/utils/axios';
 
 
 export default function DownloadTransactions() {
@@ -44,10 +45,12 @@ export default function DownloadTransactions() {
         download(res.data, `${selectedEvent}.pdf`, content);
         enqueueSnackbar('Download Complete!');
       })
-      .catch((err) => {
-        enqueueSnackbar('Error when downloading transaction, please try again.', {
-          variant: 'error',
-        });
+      .catch((error: unknown) => {
+        if (!isConnectionError(error)) {
+          enqueueSnackbar('Error when downloading transaction, please try again.', {
+            variant: 'error',
+          });
+        }
       })
       .finally(() => {
         setIsGettingDetails(false);

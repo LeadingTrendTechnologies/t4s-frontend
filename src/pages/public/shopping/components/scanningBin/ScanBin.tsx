@@ -7,6 +7,7 @@ import { ItemDisplay } from './ItemDisplay';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
 import { getInventory } from 'src/api/inventory';
 import { useTranslation } from 'react-i18next';
+import { getApiErrorMessage, isConnectionError } from 'src/utils/axios';
 
 const isSameBin = (left?: string, right?: string) =>
   (left ?? '').toUpperCase() === (right ?? '').toUpperCase();
@@ -65,11 +66,13 @@ export const ScanBin = () => {
         setItems(binItems);
         setResult('');
       })
-      .catch((err: any) => {
+      .catch((err: unknown) => {
         if (currentRequest !== requestId.current) {
           return;
         }
-        enqueueSnackbar(err.message, { variant: 'error' });
+        if (!isConnectionError(err)) {
+          enqueueSnackbar(getApiErrorMessage(err), { variant: 'error' });
+        }
         setResult('');
       });
   }, [enqueueSnackbar, result, t]);

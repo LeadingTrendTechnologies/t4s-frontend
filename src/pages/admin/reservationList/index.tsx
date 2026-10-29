@@ -12,6 +12,7 @@ import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
 import { useSnackbar } from 'notistack';
 import { Status } from 'src/components/RenderComponent';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
+import { isConnectionError } from 'src/utils/axios';
 
 const columns = [
   {
@@ -91,10 +92,12 @@ const ReservationList = () => {
         await refetchReservations();
         enqueueSnackbar('Delete success!');
       })
-      .catch(() => {
-        enqueueSnackbar('Error when trying to delete reservation. Please try again.', {
-          variant: 'error',
-        });
+      .catch((error: unknown) => {
+        if (!isConnectionError(error)) {
+          enqueueSnackbar('Error when trying to delete reservation. Please try again.', {
+            variant: 'error',
+          });
+        }
       })
       .finally(() => {
         onCanelDelete();
