@@ -24,7 +24,7 @@ export interface ShoppingState {
 export interface ShoppingContextType extends ShoppingState {
   setShopper: (shopper: Shopper | null) => void;
   updateCart: (items: BinItem[]) => void;
-  deleteItem: (id: string) => void;
+  deleteItem: (id: string, bin: string) => void;
   toggleScanner: (showScanner: boolean) => void;
   startTimer: () => void;
   endTimer: () => void;

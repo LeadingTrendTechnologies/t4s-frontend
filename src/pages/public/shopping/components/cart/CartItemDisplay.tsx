@@ -41,7 +41,7 @@ export const CartItemDisplay: FC<CartItemDisplayProps> = (props) => {
               icon={appIcons.trash}
               height={27}
               width={27}
-              onClick={() => deleteItem(item._id)}
+              onClick={() => deleteItem(item._id, item.bin)}
             />
           </Button>
         </Grid>

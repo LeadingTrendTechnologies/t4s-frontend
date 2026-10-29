@@ -21,6 +21,7 @@
     "unableToLoadScanner": "Unable to load scanner, please input the location ID manually",
     "getItems": "Get Items",
     "rackRequired": "Location ID is required",
+    "emptyBin": "No items in stock at this location",
     "selectItems": {
       "title": "Select Items",
       "moreThanLimit": "More than limit"

@@ -54,7 +54,7 @@ export default function MenuMobile({ isOffset, isHome, navConfig }: MenuProps) {
   const { pathname } = useLocation();
 
   const { timer, toggleScanner, showScanner } = useContext(ShoppingContext);
-  const { minutes, seconds } = useCountdown(timer ? new Date(timer) : new Date());
+  const { minutes, seconds } = useCountdown(timer ? new Date(timer) : new Date(0));
 
   const [open, setOpen] = useState(false);
 
@@ -105,12 +105,9 @@ export default function MenuMobile({ isOffset, isHome, navConfig }: MenuProps) {
             }}
           >
             <Grid container justifyContent="center" alignItems="center">
-              {+minutes < 0 ? null : (
-                <Typography>
-                  {' '}
-                  {minutes}:{seconds}
-                </Typography>
-              )}
+              <Typography>
+                {minutes}:{seconds}
+              </Typography>
             </Grid>
           </IconButtonAnimate>
           {!showScanner && (

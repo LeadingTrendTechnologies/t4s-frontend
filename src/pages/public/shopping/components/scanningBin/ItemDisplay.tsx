@@ -58,7 +58,7 @@ export const ItemDisplay: FC<ItemDisplayProps> = (props) => {
 
   const updateTakeAmount = (amount: number, _index: number, id: string) => {
     setItemsList((oldItems) =>
-      oldItems.map((item) => (item._id === id ? { ...item, takeAmount: amount } : item))
+      oldItems.map((item) => (item._id === id ? { ...item, quantity: amount } : item))
     );
   };
 

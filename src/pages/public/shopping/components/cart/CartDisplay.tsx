@@ -82,7 +82,7 @@ export const CartDisplay = () => {
         {[...cart]
           .sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()))
           .map((item) => (
-            <CartItemDisplay key={item._id} item={item} />
+            <CartItemDisplay key={`${item._id}-${item.bin}`} item={item} />
           ))}
       </Grid>
       <Paper

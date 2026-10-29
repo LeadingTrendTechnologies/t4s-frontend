@@ -21,7 +21,7 @@ const ShoppingContext = createContext<ShoppingContextType>({
   ...initialState,
   setShopper: (shopper: Shopper | null) => {},
   updateCart: (items: BinItem[]) => {},
-  deleteItem: (id: string) => {},
+  deleteItem: (id: string, bin: string) => {},
   toggleScanner: (showScanner: boolean) => {},
   startTimer: () => {},
   endTimer: () => {},
@@ -63,6 +63,10 @@ type ShoppingProviderProps = {
   children: ReactNode;
 };
 
+const isSameCartLine = (cartItem: BinItem, item: Pick<BinItem, '_id' | 'bin'>) =>
+  cartItem._id === item._id &&
+  (cartItem.bin ?? '').toUpperCase() === (item.bin ?? '').toUpperCase();
+
 const ShoppingProvider: FC<ShoppingProviderProps> = ({ children }) => {
   const [state, dispatch] = useReducer(reducer, initialState);
 
@@ -84,9 +88,9 @@ const ShoppingProvider: FC<ShoppingProviderProps> = ({ children }) => {
   };
 
   const updateCart = (items: BinItem[]) => {
-    const updatedCart = JSON.parse(JSON.stringify(state.cart));
+    const updatedCart = state.cart.map((item) => ({ ...item }));
     items.forEach((item) => {
-      const idx = updatedCart.findIndex((cartItem: BinItem) => cartItem._id === item._id);
+      const idx = updatedCart.findIndex((cartItem) => isSameCartLine(cartItem, item));
       if (idx >= 0) {
         if (item.quantity > 0) {
           updatedCart.splice(idx, 1, item);
@@ -120,18 +124,19 @@ const ShoppingProvider: FC<ShoppingProviderProps> = ({ children }) => {
     endTimer();
   };
 
-  const deleteItem = (id: string) => {
-    const { cart } = state;
-    const idx = cart.findIndex((item) => item._id === id);
-    cart.splice(idx, 1);
+  const deleteItem = (id: string, bin: string) => {
+    const updatedCart = state.cart.filter((item) => !isSameCartLine(item, { _id: id, bin }));
+    if (updatedCart.length === state.cart.length) {
+      return;
+    }
 
     dispatch({
       type: Types.SET_CART,
       payload: {
-        cart,
+        cart: updatedCart,
       },
     });
-    setCart(cart);
+    setCart(updatedCart);
   };
 
   const toggleScanner = (showScanner: boolean) => {

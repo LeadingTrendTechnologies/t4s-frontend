@@ -37,9 +37,8 @@ export const ItemDetails: FC<ItemDetailsProps> = (props) => {
   };
 
   const increaseAmount = () => {
-    let numberAmount = +amount;
-    numberAmount += 1;
-    if (!displayLimit || item.quantity < item.limit) {
+    const numberAmount = (Number(amount) || 0) + 1;
+    if (!displayLimit || numberAmount <= item.limit) {
       updateTakeAmount(numberAmount, index, item._id);
       setAmount(numberAmount.toString());
     }
