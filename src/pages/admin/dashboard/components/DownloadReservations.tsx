@@ -1,15 +1,15 @@
 import { Box, Card, CardHeader, Grid, MenuItem, TextField } from '@mui/material';
 import Iconify from 'src/components/Iconify';
-import { getEvents } from 'src/api/events';
+import { getEventReservationList, getEvents } from 'src/api/events';
 import { useGetData, QueryKey } from 'src/hooks/useQueryHook';
 import { Event } from 'src/@types/calendar';
 import { LoadingButton } from '@mui/lab';
 import { useState } from 'react';
-import { downloadReservationList } from 'src/api/reservation';
 import download from 'downloadjs';
 import { useSnackbar } from 'notistack';
 import appIcons from '../../../../appIcons';
 import { isConnectionError } from 'src/utils/axios';
+import { buildReservationPdf } from 'src/utils/reservationPdf';
 
 export default function DownloadReservations() {
   const { data = [] } = useGetData<Event[]>(QueryKey.events, getEvents);
@@ -24,11 +24,17 @@ export default function DownloadReservations() {
   };
 
   const onClick = () => {
+    const event = data.find((item) => item._id === selectedEvent);
+    if (!event) {
+      enqueueSnackbar('Event not found', { variant: 'error' });
+      return;
+    }
+
     setIsGettingDetails(true);
-    downloadReservationList(selectedEvent)
-      .then((res) => {
-        const content = res.headers['content-type']?.toString();
-        download(res.data, 'Reservation.pdf', content);
+    getEventReservationList(selectedEvent)
+      .then((reservations) => buildReservationPdf(new Date(event.start), reservations))
+      .then((blob) => {
+        download(blob, 'Reservation.pdf', 'application/pdf');
         enqueueSnackbar('Download Complete!');
       })
       .catch((error: unknown) => {

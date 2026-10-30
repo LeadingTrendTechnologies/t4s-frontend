@@ -1,5 +1,6 @@
 import { AvailableSpots, Event, EventReservation } from 'src/@types/calendar';
 import { awsAxiosInstance } from 'src/utils/axios';
+import { compareTimeSlots } from 'src/utils/timeSlot';
 
 export const getEvents = async ({ after, before, sort = 'asc' }: { after?: string, before?: string, sort?: 'asc' | 'desc' }): Promise<Event[]> => {
   const queryParams = new URLSearchParams();
@@ -35,7 +36,8 @@ export const deleteEvent = async (id: string) => {
 
 export const getEventReservationList = async (eventId: string): Promise<EventReservation[]> => {
   const response: any = await awsAxiosInstance.get(`/event/${eventId}/reservation/list`);
-  return response.data;
+  const reservations: EventReservation[] = Array.isArray(response.data) ? response.data : [];
+  return [...reservations].sort((left, right) => compareTimeSlots(left.timeSlot, right.timeSlot));
 };
 
 export const deleteEventReservation = async (eventId: string, shopperId: string) => {

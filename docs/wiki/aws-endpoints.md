@@ -111,7 +111,8 @@ Update body: `timeSlot`, `date`, `spotId`, `oldTimeSlot`, `eventId`. `reservatio
 | GET | `/reservation/list/:eventId` | `getReservations` | Admin reservation list |
 | PUT | `/reservation/:reservationId` | `updateReservation` | Public reservation info |
 | DELETE | `/reservation/:reservationId` | `deleteReservation` | Admin reservation list. Public reservation info. |
-| GET | `/generate/reservation-list/:eventId` | `downloadReservationList` | Admin dashboard. Response is a file (`blob`). |
+
+The admin dashboard reservation download does not call a generate endpoint. It loads `GET /event/:eventId/reservation/list` through `getEventReservationList` in `src/api/events.ts` and builds `Reservation.pdf` in the browser.
 
 ### Transactions
 
