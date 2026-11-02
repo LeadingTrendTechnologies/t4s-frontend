@@ -1,16 +1,18 @@
 import { ActionMap } from './auth';
 import { BinItem } from './item';
+import { Shopper } from './shopper';
+import { Transaction } from './transactions';
 
-export type Shopper = {
-  _id: string;
-  userId: string;
-  firstName: string;
-  lastName: string;
-  grade: string;
-  classLoad: number;
-  school: string;
-  email: string;
-};
+export type { Shopper };
+
+export interface ShopperResponse {
+  shopper: Shopper;
+  needsUpdated?: boolean;
+  shoppingTimeInMinutes?: number;
+  transactions?: Transaction[];
+}
+
+export type CheckoutShopperBody = Omit<Shopper, '_id' | 'createdAt' | 'updatedAt' | '__v'>;
 
 export interface ShoppingState {
   cart: BinItem[];
@@ -19,15 +21,10 @@ export interface ShoppingState {
   showScanner: boolean;
 }
 
-export interface TimerState {
-  minutes: number;
-  seconds: number;
-}
-
 export interface ShoppingContextType extends ShoppingState {
   setShopper: (shopper: Shopper | null) => void;
   updateCart: (items: BinItem[]) => void;
-  deleteItem: (id: string) => void;
+  deleteItem: (id: string, bin: string) => void;
   toggleScanner: (showScanner: boolean) => void;
   startTimer: () => void;
   endTimer: () => void;

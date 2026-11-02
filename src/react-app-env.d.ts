@@ -1,2 +1,15 @@
-/// <reference types="react-scripts" />
-declare module 'deck.gl';
+/// <reference types="vite/client" />
+declare module '*.css';
+
+interface ImportMetaEnv {
+  readonly VITE_HOST_API_KEY?: string;
+  readonly VITE_AWS_API?: string;
+  readonly VITE_AWS_API_KEY?: string;
+  readonly VITE_AWS_COGNITO_USER_POOL_ID?: string;
+  readonly VITE_AWS_COGNITO_CLIENT_ID?: string;
+  readonly VITE_GOOGLE_MAPS?: string;
+}
+
+interface ImportMeta {
+  readonly env: ImportMetaEnv;
+}

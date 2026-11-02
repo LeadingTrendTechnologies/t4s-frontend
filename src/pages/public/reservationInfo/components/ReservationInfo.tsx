@@ -13,13 +13,16 @@ import {
 } from '@mui/material';
 import { useSnackbar } from 'notistack';
 import React, { useState } from 'react';
-import { ReservationDetails } from 'src/@types/reservation';
-import { deleteReservation, getSpots, updateReservation } from 'src/api/reservation';
 import Iconify from 'src/components/Iconify';
 import { fDateTimeWithoutTime } from 'src/utils/formatTime';
 import { SelectTime } from '../../reserveSpot/components/SelectTime';
 import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
 import appIcons from 'src/appIcons';
+import { AvailableSpots } from 'src/@types/calendar';
+import { ShopperReservation } from 'src/@types/shopper';
+import { deleteEventReservation, getEventAvailableSpots, updateEventReservation } from 'src/api/events';
+import { QueryKey, useGetData, useInvalidateQueries, useMutateData } from 'src/hooks/useQueryHook';
+import { getApiErrorMessage, isConnectionError } from 'src/utils/axios';
 
 const ResponsiveGrid = styled(Grid)(({ theme }) => ({
   [theme.breakpoints.down('sm')]: {
@@ -28,61 +31,48 @@ const ResponsiveGrid = styled(Grid)(({ theme }) => ({
 }));
 
 interface ReservationInfoProps {
-  reservation: ReservationDetails;
-  removeReservation: (reservationId: string) => void;
+  reservation: ShopperReservation;
+  shopperId: string;
 }
 
 export const ReservationInfo: React.FC<ReservationInfoProps> = ({
   reservation,
-  removeReservation,
+  shopperId,
 }) => {
-  const [spots, setSpots] = useState<string[]>([]);
   const [open, setOpen] = useState<boolean>(false);
-  const [isLoadingTimes, setIsLoadingTimes] = useState<boolean>(false);
-  const [isSaving, setIsSaving] = useState<boolean>(false);
   const [selectedTime, setSelectedTime] = useState<string>('');
-  const [reservationInfo, setReservationInfo] = useState<ReservationDetails>(reservation);
   const [confirmDelete, setConfirmDelete] = useState<boolean>(false);
   const [confirmButtonLoading, setConfirmButtonLoading] = useState<boolean>(false);
 
+  const { data, isLoading: isLoadingAvailableSpots } = useGetData<{ availableSpots: AvailableSpots }>([QueryKey.eventAvailableSpots, reservation.eventId], () => getEventAvailableSpots(reservation.eventId), {
+    enabled: !!reservation.eventId,
+  });
+
   const { enqueueSnackbar } = useSnackbar();
+  const reservationQueryKeys = [QueryKey.shopperReservations, QueryKey.eventAvailableSpots];
+  const invalidateReservationQueries = useInvalidateQueries(reservationQueryKeys);
+
+  const { mutate: updateEventReservationApi, isLoading: isUpdatingEventReservation } = useMutateData<{eventId: string, shopperId: string, timeSlot: string}>(updateEventReservation, reservationQueryKeys, {
+    onSuccess: () => {
+      enqueueSnackbar('Reservation successfully updated!');
+      setOpen(false);
+      setSelectedTime('');
+    },
+    onError: (error: unknown) => {
+      if (isConnectionError(error)) return;
+      enqueueSnackbar(getApiErrorMessage(error, 'Error when updating reservation. Please try again.'), {
+        variant: 'error',
+      });
+    },
+  });
 
   const onEdit = () => {
     setOpen(true);
-    setIsLoadingTimes(true);
 
-    getSpots(reservation.spotId)
-      .then((res) => {
-        setSpots(res);
-      })
-      .catch((error) => {
-        console.log(error);
-      })
-      .finally(() => {
-        setIsLoadingTimes(false);
-      });
   };
 
-  const onSave = () => {
-    setIsSaving(true);
-    updateReservation({
-      reservationId: reservationInfo.id,
-      timeSlot: selectedTime.split('(')[0].trim(),
-      date: reservationInfo.date,
-      spotId: reservationInfo.spotId,
-      oldTimeSlot: reservationInfo.time,
-      eventId: reservationInfo.eventId,
-    })
-      .then((res) => {
-        onCancel();
-        setIsSaving(false);
-        setReservationInfo(res);
-        enqueueSnackbar('Reservation successfully updated!');
-      })
-      .catch((error) => {
-        setIsSaving(false);
-        enqueueSnackbar(error.message, { variant: 'error' });
-      });
+  const onSave = async () => {
+    await updateEventReservationApi({ data: { eventId: reservation.eventId, shopperId, timeSlot: selectedTime } });
   };
 
   const onCancel = () => {
@@ -92,13 +82,16 @@ export const ReservationInfo: React.FC<ReservationInfoProps> = ({
 
   const onDelete = () => {
     setConfirmButtonLoading(true);
-    deleteReservation(reservationInfo.id)
-      .then(() => {
+    deleteEventReservation(reservation.eventId, shopperId)
+      .then(async () => {
+        await invalidateReservationQueries();
         enqueueSnackbar('Reservation successfully deleted!');
-        removeReservation(reservationInfo.id);
       })
       .catch((err) => {
-        enqueueSnackbar(err.message, { variant: 'error' });
+        if (isConnectionError(err)) return;
+        enqueueSnackbar(getApiErrorMessage(err, 'Error when deleting reservation. Please try again.'), {
+          variant: 'error',
+        });
       })
       .finally(() => {
         onCancelDelete();
@@ -122,7 +115,7 @@ export const ReservationInfo: React.FC<ReservationInfoProps> = ({
         confirmButtonLoading={confirmButtonLoading}
       />
       <Accordion
-        key={reservation.id}
+        key={reservation.eventId}
         style={{ border: '1px solid rgba(145, 158, 171, 0.24)' }}
         expanded={open}
       >
@@ -134,7 +127,7 @@ export const ReservationInfo: React.FC<ReservationInfoProps> = ({
             textAlign="center"
           >
             <Typography>
-              {fDateTimeWithoutTime(reservationInfo.date)} at {reservationInfo.time}
+              {fDateTimeWithoutTime(reservation.start)} at {reservation.timeSlot}
             </Typography>
             <Grid>
               {!open && (
@@ -155,7 +148,7 @@ export const ReservationInfo: React.FC<ReservationInfoProps> = ({
         </AccordionSummary>
         <AccordionDetails>
           <Grid container justifyContent="center">
-            {isLoadingTimes ? (
+            {isLoadingAvailableSpots ? (
               <Grid sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                 <CircularProgress color="primary" sx={{ mb: 2 }} />
                 <Typography>Getting Available times...</Typography>
@@ -164,7 +157,7 @@ export const ReservationInfo: React.FC<ReservationInfoProps> = ({
               <Grid sx={{ width: '100%' }}>
                 <Typography>Select a new time</Typography>
                 <SelectTime
-                  spots={spots}
+                  spots={data?.availableSpots ?? {}}
                   setSelectedTime={setSelectedTime}
                   selectedTime={selectedTime}
                 />
@@ -173,7 +166,7 @@ export const ReservationInfo: React.FC<ReservationInfoProps> = ({
                     Cancel
                   </Button>
                   <LoadingButton
-                    loading={isSaving}
+                    loading={isUpdatingEventReservation}
                     disabled={!selectedTime}
                     variant="contained"
                     onClick={onSave}

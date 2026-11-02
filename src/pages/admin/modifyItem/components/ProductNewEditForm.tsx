@@ -20,14 +20,15 @@ import {
 } from '@mui/material';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import { FormProvider, RHFTextField } from 'src/components/hook-form';
-import { AdminItem, Locations } from 'src/@types/item';
+import { AdminInputItem, Locations } from 'src/@types/item';
 import { IncrementAmountDialog } from 'src/pages/admin/inventory/components/IncrementAmountDialog';
 import { AddNewBinDialog } from 'src/pages/admin/inventory/components/AddNewBinDialog';
 import { createItem, deleteItem, updateItem } from 'src/api/inventory';
 import appIcons from 'src/appIcons';
 import Iconify from 'src/components/Iconify';
 import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
-import { QueryKey, useMutateData } from 'src/hooks/useQueryHook';
+import { QueryKey, useInvalidateQueries, useMutateData } from 'src/hooks/useQueryHook';
+import { isConnectionError } from 'src/utils/axios';
 
 // ----------------------------------------------------------------------
 
@@ -39,7 +40,7 @@ const LabelStyle = styled(Typography)(({ theme }) => ({
 
 type Props = {
   isEdit: boolean;
-  currentProduct: AdminItem;
+  currentProduct: AdminInputItem;
   isLoading: boolean;
 };
 
@@ -71,6 +72,7 @@ export default function ProductNewEditForm({ isEdit, currentProduct, isLoading }
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [confirmDelete, setConfirmDelete] = useState<boolean>(false);
   const [confirmButtonLoading, setConfirmButtonLoading] = useState<boolean>(false);
+  const invalidateQueries = useInvalidateQueries([QueryKey.adminInventory, QueryKey.userInventory]);
   const [updateInfo, setUpdateInfo] = useState<{
     type: 'add' | 'subtract';
     bin: string;
@@ -102,7 +104,7 @@ export default function ProductNewEditForm({ isEdit, currentProduct, isLoading }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [locations]);
 
-  const methods = useForm<AdminItem>({
+  const methods = useForm<AdminInputItem>({
     resolver: yupResolver(NewProductSchema),
     defaultValues,
   });
@@ -131,32 +133,38 @@ export default function ProductNewEditForm({ isEdit, currentProduct, isLoading }
     enqueueSnackbar(message, { variant: 'error' });
   };
 
-  const onSubmit = async (data: AdminItem) => {
+  const onSubmit = async (data: AdminInputItem) => {
     setIsSubmitting(true);
     if (data._id) {
       updateItem(data, locations)
-        .then(() => {
+        .then(async () => {
+          await invalidateQueries();
           requestComplete('Item successfully saved!');
           setLocationsModified(false);
           window.location.reload();
         })
-        .catch((err: any) => {
-          requestFailed('Error when saving item, please try again.');
+        .catch((err: unknown) => {
+          if (!isConnectionError(err)) {
+            requestFailed('Error when saving item, please try again.');
+          }
         })
         .finally(() => {
           setIsSubmitting(false);
         });
     } else {
       createItem(data, locations)
-        .then((res) => {
+        .then(async (res) => {
+          await invalidateQueries();
           requestComplete('Item successfully saved!');
           setLocationsModified(false);
           navigate(`${PATH_DASHBOARD.inventory.root}/${res}`, {
             replace: true,
           });
         })
-        .catch((err: any) => {
-          requestFailed('Error when saving item, please try again.');
+        .catch((err: unknown) => {
+          if (!isConnectionError(err)) {
+            requestFailed('Error when saving item, please try again.');
+          }
         })
         .finally(() => {
           setIsSubmitting(false);
@@ -226,8 +234,10 @@ export default function ProductNewEditForm({ isEdit, currentProduct, isLoading }
 
         navigate(PATH_DASHBOARD.inventory.list);
       })
-      .catch(() => {
-        enqueueSnackbar('Error when deleting item, please try again.', { variant: 'error' });
+      .catch((error: unknown) => {
+        if (!isConnectionError(error)) {
+          enqueueSnackbar('Error when deleting item, please try again.', { variant: 'error' });
+        }
       })
       .finally(() => {
         onCancelDelete();

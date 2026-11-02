@@ -2,7 +2,7 @@ import { Card, Grid, Typography, CardContent, Paper, Button } from '@mui/materia
 import { styled } from '@mui/material/styles';
 import React, { useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Transaction } from 'src/api/shopping';
+import { CheckoutBody } from 'src/api/shopping';
 import Page from 'src/components/Page';
 import { CheckoutCartItems } from 'src/pages/public/checkoutSuccess/components/CheckoutCartItems';
 import { Feedback } from 'src/pages/public/checkoutSuccess/components/Feedback';
@@ -23,7 +23,7 @@ const CheckoutSuccess = () => {
   const { t } = useTranslation(['checkoutSuccess']);
   const { clearShoppingData } = useContext(ShoppingContext);
 
-  const [checkoutInfo, setCheckoutInfo] = useState<Transaction | undefined>(undefined);
+  const [checkoutInfo, setCheckoutInfo] = useState<CheckoutBody | undefined>(undefined);
 
   useEffect(() => {
     const info = localStorage.getItem(storageKeys.checkoutInfo);
@@ -54,7 +54,7 @@ const CheckoutSuccess = () => {
                 <Grid container direction="row" alignItems="center" justifyContent="space-between">
                   <Typography variant="h5">{t('checkoutSuccess:receipt')}</Typography>
                   <Typography variant="body1">
-                    {t('checkoutSuccess:totalItems', { count: checkoutInfo?.totalCount })}
+                    {t('checkoutSuccess:totalItems', { count: checkoutInfo?.items.length })}
                   </Typography>
                 </Grid>
 
@@ -63,10 +63,7 @@ const CheckoutSuccess = () => {
             </Card>
             <Grid sx={{ mt: 3 }}>
               <Feedback
-                name={checkoutInfo.name}
-                school={checkoutInfo.school}
-                email={checkoutInfo.email}
-                id={checkoutInfo.userId}
+                id={checkoutInfo.shopper.shopperId}
               />
             </Grid>
           </Grid>

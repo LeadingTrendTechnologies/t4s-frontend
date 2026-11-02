@@ -16,21 +16,21 @@ import { varFade } from 'src/components/animate';
 import { grades } from 'src/models/userFormModels';
 import { Shopper } from '../../../../../@types/shopping';
 import { QueryKey, useGetData } from '../../../../../hooks/useQueryHook';
-import { getSchools } from '../../../../../api/schools';
+import { getSchoolsNames } from '../../../../../api/schools';
 import { FormProvider, RHFTextField } from '../../../../../components/hook-form';
 import { useUserInfoInput } from '../../../../../hooks/useUserInfoInput';
 import { LoadingButton } from '@mui/lab';
-import { updateUser } from '../../../../../api/user';
-import { UserRequestBody } from '../../../../../@types/user';
+import { updateUser } from '../../../../../api/shopper';
+import { ShopperRequestBody } from '../../../../../@types/shopper';
 import { useTranslation } from 'react-i18next';
 
 interface UpdateUserInfoProps {
   open: boolean;
-  user?: Shopper;
+  shopper?: Shopper;
   toggleOpen: () => void;
 }
 export const UpdateUserInfo: FC<UpdateUserInfoProps> = (props) => {
-  const { open, user, toggleOpen } = props;
+  const { open, shopper, toggleOpen } = props;
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.only('xs'));
   const { t } = useTranslation(['common', 'reservation']);
@@ -39,20 +39,20 @@ export const UpdateUserInfo: FC<UpdateUserInfoProps> = (props) => {
 
   const { reset, handleSubmit } = methods;
 
-  const { data } = useGetData(QueryKey.schools, getSchools);
-  const [schools, setSchools] = useState([]);
+  const { data } = useGetData<string[]>(QueryKey.schools, getSchoolsNames);
+  const [schools, setSchools] = useState<string[]>([]);
 
   const onSubmit = (data: any) => {
-    updateUser(data.userId, data as UserRequestBody);
+    updateUser(data.userId, data as ShopperRequestBody);
     toggleOpen();
   };
 
   useEffect(() => {
-    if (user) {
-      const { classLoad, ...restUser } = user;
-      reset({ ...restUser, classLoad: classLoad.toString() });
+    if (shopper) {
+      const { classLoad, ...restShopper } = shopper;
+      reset({ ...restShopper, classLoad: classLoad?.toString() ?? '' });
     }
-  }, [user, methods, reset]);
+  }, [shopper, methods, reset]);
 
   useEffect(() => {
     if (data) {

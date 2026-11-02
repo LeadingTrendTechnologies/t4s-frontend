@@ -11,101 +11,91 @@ import {
   useTheme,
 } from '@mui/material';
 import { Icon } from '@iconify/react';
-import React, { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { ResponsiveTable } from 'src/components/table/ResponsiveTable';
-import { ModifyType, ResponsiveTableProps, Row } from 'src/@types/table';
+import { ModifyType, ResponsiveTableProps } from 'src/@types/table';
 import { useNavigate } from 'react-router';
-import { ROOTS_DASHBOARD, path } from 'src/routes/paths';
+import { PATH_DASHBOARD } from 'src/routes/paths';
 import { QueryKey, useMutateData } from 'src/hooks/useQueryHook';
-import { deleteUser } from 'src/api/user';
+import { AccountListItem, deleteAccount } from 'src/api/account';
 import { useSnackbar } from 'notistack';
 import RenderComponent from 'src/components/RenderComponent';
 import TableWithSearchLoadingScreen from 'src/components/loadingScreens/TableWithSearchLoadingScreen';
-import { UserMobileRow } from './UserMobileRow';
-import { User } from 'src/@types/user';
 import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
+import { getApiErrorMessage, isConnectionError } from 'src/utils/axios';
+import { ModifyItemProvider } from 'src/contexts/ModifyItemContext';
+import { useAccountPermissions } from 'src/hooks/accountPermissions';
+import { UserMobileRow } from './UserMobileRow';
 
-const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props} />)(
-  ({ theme }) => ({
-    zIndex: 10,
-    margin: 'auto',
-    position: 'relative',
-  })
-);
+const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props} />)(() => ({
+  zIndex: 10,
+  margin: 'auto',
+  position: 'relative',
+}));
 
-export const UserTable: React.FC<ResponsiveTableProps> = (props) => {
+export function UserTable(props: ResponsiveTableProps<AccountListItem>) {
   const theme = useTheme();
   const navigate = useNavigate();
   const isMobile = useMediaQuery(theme.breakpoints.only('xs'));
-
-  const { mutateAsync } = useMutateData<{}>(deleteUser, [QueryKey.users]);
   const { enqueueSnackbar } = useSnackbar();
+  const { canEditAccount, canDeleteAccount } = useAccountPermissions();
+  const { mutateAsync } = useMutateData<Record<string, never>>(deleteAccount, [QueryKey.accounts]);
 
-  const [data, setData] = useState<Row[]>([]);
-  const [searchText, setSearchText] = useState<string>('');
-  const [deleteItemId, setDeleteItemId] = useState<string>('');
-  const [confirmButtonLoading, setConfirmButtonLoading] = useState<boolean>(false);
-
-  useEffect(() => {
-    if (props.rows) {
-      setData(props.rows);
-    }
-  }, [props.rows]);
+  const [data, setData] = useState<AccountListItem[]>([]);
+  const [searchText, setSearchText] = useState('');
+  const [deleteUsername, setDeleteUsername] = useState('');
+  const [confirmButtonLoading, setConfirmButtonLoading] = useState(false);
 
   useEffect(() => {
-    if (searchText) {
-      setData(
-        props.rows.filter((row) => {
-          const rowValues = Object.values(row);
-          for (let index = 0; index < rowValues.length; index++) {
-            if (JSON.stringify(rowValues[index]).toLowerCase().includes(searchText.toLowerCase())) {
-              return true;
-            }
-          }
-
-          return false;
-        })
-      );
-    } else {
+    if (!searchText) {
       setData(props.rows);
+      return;
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchText]);
 
-  const onModify = async (modifyType: ModifyType, item: Row) => {
+    const query = searchText.toLowerCase();
+    setData(
+      props.rows.filter((row) =>
+        Object.values(row).some((value) => JSON.stringify(value).toLowerCase().includes(query))
+      )
+    );
+  }, [searchText, props.rows]);
+
+  const onModify = (modifyType: ModifyType, item: AccountListItem) => {
     if (modifyType === ModifyType.Edit) {
-      navigate(path(ROOTS_DASHBOARD, `/user/${item.userId}/edit`), { replace: true });
-    } else {
-      setDeleteItemId(item.userId);
+      navigate(PATH_DASHBOARD.user.edit(item.username));
+      return;
     }
+    setDeleteUsername(item.cognitoUsername || item.username);
+  };
+
+  const onCancelDelete = () => {
+    setConfirmButtonLoading(false);
+    setDeleteUsername('');
   };
 
   const onDelete = () => {
     setConfirmButtonLoading(true);
-    mutateAsync({ id: deleteItemId })
+    mutateAsync({ id: deleteUsername })
       .then(() => {
         enqueueSnackbar('Delete success!');
         setSearchText('');
       })
-      .catch(() => {
-        enqueueSnackbar('Error when trying to delete user. Please try again.', {
-          variant: 'error',
-        });
+      .catch((error: unknown) => {
+        if (!isConnectionError(error)) {
+          enqueueSnackbar(getApiErrorMessage(error, 'Error when trying to delete user. Please try again.'), {
+            variant: 'error',
+          });
+        }
       })
       .finally(() => {
         onCancelDelete();
       });
   };
 
-  const onCancelDelete = () => {
-    setConfirmButtonLoading(false);
-    setDeleteItemId('');
-  };
-
   return (
-    <>
+    <ModifyItemProvider>
       <MemoizedConfirmDialog
-        open={!!deleteItemId}
+        open={!!deleteUsername}
         title="Delete User"
         subtitle="Are you sure you want to delete this user?"
         onConfirm={onDelete}
@@ -132,7 +122,7 @@ export const UserTable: React.FC<ResponsiveTableProps> = (props) => {
                     fullWidth={isMobile}
                     label="Search"
                     sx={{ width: isMobile ? '100%' : '400px' }}
-                    onChange={(e) => setSearchText(e.target.value)}
+                    onChange={(event) => setSearchText(event.target.value)}
                     value={searchText}
                     InputProps={{
                       endAdornment: (
@@ -157,17 +147,26 @@ export const UserTable: React.FC<ResponsiveTableProps> = (props) => {
               </RenderComponent>
             </Grid>
 
-            <ResponsiveTable
+            <ResponsiveTable<AccountListItem>
               {...props}
               rows={data}
+              isEditable
               onModify={onModify}
-              CustomMobileRow={(row: Row) => (
-                <UserMobileRow user={{ ...(row.row as User) }} onModify={onModify} />
+              defaultOrderBy='username'
+              rowActions={(row) => ({
+                canEdit: canEditAccount(row),
+                canDelete: canDeleteAccount(row),
+              })}
+              CustomMobileRow={({ row }) => (
+                <UserMobileRow
+                  user={row}
+                  onModify={canEditAccount(row) ? onModify : undefined}
+                />
               )}
             />
           </Card>
         </ContentStyle>
       </Container>
-    </>
+    </ModifyItemProvider>
   );
-};
+}

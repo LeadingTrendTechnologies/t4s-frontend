@@ -1,4 +1,3 @@
-import * as React from 'react';
 import { styled } from '@mui/material/styles';
 import {
   Container,
@@ -22,11 +21,14 @@ import { useNavigate } from 'react-router';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import { ModifyItemProvider } from 'src/contexts/ModifyItemContext';
 import { LoadingButton } from '@mui/lab';
-import download from 'downloadjs';
+// import download from 'downloadjs';
 import RenderComponent from '../../../../components/RenderComponent';
 import TableWithSearchLoadingScreen from '../../../../components/loadingScreens/TableWithSearchLoadingScreen';
 import { MobileInventoryRow } from './MobileInventoryRow';
 import { useTranslation } from 'react-i18next';
+import { QueryKey, useInvalidateQueries } from 'src/hooks/useQueryHook';
+import { Item } from 'src/@types/item';
+import { isConnectionError } from 'src/utils/axios';
 
 const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props} />)(
   ({ theme }) => ({
@@ -39,32 +41,32 @@ const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props}
   })
 );
 
-interface InventoryTableProps extends ResponsiveTableProps {
+interface InventoryTableProps extends ResponsiveTableProps<Item> {
   isAdmin?: boolean;
 }
 
-const InventoryTable: React.FC<InventoryTableProps> = (props) => {
-  // eslint-disable-next-line
+function InventoryTable(props: InventoryTableProps) {
   const { isAdmin = false, ...restProps } = props;
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.only('xs'));
   const { enqueueSnackbar } = useSnackbar();
   const navigate = useNavigate();
   const { t } = useTranslation(['common', 'inventory']);
+  const invalidateQueries = useInvalidateQueries([QueryKey.adminInventory, QueryKey.userInventory]);
 
-  const [data, setData] = useState<Row[]>([]);
+  const [data, setData] = useState<Item[]>([]);
   const [searchText, setSearchText] = useState<string>(
     props.storageKey ? sessionStorage.getItem(props.storageKey) ?? '' : ''
   );
   const [confirmDelete, setConfirmDelete] = useState<boolean>(false);
   const [downloadingCart, setDownloadingCart] = useState<boolean>(false);
-  const [deletedItem, setDeletedItem] = useState<Row>();
+  const [deletedItem, setDeletedItem] = useState<Item>();
   const [confirmButtonLoading, setConfirmButtonLoading] = useState<boolean>(false);
 
   useEffect(() => {
     if (searchText) {
       setData(
-        props.rows.filter((row) => {
+        props.rows.filter((row: Item) => {
           const rowValues = Object.values(row);
           for (let index = 0; index < rowValues.length; index++) {
             if (JSON.stringify(rowValues[index]).toLowerCase().includes(searchText.toLowerCase())) {
@@ -81,7 +83,7 @@ const InventoryTable: React.FC<InventoryTableProps> = (props) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchText, props.rows]);
 
-  const onModify = (modifyType: ModifyType, row: Row) => {
+  const onModify = (modifyType: ModifyType, row: Item) => {
     if (modifyType === ModifyType.Delete) {
       setDeletedItem(row);
       toggleConfirmDialog();
@@ -96,12 +98,15 @@ const InventoryTable: React.FC<InventoryTableProps> = (props) => {
   const onDelete = async () => {
     if (deletedItem) {
       setConfirmButtonLoading(true);
-      await deleteItem(deletedItem?._id)
-        .then(() => {
+      await deleteItem(deletedItem._id)
+        .then(async () => {
+          await invalidateQueries();
           enqueueSnackbar(t('inventory:itemDeletedSuccess'));
         })
-        .catch(() => {
-          enqueueSnackbar(t('inventory:itemDeletedError'), { variant: 'error' });
+        .catch((error: unknown) => {
+          if (!isConnectionError(error)) {
+            enqueueSnackbar(t('inventory:itemDeletedError'), { variant: 'error' });
+          }
         })
         .finally(() => {
           onCancel();
@@ -123,12 +128,14 @@ const InventoryTable: React.FC<InventoryTableProps> = (props) => {
     setDownloadingCart(true);
     downloadCart()
       .then((res) => {
-        const content = res.headers['content-type'];
-        download(res.data, 'Cart.pdf', content);
+        // const content = res.headers['content-type'];
+        // download(res.data, 'Cart.pdf', content);
         enqueueSnackbar(t('common:downloadComplete'));
       })
-      .catch(() => {
-        enqueueSnackbar(t('common:downloadError'), { variant: 'error' });
+      .catch((error: unknown) => {
+        if (!isConnectionError(error)) {
+          enqueueSnackbar(t('common:downloadError'), { variant: 'error' });
+        }
       })
       .finally(() => {
         setDownloadingCart(false);
@@ -215,9 +222,9 @@ const InventoryTable: React.FC<InventoryTableProps> = (props) => {
               {...restProps}
               rows={data}
               onModify={onModify}
-              CustomMobileRow={(row: Row) => (
+              CustomMobileRow={({ row }: { row: Item }) => (
                 <MobileInventoryRow
-                  row={row.row}
+                  row={row}
                   onModify={onModify}
                   isAdmin={isAdmin}
                   isEditable={!!restProps.isEditable}
@@ -229,6 +236,6 @@ const InventoryTable: React.FC<InventoryTableProps> = (props) => {
       </Container>
     </ModifyItemProvider>
   );
-};
+}
 
 export default InventoryTable;

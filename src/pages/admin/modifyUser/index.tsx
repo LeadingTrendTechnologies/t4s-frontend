@@ -1,104 +1,67 @@
-import { capitalCase } from 'change-case';
-import { useParams, useLocation, useNavigate } from 'react-router-dom';
-import { Button, Container, Grid } from '@mui/material';
+import { useParams, useNavigate, useLocation } from 'react-router-dom';
+import { Button, Container, Grid, Typography } from '@mui/material';
 import { PATH_DASHBOARD } from 'src/routes/paths';
-import useSettings from 'src/hooks/useSettings';
 import Page from 'src/components/Page';
 import HeaderBreadcrumbs from 'src/components/HeaderBreadcrumbs';
-import { useEffect, useState } from 'react';
-import { User, UserWithTransactions } from 'src/@types/user';
-import { getUserWithPastTransactions } from 'src/api/user';
-import { UserPastTransactions } from 'src/pages/admin/modifyUser/components/UserPastTransactions';
-import { Transaction } from 'src/@types/transactions';
 import appIcons from 'src/appIcons';
 import Iconify from 'src/components/Iconify';
-import UserNewEditForm from './components/UserNewEditForm';
+import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
+import { AccountListItem, getAccountList } from 'src/api/account';
+import { useAccountPermissions } from 'src/hooks/accountPermissions';
+import UserEditForm from './components/UserEditForm';
 
-export default function UserCreate() {
-  const { themeStretch } = useSettings();
-
+export default function UserEdit() {
+  const { username = '' } = useParams();
   const { pathname } = useLocation();
-
-  const { userId = '' } = useParams();
-
-  const isEdit = pathname.includes('edit');
-
-  const [user, setUser] = useState<User>({
-    _id: '',
-    userId: '',
-    firstName: '',
-    lastName: '',
-    grade: '',
-    classLoad: undefined,
-    school: '',
-    email: '',
-    createdAt: '',
-    updatedAt: '',
-    __v: '',
-  });
-
-  const [transactions, setTransactions] = useState<Transaction[]>([]);
-  const [name, setName] = useState<string>('');
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-
   const navigate = useNavigate();
+  const isCreate = pathname === PATH_DASHBOARD.user.new;
+  const { canEditAccount, assignableGroups } = useAccountPermissions();
 
-  useEffect(() => {
-    if (userId) {
-      setIsLoading(true);
-      getUserWithPastTransactions(userId)
-        .then((userResponse: UserWithTransactions) => {
-          setName(`${userResponse.user.firstName} ${userResponse.user.lastName}`);
-          setUser(userResponse.user);
-          setTransactions(userResponse.transactions);
-        })
-        .catch((err: any) => {
-          console.log(err);
-        })
-        .finally(() => {
-          setIsLoading(false);
-        });
-    } else {
-      setIsLoading(false);
-      setUser({
-        _id: '',
-        userId: '',
-        firstName: '',
-        lastName: '',
-        grade: '',
-        classLoad: undefined,
-        school: '',
-        email: '',
-        createdAt: '',
-        updatedAt: '',
-        __v: '',
-      });
-    }
-  }, [userId]);
+  const { data: accounts = [], isLoading, isSuccess } = useGetData<AccountListItem[]>(
+    QueryKey.accounts,
+    getAccountList,
+    { enabled: !isCreate }
+  );
+
+  const account = accounts.find((item) => item.username.toLowerCase() === username.toLowerCase());
+  const canEdit = !!account && canEditAccount(account);
+  const groupOptions = (
+    account == null ? assignableGroups : [...new Set([...account.groups, ...assignableGroups])]
+  ).filter((group) => group !== 'Owner');
 
   return (
-    <Page title="User: Create a new user">
-      <Container maxWidth={themeStretch ? false : 'lg'}>
+    <Page title={isCreate ? 'User: Create' : 'User: Edit'}>
+      <Container>
         <HeaderBreadcrumbs
-          heading={!isEdit ? 'Create a new user' : 'Edit user'}
+          heading={isCreate ? 'Create a new user' : 'Edit user'}
           links={[
             { name: 'Dashboard', href: PATH_DASHBOARD.root },
-            { name: 'User', href: PATH_DASHBOARD.user.list },
-            { name: !isEdit ? 'New user' : capitalCase(name) },
+            { name: 'Users', href: PATH_DASHBOARD.user.list },
+            {
+              name: isCreate
+                ? 'New user'
+                : account
+                  ? `${account.firstName} ${account.lastName}`
+                  : username,
+            },
           ]}
         />
-        <Grid
-          sx={{
-            pb: 3,
-          }}
-        >
+        <Grid sx={{ pb: 3 }}>
           <Button variant="contained" onClick={() => navigate(PATH_DASHBOARD.user.list)}>
             <Iconify icon={appIcons.arrow.filled.left} width={20} height={20} />
             Back
           </Button>
         </Grid>
-        <UserNewEditForm isEdit={isEdit} currentUser={user} isLoading={isLoading} />
-        {isEdit && <UserPastTransactions transactions={transactions} />}
+
+        {isCreate && <UserEditForm isCreate groupOptions={groupOptions} />}
+        {!isCreate && isLoading && <Typography>Loading user...</Typography>}
+        {!isCreate && isSuccess && !account && <Typography>Account not found.</Typography>}
+        {!isCreate && isSuccess && account && !canEdit && (
+          <Typography>You cannot edit this account.</Typography>
+        )}
+        {!isCreate && account && canEdit && (
+          <UserEditForm account={account} groupOptions={groupOptions} />
+        )}
       </Container>
     </Page>
   );

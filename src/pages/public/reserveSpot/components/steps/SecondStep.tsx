@@ -3,13 +3,14 @@ import { Alert, Grid, Typography } from '@mui/material';
 import React, { FC } from 'react';
 import { SelectTime } from '../SelectTime';
 import { useTranslation } from 'react-i18next';
+import { AvailableSpots } from 'src/@types/calendar';
 
 const InfoContainer = styled(Grid)(({ theme }) => ({
   maxWidth: '100%',
 }));
 
 interface SecondStepProps {
-  spots: string[];
+  spots: AvailableSpots;
   setSelectedTime: React.Dispatch<React.SetStateAction<string>>;
   selectedTime: string;
   message: string;

@@ -2,7 +2,7 @@
   "name": "Tools-4-Schools",
   "short_name": "T4S",
   "display": "standalone",
-  "start_url": "/",
+  "start_url": "/login",
   "theme_color": "#000000",
   "background_color": "#ffffff",
   "icons": [

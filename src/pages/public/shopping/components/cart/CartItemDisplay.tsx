@@ -28,12 +28,12 @@ export const CartItemDisplay: FC<CartItemDisplayProps> = (props) => {
         <Grid>
           <Typography variant="body1">{item.name}</Typography>
           <Typography variant="body2" sx={{ pt: 1 }}>
-            {t('common:location')}: {item.bin}
+            {t('common:location')}: {item.bin.toUpperCase()}
           </Typography>
         </Grid>
         <Grid display="flex" alignItems="center" sx={{ pl: 3 }}>
           <Chip
-            label={item.takeAmount}
+            label={item.quantity}
             sx={{ mr: 1, borderRadius: '5px', backgroundColor: '#D7AB4E', color: 'white' }}
           />
           <Button sx={{ color: 'black' }}>
@@ -41,7 +41,7 @@ export const CartItemDisplay: FC<CartItemDisplayProps> = (props) => {
               icon={appIcons.trash}
               height={27}
               width={27}
-              onClick={() => deleteItem(item._id)}
+              onClick={() => deleteItem(item._id, item.bin)}
             />
           </Button>
         </Grid>

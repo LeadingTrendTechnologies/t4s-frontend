@@ -1,14 +1,7 @@
 // @types
-import { TranHoverType, TranEnterType, TranExitType } from '../type';
+import { TranEnterType, TranExitType } from '../type';
 
 // ----------------------------------------------------------------------
-
-export const varTranHover = (props?: TranHoverType) => {
-  const duration = props?.duration || 0.32;
-  const ease = props?.ease || [0.43, 0.13, 0.23, 0.96];
-
-  return { duration, ease };
-};
 
 export const varTranEnter = (props?: TranEnterType) => {
   const duration = props?.durationIn || 0.64;

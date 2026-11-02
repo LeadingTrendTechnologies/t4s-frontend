@@ -7,14 +7,14 @@ import useIsMountedRef from 'src/hooks/useIsMountedRef';
 import { FormProvider, RHFTextField } from '../../../../components/hook-form';
 import { useForm } from 'react-hook-form';
 import { LoadingButton } from '@mui/lab';
-import axios from '../../../../utils/axios';
-import React, { FC, ReactNode, useEffect, useState } from 'react';
+import React, { FC, ReactNode, useState } from 'react';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
-import { getSchools } from 'src/api/schools';
+import { getSchoolsNames } from 'src/api/schools';
 import { formatPhoneNumber } from 'src/utils/formatString';
 import { useTranslation } from 'react-i18next';
+import { sendContactEmail } from 'src/api/email';
 
-type ContactValuesProps = {
+export type ContactValuesProps = {
   name: string;
   email: string;
   school: string;
@@ -40,7 +40,6 @@ export const ContactForm: FC<ContactFormProps> = (props) => {
   const { t } = useTranslation(['common', 'contact']);
 
   const [open, setOpen] = useState(false);
-  const [schools, setSchools] = useState([]);
 
   const ContactSchema = Yup.object().shape({
     name: Yup.string().trim().required(t('contact:form.validation.name')),
@@ -67,8 +66,7 @@ export const ContactForm: FC<ContactFormProps> = (props) => {
   } = methods;
 
   const onSubmit = async (data: ContactValuesProps) => {
-    await axios
-      .post('/contact', data)
+    await sendContactEmail(data)
       .then(() => {
         reset();
         setOpen(true);
@@ -92,13 +90,7 @@ export const ContactForm: FC<ContactFormProps> = (props) => {
     setOpen(false);
   };
 
-  const { data } = useGetData(QueryKey.schools, getSchools);
-
-  useEffect(() => {
-    if (data) {
-      setSchools(data);
-    }
-  }, [data]);
+  const { data: schools = [] } = useGetData<string[]>(QueryKey.schools, getSchoolsNames);
 
   return (
     <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>

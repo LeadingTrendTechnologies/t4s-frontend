@@ -1,5 +1,5 @@
 import { Accordion, Typography, AccordionSummary, AccordionDetails, Stack } from '@mui/material';
-import { getSchools } from 'src/api/schools';
+import { getSchoolsNames } from 'src/api/schools';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
 import Iconify from '../../../../components/Iconify';
 import appIcons from '../../../../appIcons';
@@ -8,7 +8,7 @@ import { m } from 'framer-motion';
 import { useGetFaq } from '../hooks/useGetFaq';
 
 export default function FaqsList() {
-  const { data: schools } = useGetData(QueryKey.schools, getSchools);
+  const { data: schools = [] } = useGetData<string[]>(QueryKey.schools, getSchoolsNames);
   const questions = useGetFaq(schools);
   return (
     <Stack component={MotionViewport} spacing={5}>

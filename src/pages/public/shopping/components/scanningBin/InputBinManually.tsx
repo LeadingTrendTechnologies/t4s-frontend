@@ -45,7 +45,7 @@ export const InputBinManually: FC<InputBinManuallyProps> = (props) => {
   } = methods;
 
   const onSubmit = async (data: BinValuesProps) => {
-    setData(data.bin);
+    setData(data.bin.trim().toUpperCase());
   };
 
   const onCancel = () => {

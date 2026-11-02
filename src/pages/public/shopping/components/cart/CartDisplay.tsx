@@ -11,12 +11,13 @@ import { CartItemDisplay } from './CartItemDisplay';
 import { ConfirmCheckoutDialog } from './ConfirmCheckoutDialog';
 import storageKeys from 'src/constants/storageKeys';
 import { useTranslation } from 'react-i18next';
+import { isConnectionError } from 'src/utils/axios';
 
 export const CartDisplay = () => {
   const { t } = useTranslation(['common', 'shopping']);
 
   const { cart, shopper } = useContext(ShoppingContext);
-  const { mutateAsync, isLoading, status } = useMutateData<CheckoutBody>(checkout);
+  const { mutateAsync, isLoading, status, error } = useMutateData<CheckoutBody>(checkout);
   const { enqueueSnackbar } = useSnackbar();
   const navigate = useNavigate();
 
@@ -26,28 +27,30 @@ export const CartDisplay = () => {
     setConfirmSave(false);
 
     if (save && shopper) {
-      await mutateAsync({
-        data: {
-          user: {
-            classLoad: shopper.classLoad,
-            email: shopper.email,
-            firstName: shopper.firstName,
-            grade: shopper.grade,
-            lastName: shopper.lastName,
-            school: shopper.school,
-            userId: shopper.userId,
-          },
-          items: cart,
+      const checkoutBody: CheckoutBody = {
+        shopper: {
+          classLoad: shopper.classLoad,
+          email: shopper.email ?? '',
+          firstName: shopper.firstName,
+          grade: shopper.grade ?? '',
+          lastName: shopper.lastName ?? '',
+          school: shopper.school ?? '',
+          shopperId: shopper.shopperId,
         },
-      }).then((result) => {
-        localStorage.setItem(storageKeys.checkoutInfo, JSON.stringify(result));
+        items: cart,
+      };
+
+      await mutateAsync({
+        data: checkoutBody,
+      }).then(() => {
+        localStorage.setItem(storageKeys.checkoutInfo, JSON.stringify(checkoutBody));
         navigate(PATH_PAGE.checkoutSuccess, { replace: true });
       });
     }
   };
 
   useEffect(() => {
-    if (status === QueryStatus.error) {
+    if (status === QueryStatus.error && !isConnectionError(error)) {
       enqueueSnackbar(t('shopping:shoppingCart.checkoutError'), { variant: 'error' });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -77,9 +80,11 @@ export const CartDisplay = () => {
           </Typography>
           <Typography sx={{ fontSize: '1.25rem' }}>{t('common:amount')}</Typography>
         </Grid>
-        {cart.map((item) => (
-          <CartItemDisplay key={item._id} item={item} />
-        ))}
+        {[...cart]
+          .sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()))
+          .map((item) => (
+            <CartItemDisplay key={`${item._id}-${item.bin}`} item={item} />
+          ))}
       </Grid>
       <Paper
         elevation={10}

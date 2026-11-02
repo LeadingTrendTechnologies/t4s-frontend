@@ -1,7 +1,6 @@
 import { Typography, Button, Stack } from '@mui/material';
 import React, { FC, useEffect, useState } from 'react';
-import { BinItem } from 'src/@types/item';
-import { Transaction } from 'src/@types/transactions';
+import { Transaction, TransactionItem } from 'src/@types/transactions';
 import appIcons from 'src/appIcons';
 import Iconify from 'src/components/Iconify';
 import { DisplayItem } from './DisplayItem';
@@ -9,7 +8,7 @@ import { EditItemListDialog } from './EditItemListDialog';
 import UpdateOptionsSpeedDial from './UpdateOptionsSpeedDial';
 
 interface TransactionItemDisplayProps {
-  items: BinItem[];
+  items: TransactionItem[];
   setTransactionInfo: React.Dispatch<React.SetStateAction<Transaction>>;
   toggleEdit: () => void;
   editItems: boolean;
@@ -27,7 +26,7 @@ export const TransactionItemDisplay: FC<TransactionItemDisplayProps> = (props) =
     onSave: onSaveChanges,
   } = props;
 
-  const [itemList, setItemList] = useState<BinItem[]>([]);
+  const [itemList, setItemList] = useState<TransactionItem[]>([]);
   const [addItems, setAddItems] = useState<boolean>(false);
 
   useEffect(() => {
@@ -37,18 +36,37 @@ export const TransactionItemDisplay: FC<TransactionItemDisplayProps> = (props) =
   }, [items, editItems]);
 
   useEffect(() => {
-    setItemList(items);
+    setItemList(
+      [...items].sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'accent' }))
+    );
   }, [items]);
 
   const toggleAddItems = () => {
     setAddItems((oldState) => !oldState);
   };
 
-  const onSave = (checkedItems: BinItem[]) => {
-    setTransactionInfo((oldState) => ({
-      ...oldState,
-      items: [...oldState.items, ...checkedItems],
-    }));
+  const onSave = (selectedItems: TransactionItem[]) => {
+    setTransactionInfo((oldState) => {
+      const existingItems = oldState.items ?? [];
+
+      const updatedItems = existingItems.flatMap((item) => {
+        const selectedItem = selectedItems.find((selected) => selected.itemId === item.itemId);
+        if (!selectedItem) {
+          return [item];
+        }
+        return selectedItem.quantity > 0 ? [{ ...item, quantity: selectedItem.quantity }] : [];
+      });
+
+      const newItems = selectedItems.filter(
+        (selected) =>
+          selected.quantity > 0 && !existingItems.some((item) => item.itemId === selected.itemId)
+      );
+
+      return {
+        ...oldState,
+        items: [...updatedItems, ...newItems],
+      };
+    });
     toggleAddItems();
   };
 

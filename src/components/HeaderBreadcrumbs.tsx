@@ -5,6 +5,7 @@ import { Box, Typography, Link } from '@mui/material';
 //
 import Breadcrumbs, { Props as BreadcrumbsProps } from './Breadcrumbs';
 import useResponsive from 'src/hooks/useResponsive';
+import usePermissions from 'src/hooks/usePermissions';
 
 // ----------------------------------------------------------------------
 
@@ -23,6 +24,7 @@ export default function HeaderBreadcrumbs({
   ...other
 }: Props) {
   const isMobile = useResponsive('down', 'sm');
+  const { isDirector } = usePermissions();
 
   return (
     <Box sx={{ mb: 5, ...sx }}>
@@ -37,7 +39,7 @@ export default function HeaderBreadcrumbs({
           <Typography variant="h4" gutterBottom>
             {heading}
           </Typography>
-          <Breadcrumbs links={links} {...other} />
+          {!isDirector && <Breadcrumbs links={links} {...other} />}
         </Box>
         {isMobile && <br />}
 

@@ -58,12 +58,14 @@ type Props = {
   onOpenSidebar: VoidFunction;
   isCollapse?: boolean;
   verticalLayout?: boolean;
+  hideNavbar?: boolean;
 };
 
 export default function DashboardHeader({
   onOpenSidebar,
   isCollapse = false,
   verticalLayout = false,
+  hideNavbar = false,
 }: Props) {
   const isOffset = useOffSetTop(HEADER.DASHBOARD_DESKTOP_HEIGHT) && !verticalLayout;
 
@@ -78,8 +80,8 @@ export default function DashboardHeader({
           borderBottom: isDesktop ? 'none' : '1px solid rgba(145, 158, 171, 0.32)',
         }}
       >
-        {isDesktop && verticalLayout && <Logo sx={{ mr: 2.5 }} />}
-        {!isDesktop && (
+        {((isDesktop && verticalLayout) || hideNavbar) && <Logo sx={{ mr: 2.5 }} />}
+        {!isDesktop && !hideNavbar && (
           <IconButtonAnimate onClick={onOpenSidebar} sx={{ mr: 1, color: 'text.primary' }}>
             <Iconify icon={appIcons.menu} />
           </IconButtonAnimate>

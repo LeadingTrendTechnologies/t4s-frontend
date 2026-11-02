@@ -1,7 +1,6 @@
 import { styled } from '@mui/material/styles';
 import { latlng } from 'src/utils/getBaseInfo';
 import GoogleMapReact from 'google-map-react';
-import LogoImage from 'src/assets/compressed-logo.png';
 import { GOOGLE_MAPS } from 'src/config';
 
 const RootStyle = styled('div')(({ theme }) => ({
@@ -20,9 +19,9 @@ const Wrapper = styled('div')(({ theme }) => ({
   top: '100%',
   left: '100%',
   width: '40px',
-  height: '40px',
-  backgroundImage: `url(${LogoImage})`,
-  backgroundSize: 'cover',
+  height: '38px',
+  backgroundImage: 'url(/images/logo-small.webp)',
+  backgroundSize: 'contain',
   userSelect: 'none',
   transform: 'translate(-50%, -50%)',
   '&:hover': {

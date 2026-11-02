@@ -1,6 +1,6 @@
-import { ReactNode, useRef } from 'react';
+import { ReactNode, useEffect, useRef } from 'react';
 import { IconifyIcon } from '@iconify/react';
-import { SnackbarProvider, SnackbarKey } from 'notistack';
+import { SnackbarProvider, SnackbarKey, useSnackbar } from 'notistack';
 // @mui
 import { alpha, useTheme } from '@mui/material/styles';
 import { Box, GlobalStyles } from '@mui/material';
@@ -10,6 +10,7 @@ import { ColorSchema } from '../theme/palette';
 import Iconify from './Iconify';
 import { IconButtonAnimate } from './animate';
 import appIcons from 'src/appIcons';
+import { setErrorNotifier } from 'src/utils/notify';
 
 // ----------------------------------------------------------------------
 
@@ -55,6 +56,20 @@ function SnackbarStyles() {
 
 // ----------------------------------------------------------------------
 
+function ConnectionErrorNotifier() {
+  const { enqueueSnackbar } = useSnackbar();
+
+  useEffect(() => {
+    setErrorNotifier((message) => {
+      enqueueSnackbar(message, { variant: 'error', autoHideDuration: 6000 });
+    });
+
+    return () => setErrorNotifier(null);
+  }, [enqueueSnackbar]);
+
+  return null;
+}
+
 type Props = {
   children: ReactNode;
 };
@@ -91,6 +106,7 @@ export default function NotistackProvider({ children }: Props) {
           </IconButtonAnimate>
         )}
       >
+        <ConnectionErrorNotifier />
         {children}
       </SnackbarProvider>
     </>

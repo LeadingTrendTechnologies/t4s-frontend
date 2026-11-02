@@ -1,4 +1,5 @@
 import SimpleBarReact, { Props as ScrollbarProps } from 'simplebar-react';
+import 'simplebar/src/simplebar.css';
 // @mui
 import { alpha, styled } from '@mui/material/styles';
 import { Box, SxProps } from '@mui/material';

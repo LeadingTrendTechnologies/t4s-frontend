@@ -4,7 +4,7 @@ import { m } from 'framer-motion';
 import { useSnackbar } from 'notistack';
 import { useState, useEffect, useContext } from 'react';
 import { useTranslation } from 'react-i18next';
-import { getSchools } from 'src/api/schools';
+import { getSchoolsNames } from 'src/api/schools';
 import { varFade } from 'src/components/animate';
 import { FormProvider, RHFTextField } from 'src/components/hook-form';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
@@ -22,10 +22,10 @@ export const ShopperInfoForm = () => {
   const { setShopper } = useContext(ShoppingContext);
 
   const { methods } = useUserInfoInput();
-  const { data } = useGetData(QueryKey.schools, getSchools);
+  const { data } = useGetData<string[]>(QueryKey.schools, getSchoolsNames);
   const { enqueueSnackbar } = useSnackbar();
 
-  const [schools, setSchools] = useState([]);
+  const [schools, setSchools] = useState<string[]>([]);
   const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {

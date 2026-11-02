@@ -4,25 +4,24 @@ export interface Locations {
 
 export interface Item {
   _id: string;
-  description: string;
-  limit: number;
   name: string;
-  retail: number;
-  locations: Locations;
+  description: string;
+  minimum: number;
+  limit: number;
+  locationKeys: string[];
+  amount: number;
+  retail?: string;
+  locations?: Locations;
+  need?: boolean;
 }
 
-export interface BinItem extends Omit<Item, 'retail' | 'locations'> {
-  takeAmount: number;
+export interface BinItem extends Omit<Item, 'retail' | 'locations' | 'minimum' | 'need' | 'locationKeys' | 'amount'> {
+  quantity: number;
   bin: string;
 }
 
-export interface AddItem extends Item {
-  isChecked: boolean;
-}
-
-export interface AdminItem extends Omit<Item, 'limit' | 'retail'> {
+export interface AdminInputItem extends Omit<Item, 'limit' | 'retail' | 'minimum' | 'locationKeys' | 'amount'> {
   minimum: number | null;
-  need: boolean;
   limit: number | null;
   retail: number | null;
 }

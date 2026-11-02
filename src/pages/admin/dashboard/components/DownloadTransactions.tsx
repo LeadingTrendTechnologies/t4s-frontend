@@ -1,22 +1,30 @@
-// @mui
-import { Box, Card, CardHeader, Grid, MenuItem, TextField } from '@mui/material';
+import { Box, Card, CardHeader, Grid, MenuItem, Skeleton, TextField } from '@mui/material';
 import Iconify from 'src/components/Iconify';
-import { downloadPastEvent, pastEvents } from 'src/api/calendar';
+import { downloadPastEvent, getEvents } from 'src/api/events';
 import { useGetData, QueryKey } from 'src/hooks/useQueryHook';
 import { LoadingButton } from '@mui/lab';
 import { useState } from 'react';
+import { useQueryClient } from 'react-query';
 import download from 'downloadjs';
 import { useSnackbar } from 'notistack';
 import appIcons from '../../../../appIcons';
-import { PastEvent } from '../../../../@types/calendar';
+import { Event } from '../../../../@types/calendar';
+import { isConnectionError } from 'src/utils/axios';
+import { buildPastEventPdf, pastEventPdfFilename } from 'src/utils/pastEventPdf';
+import { waitForPaint } from 'src/utils/waitForPaint';
 
-// ----------------------------------------------------------------------
-
-// ----------------------------------------------------------------------
 
 export default function DownloadTransactions() {
-  const { data } = useGetData(QueryKey.pastEvents, pastEvents);
+  const toDateOnly = (date: Date) => date.toISOString().slice(0, 10);
+  const { data = [], isLoading } = useGetData<Event[]>(QueryKey.pastEvents, () =>
+    getEvents({
+      after: toDateOnly(new Date(Date.now() - 2 * 365 * 24 * 60 * 60 * 1000)),
+      before: toDateOnly(new Date(Date.now() - 24 * 60 * 60 * 1000)),
+      sort: 'desc',
+    })
+  );
 
+  const queryClient = useQueryClient();
   const [selectedEvent, setSelectedEvent] = useState<string>('');
   const [isGettingDetails, setIsGettingDetails] = useState<boolean>(false);
 
@@ -26,24 +34,35 @@ export default function DownloadTransactions() {
     setSelectedEvent(event.target.value);
   };
 
-  const onClick = () => {
-    const event = data.find((event: PastEvent) => event.date === selectedEvent);
+  const onClick = async () => {
+    const event = data.find((item: Event) => item._id === selectedEvent);
+    if (!event) {
+      enqueueSnackbar('Event not found', {
+        variant: 'error',
+      });
+      return;
+    }
     setIsGettingDetails(true);
-    downloadPastEvent(event)
-      .then((res) => {
-        const content = res.headers['content-type'];
-        download(res.data, `${selectedEvent}.pdf`, content);
-        enqueueSnackbar('Download Complete!');
-      })
-      .catch((err) => {
+    try {
+      await waitForPaint();
+      const report = await queryClient.fetchQuery(
+        [QueryKey.pastEventTransactions, event._id],
+        () => downloadPastEvent(event._id),
+        { staleTime: Infinity, cacheTime: Infinity }
+      );
+      const blob = await buildPastEventPdf(report);
+      download(blob, pastEventPdfFilename(report.start), 'application/pdf');
+      enqueueSnackbar('Download Complete!');
+    } catch (error: unknown) {
+      if (!isConnectionError(error)) {
         enqueueSnackbar('Error when downloading transaction, please try again.', {
           variant: 'error',
         });
-      })
-      .finally(() => {
-        setIsGettingDetails(false);
-        setSelectedEvent('');
-      });
+      }
+    } finally {
+      setIsGettingDetails(false);
+      setSelectedEvent('');
+    }
   };
 
   return (
@@ -51,18 +70,36 @@ export default function DownloadTransactions() {
       <CardHeader title="Download Past Transactions" />
 
       <Box sx={{ flexGrow: 1, px: 3, pb: 3 }}>
-        {data && data.length > 0 ? (
+        {isLoading ? (
+          <Grid container justifyContent="center" sx={{ mt: 2 }}>
+            <Skeleton
+              animation="pulse"
+              variant="rectangular"
+              width="100%"
+              height={56}
+              sx={{ borderRadius: '6px' }}
+            />
+            <Skeleton
+              animation="pulse"
+              variant="rectangular"
+              width="100%"
+              height={36}
+              sx={{ borderRadius: '6px', mt: 2 }}
+            />
+          </Grid>
+        ) : data && data.length > 0 ? (
           <Grid container justifyContent="center" sx={{ mt: 2 }}>
             <TextField
               value={selectedEvent}
               onChange={handleChange}
               select
               fullWidth
+              disabled={isGettingDetails}
               label="Past Event"
             >
-              {data.map((event: PastEvent) => (
-                <MenuItem key={event.date} value={event.date}>
-                  {event.date}
+              {data.map((event: Event) => (
+                <MenuItem key={event._id} value={event._id}>
+                  {new Date(event.start).toLocaleDateString()}
                 </MenuItem>
               ))}
             </TextField>

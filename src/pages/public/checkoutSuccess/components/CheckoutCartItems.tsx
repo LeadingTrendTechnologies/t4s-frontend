@@ -14,7 +14,7 @@ export const CheckoutCartItems: FC<CheckoutCartItemsProps> = ({ items }) => {
     <Grid sx={{ mt: 3 }}>
       <Grid
         display="flex"
-        direction="row"
+        flexDirection="row"
         alignItems="center"
         justifyContent="space-between"
         sx={{ pb: 2 }}
@@ -23,21 +23,23 @@ export const CheckoutCartItems: FC<CheckoutCartItemsProps> = ({ items }) => {
         <Typography variant="h5">Qty</Typography>
       </Grid>
 
-      {items.map((item) => (
-        <Grid
-          display="flex"
-          direction="row"
-          alignItems="flex-start"
-          justifyContent="space-between"
-          key={item._id}
-          sx={{ pb: 1 }}
-        >
-          <Typography variant="body1" sx={{ pr: 4 }}>
-            {item.name}
-          </Typography>
-          <Typography variant="body1">{item.takeAmount}</Typography>
-        </Grid>
-      ))}
+      {[...items]
+        .sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()))
+        .map((item) => (
+          <Grid
+            display="flex"
+            flexDirection="row"
+            alignItems="flex-start"
+            justifyContent="space-between"
+            key={item._id}
+            sx={{ pb: 1 }}
+          >
+            <Typography variant="body1" sx={{ pr: 4 }}>
+              {item.name}
+            </Typography>
+            <Typography variant="body1">{item.quantity}</Typography>
+          </Grid>
+        ))}
     </Grid>
   );
 };

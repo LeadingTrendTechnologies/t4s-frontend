@@ -54,7 +54,7 @@ export default function MenuMobile({ isOffset, isHome, navConfig }: MenuProps) {
   const { pathname } = useLocation();
 
   const { timer, toggleScanner, showScanner } = useContext(ShoppingContext);
-  const { minutes, seconds } = useCountdown(timer ? new Date(timer) : new Date());
+  const { minutes, seconds } = useCountdown(timer ? new Date(timer) : new Date(0));
 
   const [open, setOpen] = useState(false);
 
@@ -82,6 +82,7 @@ export default function MenuMobile({ isOffset, isHome, navConfig }: MenuProps) {
   return (
     <>
       <IconButtonAnimate
+        aria-label="Open menu"
         onClick={handleDrawerOpen}
         size="large"
         sx={{
@@ -98,6 +99,7 @@ export default function MenuMobile({ isOffset, isHome, navConfig }: MenuProps) {
       {pathname === PATH_PAGE.shop && timer && (
         <>
           <IconButtonAnimate
+            aria-label={`Time remaining ${minutes}:${seconds}`}
             size="large"
             sx={{
               ...(isHome && { color: 'common.white' }),
@@ -105,16 +107,14 @@ export default function MenuMobile({ isOffset, isHome, navConfig }: MenuProps) {
             }}
           >
             <Grid container justifyContent="center" alignItems="center">
-              {+minutes < 0 ? null : (
-                <Typography>
-                  {' '}
-                  {minutes}:{seconds}
-                </Typography>
-              )}
+              <Typography>
+                {minutes}:{seconds}
+              </Typography>
             </Grid>
           </IconButtonAnimate>
           {!showScanner && (
             <IconButtonAnimate
+              aria-label="Scan bin"
               onClick={() => toggleScanner(true)}
               size="large"
               color="primary"
@@ -171,21 +171,7 @@ function MenuMobileItem({ item, isOpen, onOpen }: MenuMobileItemProps) {
 
         <Collapse in={isOpen} timeout="auto" unmountOnExit>
           <Box sx={{ display: 'flex', flexDirection: 'column-reverse' }}>
-            <NavSectionVertical
-              navConfig={children}
-              sx={{
-                '& .MuiList-root:last-of-type .MuiListItemButton-root': {
-                  height: 200,
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center',
-                  bgcolor: 'background.neutral',
-                  backgroundRepeat: 'no-repeat',
-                  backgroundImage:
-                    'url(https://minimal-assets-api.vercel.app/assets/illustrations/illustration_dashboard.png)',
-                  '& > *:not(.MuiTouchRipple-root)': { display: 'none' },
-                },
-              }}
-            />
+            <NavSectionVertical navConfig={children} />
           </Box>
         </Collapse>
       </>

@@ -6,14 +6,16 @@ import { ModifyItemContext } from 'src/contexts/ModifyItemContext';
 import Iconify from '../Iconify';
 import TableMoreMenu from './TableMoreMenu';
 
-interface ModifyItemTableCellProps {
+interface ModifyItemTableCellProps<T extends Row = Row> {
   index?: number;
-  onModify?: (arg0: ModifyType, arg1: Row) => void;
-  row: Row;
+  onModify?: (arg0: ModifyType, arg1: T) => void;
+  row: T;
+  canEdit?: boolean;
+  canDelete?: boolean;
 }
 
-export const ModifyItemTableCell: React.FC<ModifyItemTableCellProps> = (props) => {
-  const { onModify, row } = props;
+export function ModifyItemTableCell<T extends Row = Row>(props: ModifyItemTableCellProps<T>) {
+  const { onModify, row, canEdit = true, canDelete = true } = props;
 
   const { showModify, setModifyBool } = useContext(ModifyItemContext);
 
@@ -30,7 +32,7 @@ export const ModifyItemTableCell: React.FC<ModifyItemTableCellProps> = (props) =
   };
 
   const onModifyItem = (modifyType: ModifyType) => {
-    setModifyBool(false);
+    handleCloseMenu();
     onModify && onModify(modifyType, row);
   };
 
@@ -48,16 +50,20 @@ export const ModifyItemTableCell: React.FC<ModifyItemTableCellProps> = (props) =
       onClose={handleCloseMenu}
       actions={
         <>
-          <MenuItem onClick={() => onModifyItem(ModifyType.Delete)} sx={{ color: 'error.main' }}>
-            <Iconify icon={appIcons.trash} />
-            Delete
-          </MenuItem>
-          <MenuItem onClick={() => onModifyItem(ModifyType.Edit)}>
-            <Iconify icon={appIcons.editPencil} />
-            View / Edit
-          </MenuItem>
+          {canDelete && (
+            <MenuItem onClick={() => onModifyItem(ModifyType.Delete)} sx={{ color: 'error.main' }}>
+              <Iconify icon={appIcons.trash} />
+              Delete
+            </MenuItem>
+          )}
+          {canEdit && (
+            <MenuItem onClick={() => onModifyItem(ModifyType.Edit)}>
+              <Iconify icon={appIcons.editPencil} />
+              View / Edit
+            </MenuItem>
+          )}
         </>
       }
     />
   );
-};
+}

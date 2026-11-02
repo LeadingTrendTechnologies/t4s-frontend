@@ -3,13 +3,14 @@ import Page from '../../../components/Page';
 import InventoryTable from 'src/pages/admin/inventory/components/InventoryTable';
 import { Header } from 'src/components/Header';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
-import { getUserInventory } from 'src/api/inventory';
+import { getInventory } from 'src/api/inventory';
 import { Grid, Stack } from '@mui/material';
 import { Status } from '../../../components/RenderComponent';
-import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MotionViewport, varFade } from 'src/components/animate';
 import { m } from 'framer-motion';
+import { Item } from 'src/@types/item';
+import { Column } from 'src/@types/table';
 
 const RootStyle = styled('div')(({ theme }) => ({
   paddingTop: theme.spacing(8),
@@ -21,7 +22,7 @@ const RootStyle = styled('div')(({ theme }) => ({
 export default function Inventory() {
   const { t } = useTranslation(['inventory']);
 
-  const columns = [
+  const columns: Column<Item>[] = [
     {
       name: t('inventory:table.name'),
       key: 'name',
@@ -36,7 +37,8 @@ export default function Inventory() {
     },
     {
       name: t('inventory:table.location'),
-      key: 'locationString',
+      key: 'locationKeys',
+      value: (row) => row?.locationKeys?.join(', '),
     },
     {
       name: t('inventory:table.description'),
@@ -44,13 +46,7 @@ export default function Inventory() {
     },
   ];
 
-  const { data, status: inventoryStatus } = useGetData(QueryKey.userInventory, getUserInventory);
-
-  const [status, setStatus] = useState<Status>(() => Status.loading);
-
-  useEffect(() => {
-    setStatus(inventoryStatus === 'idle' ? Status.success : (inventoryStatus as Status));
-  }, [inventoryStatus]);
+  const { data = [], status, isLoading } = useGetData<Item[]>(QueryKey.userInventory, () => getInventory({ onlyInStock: true }));
 
   return (
     <Page title={t('inventory:title')}>
@@ -60,10 +56,10 @@ export default function Inventory() {
           <Stack component={MotionViewport} spacing={5}>
             <m.div variants={varFade().inUp}>
               <InventoryTable
-                status={status}
-                isLoading={inventoryStatus === 'loading'}
+                status={status as Status}
+                isLoading={isLoading}
                 columns={columns}
-                rows={data || []}
+                rows={data}
               />
             </m.div>
           </Stack>

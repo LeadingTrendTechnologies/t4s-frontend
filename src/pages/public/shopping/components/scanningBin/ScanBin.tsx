@@ -1,58 +1,92 @@
-import { useContext, useEffect, useState } from 'react';
-import { BinItem } from 'src/@types/item';
-import { getItemsInCart } from 'src/api/shopping';
+import { useContext, useEffect, useRef, useState } from 'react';
+import { BinItem, Item } from 'src/@types/item';
 import { InputBinManually } from './InputBinManually';
 import { QrCodeReader } from './QrCodeReader';
 import { useSnackbar } from 'notistack';
 import { ItemDisplay } from './ItemDisplay';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
+import { getInventory } from 'src/api/inventory';
+import { useTranslation } from 'react-i18next';
+import { getApiErrorMessage, isConnectionError } from 'src/utils/axios';
+
+const isSameBin = (left?: string, right?: string) =>
+  (left ?? '').toUpperCase() === (right ?? '').toUpperCase();
 
 export const ScanBin = () => {
   const [result, setResult] = useState<string | null>('');
   const [shouldShowScanner, setShouldShowScanner] = useState(true);
   const [items, setItems] = useState<BinItem[]>([]);
+  const requestId = useRef(0);
 
   const { enqueueSnackbar } = useSnackbar();
+  const { t } = useTranslation(['shopping']);
   const { toggleScanner, cart } = useContext(ShoppingContext);
+  const cartRef = useRef(cart);
+  cartRef.current = cart;
 
   const closeDisplay = () => {
+    requestId.current += 1;
     toggleScanner(false);
     setItems([]);
+    setResult('');
   };
 
   useEffect(() => {
-    if (result) {
-      getItemsInCart(result)
-        .then((res) => {
-          const binItems = res.data
-            .map((item: BinItem) => {
-              const itemInCart = cart.find((cartItem: BinItem) => cartItem._id === item._id);
-              if (itemInCart) {
-                return itemInCart;
-              }
-              return item;
-            })
-            .sort((a: BinItem, b: BinItem) =>
-              a.name.toLowerCase() > b.name.toLowerCase() ? 1 : -1
-            );
-          setItems(binItems);
-        })
-        .catch((err: any) => {
-          enqueueSnackbar(err.message, { variant: 'error' });
-        });
+    const location = result?.trim();
+    if (!location) {
+      return;
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [result]);
+
+    const currentRequest = ++requestId.current;
+    const cartAtScan = cartRef.current;
+
+    getInventory({ location, onlyInStock: true })
+      .then((inventory) => {
+        if (currentRequest !== requestId.current) {
+          return;
+        }
+
+        if (inventory.length === 0) {
+          enqueueSnackbar(t('shopping:scanBin.emptyBin'), { variant: 'error' });
+          setResult('');
+          return;
+        }
+
+        const binItems: BinItem[] = inventory
+          .map((item: Item) => ({
+            ...item,
+            quantity:
+              cartAtScan.find(
+                (cartItem: BinItem) =>
+                  cartItem._id === item._id && isSameBin(cartItem.bin, location)
+              )?.quantity ?? 0,
+            bin: location,
+          }))
+          .sort((a: Item, b: Item) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
+        setItems(binItems);
+        setResult('');
+      })
+      .catch((err: unknown) => {
+        if (currentRequest !== requestId.current) {
+          return;
+        }
+        if (!isConnectionError(err)) {
+          enqueueSnackbar(getApiErrorMessage(err), { variant: 'error' });
+        }
+        setResult('');
+      });
+  }, [enqueueSnackbar, result, t]);
 
   return (
     <>
       <ItemDisplay open={!!items.length} onClose={closeDisplay} items={items} />
 
-      {shouldShowScanner ? (
-        <QrCodeReader setData={setResult} showReader={setShouldShowScanner} />
-      ) : (
-        <InputBinManually setData={setResult} />
-      )}
+      {items.length === 0 &&
+        (shouldShowScanner ? (
+          <QrCodeReader setData={setResult} showReader={setShouldShowScanner} />
+        ) : (
+          <InputBinManually setData={setResult} />
+        ))}
     </>
   );
 };

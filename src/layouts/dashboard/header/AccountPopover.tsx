@@ -9,6 +9,7 @@ import { PATH_DASHBOARD, PATH_AUTH } from '../../../routes/paths';
 // hooks
 import useAuth from '../../../hooks/useAuth';
 import useIsMountedRef from '../../../hooks/useIsMountedRef';
+import usePermissions from '../../../hooks/usePermissions';
 // components
 import MyAvatar from '../../../components/MyAvatar';
 import MenuPopover from '../../../components/MenuPopover';
@@ -33,6 +34,12 @@ export default function AccountPopover() {
   const navigate = useNavigate();
 
   const { logout } = useAuth();
+
+  const { isDirector } = usePermissions();
+
+  const menuOptions = isDirector
+    ? MENU_OPTIONS.filter((option) => option.linkTo !== PATH_DASHBOARD.general.settings)
+    : MENU_OPTIONS;
 
   const isMountedRef = useIsMountedRef();
 
@@ -100,7 +107,7 @@ export default function AccountPopover() {
         disabledArrow
       >
         <Stack sx={{ p: 1 }}>
-          {MENU_OPTIONS.map((option) => (
+          {menuOptions.map((option) => (
             <MenuItem
               key={option.label}
               to={option.linkTo}

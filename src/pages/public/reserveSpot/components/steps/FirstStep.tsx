@@ -1,13 +1,13 @@
 import { Grid, Typography, Button, styled } from '@mui/material';
 import React, { FC, useState } from 'react';
 import { UseFormReturn } from 'react-hook-form';
-import { Shopper } from 'src/@types/shopping';
-import axiosInstance from 'src/utils/axios';
+import { Shopper, ShopperResponse } from 'src/@types/shopping';
 import { InputCode } from '../InputCode';
 import { InputInfoForm } from '../InputInfoForm';
 import { disableButton } from '../MakeReservation';
 import { UpdateUserInfo } from './UpdateUserInfo';
 import { useTranslation } from 'react-i18next';
+import { getShopper } from 'src/api/shopper';
 
 interface FirstStepProps {
   showInputInfo: boolean;
@@ -51,29 +51,28 @@ export const FirstStep: FC<FirstStepProps> = (props) => {
   const { t } = useTranslation(['reservation']);
 
   const [updateInfo, setUpdateInfo] = useState<boolean>(false);
-  const [tempUser, setTempUser] = useState<Shopper>();
+  const [tempShopper, setTempShopper] = useState<Shopper>();
 
   const toggleUpdateInfo = () => {
     setUpdateInfo(!updateInfo);
   };
 
-  const getUserInfo = async (code: string) => {
-    axiosInstance
-      .get(`/user/account/${code}`)
-      .then((data) => {
-        const { hasUpdatedAccount, ...restData } = data.data;
-        setUpdateInfo(!hasUpdatedAccount);
+  const getShopperInfo = async (code: string) => {
+    getShopper({ shopperId: code, checkLastUpdated: true })
+      .then((data: ShopperResponse) => {
+        const { needsUpdated, shopper } = data;
+        setUpdateInfo(needsUpdated ?? false);
         setGotInfoSuccessfully(true);
 
         setMessage(
           t('reservation:reserveSpot.firstStep.inputCode.successMessage', {
-            user: data.data.firstName,
+            user: shopper.firstName,
           })
         );
-        setUser(restData as Shopper);
+        setUser(shopper);
 
-        if (!hasUpdatedAccount) {
-          setTempUser(restData as Shopper);
+        if (!needsUpdated) {
+          setTempShopper(shopper);
         }
       })
       .catch((error) => {
@@ -85,7 +84,7 @@ export const FirstStep: FC<FirstStepProps> = (props) => {
 
   return (
     <>
-      <UpdateUserInfo toggleOpen={toggleUpdateInfo} open={updateInfo} user={tempUser} />
+      <UpdateUserInfo toggleOpen={toggleUpdateInfo} open={updateInfo} shopper={tempShopper} />
       <Grid sx={{ mt: 4 }}>
         <InfoContainer
           container
@@ -109,7 +108,7 @@ export const FirstStep: FC<FirstStepProps> = (props) => {
             ) : (
               <InputCode
                 methods={methods}
-                onMaxInputHit={getUserInfo}
+                onMaxInputHit={getShopperInfo}
                 gotInfoSuccessfully={gotInfoSuccessfully}
                 message={message}
               />

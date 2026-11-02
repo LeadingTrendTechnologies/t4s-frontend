@@ -12,16 +12,9 @@ export const ROOTS_DASHBOARD = '/admin';
 export const PATH_AUTH = {
   root: ROOTS_AUTH,
   login: '/login',
-  register: path(ROOTS_AUTH, '/register'),
-  loginUnprotected: path(ROOTS_AUTH, '/login-unprotected'),
-  registerUnprotected: path(ROOTS_AUTH, '/register-unprotected'),
-  verify: path(ROOTS_AUTH, '/verify'),
-  resetPassword: path(ROOTS_AUTH, '/reset-password'),
 };
 
 export const PATH_PAGE = {
-  comingSoon: '/coming-soon',
-  maintenance: '/maintenance',
   inventory: '/inventory',
   reservation: '/reservation',
   shop: '/shop',
@@ -30,7 +23,6 @@ export const PATH_PAGE = {
   contact: '/contact-us',
   faqs: '/faqs',
   page404: '/404',
-  page500: '/500',
   privacy: '/privacy-policy',
 };
 
@@ -38,6 +30,7 @@ export const PATH_DASHBOARD = {
   root: ROOTS_DASHBOARD,
   general: {
     app: path(ROOTS_DASHBOARD, '/dashboard'),
+    reports: path(ROOTS_DASHBOARD, '/reports'),
     settings: path(ROOTS_DASHBOARD, '/settings'),
   },
   calendar: {
@@ -45,11 +38,11 @@ export const PATH_DASHBOARD = {
     event: path(ROOTS_DASHBOARD, '/calendar/event'),
     new: path(ROOTS_DASHBOARD, '/calendar/event/new'),
   },
-  user: {
-    root: path(ROOTS_DASHBOARD, '/user'),
-    new: path(ROOTS_DASHBOARD, '/user/new'),
-    list: path(ROOTS_DASHBOARD, '/user/list'),
-    edit: (userId: string) => path(ROOTS_DASHBOARD, `/user/${userId}/edit`),
+  shopper: {
+    root: path(ROOTS_DASHBOARD, '/shopper'),
+    new: path(ROOTS_DASHBOARD, '/shopper/new'),
+    list: path(ROOTS_DASHBOARD, '/shopper/list'),
+    edit: (shopperId: string) => path(ROOTS_DASHBOARD, `/shopper/${shopperId}/edit`),
   },
   transaction: {
     root: path(ROOTS_DASHBOARD, '/transaction'),
@@ -63,5 +56,17 @@ export const PATH_DASHBOARD = {
   },
   reservation: {
     root: path(ROOTS_DASHBOARD, '/reservation'),
+  },
+  user: {
+    root: path(ROOTS_DASHBOARD, '/user'),
+    list: path(ROOTS_DASHBOARD, '/user/list'),
+    new: path(ROOTS_DASHBOARD, '/user/new'),
+    edit: (username: string) => path(ROOTS_DASHBOARD, `/user/${encodeURIComponent(username)}/edit`),
+  },
+  school: {
+    root: path(ROOTS_DASHBOARD, '/school'),
+    list: path(ROOTS_DASHBOARD, '/school/list'),
+    new: path(ROOTS_DASHBOARD, '/school/new'),
+    edit: (schoolId: string) => path(ROOTS_DASHBOARD, `/school/${encodeURIComponent(schoolId)}/edit`),
   },
 };

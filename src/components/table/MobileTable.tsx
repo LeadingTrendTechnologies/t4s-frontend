@@ -7,15 +7,15 @@ import {
   TableRow,
   Grid,
 } from '@mui/material';
-import React, { useState } from 'react';
 import { Row, TableProps } from 'src/@types/table';
 import NoDataImage from '../../assets/nodata-found.png';
 import RenderComponent from '../RenderComponent';
 import TableContentsLoadingScreen from '../loadingScreens/TableContentsLoadingScreen';
 import BaseMobileRow from './BaseMobileRow';
 import { useTranslation } from 'react-i18next';
+import useTable from 'src/hooks/useTable';
 
-export const MobileTable: React.FC<TableProps> = (props) => {
+export function MobileTable<T extends Row = Row>(props: TableProps<T>) {
   const {
     rows,
     columns,
@@ -23,21 +23,14 @@ export const MobileTable: React.FC<TableProps> = (props) => {
     isEditable = false,
     onModify,
     deleteOnly = false,
+    canDelete = true,
+    rowActions,
     CustomMobileRow,
   } = props;
   const { t } = useTranslation(['common']);
-
-  const [rowsPerPage, setRowsPerPage] = useState(10);
-  const [page, setPage] = useState(0);
-
-  const handleChangePage = (event: unknown, newPage: number) => {
-    setPage(newPage);
-  };
-
-  const handleChangeRowsPerPage = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setRowsPerPage(parseInt(event.target.value, 10));
-    setPage(0);
-  };
+  const { page, rowsPerPage, onChangePage, onChangeRowsPerPage } = useTable({
+    rowCount: rows.length,
+  });
 
   return (
     <>
@@ -54,9 +47,13 @@ export const MobileTable: React.FC<TableProps> = (props) => {
                 <TableBody>
                   {rows
                     .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                    .map((row: Row, rowIdx) =>
-                      !!CustomMobileRow ? (
-                        <CustomMobileRow row={row} />
+                    .map((row, rowIdx) => {
+                      const actions = rowActions?.(row);
+                      const canEditRow = actions ? !!actions.canEdit : true;
+                      const canDeleteRow = actions ? !!actions.canDelete : canDelete;
+
+                      return !!CustomMobileRow ? (
+                        <CustomMobileRow key={`row-${rowIdx}`} row={row} />
                       ) : (
                         <BaseMobileRow
                           columns={columns}
@@ -64,12 +61,14 @@ export const MobileTable: React.FC<TableProps> = (props) => {
                           rowIdx={rowIdx}
                           isEditable={isEditable}
                           deleteOnly={deleteOnly}
+                          canEdit={canEditRow}
+                          canDelete={canDeleteRow}
                           rowLength={rows.length}
                           onModify={onModify}
                           key={`row-${rowIdx}`}
                         />
-                      )
-                    )}
+                      );
+                    })}
                 </TableBody>
               ) : (
                 <TableBody>
@@ -97,10 +96,10 @@ export const MobileTable: React.FC<TableProps> = (props) => {
         count={rows.length}
         rowsPerPage={rowsPerPage}
         page={page}
-        onPageChange={handleChangePage}
-        onRowsPerPageChange={handleChangeRowsPerPage}
+        onPageChange={onChangePage}
+        onRowsPerPageChange={onChangeRowsPerPage}
         sx={{ width: '100%' }}
       />
     </>
   );
-};
+}

@@ -4,20 +4,15 @@ import { PATH_DASHBOARD } from 'src/routes/paths';
 import Page from 'src/components/Page';
 import Iconify from 'src/components/Iconify';
 import HeaderBreadcrumbs from 'src/components/HeaderBreadcrumbs';
-import { getUsers } from 'src/api/user';
-import { useEffect, useState } from 'react';
-import { User } from 'src/@types/user';
-import socketIO from 'src/models/socketIO';
-import { socket } from 'src/socket';
 import appIcons from 'src/appIcons';
+import { useAccountPermissions } from 'src/hooks/accountPermissions';
+import { AccountListItem, getAccountList } from 'src/api/account';
 import { Status } from 'src/components/RenderComponent';
+import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
+import { Column } from 'src/@types/table';
 import { UserTable } from './components/UserTable';
 
-const columns = [
-  {
-    name: 'ID',
-    key: 'userId',
-  },
+const columns: Column<AccountListItem>[] = [
   {
     name: 'First Name',
     key: 'firstName',
@@ -27,101 +22,48 @@ const columns = [
     key: 'lastName',
   },
   {
-    name: 'School',
-    key: 'school',
+    name: 'Username',
+    key: 'username',
   },
   {
-    name: 'Email',
-    key: 'email',
-  },
-  {
-    name: 'Grade',
-    key: 'grade',
+    name: 'Groups',
+    key: 'groups',
+    value: (row) => row.groups.join(', '),
   },
 ];
 
 export default function UserList() {
-  const [data, setData] = useState<User[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(false);
-  const [status, setStatus] = useState<Status>(() => Status.loading);
-
-  const onUserChange = (operationType: string, document: any) => {
-    if (document) {
-      switch (operationType) {
-        case socketIO.user.create:
-          setData((totalItems) => {
-            const userList = [...totalItems];
-            userList.push(document);
-            return userList;
-          });
-          break;
-
-        case socketIO.user.delete:
-          setData((totalItems) => {
-            const userList = [...totalItems];
-
-            const index = userList.findIndex((item) => item._id === document._id);
-            userList.splice(index, 1);
-            return userList;
-          });
-          break;
-
-        case socketIO.user.update:
-          setData((totalItems) => {
-            const userList = [...totalItems];
-
-            const index = userList.findIndex((item) => item._id === document._id);
-            userList[index] = document;
-            return userList;
-          });
-          break;
-        default:
-          break;
-      }
-    }
-  };
-
-  useEffect(() => {
-    setStatus(Status.loading);
-    setIsLoading(true);
-    getUsers()
-      .then((res) => {
-        setData(res);
-        setStatus(Status.success);
-      })
-      .catch(() => {
-        setStatus(Status.error);
-      });
-
-    socket.on('userUpdate', (data) => {
-      onUserChange(data.operationType, data.document);
-    });
-  }, []);
+  const { assignableGroups } = useAccountPermissions();
+  const { data = [], isLoading, status } = useGetData<AccountListItem[]>(
+    QueryKey.accounts,
+    getAccountList
+  );
 
   return (
     <Page title="User: List">
       <Container>
         <HeaderBreadcrumbs
           heading="User List"
-          links={[{ name: 'Dashboard', href: PATH_DASHBOARD.root }, { name: 'User' }]}
+          links={[{ name: 'Dashboard', href: PATH_DASHBOARD.root }, { name: 'Users' }]}
           action={
-            <Button
-              variant="contained"
-              component={RouterLink}
-              to={PATH_DASHBOARD.user.new}
-              startIcon={<Iconify icon={appIcons.plus} />}
-            >
-              New User
-            </Button>
+            assignableGroups.length > 0 && (
+              <Button
+                variant="contained"
+                component={RouterLink}
+                to={PATH_DASHBOARD.user.new}
+                startIcon={<Iconify icon={appIcons.plus} />}
+              >
+                New User
+              </Button>
+            )
           }
         />
 
         <UserTable
-          status={status}
+          status={status as Status}
           isLoading={isLoading}
           columns={columns}
           rows={data}
-          isEditable={true}
         />
       </Container>
     </Page>

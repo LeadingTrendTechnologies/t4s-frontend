@@ -15,9 +15,8 @@ export const UpdateAmount: FC<UpdateAmountProps> = (props) => {
   const { decreaseAmount, increaseAmount, amount, onChange, error } = props;
   return (
     <Grid display="flex" alignItems="center">
-      <Button sx={{ mr: -1, minWidth: 'auto' }}>
+      <Button sx={{ mr: -1, minWidth: 'auto' }} onClick={decreaseAmount}>
         <Iconify
-          onClick={decreaseAmount}
           color="black"
           icon={appIcons.minus}
           height={27}
@@ -43,9 +42,8 @@ export const UpdateAmount: FC<UpdateAmountProps> = (props) => {
         error={!!error}
         helperText={error}
       />
-      <Button sx={{ ml: -1, minWidth: 'auto' }}>
+      <Button sx={{ ml: -1, minWidth: 'auto' }} onClick={increaseAmount}>
         <Iconify
-          onClick={increaseAmount}
           icon={appIcons.plus}
           color="black"
           height={27}

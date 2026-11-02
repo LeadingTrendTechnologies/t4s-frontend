@@ -1,7 +1,7 @@
 import { Alert, MenuItem, Stack, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { m } from 'framer-motion';
 import React, { FC, useEffect, useState } from 'react';
-import { getSchools } from 'src/api/schools';
+import { getSchoolsNames } from 'src/api/schools';
 import { varFade } from 'src/components/animate';
 import { FormProvider, RHFTextField } from 'src/components/hook-form';
 import { useGetData, QueryKey } from 'src/hooks/useQueryHook';
@@ -24,11 +24,11 @@ export const InputInfoForm: FC<InputInfoFormProps> = ({
   setUser,
 }) => {
   const { methods } = useUserInfoInput();
-  const { data } = useGetData(QueryKey.schools, getSchools);
+  const { data } = useGetData<string[]>(QueryKey.schools, getSchoolsNames);
 
   const watcher = useWatch({ control: methods.control });
 
-  const [schools, setSchools] = useState([]);
+  const [schools, setSchools] = useState<string[]>([]);
 
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.only('xs'));
@@ -50,12 +50,12 @@ export const InputInfoForm: FC<InputInfoFormProps> = ({
       data.school
     ) {
       setGotInfoSuccessfully(true);
-      const { classLoad, _id, userId, ...restData } = data;
+      const { classLoad, _id, shopperId: _shopperId, ...restData } = data;
       setUser({
         ...restData,
         classLoad: +classLoad,
         _id: '',
-        userId: '',
+        shopperId: '',
       } as Shopper);
       setMessage(`Welcome ${watcher.firstName}!`);
     }

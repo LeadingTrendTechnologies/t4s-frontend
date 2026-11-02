@@ -1,6 +1,6 @@
 import { useLocation, Outlet } from 'react-router-dom';
 // @mui
-import { Stack } from '@mui/material';
+import { Box, Stack } from '@mui/material';
 // components
 //
 import MainFooter from './MainFooter';
@@ -18,7 +18,9 @@ export default function MainLayout() {
     <Stack sx={{ minHeight: 1 }}>
       <MainHeader />
 
-      <Outlet />
+      <Box component="main" sx={{ display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
+        <Outlet />
+      </Box>
 
       {!isHome && !isShopping && <MainFooter />}
     </Stack>

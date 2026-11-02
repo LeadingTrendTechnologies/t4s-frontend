@@ -5,10 +5,12 @@ import { Event } from 'src/@types/calendar';
 import Iconify from '../../../../components/Iconify';
 import { MobileEventList } from './MobileEventList';
 import appIcons from '../../../../appIcons';
+import { Status } from 'src/components/RenderComponent';
 
 interface MobileCalendarProps {
   events: Event[];
   isAdmin?: boolean;
+  status: Status;
 }
 
 const DotContainer = styled('div')({

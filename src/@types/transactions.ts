@@ -1,28 +1,31 @@
 import { BinItem } from './item';
+import { Shopper } from './shopping';
 
 export interface Transaction {
   _id: string;
-  name: string;
+  fullName: string;
   email: string;
   grade: string;
   school: string;
-  classLoad: number;
+  classLoad?: number;
   totalCount: number;
-  userId: string;
-  items: BinItem[];
+  shopperId: string;
+  items?: TransactionItem[];
   createdAt: string;
+  shopperDetails?: Shopper;
 }
 
-export interface TransactionDisplay extends Omit<Transaction, 'createdAt'> {
-  time: string;
+export interface TransactionItem extends Omit<BinItem, 'bin' | 'description'> {
+  itemId: string;
+  _id: string;
 }
 
 export interface TransactionBody {
-  name: string;
+  fullName: string;
   email: string;
   grade: string;
   school: string;
   classLoad: number;
-  userId: string;
+  shopperId: string;
   items: BinItem[];
 }

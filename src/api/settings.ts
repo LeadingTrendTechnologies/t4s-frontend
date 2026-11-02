@@ -1,12 +1,10 @@
 import axiosInstance from 'src/utils/axios';
 
-export const getEmailText = async () => {
-  const response = await axiosInstance.get(`/settings/email/text`);
+export const getSetting = async <T>(type: string): Promise<T> => {
+  const response = await axiosInstance.get(`/setting/${type}`);
   return response.data;
 };
 
-export const saveEmailText = async (emailText: string) => {
-  await axiosInstance.put(`/settings/email/text`, {
-    emailText,
-  });
+export const saveSetting = async <T>(type: string, setting: T) => {
+  await axiosInstance.put(`/setting/${type}`, setting);
 };

@@ -2,48 +2,51 @@ import { LoadingButton } from '@mui/lab';
 import { Button, Card, CardActions, CardContent, Grid, Skeleton, Typography } from '@mui/material';
 import { useSnackbar } from 'notistack';
 import { useEffect, useMemo, useState } from 'react';
-import { getEmailText, saveEmailText } from 'src/api/settings';
+import { useQueryClient } from 'react-query';
+import { ReservationEmailSettings } from 'src/@types/settings';
+import { getSetting, saveSetting } from 'src/api/settings';
 import Editor from 'src/components/editor';
+import { useGetData, QueryKey } from 'src/hooks/useQueryHook';
+import { isConnectionError } from 'src/utils/axios';
 
 export const UpdatedEmailText = () => {
   const { enqueueSnackbar } = useSnackbar();
+  const queryClient = useQueryClient();
 
-  const [emailText, setEmailText] = useState<string>('');
-  const [baseEmailText, setBaseEmailText] = useState<string>('');
   const [isSaving, setIsSaving] = useState<boolean>(false);
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const { data, isLoading } = useGetData<ReservationEmailSettings>(
+    QueryKey.reservationEmailText,
+    () => getSetting<ReservationEmailSettings>('emailText')
+  );
+  const [emailText, setEmailText] = useState<string>(data?.emailText ?? '');
 
   useEffect(() => {
-    setIsLoading(true);
-    getEmailText()
-      .then((res) => {
-        setEmailText(res.emailText);
-        setBaseEmailText(res.emailText);
-      })
-      .finally(() => {
-        setIsLoading(false);
-      });
-  }, []);
+    setEmailText(data?.emailText ?? '');
+  }, [data?.emailText]);
 
-  const isModified = useMemo(() => emailText !== baseEmailText, [emailText, baseEmailText]);
+  const isModified = useMemo(() => emailText !== data?.emailText, [emailText, data?.emailText]);
 
   const onChange = (value: string) => {
     setEmailText(value);
   };
 
   const onCancel = () => {
-    setEmailText(baseEmailText);
+    setEmailText(data?.emailText ?? '');
   };
 
   const onSave = () => {
     setIsSaving(true);
-    saveEmailText(emailText)
+    saveSetting<ReservationEmailSettings>('emailText', { emailText })
       .then(() => {
+        queryClient.setQueryData<ReservationEmailSettings>(QueryKey.reservationEmailText, {
+          emailText,
+        });
         enqueueSnackbar('Email text saved successfully!');
-        setBaseEmailText(emailText);
       })
-      .catch(() => {
-        enqueueSnackbar('Error when saving email text. Please try again.', { variant: 'error' });
+      .catch((error: unknown) => {
+        if (!isConnectionError(error)) {
+          enqueueSnackbar('Error when saving email text. Please try again.', { variant: 'error' });
+        }
       })
       .finally(() => {
         setIsSaving(false);

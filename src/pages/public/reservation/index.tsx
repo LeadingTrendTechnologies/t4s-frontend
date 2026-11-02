@@ -4,10 +4,11 @@ import { Header } from 'src/components/Header';
 import { Typography } from '@mui/material';
 import { EventCalendar } from 'src/pages/admin/calendar/components';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
-import { getEvents } from 'src/api/calendar';
+import { getEvents } from 'src/api/events';
 import { Event } from 'src/@types/calendar';
 import Page from 'src/components/Page';
 import { Trans, useTranslation } from 'react-i18next';
+import { Status } from 'src/components/RenderComponent';
 
 const RootStyle = styled('div')(({ theme }) => ({
   paddingTop: theme.spacing(8),
@@ -18,7 +19,7 @@ const RootStyle = styled('div')(({ theme }) => ({
 
 export default function Reservation() {
   const { t } = useTranslation(['reservation']);
-  const { data } = useGetData(QueryKey.events, getEvents);
+  const { data = [], status } = useGetData(QueryKey.events, getEvents);
 
   return (
     <Page title={t('reservation:title')}>
@@ -38,7 +39,7 @@ export default function Reservation() {
             </Typography>
           }
         />
-        <EventCalendar events={(data as Event[]) || []} />
+        <EventCalendar events={(data as Event[]) || []} status={status as Status} />
       </RootStyle>
     </Page>
   );

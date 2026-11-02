@@ -1,9 +1,10 @@
 import { Grid, MenuItem, TextField } from '@mui/material';
 import React, { FC } from 'react';
 import { useTranslation } from 'react-i18next';
+import { AvailableSpots } from 'src/@types/calendar';
 
 interface SelectTimeProps {
-  spots: string[];
+  spots: AvailableSpots;
   setSelectedTime: React.Dispatch<React.SetStateAction<string>>;
   selectedTime: string;
 }
@@ -14,6 +15,7 @@ export const SelectTime: FC<SelectTimeProps> = ({ spots, setSelectedTime, select
   const onChange = (e: any) => {
     setSelectedTime(e.target.value);
   };
+
   return (
     <Grid sx={{ mt: 2 }}>
       <TextField
@@ -23,9 +25,9 @@ export const SelectTime: FC<SelectTimeProps> = ({ spots, setSelectedTime, select
         fullWidth
         label={t('reservation:reserveSpot.secondStep.selectTime')}
       >
-        {spots.map((spot: string) => (
-          <MenuItem key={spot} value={spot}>
-            {spot}
+        {Object.entries(spots).map(([key, value]: [string, number]) => (
+          <MenuItem key={key} value={key}>
+            {`${key} (${value === 9 ? '1 spot left' : `${10 - value} spots left`})`}
           </MenuItem>
         ))}
       </TextField>

@@ -1,16 +1,18 @@
-import { Button, Container } from '@mui/material';
+import { Button, Container, Grid } from '@mui/material';
 import { useSnackbar } from 'notistack';
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Event, ModifyEvent as ModifyEventInterface } from 'src/@types/calendar';
-import { deleteEvent, getEvent } from 'src/api/calendar';
+import { deleteEvent, getEvent } from 'src/api/events';
 import appIcons from 'src/appIcons';
 import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
 import HeaderBreadcrumbs from 'src/components/HeaderBreadcrumbs';
 import Iconify from 'src/components/Iconify';
 import Page from 'src/components/Page';
 import useSettings from 'src/hooks/useSettings';
+import { QueryKey, useInvalidateQueries } from 'src/hooks/useQueryHook';
 import { PATH_DASHBOARD } from 'src/routes/paths';
+import { isConnectionError } from 'src/utils/axios';
 import { EventForm } from './components/EventForm';
 
 const ModifyEvent = () => {
@@ -20,6 +22,11 @@ const ModifyEvent = () => {
 
   const navigate = useNavigate();
   const { enqueueSnackbar } = useSnackbar();
+  const invalidateQueries = useInvalidateQueries([
+    QueryKey.adminEvents,
+    QueryKey.events,
+    QueryKey.pastEvents,
+  ]);
 
   const isNew = pathname.includes('new');
 
@@ -30,10 +37,11 @@ const ModifyEvent = () => {
     name: '',
     start: new Date(),
     end: new Date(),
-    spotId: '',
+    spot: '',
   });
 
-  const requestComplete = (message: string) => {
+  const requestComplete = async (message: string) => {
+    await invalidateQueries();
     enqueueSnackbar(message);
     navigate(PATH_DASHBOARD.calendar.root);
   };
@@ -44,7 +52,7 @@ const ModifyEvent = () => {
 
   useEffect(() => {
     if (!isNew) {
-      getEvent(id).then((response: Event) => {
+      getEvent({ id, showAdminFields: true }).then((response: Event) => {
         // eslint-disable-next-line
         const { start, end, ...restEvent } = response;
         setEvent({
@@ -61,8 +69,10 @@ const ModifyEvent = () => {
       .then(() => {
         requestComplete('Event successfully deleted!');
       })
-      .catch(() => {
-        requestFailed('Error when deleting event, please try again.');
+      .catch((error: unknown) => {
+        if (!isConnectionError(error)) {
+          requestFailed('Error when deleting event, please try again.');
+        }
       });
   };
 
@@ -74,12 +84,22 @@ const ModifyEvent = () => {
     toggleConfirmDialog();
   };
 
+  const reservationCount = event.reservationCount ?? 0;
+  const deleteSubtitle =
+    reservationCount > 0
+      ? `This event has ${reservationCount} reservation${
+          reservationCount === 1 ? '' : 's'
+        }. Deleting it will cancel ${
+          reservationCount === 1 ? 'it' : 'them'
+        } and an email will be sent to these shoppers letting them know the event was deleted. Are you sure you want to delete this event?`
+      : 'Are you sure you want to delete this event?';
+
   return (
     <>
       <MemoizedConfirmDialog
         open={confirmDelete}
         title="Delete Item"
-        subtitle="Are you sure you want to delete this event?"
+        subtitle={deleteSubtitle}
         onConfirm={onDelete}
         onCancel={onCancel}
         confirmButtonText="Delete"
@@ -105,6 +125,16 @@ const ModifyEvent = () => {
               )
             }
           />
+          <Grid
+            sx={{
+              pb: 3,
+            }}
+          >
+            <Button variant="contained" onClick={() => navigate(PATH_DASHBOARD.calendar.root)}>
+              <Iconify icon={appIcons.arrow.filled.left} width={20} height={20} />
+              Back
+            </Button>
+          </Grid>
           <EventForm event={event} isNew={isNew} />
         </Container>
       </Page>

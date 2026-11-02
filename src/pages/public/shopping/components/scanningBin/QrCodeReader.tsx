@@ -1,5 +1,5 @@
 import { Button, Stack, Typography, Grid } from '@mui/material';
-import React, { FC, useContext } from 'react';
+import React, { FC, useContext, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import QrReader from 'react-qr-reader';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
@@ -14,6 +14,20 @@ export const QrCodeReader: FC<QrCodeReaderProps> = (props) => {
   const { t } = useTranslation(['common', 'shopping']);
 
   const { toggleScanner } = useContext(ShoppingContext);
+  const lastScan = useRef<string | null>(null);
+
+  useEffect(
+    () => () => {
+      document.querySelectorAll('video').forEach((video) => {
+        const stream = video.srcObject;
+        if (stream instanceof MediaStream) {
+          stream.getTracks().forEach((track) => track.stop());
+        }
+        video.srcObject = null;
+      });
+    },
+    []
+  );
 
   const cantScan = () => {
     showReader(false);
@@ -24,7 +38,16 @@ export const QrCodeReader: FC<QrCodeReaderProps> = (props) => {
   };
 
   const handleScan = (scanData: string | null) => {
-    setData(scanData);
+    const location = scanData?.trim();
+    if (!location) {
+      lastScan.current = null;
+      return;
+    }
+    if (location === lastScan.current) {
+      return;
+    }
+    lastScan.current = location;
+    setData(location);
   };
 
   return (

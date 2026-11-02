@@ -4,18 +4,24 @@ import Router from './routes';
 import ThemeProvider from './theme';
 // components
 import RtlLayout from './components/RtlLayout';
-import { ChartStyle } from './components/chart';
 import ScrollToTop from './components/ScrollToTop';
 import { ProgressBarStyle } from './components/ProgressBar';
 import NotistackProvider from './components/NotistackProvider';
 import ThemeColorPresets from './components/ThemeColorPresets';
 import MotionLazyContainer from './components/animate/MotionLazyContainer';
 import { QueryClient, QueryClientProvider } from 'react-query';
+import { isConnectionError } from 'src/utils/axios';
 import { ShoppingProvider } from './contexts/ShoppingContext';
 import { Suspense } from 'react';
 
 // ----------------------------------------------------------------------
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: (failureCount, error) => !isConnectionError(error) && failureCount < 3,
+    },
+  },
+});
 
 export default function App() {
   return (
@@ -27,7 +33,6 @@ export default function App() {
               <NotistackProvider>
                 <MotionLazyContainer>
                   <ProgressBarStyle />
-                  <ChartStyle />
                   <ScrollToTop />
                   <ShoppingProvider>
                     <Router />

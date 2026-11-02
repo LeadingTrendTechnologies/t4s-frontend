@@ -4,10 +4,12 @@ import { MotionContainer, varFade } from 'src/components/animate';
 import { Container, Stack, StackProps, Typography } from '@mui/material';
 import { m } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import Logo from 'src/assets/compressed-logo.png';
-import Kids from 'src/assets/compressed-children.png';
-import Background from 'src/assets/background.jpg';
 import { Banner } from './components/Banner';
+
+const BACKGROUND_SRC = '/images/background.webp';
+const BACKGROUND_WIDE_SRC = '/images/background-wide.webp';
+const CHILDREN_SRC = '/images/children.webp';
+const LOGO_SRC = '/images/logo-hero.webp';
 
 const RootStyle = styled('div')(({ theme }) => ({
   height: '100%',
@@ -46,29 +48,36 @@ const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props}
   })
 );
 
-const SuppliesBackgroundStyle = styled(m.img)({
+const SuppliesBackgroundStyle = styled('img')({
   width: '100%',
   height: '100vh',
   objectFit: 'cover',
+  objectPosition: 'center',
   position: 'absolute',
+  top: 0,
+  left: 0,
 });
 
-const LogoImgStyle = styled(m.img)(({ theme }) => ({
-  display: 'initial',
-  width: 'auto',
-  height: '30vh',
+const LogoImgStyle = styled('img')(({ theme }) => ({
+  display: 'inline-block',
+  height: 'auto',
+  width: 'min(100%, calc(30vh * 520 / 495))',
   marginTop: '1rem',
+  aspectRatio: '520 / 495',
+  objectFit: 'contain',
   [theme.breakpoints.up('xl')]: {
-    height: '35vh',
+    width: 'min(100%, calc(35vh * 520 / 495))',
   },
 }));
 
-const ChildrenImgStyle = styled(m.img)(({ theme }) => ({
-  display: 'initial',
-  width: 'auto',
-  height: '20vh',
+const ChildrenImgStyle = styled('img')(({ theme }) => ({
+  display: 'inline-block',
+  height: 'auto',
+  width: 'min(100%, calc(20vh * 832 / 330))',
+  aspectRatio: '832 / 330',
+  objectFit: 'contain',
   [theme.breakpoints.up('lg')]: {
-    height: '28vh',
+    width: 'min(100%, calc(28vh * 832 / 330))',
   },
 }));
 
@@ -96,12 +105,26 @@ export default function HomePage() {
         <MotionContainer>
           <Banner />
           <ContainerStyle>
-            <SuppliesBackgroundStyle alt="overlay" src={Background} variants={varFade().in} />
+            <picture>
+              <source media="(min-width: 900px)" srcSet={BACKGROUND_WIDE_SRC} />
+              <SuppliesBackgroundStyle
+                alt="School supplies on a chalkboard"
+                src={BACKGROUND_SRC}
+                width={824}
+                height={1646}
+                {...({ fetchpriority: 'high' } as { fetchpriority: 'high' })}
+              />
+            </picture>
 
             <Container>
               <ContentStyle>
                 <m.div variants={varFade().inUp}>
-                  <ChildrenImgStyle alt="hero" src={Kids} />
+                  <ChildrenImgStyle
+                    alt="Cartoon children jumping"
+                    src={CHILDREN_SRC}
+                    width={832}
+                    height={330}
+                  />
 
                   <TitleStyle variant="h1" sx={{ color: 'common.white' }}>
                     {t('common:name')}
@@ -109,7 +132,7 @@ export default function HomePage() {
                   <DescriptionStyle sx={{ color: 'common.white' }}>
                     {t('common:mission')}
                   </DescriptionStyle>
-                  <LogoImgStyle alt="hero" src={Logo} />
+                  <LogoImgStyle alt="Kiwanis International logo" src={LOGO_SRC} width={520} height={495} />
                 </m.div>
               </ContentStyle>
             </Container>

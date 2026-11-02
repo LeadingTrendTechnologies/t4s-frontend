@@ -1,8 +1,8 @@
 import React, { FC, useEffect, useState } from 'react';
-import { BinItem } from 'src/@types/item';
 import { ItemDetailsWithDescription } from './ItemDetailsWithDescription';
 import { ItemDetailsWithoutDescription } from './ItemDetailsWithoutDescription';
 import { useTranslation } from 'react-i18next';
+import { BinItem } from 'src/@types/item';
 
 interface ItemDetailsProps {
   item: BinItem;
@@ -20,8 +20,8 @@ export const ItemDetails: FC<ItemDetailsProps> = (props) => {
   const [error, setError] = useState<string>('');
 
   useEffect(() => {
-    if (item.takeAmount > 0) {
-      setAmount(item.takeAmount.toString());
+    if (item.quantity > 0) {
+      setAmount(item.quantity.toString());
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -37,9 +37,8 @@ export const ItemDetails: FC<ItemDetailsProps> = (props) => {
   };
 
   const increaseAmount = () => {
-    let numberAmount = +amount;
-    numberAmount += 1;
-    if (!displayLimit || item.takeAmount < item.limit) {
+    const numberAmount = (Number(amount) || 0) + 1;
+    if (!displayLimit || numberAmount <= item.limit) {
       updateTakeAmount(numberAmount, index, item._id);
       setAmount(numberAmount.toString());
     }

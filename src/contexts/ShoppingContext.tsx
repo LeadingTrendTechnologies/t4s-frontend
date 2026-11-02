@@ -9,6 +9,40 @@ import {
 } from 'src/@types/shopping';
 import storageKeys from 'src/constants/storageKeys';
 import useLocalStorage from 'src/hooks/useLocalStorage';
+import { reloadPage } from 'src/utils/reloadPage';
+
+const SHOPPING_MINUTES = 30;
+
+const readStoredTimer = (): string | null => {
+  try {
+    const raw = localStorage.getItem(storageKeys.timer);
+    if (raw === null) {
+      return null;
+    }
+    const parsed = JSON.parse(raw) as unknown;
+    return typeof parsed === 'string' ? parsed : null;
+  } catch {
+    return null;
+  }
+};
+
+const isExpiredTimer = (timer: string | null) => {
+  if (!timer) {
+    return false;
+  }
+  const deadline = new Date(timer).getTime();
+  return !Number.isNaN(deadline) && deadline <= Date.now();
+};
+
+const createShoppingState = (): ShoppingState => {
+  const timer = readStoredTimer();
+  return {
+    cart: [],
+    timer,
+    shopper: null,
+    showScanner: !isExpiredTimer(timer),
+  };
+};
 
 const initialState: ShoppingState = {
   cart: [],
@@ -21,7 +55,7 @@ const ShoppingContext = createContext<ShoppingContextType>({
   ...initialState,
   setShopper: (shopper: Shopper | null) => {},
   updateCart: (items: BinItem[]) => {},
-  deleteItem: (id: string) => {},
+  deleteItem: (id: string, bin: string) => {},
   toggleScanner: (showScanner: boolean) => {},
   startTimer: () => {},
   endTimer: () => {},
@@ -63,15 +97,21 @@ type ShoppingProviderProps = {
   children: ReactNode;
 };
 
+const isSameCartLine = (cartItem: BinItem, item: Pick<BinItem, '_id' | 'bin'>) =>
+  cartItem._id === item._id &&
+  (cartItem.bin ?? '').toUpperCase() === (item.bin ?? '').toUpperCase();
+
 const ShoppingProvider: FC<ShoppingProviderProps> = ({ children }) => {
-  const [state, dispatch] = useReducer(reducer, initialState);
+  const [state, dispatch] = useReducer(reducer, undefined, createShoppingState);
 
   const [cart, setCart] = useLocalStorage<BinItem[]>(storageKeys.cart, []);
   const [shopperDetails, setShopperDetails] = useLocalStorage<Shopper | null>(
     storageKeys.shopper,
     null
   );
-  const [timerInfo, setTimerInfo] = useLocalStorage<string | null>(storageKeys.timer, null);
+  const [, setTimerInfo] = useLocalStorage<string | null>(storageKeys.timer, null);
+  const setTimerInfoRef = React.useRef(setTimerInfo);
+  setTimerInfoRef.current = setTimerInfo;
 
   const setShopper = (shopper: Shopper | null) => {
     dispatch({
@@ -80,20 +120,28 @@ const ShoppingProvider: FC<ShoppingProviderProps> = ({ children }) => {
         shopper,
       },
     });
+    if (shopper && !isExpiredTimer(readStoredTimer())) {
+      dispatch({
+        type: Types.TOGGLE_SCANNER,
+        payload: {
+          showScanner: true,
+        },
+      });
+    }
     setShopperDetails(shopper);
   };
 
   const updateCart = (items: BinItem[]) => {
-    const updatedCart = JSON.parse(JSON.stringify(state.cart));
+    const updatedCart = state.cart.map((item) => ({ ...item }));
     items.forEach((item) => {
-      const idx = updatedCart.findIndex((cartItem: BinItem) => cartItem._id === item._id);
+      const idx = updatedCart.findIndex((cartItem) => isSameCartLine(cartItem, item));
       if (idx >= 0) {
-        if (item.takeAmount > 0) {
+        if (item.quantity > 0) {
           updatedCart.splice(idx, 1, item);
         } else {
           updatedCart.splice(idx, 1);
         }
-      } else {
+      } else if (item.quantity > 0) {
         updatedCart.unshift(item);
       }
     });
@@ -120,18 +168,19 @@ const ShoppingProvider: FC<ShoppingProviderProps> = ({ children }) => {
     endTimer();
   };
 
-  const deleteItem = (id: string) => {
-    const { cart } = state;
-    const idx = cart.findIndex((item) => item._id === id);
-    cart.splice(idx, 1);
+  const deleteItem = (id: string, bin: string) => {
+    const updatedCart = state.cart.filter((item) => !isSameCartLine(item, { _id: id, bin }));
+    if (updatedCart.length === state.cart.length) {
+      return;
+    }
 
     dispatch({
       type: Types.SET_CART,
       payload: {
-        cart,
+        cart: updatedCart,
       },
     });
-    setCart(cart);
+    setCart(updatedCart);
   };
 
   const toggleScanner = (showScanner: boolean) => {
@@ -144,14 +193,33 @@ const ShoppingProvider: FC<ShoppingProviderProps> = ({ children }) => {
   };
 
   const startTimer = () => {
-    let timer = null;
-    if (timerInfo) {
-      timer = timerInfo;
-    } else {
-      var date = new Date();
-      date.setMinutes(date.getMinutes() + 30);
-      setTimerInfo(date);
-      timer = date;
+    const existing = readStoredTimer();
+    if (isExpiredTimer(existing)) {
+      dispatch({
+        type: Types.SET_TIME,
+        payload: {
+          timer: existing,
+        },
+      });
+      dispatch({
+        type: Types.TOGGLE_SCANNER,
+        payload: {
+          showScanner: false,
+        },
+      });
+      return;
+    }
+
+    const timer =
+      existing ?? new Date(Date.now() + SHOPPING_MINUTES * 60 * 1000).toISOString();
+    if (!existing) {
+      setTimerInfoRef.current(timer);
+      dispatch({
+        type: Types.TOGGLE_SCANNER,
+        payload: {
+          showScanner: true,
+        },
+      });
     }
 
     dispatch({
@@ -182,6 +250,37 @@ const ShoppingProvider: FC<ShoppingProviderProps> = ({ children }) => {
     setShopper(shopperDetails);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    if (!state.timer) {
+      return undefined;
+    }
+
+    const remaining = new Date(state.timer).getTime() - Date.now();
+    if (Number.isNaN(remaining) || remaining <= 0) {
+      return undefined;
+    }
+
+    const timeout = window.setTimeout(() => {
+      const ended = new Date().toISOString();
+      setTimerInfoRef.current(ended);
+      dispatch({
+        type: Types.SET_TIME,
+        payload: {
+          timer: ended,
+        },
+      });
+      dispatch({
+        type: Types.TOGGLE_SCANNER,
+        payload: {
+          showScanner: false,
+        },
+      });
+      reloadPage();
+    }, remaining);
+
+    return () => window.clearTimeout(timeout);
+  }, [state.timer]);
 
   const value = {
     cart: state.cart,

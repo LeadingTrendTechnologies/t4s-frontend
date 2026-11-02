@@ -9,7 +9,7 @@ import {
   Button,
   Tooltip,
 } from '@mui/material';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { ModifyType, Row, TableProps } from 'src/@types/table';
 import useTable, { getComparator } from 'src/hooks/useTable';
 import { ModifyItemTableCell } from './ModifyItemTableCell';
@@ -21,12 +21,12 @@ import RenderComponent from '../RenderComponent';
 import TableContentsLoadingScreen from '../loadingScreens/TableContentsLoadingScreen';
 import { useTranslation } from 'react-i18next';
 
-function applySortFilter({
+function applySortFilter<T extends Row>({
   tableData,
   comparator,
   filterName,
 }: {
-  tableData: Row[];
+  tableData: T[];
   comparator: (a: any, b: any) => number;
   filterName: string;
 }) {
@@ -50,7 +50,7 @@ function applySortFilter({
   return tableData;
 }
 
-export const DesktopTable: React.FC<TableProps> = (props) => {
+export function DesktopTable<T extends Row = Row>(props: TableProps<T>) {
   const {
     status,
     isEditable = false,
@@ -59,12 +59,15 @@ export const DesktopTable: React.FC<TableProps> = (props) => {
     rows,
     defaultOrder = 'asc',
     deleteOnly = false,
+    canDelete = true,
+    rowActions,
   } = props;
   const { t } = useTranslation(['common']);
   const { page, order, orderBy, rowsPerPage, selected, onSort, onChangePage, onChangeRowsPerPage } =
     useTable({
       defaultOrderBy,
       defaultOrder,
+      rowCount: rows.length,
     });
 
   const [filterName] = useState('');
@@ -93,17 +96,36 @@ export const DesktopTable: React.FC<TableProps> = (props) => {
                 <TableBody>
                   {dataFiltered
                     .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                    .map((row: Row, idx) => (
+                    .map((row, idx) => {
+                      const actions = rowActions?.(row);
+                      const canEditRow = actions ? !!actions.canEdit : true;
+                      const canDeleteRow = actions ? !!actions.canDelete : canDelete;
+
+                      return (
                       <TableRow key={idx}>
-                        {props.columns.map((column) => (
-                          <TableCell key={column.key}>{row[column.key]}</TableCell>
+                        {props.columns.map((column, columnIdx) => (
+                          <TableCell key={column.key ?? columnIdx}>
+                            {column.value
+                              ? column.value(row)
+                              : column.key
+                                ? row[column.key]
+                                : ''}
+                          </TableCell>
                         ))}
                         {isEditable && onModify && !deleteOnly && (
                           <TableCell align="right">
-                            <ModifyItemTableCell index={idx} onModify={onModify} row={row} />
+                            {(canEditRow || canDeleteRow) && (
+                              <ModifyItemTableCell
+                                index={idx}
+                                onModify={onModify}
+                                row={row}
+                                canEdit={canEditRow}
+                                canDelete={canDeleteRow}
+                              />
+                            )}
                           </TableCell>
                         )}
-                        {onModify && deleteOnly && (
+                        {onModify && deleteOnly && canDeleteRow && (
                           <TableCell>
                             <Tooltip title="Delete">
                               <Button
@@ -116,7 +138,8 @@ export const DesktopTable: React.FC<TableProps> = (props) => {
                           </TableCell>
                         )}
                       </TableRow>
-                    ))}
+                      );
+                    })}
                 </TableBody>
               ) : (
                 <TableBody>
@@ -148,4 +171,4 @@ export const DesktopTable: React.FC<TableProps> = (props) => {
       />
     </>
   );
-};
+}

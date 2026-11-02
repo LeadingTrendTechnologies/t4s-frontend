@@ -2,8 +2,6 @@ import { Alert, Box, Button, Grid, Stack, Typography } from '@mui/material';
 import { useState } from 'react';
 import { InputReservationNumber } from './InputReservationNumber';
 import { ShopperInfoForm } from './ShopperInfoForm';
-import Image from 'src/components/Image';
-import Logo from 'src/assets/compressed-logo.png';
 import { useTranslation } from 'react-i18next';
 
 export const GetShoppersInfo = () => {
@@ -39,7 +37,14 @@ export const GetShoppersInfo = () => {
             {t(`shopping:userInfo.${showReservationCode ? 'userCode' : 'inputInfo'}.description`)}
           </Typography>
         </Box>
-        <Image disabledEffect src={Logo} sx={{ width: 50, height: 50 }} />
+        <Box
+          component="img"
+          src="/images/logo-small.webp"
+          alt="Tools 4 Schools logo"
+          width={160}
+          height={152}
+          sx={{ width: 50, height: 'auto', objectFit: 'contain' }}
+        />
       </Stack>
       <Grid sx={{ width: '100%', mt: 4 }}>
         {showReservationCode ? <InputReservationNumber setError={setError} /> : <ShopperInfoForm />}

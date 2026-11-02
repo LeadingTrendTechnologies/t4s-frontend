@@ -16,9 +16,10 @@ import { useCodeInput } from 'src/hooks/useCodeInput';
 import { FirstStep } from './steps/FirstStep';
 import { SecondStep } from './steps/SecondStep';
 import { useTranslation } from 'react-i18next';
+import { AvailableSpots } from 'src/@types/calendar';
 
 interface MakeReservationProps {
-  spots: string[];
+  spots: AvailableSpots;
   makeReservation: (user: Shopper | null, selectedTime: string) => Promise<string>;
 }
 
@@ -74,10 +75,13 @@ export const MakeReservation: FC<MakeReservationProps> = (props) => {
       setActiveStep((prevActiveStep) => prevActiveStep + 1);
     } else {
       setIsSaving(true);
-      const response = await makeReservation(user, selectedTime);
-      if (response) {
-        setMessage(response);
-        setGotInfoSuccessfully(false);
+      try {
+        const response = await makeReservation(user, selectedTime);
+        if (response) {
+          setMessage(response);
+          setGotInfoSuccessfully(false);
+        }
+      } finally {
         setIsSaving(false);
       }
     }
