@@ -1,3 +1,4 @@
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { styled } from '@mui/material/styles';
 import { Grid, Container, Typography, Box } from '@mui/material';
 import { Header } from 'src/components/Header';
@@ -7,8 +8,50 @@ import { m } from 'framer-motion';
 import useAddress from 'src/hooks/useAddress';
 import Page from 'src/components/Page';
 import { ContactForm } from './components/ContactForm';
-import ContactMap from './components/ContactMap';
 import { Trans, useTranslation } from 'react-i18next';
+
+const ContactMap = lazy(() => import('./components/ContactMap'));
+const MAP_HEIGHT = 560;
+
+function DeferredContactMap() {
+  const placeholderRef = useRef<HTMLDivElement>(null);
+  const [showMap, setShowMap] = useState(() => typeof IntersectionObserver === 'undefined');
+
+  useEffect(() => {
+    if (showMap) {
+      return undefined;
+    }
+
+    const node = placeholderRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setShowMap(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShowMap(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '200px' }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [showMap]);
+
+  if (!showMap) {
+    return <Box ref={placeholderRef} sx={{ height: MAP_HEIGHT }} />;
+  }
+
+  return (
+    <Suspense fallback={<Box sx={{ height: MAP_HEIGHT }} />}>
+      <ContactMap />
+    </Suspense>
+  );
+}
 
 const RootStyle = styled('div')(({ theme }) => ({
   paddingTop: theme.spacing(8),
@@ -68,7 +111,7 @@ export default function Contact() {
             <Grid item xs={12} md={6}>
               <ContactForm
                 title={
-                  <Typography variant="h3">
+                  <Typography component='h2' variant="h3">
                     <Trans
                       i18nKey="contact:formTitle"
                       components={{
@@ -80,7 +123,7 @@ export default function Contact() {
               />
             </Grid>
             <Grid item xs={12} md={6}>
-              <ContactMap />
+              <DeferredContactMap />
             </Grid>
           </Grid>
         </Container>

@@ -46,7 +46,7 @@ describe('Contact', () => {
     setPlatform(originalPlatform);
   });
 
-  it('Contact_mount_showsHeadingEmailAndForm', () => {
+  it('Contact_mount_showsHeadingEmailAndForm', async () => {
     renderContact();
 
     expect(screen.getByText('contact:titlePart1')).toBeInTheDocument();
@@ -54,7 +54,7 @@ describe('Contact', () => {
     expect(screen.getByText('kiwanis.tools4schools@gmail.com')).toBeInTheDocument();
     expect(screen.getByText('contact:formTitle')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'contact:form.submitNow' })).toBeInTheDocument();
-    expect(screen.getByTestId('contact-map')).toBeInTheDocument();
+    expect(await screen.findByTestId('contact-map')).toBeInTheDocument();
   });
 
   it('Contact_nonIos_linksAddressToGoogleMaps', async () => {

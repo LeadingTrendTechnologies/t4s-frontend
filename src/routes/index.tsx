@@ -10,6 +10,7 @@ import AdminAccessGuard from '../guards/AdminAccessGuard';
 import { PATH_AFTER_LOGIN } from '../config';
 import LoadingScreen from '../components/LoadingScreen';
 import Login from '../pages/login';
+import Contact from '../pages/public/contact';
 
 const Loadable = (Component: ElementType) => (props: any) => {
   const { pathname } = useLocation();
@@ -169,7 +170,6 @@ const ModifyEvent = Loadable(lazy(() => import('../pages/admin/modifyEvent')));
 
 // MAIN
 const HomePage = Loadable(lazy(() => import('../pages/public/home')));
-const Contact = Loadable(lazy(() => import('../pages/public/contact')));
 const Reservation = Loadable(lazy(() => import('../pages/public/reservation')));
 const Inventory = Loadable(lazy(() => import('../pages/public/inventory')));
 const Shopping = Loadable(lazy(() => import('../pages/public/shopping')));
