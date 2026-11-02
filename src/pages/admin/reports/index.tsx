@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { ReactNode, useState } from 'react';
 import {
   Alert,
   Box,
@@ -7,16 +7,19 @@ import {
   CircularProgress,
   Container,
   Grid,
+  InputAdornment,
   Table,
   TableBody,
   TableCell,
   TableContainer,
   TableHead,
   TableRow,
+  TextField,
   ToggleButton,
   ToggleButtonGroup,
   Typography,
 } from '@mui/material';
+import { Icon } from '@iconify/react';
 import { format, subMonths } from 'date-fns';
 import { generateItemReport, ItemReport } from 'src/api/inventory';
 import HeaderBreadcrumbs from 'src/components/HeaderBreadcrumbs';
@@ -75,23 +78,86 @@ function SummaryCard({ label, value }: SummaryCardProps) {
   );
 }
 
-interface ReportTableProps {
-  title: string;
-  columns: string[];
-  rows: string[][];
-  emptyLabel: string;
+interface ReportColumn {
+  label: string;
+  align?: 'left' | 'right';
+  narrow?: boolean;
 }
 
-function ReportTable({ title, columns, rows, emptyLabel }: ReportTableProps) {
+interface ReportTableProps {
+  title: string;
+  columns: ReportColumn[];
+  rows: string[][];
+  emptyLabel: string;
+  toolbar?: ReactNode;
+}
+
+const headerCellSx = (column: ReportColumn) => ({
+  whiteSpace: 'nowrap',
+  width: column.narrow ? '1%' : undefined,
+  px: 1.5,
+  py: 1.25,
+  borderRadius: 0,
+  boxShadow: 'none',
+  '&:first-of-type': {
+    pl: 2,
+    borderRadius: 0,
+    boxShadow: 'none',
+  },
+  '&:last-of-type': {
+    pr: 2,
+    borderRadius: 0,
+    boxShadow: 'none',
+  },
+});
+
+function ItemSearch({
+  value,
+  onChange,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  return (
+    <Box sx={{ px: 3, pb: 2 }}>
+      <TextField
+        fullWidth
+        label="Search"
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        InputProps={{
+          endAdornment: (
+            <InputAdornment position="end">
+              {value && (
+                <Icon
+                  icon="bi:x-lg"
+                  width={20}
+                  style={{ marginRight: '0.5rem' }}
+                  onClick={() => onChange('')}
+                />
+              )}
+              <Icon icon="ant-design:search-outlined" width={25} />
+            </InputAdornment>
+          ),
+        }}
+      />
+    </Box>
+  );
+}
+
+function ReportTable({ title, columns, rows, emptyLabel, toolbar }: ReportTableProps) {
   return (
     <Card>
       <CardHeader title={title} />
+      {toolbar}
       <TableContainer>
         <Table>
           <TableHead>
             <TableRow>
               {columns.map((column) => (
-                <TableCell key={column}>{column}</TableCell>
+                <TableCell key={column.label} align={column.align} sx={headerCellSx(column)}>
+                  {column.label}
+                </TableCell>
               ))}
             </TableRow>
           </TableHead>
@@ -108,7 +174,16 @@ function ReportTable({ title, columns, rows, emptyLabel }: ReportTableProps) {
               rows.map((row, index) => (
                 <TableRow key={`${row[0]}-${index}`}>
                   {row.map((cell, cellIndex) => (
-                    <TableCell key={columns[cellIndex]}>{cell}</TableCell>
+                    <TableCell
+                      key={columns[cellIndex].label}
+                      align={columns[cellIndex].align}
+                      sx={{
+                        whiteSpace: columns[cellIndex].narrow ? 'nowrap' : undefined,
+                        width: columns[cellIndex].narrow ? '1%' : undefined,
+                      }}
+                    >
+                      {cell}
+                    </TableCell>
                   ))}
                 </TableRow>
               ))
@@ -121,6 +196,14 @@ function ReportTable({ title, columns, rows, emptyLabel }: ReportTableProps) {
 }
 
 function ReportContent({ report }: { report: ItemReport }) {
+  const [itemSearch, setItemSearch] = useState('');
+  const query = itemSearch.trim().toLowerCase();
+  const items = report.items
+    .map((item, index) => ({ ...item, position: index + 1 }))
+    .filter((item) => !query || item.name.toLowerCase().includes(query));
+  const itemsEmptyLabel =
+    report.items.length === 0 ? 'No items for this range' : 'No items match your search';
+
   return (
     <Grid container spacing={3}>
       <Grid item xs={12} md={4}>
@@ -138,15 +221,31 @@ function ReportContent({ report }: { report: ItemReport }) {
       <Grid item xs={12} md={6}>
         <ReportTable
           title="Items"
-          columns={['Item name', 'Amount']}
-          rows={report.items.map((item) => [item.name, item.amount.toLocaleString('en-US')])}
-          emptyLabel="No items for this range"
+          columns={[
+            { label: '#', narrow: true },
+            { label: 'Name' },
+            { label: 'Amount', align: 'right', narrow: true },
+          ]}
+          rows={items.map((item) => [
+            String(item.position),
+            item.name,
+            item.amount.toLocaleString('en-US'),
+          ])}
+          emptyLabel={itemsEmptyLabel}
+          toolbar={
+            report.items.length > 0 ? (
+              <ItemSearch value={itemSearch} onChange={setItemSearch} />
+            ) : undefined
+          }
         />
       </Grid>
       <Grid item xs={12} md={6}>
         <ReportTable
           title="Schools"
-          columns={['School', 'Teachers']}
+          columns={[
+            { label: 'Name' },
+            { label: 'Teachers', align: 'right', narrow: true },
+          ]}
           rows={report.schools.map((school) => [
             school.name,
             school.teachers.toLocaleString('en-US'),

@@ -130,6 +130,45 @@ describe('Reports', () => {
     expect(screen.getByText('January 2026 – November 2026')).toBeInTheDocument();
   });
 
+  it('Reports_itemSearch_filtersByNameAndClears', async () => {
+    mockReportQuery({
+      data: {
+        ...report,
+        items: [
+          { name: 'Pencils', amount: 12 },
+          { name: 'Notebooks', amount: 4 },
+        ],
+      },
+    });
+    renderReports();
+
+    expect(screen.getByText('Pencils')).toBeInTheDocument();
+    expect(screen.getByText('Notebooks')).toBeInTheDocument();
+    expect(screen.getByText('1')).toBeInTheDocument();
+    expect(screen.getByText('2')).toBeInTheDocument();
+    expect(screen.getByText('$24.50')).toBeInTheDocument();
+    expect(screen.getByText('Lincoln')).toBeInTheDocument();
+
+    const search = screen.getByRole('textbox', { name: 'Search' });
+    await userEvent.type(search, 'note');
+
+    expect(screen.queryByText('Pencils')).not.toBeInTheDocument();
+    expect(screen.queryByText('1')).not.toBeInTheDocument();
+    expect(screen.getByText('2')).toBeInTheDocument();
+    expect(screen.getByText('Notebooks')).toBeInTheDocument();
+    expect(screen.getByText('$24.50')).toBeInTheDocument();
+    expect(screen.getByText('Lincoln')).toBeInTheDocument();
+
+    await userEvent.clear(search);
+
+    expect(screen.getByText('Pencils')).toBeInTheDocument();
+    expect(screen.getByText('Notebooks')).toBeInTheDocument();
+
+    await userEvent.type(search, 'zzz');
+    expect(screen.getByText('No items match your search')).toBeInTheDocument();
+    expect(screen.queryByText('Pencils')).not.toBeInTheDocument();
+  });
+
   it('Reports_emptyLists_showsEmptyMessages', () => {
     mockReportQuery({
       data: { ...report, items: [], schools: [] },
@@ -137,6 +176,7 @@ describe('Reports', () => {
     renderReports();
 
     expect(screen.getByText('No items for this range')).toBeInTheDocument();
+    expect(screen.queryByRole('textbox', { name: 'Search' })).not.toBeInTheDocument();
     expect(screen.getByText('No schools for this range')).toBeInTheDocument();
   });
 

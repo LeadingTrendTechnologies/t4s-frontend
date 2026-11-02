@@ -25,6 +25,7 @@ import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
 import { getApiErrorMessage, isConnectionError } from 'src/utils/axios';
 import { ModifyItemProvider } from 'src/contexts/ModifyItemContext';
 import { useAccountPermissions } from 'src/hooks/accountPermissions';
+import { UserMobileRow } from './UserMobileRow';
 
 const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props} />)(() => ({
   zIndex: 10,
@@ -156,6 +157,12 @@ export function UserTable(props: ResponsiveTableProps<AccountListItem>) {
                 canEdit: canEditAccount(row),
                 canDelete: canDeleteAccount(row),
               })}
+              CustomMobileRow={({ row }) => (
+                <UserMobileRow
+                  user={row}
+                  onModify={canEditAccount(row) ? onModify : undefined}
+                />
+              )}
             />
           </Card>
         </ContentStyle>

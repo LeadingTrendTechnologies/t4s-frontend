@@ -24,6 +24,7 @@ import TableWithSearchLoadingScreen from 'src/components/loadingScreens/TableWit
 import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
 import { getApiErrorMessage, isConnectionError } from 'src/utils/axios';
 import { ModifyItemProvider } from 'src/contexts/ModifyItemContext';
+import { SchoolMobileRow } from './SchoolMobileRow';
 
 const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props} />)(() => ({
   zIndex: 10,
@@ -156,6 +157,7 @@ export function SchoolTable(props: ResponsiveTableProps<School>) {
               isEditable
               onModify={onModify}
               defaultOrderBy="name"
+              CustomMobileRow={({ row }) => <SchoolMobileRow school={row} onModify={onModify} />}
             />
           </Card>
         </ContentStyle>
