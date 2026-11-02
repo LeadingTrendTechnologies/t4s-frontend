@@ -1,5 +1,5 @@
 import { AxiosError, InternalAxiosRequestConfig } from 'axios';
-import { awsAxiosInstance, setSessionRefresher } from './axios';
+import axiosInstance, { setSessionRefresher } from './axios';
 
 const unauthorized = (config: InternalAxiosRequestConfig, message = 'expired') => {
   const error = new AxiosError(message);
@@ -15,20 +15,20 @@ const unauthorized = (config: InternalAxiosRequestConfig, message = 'expired') =
 };
 
 describe('axios', () => {
-  const originalAdapter = awsAxiosInstance.defaults.adapter;
+  const originalAdapter = axiosInstance.defaults.adapter;
 
   afterEach(() => {
-    awsAxiosInstance.defaults.adapter = originalAdapter;
+    axiosInstance.defaults.adapter = originalAdapter;
     setSessionRefresher(null);
   });
 
-  it('awsAxiosInstance_request_timesOutInsteadOfHanging', () => {
-    expect(awsAxiosInstance.defaults.timeout).toBe(45000);
+  it('axiosInstance_request_timesOutInsteadOfHanging', () => {
+    expect(axiosInstance.defaults.timeout).toBe(45000);
   });
 
-  it('awsAxiosInstance_unauthorized_retriesOnceWithRefreshedToken', async () => {
+  it('axiosInstance_unauthorized_retriesOnceWithRefreshedToken', async () => {
     const seen: Array<string | undefined> = [];
-    awsAxiosInstance.defaults.adapter = async (config) => {
+    axiosInstance.defaults.adapter = async (config) => {
       const authorization = config.headers?.Authorization?.toString();
       seen.push(authorization);
       if (seen.length === 1) {
@@ -44,21 +44,21 @@ describe('axios', () => {
     };
     setSessionRefresher(async () => 'fresh-token');
 
-    const response = await awsAxiosInstance.get('/item/list');
+    const response = await axiosInstance.get('/item/list');
 
     expect(response.data).toEqual({ ok: true });
     expect(seen).toEqual([undefined, 'Bearer fresh-token']);
   });
 
-  it('awsAxiosInstance_unauthorizedTwice_doesNotRetryForever', async () => {
+  it('axiosInstance_unauthorizedTwice_doesNotRetryForever', async () => {
     let calls = 0;
-    awsAxiosInstance.defaults.adapter = async (config) => {
+    axiosInstance.defaults.adapter = async (config) => {
       calls += 1;
       throw unauthorized(config);
     };
     setSessionRefresher(async () => 'fresh-token');
 
-    await expect(awsAxiosInstance.get('/item/list')).rejects.toEqual({ message: 'expired' });
+    await expect(axiosInstance.get('/item/list')).rejects.toEqual({ message: 'expired' });
     expect(calls).toBe(2);
   });
 });
