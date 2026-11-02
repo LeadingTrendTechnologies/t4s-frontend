@@ -28,6 +28,7 @@ const navConfig = [
     subheader: 'general',
     items: [
       { title: 'Dashboard', path: PATH_DASHBOARD.general.app, icon: ICONS.dashboard },
+      { title: 'Reports', path: PATH_DASHBOARD.general.reports, icon: ICONS.invoice },
       { title: 'settings', path: PATH_DASHBOARD.general.settings, icon: ICONS.settings },
     ],
   },

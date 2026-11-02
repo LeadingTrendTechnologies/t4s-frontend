@@ -39,6 +39,7 @@ export default function Router() {
       children: [
         { element: <Navigate to={PATH_AFTER_LOGIN} replace />, index: true },
         { path: 'dashboard', element: <GeneralApp /> },
+        { path: 'reports', element: <Reports /> },
         { path: 'settings', element: <Settings /> },
         { path: 'reservation', element: <ReservationList /> },
 
@@ -142,6 +143,7 @@ const PrivacyPolicy = Loadable(lazy(() => import('../pages/PrivacyPolicy')));
 
 // GENERAL
 const GeneralApp = Loadable(lazy(() => import('../pages/admin/dashboard')));
+const Reports = Loadable(lazy(() => import('../pages/admin/reports')));
 const Settings = Loadable(lazy(() => import('../pages/admin/settings')));
 const ReservationList = Loadable(lazy(() => import('../pages/admin/reservationList')));
 

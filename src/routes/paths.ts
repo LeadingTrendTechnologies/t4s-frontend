@@ -30,6 +30,7 @@ export const PATH_DASHBOARD = {
   root: ROOTS_DASHBOARD,
   general: {
     app: path(ROOTS_DASHBOARD, '/dashboard'),
+    reports: path(ROOTS_DASHBOARD, '/reports'),
     settings: path(ROOTS_DASHBOARD, '/settings'),
   },
   calendar: {
