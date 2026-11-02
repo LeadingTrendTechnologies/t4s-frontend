@@ -14,6 +14,8 @@ export enum QueryKey {
   transaction = 'transaction',
   getTransactions = 'get-transactions',
   pastEvents = 'past-events',
+  pastEventTransactions = 'past-event-transactions',
+  itemReport = 'item-report',
   shopper = 'shopper',
   reservations = 'reservations',
   shopperReservations = 'shopper-reservations',

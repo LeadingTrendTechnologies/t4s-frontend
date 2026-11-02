@@ -5,15 +5,18 @@ import { useGetData, QueryKey } from 'src/hooks/useQueryHook';
 import { Event } from 'src/@types/calendar';
 import { LoadingButton } from '@mui/lab';
 import { useState } from 'react';
+import { useQueryClient } from 'react-query';
 import download from 'downloadjs';
 import { useSnackbar } from 'notistack';
 import appIcons from '../../../../appIcons';
 import { isConnectionError } from 'src/utils/axios';
 import { buildReservationPdf } from 'src/utils/reservationPdf';
+import { waitForPaint } from 'src/utils/waitForPaint';
 
 export default function DownloadReservations() {
   const { data = [] } = useGetData<Event[]>(QueryKey.events, getEvents);
 
+  const queryClient = useQueryClient();
   const [selectedEvent, setSelectedEvent] = useState<string>('');
   const [isGettingDetails, setIsGettingDetails] = useState<boolean>(false);
 
@@ -23,7 +26,7 @@ export default function DownloadReservations() {
     setSelectedEvent(event.target.value);
   };
 
-  const onClick = () => {
+  const onClick = async () => {
     const event = data.find((item) => item._id === selectedEvent);
     if (!event) {
       enqueueSnackbar('Event not found', { variant: 'error' });
@@ -31,21 +34,24 @@ export default function DownloadReservations() {
     }
 
     setIsGettingDetails(true);
-    getEventReservationList(selectedEvent)
-      .then((reservations) => buildReservationPdf(new Date(event.start), reservations))
-      .then((blob) => {
-        download(blob, 'Reservation.pdf', 'application/pdf');
-        enqueueSnackbar('Download Complete!');
-      })
-      .catch((error: unknown) => {
-        if (!isConnectionError(error)) {
-          enqueueSnackbar('Error when downloading, please try again.', { variant: 'error' });
-        }
-      })
-      .finally(() => {
-        setIsGettingDetails(false);
-        setSelectedEvent('');
-      });
+    try {
+      await waitForPaint();
+      const reservations = await queryClient.fetchQuery(
+        [QueryKey.reservations, selectedEvent],
+        () => getEventReservationList(selectedEvent),
+        { staleTime: Infinity, cacheTime: Infinity }
+      );
+      const blob = await buildReservationPdf(new Date(event.start), reservations);
+      download(blob, 'Reservation.pdf', 'application/pdf');
+      enqueueSnackbar('Download Complete!');
+    } catch (error: unknown) {
+      if (!isConnectionError(error)) {
+        enqueueSnackbar('Error when downloading, please try again.', { variant: 'error' });
+      }
+    } finally {
+      setIsGettingDetails(false);
+      setSelectedEvent('');
+    }
   };
 
   return (
@@ -61,6 +67,7 @@ export default function DownloadReservations() {
               select
               name="school"
               fullWidth
+              disabled={isGettingDetails}
               label="Event"
             >
               {data.map((event: Event) => (

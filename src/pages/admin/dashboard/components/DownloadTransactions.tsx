@@ -4,11 +4,14 @@ import { downloadPastEvent, getEvents } from 'src/api/events';
 import { useGetData, QueryKey } from 'src/hooks/useQueryHook';
 import { LoadingButton } from '@mui/lab';
 import { useState } from 'react';
+import { useQueryClient } from 'react-query';
 import download from 'downloadjs';
 import { useSnackbar } from 'notistack';
 import appIcons from '../../../../appIcons';
 import { Event } from '../../../../@types/calendar';
 import { isConnectionError } from 'src/utils/axios';
+import { buildPastEventPdf, pastEventPdfFilename } from 'src/utils/pastEventPdf';
+import { waitForPaint } from 'src/utils/waitForPaint';
 
 
 export default function DownloadTransactions() {
@@ -21,6 +24,7 @@ export default function DownloadTransactions() {
     })
   );
 
+  const queryClient = useQueryClient();
   const [selectedEvent, setSelectedEvent] = useState<string>('');
   const [isGettingDetails, setIsGettingDetails] = useState<boolean>(false);
 
@@ -30,8 +34,8 @@ export default function DownloadTransactions() {
     setSelectedEvent(event.target.value);
   };
 
-  const onClick = () => {
-    const event = data.find((event: Event) => event._id === selectedEvent);
+  const onClick = async () => {
+    const event = data.find((item: Event) => item._id === selectedEvent);
     if (!event) {
       enqueueSnackbar('Event not found', {
         variant: 'error',
@@ -39,23 +43,26 @@ export default function DownloadTransactions() {
       return;
     }
     setIsGettingDetails(true);
-    downloadPastEvent(event)
-      .then((res) => {
-        const content = res.headers['content-type'];
-        download(res.data, `${selectedEvent}.pdf`, content);
-        enqueueSnackbar('Download Complete!');
-      })
-      .catch((error: unknown) => {
-        if (!isConnectionError(error)) {
-          enqueueSnackbar('Error when downloading transaction, please try again.', {
-            variant: 'error',
-          });
-        }
-      })
-      .finally(() => {
-        setIsGettingDetails(false);
-        setSelectedEvent('');
-      });
+    try {
+      await waitForPaint();
+      const report = await queryClient.fetchQuery(
+        [QueryKey.pastEventTransactions, event._id],
+        () => downloadPastEvent(event._id),
+        { staleTime: Infinity, cacheTime: Infinity }
+      );
+      const blob = await buildPastEventPdf(report);
+      download(blob, pastEventPdfFilename(report.start), 'application/pdf');
+      enqueueSnackbar('Download Complete!');
+    } catch (error: unknown) {
+      if (!isConnectionError(error)) {
+        enqueueSnackbar('Error when downloading transaction, please try again.', {
+          variant: 'error',
+        });
+      }
+    } finally {
+      setIsGettingDetails(false);
+      setSelectedEvent('');
+    }
   };
 
   return (
@@ -70,6 +77,7 @@ export default function DownloadTransactions() {
               onChange={handleChange}
               select
               fullWidth
+              disabled={isGettingDetails}
               label="Past Event"
             >
               {data.map((event: Event) => (

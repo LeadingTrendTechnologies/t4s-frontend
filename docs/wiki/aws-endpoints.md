@@ -93,7 +93,7 @@ Event body on create and update (the `_id` is stripped; update puts it in the pa
 | POST | `/events` | `createEvent` | Admin create event |
 | PUT | `/events/:id` | `updateEvent` | Admin edit event |
 | DELETE | `/events/:id` | `deleteEvent` | Admin modify event |
-| GET | `/generate/event-transactions?id=` or `?date=` | `downloadPastEvent` | Admin dashboard. Sends `id` when the past event has one, otherwise `date`. Response is a file (`blob`). |
+| GET | `/generate/event-transactions?id=` or `?date=` | `downloadPastEvent` | Admin dashboard. Sends `id` when the past event has one, otherwise `date`. Response is JSON (`name`, `start`, `shoppers`); the dashboard builds the PDF in the browser. |
 
 ### Reservations and spots
 

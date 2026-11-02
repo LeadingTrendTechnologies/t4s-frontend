@@ -1,4 +1,4 @@
-import { awsAxiosInstance } from 'src/utils/axios';
+import axiosInstance from 'src/utils/axios';
 import { BinItem } from 'src/@types/item';
 import { CheckoutShopperBody } from 'src/@types/shopping';
 
@@ -19,6 +19,6 @@ export interface Transaction {
 }
 
 export const checkout = async (checkoutBody: CheckoutBody) => {
-  const response = await awsAxiosInstance.post('/shopping/checkout', checkoutBody);
+  const response = await axiosInstance.post('/shopping/checkout', checkoutBody);
   return response.data;
 };

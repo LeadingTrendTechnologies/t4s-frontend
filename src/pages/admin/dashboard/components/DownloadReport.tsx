@@ -2,12 +2,15 @@ import { Box, Card, CardHeader, Grid, TextField } from '@mui/material';
 import Iconify from 'src/components/Iconify';
 import { DesktopDatePicker, LoadingButton } from '@mui/lab';
 import { useEffect, useState } from 'react';
+import { useQueryClient } from 'react-query';
 import download from 'downloadjs';
 import { useSnackbar } from 'notistack';
 import { generateItemReport } from 'src/api/inventory';
+import { QueryKey } from 'src/hooks/useQueryHook';
 import appIcons from 'src/appIcons';
 import { buildItemReportWorkbook } from 'src/utils/itemReportWorkbook';
 import { isConnectionError } from 'src/utils/axios';
+import { waitForPaint } from 'src/utils/waitForPaint';
 
 const MONTH_YEAR_MASK = '__/____';
 
@@ -17,6 +20,7 @@ const toReportDate = (date: Date) => {
 };
 
 export default function DownloadReport() {
+  const queryClient = useQueryClient();
   const [isGettingDetails, setIsGettingDetails] = useState<boolean>(false);
 
   const { enqueueSnackbar } = useSnackbar();
@@ -48,27 +52,31 @@ export default function DownloadReport() {
     }
   }, [startDate, endDate]);
 
-  const onClick = () => {
-    if (startDate && endDate) {
-      const startDateString = toReportDate(startDate);
-      const endDateString = toReportDate(endDate);
-      setIsGettingDetails(true);
-      generateItemReport(startDateString, endDateString)
-        .then((report) => buildItemReportWorkbook(report))
-        .then((file) => {
-          download(file, 'Report.xlsx', file.type);
-          enqueueSnackbar('Download Complete!');
-        })
-        .catch((error: unknown) => {
-          if (!isConnectionError(error)) {
-            enqueueSnackbar('Error when downloading, please try again.', { variant: 'error' });
-          }
-        })
-        .finally(() => {
-          setIsGettingDetails(false);
-          setStartDate(null);
-          setEndDate(null);
-        });
+  const onClick = async () => {
+    if (!startDate || !endDate) {
+      return;
+    }
+    const startDateString = toReportDate(startDate);
+    const endDateString = toReportDate(endDate);
+    setIsGettingDetails(true);
+    try {
+      await waitForPaint();
+      const report = await queryClient.fetchQuery(
+        [QueryKey.itemReport, startDateString, endDateString],
+        () => generateItemReport(startDateString, endDateString),
+        { staleTime: Infinity, cacheTime: Infinity }
+      );
+      const file = await buildItemReportWorkbook(report);
+      download(file, 'Report.xlsx', file.type);
+      enqueueSnackbar('Download Complete!');
+    } catch (downloadError: unknown) {
+      if (!isConnectionError(downloadError)) {
+        enqueueSnackbar('Error when downloading, please try again.', { variant: 'error' });
+      }
+    } finally {
+      setIsGettingDetails(false);
+      setStartDate(null);
+      setEndDate(null);
     }
   };
 
@@ -84,6 +92,7 @@ export default function DownloadReport() {
             inputFormat="MM/yyyy"
             mask={MONTH_YEAR_MASK}
             disableMaskedInput={false}
+            disabled={isGettingDetails}
             value={startDate}
             onChange={(date: Date | null) => handleChange(date, true)}
             renderInput={(params) => <TextField {...params} fullWidth />}
@@ -94,6 +103,7 @@ export default function DownloadReport() {
             inputFormat="MM/yyyy"
             mask={MONTH_YEAR_MASK}
             disableMaskedInput={false}
+            disabled={isGettingDetails}
             value={endDate}
             onChange={(date: Date | null) => handleChange(date, false)}
             renderInput={(params) => (

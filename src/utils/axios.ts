@@ -1,6 +1,6 @@
 import axios, { AxiosError, AxiosHeaders, InternalAxiosRequestConfig } from 'axios';
 import i18n from 'src/i18n';
-import { HOST_API, AWS_API, AWS_API_KEY } from '../config';
+import { AWS_API, AWS_API_KEY } from '../config';
 import { notifyError } from './notify';
 
 const REQUEST_TIMEOUT_MS = 45000;
@@ -39,11 +39,6 @@ const connectionError = (): ConnectionErrorBody => ({
 const isUnreachable = (error: AxiosError) => !axios.isCancel(error) && !error.response;
 
 const axiosInstance = axios.create({
-  baseURL: HOST_API,
-  timeout: REQUEST_TIMEOUT_MS,
-});
-
-const awsAxiosInstance = axios.create({
   baseURL: AWS_API,
   timeout: REQUEST_TIMEOUT_MS,
   headers: {
@@ -71,8 +66,7 @@ const retryUnauthorized = async (error: AxiosError) => {
   }
 
   applyToken(config, token);
-  const client = config.baseURL === AWS_API ? awsAxiosInstance : axiosInstance;
-  return client.request(config);
+  return axiosInstance.request(config);
 };
 
 const rejectApiError = async (error: unknown) => {
@@ -101,7 +95,6 @@ const rejectApiError = async (error: unknown) => {
 };
 
 axiosInstance.interceptors.response.use((response) => response, rejectApiError);
-awsAxiosInstance.interceptors.response.use((response) => response, rejectApiError);
 
 export const getApiErrorMessage = (error: unknown, fallback = 'Something went wrong') => {
   if (isConnectionError(error)) {
@@ -127,4 +120,4 @@ export const getApiErrorMessage = (error: unknown, fallback = 'Something went wr
   return fallback;
 };
 
-export { axiosInstance, awsAxiosInstance };
+export default axiosInstance;

@@ -1,6 +1,6 @@
 import { Shopper, ShopperResponse } from 'src/@types/shopping';
 import { ShopperRequestBody } from 'src/@types/shopper';
-import { awsAxiosInstance } from 'src/utils/axios';
+import axiosInstance from 'src/utils/axios';
 
 export const getShopper = async ({ shopperId, checkLastUpdated = false, getShoppingTimer = false, showAdminFields = false }:{ shopperId: string, checkLastUpdated?: boolean, getShoppingTimer?: boolean, showAdminFields?: boolean }): Promise<ShopperResponse> => {
   const params = new URLSearchParams();
@@ -13,31 +13,31 @@ export const getShopper = async ({ shopperId, checkLastUpdated = false, getShopp
   if (showAdminFields) {
     params.set('showAdminFields', 'true');
   }
-  const response = await awsAxiosInstance.get<ShopperResponse>(`/shopper/${shopperId}`, { params });
+  const response = await axiosInstance.get<ShopperResponse>(`/shopper/${shopperId}`, { params });
   return response.data;
 };
 
 export const getShoppers = async (): Promise<Shopper[]> => {
-  const response = await awsAxiosInstance.get<Shopper[]>(`/shopper/list`);
+  const response = await axiosInstance.get<Shopper[]>(`/shopper/list`);
   return response.data;
 };
 
 export const updateUser = async (userId: string, modifiedUser: ShopperRequestBody) => {
-  const response = await awsAxiosInstance.put(`/shopper/${userId}`, modifiedUser);
+  const response = await axiosInstance.put(`/shopper/${userId}`, modifiedUser);
   return response.data;
 };
 
 export const createUser = async (modifiedUser: ShopperRequestBody) => {
-  const response = await awsAxiosInstance.post(`/shopper`, modifiedUser);
+  const response = await axiosInstance.post(`/shopper`, modifiedUser);
   return response.data;
 };
 
 export const deleteShopper = async (shopperId: string) => {
-  const response = await awsAxiosInstance.delete(`/shopper/${shopperId}`);
+  const response = await axiosInstance.delete(`/shopper/${shopperId}`);
   return response.data;
 };
 
 export const getShopperReservations = async (shopperId: string) => {
-  const response = await awsAxiosInstance.get(`/shopper/${shopperId}/reservation/list`);
+  const response = await axiosInstance.get(`/shopper/${shopperId}/reservation/list`);
   return response.data;
 };

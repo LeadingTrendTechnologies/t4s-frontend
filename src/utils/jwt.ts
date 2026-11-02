@@ -1,9 +1,6 @@
 import jwtDecode from 'jwt-decode';
-//
-import { axiosInstance, awsAxiosInstance } from './axios';
+import axiosInstance from './axios';
 import storageKeys from 'src/constants/storageKeys';
-
-// ----------------------------------------------------------------------
 
 const getTokenExpiration = (accessToken: string) => {
   if (!accessToken) {
@@ -31,11 +28,9 @@ const setSession = (accessToken: string | null) => {
   if (accessToken) {
     localStorage.setItem(storageKeys.accessToken, accessToken);
     axiosInstance.defaults.headers.common.Authorization = `Bearer ${accessToken}`;
-    awsAxiosInstance.defaults.headers.common.Authorization = `Bearer ${accessToken}`;
   } else {
     localStorage.removeItem(storageKeys.accessToken);
     delete axiosInstance.defaults.headers.common.Authorization;
-    delete awsAxiosInstance.defaults.headers.common.Authorization;
   }
 };
 
