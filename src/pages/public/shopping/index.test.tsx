@@ -50,7 +50,7 @@ describe('Shopping', () => {
     expect(
       await screen.findByRole('button', { name: 'shopping:shoppingCart.quitShopping' })
     ).toBeInTheDocument();
-    expect(screen.queryByTestId('qr-reader')).not.toBeInTheDocument();
+    expect(screen.getByTestId('qr-reader')).not.toBeVisible();
     expect(enqueueSnackbar).toHaveBeenCalledWith(CHECKOUT_TIME_MESSAGE, {
       variant: 'error',
       persist: true,

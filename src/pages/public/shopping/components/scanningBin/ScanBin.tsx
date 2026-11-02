@@ -1,3 +1,4 @@
+import { Box } from '@mui/material';
 import { useContext, useEffect, useRef, useState } from 'react';
 import { BinItem, Item } from 'src/@types/item';
 import { InputBinManually } from './InputBinManually';
@@ -81,12 +82,10 @@ export const ScanBin = () => {
     <>
       <ItemDisplay open={!!items.length} onClose={closeDisplay} items={items} />
 
-      {items.length === 0 &&
-        (shouldShowScanner ? (
-          <QrCodeReader setData={setResult} showReader={setShouldShowScanner} />
-        ) : (
-          <InputBinManually setData={setResult} />
-        ))}
+      <Box sx={{ display: items.length === 0 && shouldShowScanner ? 'block' : 'none' }}>
+        <QrCodeReader setData={setResult} showReader={setShouldShowScanner} />
+      </Box>
+      {items.length === 0 && !shouldShowScanner && <InputBinManually setData={setResult} />}
     </>
   );
 };
