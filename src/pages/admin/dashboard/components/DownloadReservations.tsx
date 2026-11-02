@@ -1,4 +1,4 @@
-import { Box, Card, CardHeader, Grid, MenuItem, TextField } from '@mui/material';
+import { Box, Card, CardHeader, Grid, MenuItem, Skeleton, TextField } from '@mui/material';
 import Iconify from 'src/components/Iconify';
 import { getEventReservationList, getEvents } from 'src/api/events';
 import { useGetData, QueryKey } from 'src/hooks/useQueryHook';
@@ -14,7 +14,7 @@ import { buildReservationPdf } from 'src/utils/reservationPdf';
 import { waitForPaint } from 'src/utils/waitForPaint';
 
 export default function DownloadReservations() {
-  const { data = [] } = useGetData<Event[]>(QueryKey.events, getEvents);
+  const { data = [], isLoading } = useGetData<Event[]>(QueryKey.events, getEvents);
 
   const queryClient = useQueryClient();
   const [selectedEvent, setSelectedEvent] = useState<string>('');
@@ -59,7 +59,24 @@ export default function DownloadReservations() {
       <CardHeader title="Download Reservations" />
 
       <Box sx={{ flexGrow: 1, px: 3, pb: 3 }}>
-        {data && data.length > 0 ? (
+        {isLoading ? (
+          <Grid container justifyContent="center" sx={{ mt: 2 }}>
+            <Skeleton
+              animation="pulse"
+              variant="rectangular"
+              width="100%"
+              height={56}
+              sx={{ borderRadius: '6px' }}
+            />
+            <Skeleton
+              animation="pulse"
+              variant="rectangular"
+              width="100%"
+              height={36}
+              sx={{ borderRadius: '6px', mt: 2 }}
+            />
+          </Grid>
+        ) : data && data.length > 0 ? (
           <Grid container justifyContent="center" sx={{ mt: 2 }}>
             <TextField
               value={selectedEvent}

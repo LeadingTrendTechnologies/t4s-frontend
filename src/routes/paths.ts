@@ -56,4 +56,10 @@ export const PATH_DASHBOARD = {
   reservation: {
     root: path(ROOTS_DASHBOARD, '/reservation'),
   },
+  user: {
+    root: path(ROOTS_DASHBOARD, '/user'),
+    list: path(ROOTS_DASHBOARD, '/user/list'),
+    new: path(ROOTS_DASHBOARD, '/user/new'),
+    edit: (username: string) => path(ROOTS_DASHBOARD, `/user/${encodeURIComponent(username)}/edit`),
+  },
 };

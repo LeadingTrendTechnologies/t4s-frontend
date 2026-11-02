@@ -58,6 +58,11 @@ const navConfig = [
         icon: ICONS.user,
       },
       {
+        title: 'users',
+        path: PATH_DASHBOARD.user.list,
+        icon: ICONS.user,
+      },
+      {
         title: 'transactions',
         path: PATH_DASHBOARD.transaction.list,
         icon: ICONS.invoice,

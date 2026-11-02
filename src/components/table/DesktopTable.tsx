@@ -60,6 +60,7 @@ export function DesktopTable<T extends Row = Row>(props: TableProps<T>) {
     defaultOrder = 'asc',
     deleteOnly = false,
     canDelete = true,
+    rowActions,
   } = props;
   const { t } = useTranslation(['common']);
   const { page, order, orderBy, rowsPerPage, selected, onSort, onChangePage, onChangeRowsPerPage } =
@@ -95,7 +96,12 @@ export function DesktopTable<T extends Row = Row>(props: TableProps<T>) {
                 <TableBody>
                   {dataFiltered
                     .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                    .map((row, idx) => (
+                    .map((row, idx) => {
+                      const actions = rowActions?.(row);
+                      const canEditRow = actions ? !!actions.canEdit : true;
+                      const canDeleteRow = actions ? !!actions.canDelete : canDelete;
+
+                      return (
                       <TableRow key={idx}>
                         {props.columns.map((column, columnIdx) => (
                           <TableCell key={column.key ?? columnIdx}>
@@ -108,15 +114,18 @@ export function DesktopTable<T extends Row = Row>(props: TableProps<T>) {
                         ))}
                         {isEditable && onModify && !deleteOnly && (
                           <TableCell align="right">
-                            <ModifyItemTableCell
-                              index={idx}
-                              onModify={onModify}
-                              row={row}
-                              canDelete={canDelete}
-                            />
+                            {(canEditRow || canDeleteRow) && (
+                              <ModifyItemTableCell
+                                index={idx}
+                                onModify={onModify}
+                                row={row}
+                                canEdit={canEditRow}
+                                canDelete={canDeleteRow}
+                              />
+                            )}
                           </TableCell>
                         )}
-                        {onModify && deleteOnly && canDelete && (
+                        {onModify && deleteOnly && canDeleteRow && (
                           <TableCell>
                             <Tooltip title="Delete">
                               <Button
@@ -129,7 +138,8 @@ export function DesktopTable<T extends Row = Row>(props: TableProps<T>) {
                           </TableCell>
                         )}
                       </TableRow>
-                    ))}
+                      );
+                    })}
                 </TableBody>
               ) : (
                 <TableBody>

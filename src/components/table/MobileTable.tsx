@@ -24,6 +24,7 @@ export function MobileTable<T extends Row = Row>(props: TableProps<T>) {
     onModify,
     deleteOnly = false,
     canDelete = true,
+    rowActions,
     CustomMobileRow,
   } = props;
   const { t } = useTranslation(['common']);
@@ -46,9 +47,13 @@ export function MobileTable<T extends Row = Row>(props: TableProps<T>) {
                 <TableBody>
                   {rows
                     .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                    .map((row, rowIdx) =>
-                      !!CustomMobileRow ? (
-                        <CustomMobileRow row={row} />
+                    .map((row, rowIdx) => {
+                      const actions = rowActions?.(row);
+                      const canEditRow = actions ? !!actions.canEdit : true;
+                      const canDeleteRow = actions ? !!actions.canDelete : canDelete;
+
+                      return !!CustomMobileRow ? (
+                        <CustomMobileRow key={`row-${rowIdx}`} row={row} />
                       ) : (
                         <BaseMobileRow
                           columns={columns}
@@ -56,13 +61,14 @@ export function MobileTable<T extends Row = Row>(props: TableProps<T>) {
                           rowIdx={rowIdx}
                           isEditable={isEditable}
                           deleteOnly={deleteOnly}
-                          canDelete={canDelete}
+                          canEdit={canEditRow}
+                          canDelete={canDeleteRow}
                           rowLength={rows.length}
                           onModify={onModify}
                           key={`row-${rowIdx}`}
                         />
-                      )
-                    )}
+                      );
+                    })}
                 </TableBody>
               ) : (
                 <TableBody>

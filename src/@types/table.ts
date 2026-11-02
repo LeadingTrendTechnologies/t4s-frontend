@@ -27,6 +27,7 @@ export interface ResponsiveTableProps<T extends Row = Row> {
   defaultOrder?: 'asc' | 'desc';
   deleteOnly?: boolean;
   canDelete?: boolean;
+  rowActions?: (row: T) => { canEdit?: boolean; canDelete?: boolean };
   CustomMobileRow?: (props: { row: T }) => JSX.Element;
   storageKey?: string;
 }

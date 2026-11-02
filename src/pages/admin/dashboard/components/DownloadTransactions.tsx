@@ -1,4 +1,4 @@
-import { Box, Card, CardHeader, Grid, MenuItem, TextField } from '@mui/material';
+import { Box, Card, CardHeader, Grid, MenuItem, Skeleton, TextField } from '@mui/material';
 import Iconify from 'src/components/Iconify';
 import { downloadPastEvent, getEvents } from 'src/api/events';
 import { useGetData, QueryKey } from 'src/hooks/useQueryHook';
@@ -16,7 +16,7 @@ import { waitForPaint } from 'src/utils/waitForPaint';
 
 export default function DownloadTransactions() {
   const toDateOnly = (date: Date) => date.toISOString().slice(0, 10);
-  const { data = [] } = useGetData<Event[]>(QueryKey.pastEvents, () =>
+  const { data = [], isLoading } = useGetData<Event[]>(QueryKey.pastEvents, () =>
     getEvents({
       after: toDateOnly(new Date(Date.now() - 2 * 365 * 24 * 60 * 60 * 1000)),
       before: toDateOnly(new Date(Date.now() - 24 * 60 * 60 * 1000)),
@@ -70,7 +70,24 @@ export default function DownloadTransactions() {
       <CardHeader title="Download Past Transactions" />
 
       <Box sx={{ flexGrow: 1, px: 3, pb: 3 }}>
-        {data && data.length > 0 ? (
+        {isLoading ? (
+          <Grid container justifyContent="center" sx={{ mt: 2 }}>
+            <Skeleton
+              animation="pulse"
+              variant="rectangular"
+              width="100%"
+              height={56}
+              sx={{ borderRadius: '6px' }}
+            />
+            <Skeleton
+              animation="pulse"
+              variant="rectangular"
+              width="100%"
+              height={36}
+              sx={{ borderRadius: '6px', mt: 2 }}
+            />
+          </Grid>
+        ) : data && data.length > 0 ? (
           <Grid container justifyContent="center" sx={{ mt: 2 }}>
             <TextField
               value={selectedEvent}

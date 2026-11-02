@@ -7,6 +7,7 @@ import useSettings from 'src/hooks/useSettings';
 import useTabs from 'src/hooks/useTabs';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import appIcons from 'src/appIcons';
+import { ChangePassword } from './components/ChangePassword';
 import { CreateQRCode } from './components/CreateQRCode';
 import { UpdatedEmailText } from './components/UpdatedEmailText';
 
@@ -26,11 +27,11 @@ const Settings = () => {
       icon: <Iconify icon={appIcons.qrCode} width={20} height={20} />,
       component: <CreateQRCode />,
     },
-    // {
-    //   value: 'change_password',
-    //   icon: <Iconify icon={'ic:round-vpn-key'} width={20} height={20} />,
-    //   component: <AccountChangePassword />,
-    // },
+    {
+      value: 'change password',
+      icon: <Iconify icon={appIcons.key} width={20} height={20} />,
+      component: <ChangePassword />,
+    },
   ];
   return (
     <Page title="Settings">

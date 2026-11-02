@@ -10,11 +10,12 @@ interface ModifyItemTableCellProps<T extends Row = Row> {
   index?: number;
   onModify?: (arg0: ModifyType, arg1: T) => void;
   row: T;
+  canEdit?: boolean;
   canDelete?: boolean;
 }
 
 export function ModifyItemTableCell<T extends Row = Row>(props: ModifyItemTableCellProps<T>) {
-  const { onModify, row, canDelete = true } = props;
+  const { onModify, row, canEdit = true, canDelete = true } = props;
 
   const { showModify, setModifyBool } = useContext(ModifyItemContext);
 
@@ -55,10 +56,12 @@ export function ModifyItemTableCell<T extends Row = Row>(props: ModifyItemTableC
               Delete
             </MenuItem>
           )}
-          <MenuItem onClick={() => onModifyItem(ModifyType.Edit)}>
-            <Iconify icon={appIcons.editPencil} />
-            View / Edit
-          </MenuItem>
+          {canEdit && (
+            <MenuItem onClick={() => onModifyItem(ModifyType.Edit)}>
+              <Iconify icon={appIcons.editPencil} />
+              View / Edit
+            </MenuItem>
+          )}
         </>
       }
     />

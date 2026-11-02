@@ -77,6 +77,15 @@ export default function Router() {
             { path: 'event/:id', element: <ModifyEvent /> },
           ],
         },
+        {
+          path: 'user',
+          children: [
+            { element: <Navigate to="/admin/user/list" replace />, index: true },
+            { path: 'list', element: <UserList /> },
+            { path: 'new', element: <UserEdit /> },
+            { path: ':username/edit', element: <UserEdit /> },
+          ],
+        },
       ],
     },
 
@@ -138,6 +147,8 @@ const ModifyInventory = Loadable(lazy(() => import('../pages/admin/modifyItem'))
 // USER
 const ShopperList = Loadable(lazy(() => import('../pages/admin/shopperList')));
 const ShopperCreate = Loadable(lazy(() => import('../pages/admin/modifyShopper')));
+const UserList = Loadable(lazy(() => import('../pages/admin/userList')));
+const UserEdit = Loadable(lazy(() => import('../pages/admin/modifyUser')));
 
 // APP
 const Calendar = Loadable(lazy(() => import('../pages/admin/calendar')));

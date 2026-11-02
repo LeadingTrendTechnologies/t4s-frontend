@@ -5,6 +5,7 @@ import { Box, Link, Typography } from '@mui/material';
 // routes
 import { PATH_DASHBOARD } from '../../../routes/paths';
 // hooks
+import useAuth from '../../../hooks/useAuth';
 import usePermissions from '../../../hooks/usePermissions';
 // components
 import MyAvatar from '../../../components/MyAvatar';
@@ -29,7 +30,17 @@ type Props = {
 };
 
 export default function NavbarAccount({ isCollapse }: Props) {
+  const { user } = useAuth();
   const { isDirector } = usePermissions();
+
+  const nameParts = String(user?.name ?? '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  const firstName = user?.given_name || nameParts[0] || '';
+  const lastName = user?.family_name || nameParts.slice(1).join(' ');
+  const displayName = [firstName, lastName].filter(Boolean).join(' ');
+  const group = (user?.groups ?? []).join(', ');
 
   return (
     <Link
@@ -61,11 +72,13 @@ export default function NavbarAccount({ isCollapse }: Props) {
           }}
         >
           <Typography variant="subtitle2" noWrap>
-            Tools-4-Schools
+            {displayName}
           </Typography>
-          <Typography variant="body2" noWrap sx={{ color: 'text.secondary' }}>
-            Admin
-          </Typography>
+          {group && (
+            <Typography variant="body2" noWrap sx={{ color: 'text.secondary' }}>
+              {group}
+            </Typography>
+          )}
         </Box>
       </RootStyle>
     </Link>

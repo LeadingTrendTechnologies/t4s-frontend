@@ -11,10 +11,14 @@ interface BaseMobileRowProps<T extends Row = Row> {
   isEditable: boolean;
   onModify?: (modifyType: ModifyType, row: T) => void;
   deleteOnly: boolean;
+  canEdit?: boolean;
   canDelete?: boolean;
   rowLength: number;
 }
 function BaseMobileRow<T extends Row = Row>(props: BaseMobileRowProps<T>) {
+  const canEdit = props.canEdit !== false;
+  const canDelete = props.canDelete !== false;
+
   return (
     <>
     {props.columns.map((column, columnIdx) => (
@@ -37,7 +41,7 @@ function BaseMobileRow<T extends Row = Row>(props: BaseMobileRowProps<T>) {
         }}>{column.value ? column.value(props.row) : column.key ? props.row[column.key] : ''}</TableCell>
       </TableRow>
     ))}
-    {props.isEditable && props.onModify && !props.deleteOnly && (
+    {props.isEditable && props.onModify && !props.deleteOnly && (canEdit || canDelete) && (
       <TableRow
         sx={{
           borderBottom: 'thin solid rgba(0, 0, 0, 0.12)',
@@ -49,12 +53,13 @@ function BaseMobileRow<T extends Row = Row>(props: BaseMobileRowProps<T>) {
             index={props.rowIdx}
             onModify={props.onModify}
             row={props.row}
-            canDelete={props.canDelete}
+            canEdit={canEdit}
+            canDelete={canDelete}
           />
         </TableCell>
       </TableRow>
     )}
-    {props.onModify && props.deleteOnly && props.canDelete !== false && (
+    {props.onModify && props.deleteOnly && canDelete && (
       <TableRow
         sx={{
           borderBottom: 'thin solid rgba(0, 0, 0, 0.12)',
