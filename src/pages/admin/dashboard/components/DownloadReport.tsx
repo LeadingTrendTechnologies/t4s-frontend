@@ -1,6 +1,8 @@
 import { Box, Card, CardHeader, Grid, TextField } from '@mui/material';
 import Iconify from 'src/components/Iconify';
 import { DesktopDatePicker, LoadingButton } from '@mui/lab';
+import AdapterDateFns from '@mui/lab/AdapterDateFns';
+import LocalizationProvider from '@mui/lab/LocalizationProvider';
 import { useEffect, useState } from 'react';
 import { useQueryClient } from 'react-query';
 import download from 'downloadjs';
@@ -81,48 +83,56 @@ export default function DownloadReport() {
   };
 
   return (
-    <Card sx={{ display: 'flex', flexDirection: 'column' }}>
-      <CardHeader title="Download Report" />
+    <LocalizationProvider dateAdapter={AdapterDateFns}>
+      <Card sx={{ display: 'flex', flexDirection: 'column' }}>
+        <CardHeader title="Download Report" />
 
-      <Box sx={{ flexGrow: 1, px: 3, pb: 3 }}>
-        <Grid container justifyContent="center" sx={{ mt: 2 }}>
-          <DesktopDatePicker
-            views={['year', 'month']}
-            label="Start Date"
-            inputFormat="MM/yyyy"
-            mask={MONTH_YEAR_MASK}
-            disableMaskedInput={false}
-            disabled={isGettingDetails}
-            value={startDate}
-            onChange={(date: Date | null) => handleChange(date, true)}
-            renderInput={(params) => <TextField {...params} fullWidth />}
-          />
-          <DesktopDatePicker
-            views={['year', 'month']}
-            label="End Date"
-            inputFormat="MM/yyyy"
-            mask={MONTH_YEAR_MASK}
-            disableMaskedInput={false}
-            disabled={isGettingDetails}
-            value={endDate}
-            onChange={(date: Date | null) => handleChange(date, false)}
-            renderInput={(params) => (
-              <TextField {...params} fullWidth sx={{ mt: 3 }} error={!!error} helperText={error} />
-            )}
-          />
-          <LoadingButton
-            loading={isGettingDetails}
-            disabled={disableButton}
-            onClick={onClick}
-            fullWidth
-            sx={{ mt: 2 }}
-            variant="contained"
-          >
-            <Iconify icon={appIcons.download} width={23} height={23} sx={{ mb: 0.5, mr: 1 }} />
-            Generate Report
-          </LoadingButton>
-        </Grid>
-      </Box>
-    </Card>
+        <Box sx={{ flexGrow: 1, px: 3, pb: 3 }}>
+          <Grid container justifyContent="center" sx={{ mt: 2 }}>
+            <DesktopDatePicker
+              views={['year', 'month']}
+              label="Start Date"
+              inputFormat="MM/yyyy"
+              mask={MONTH_YEAR_MASK}
+              disableMaskedInput={false}
+              disabled={isGettingDetails}
+              value={startDate}
+              onChange={(date: Date | null) => handleChange(date, true)}
+              renderInput={(params) => <TextField {...params} fullWidth />}
+            />
+            <DesktopDatePicker
+              views={['year', 'month']}
+              label="End Date"
+              inputFormat="MM/yyyy"
+              mask={MONTH_YEAR_MASK}
+              disableMaskedInput={false}
+              disabled={isGettingDetails}
+              value={endDate}
+              onChange={(date: Date | null) => handleChange(date, false)}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  fullWidth
+                  sx={{ mt: 3 }}
+                  error={!!error}
+                  helperText={error}
+                />
+              )}
+            />
+            <LoadingButton
+              loading={isGettingDetails}
+              disabled={disableButton}
+              onClick={onClick}
+              fullWidth
+              sx={{ mt: 2 }}
+              variant="contained"
+            >
+              <Iconify icon={appIcons.download} width={23} height={23} sx={{ mb: 0.5, mr: 1 }} />
+              Generate Report
+            </LoadingButton>
+          </Grid>
+        </Box>
+      </Card>
+    </LocalizationProvider>
   );
 }

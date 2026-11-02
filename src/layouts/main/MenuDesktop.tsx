@@ -1,4 +1,3 @@
-import { m } from 'framer-motion';
 import { useState, useEffect, ReactNode } from 'react';
 import { NavLink as RouterLink, useLocation } from 'react-router-dom';
 // @mui
@@ -13,7 +12,6 @@ import {
   ListItem,
   LinkProps,
   ListSubheader,
-  CardActionArea,
 } from '@mui/material';
 // components
 import Iconify from '../../components/Iconify';
@@ -214,33 +212,8 @@ function MenuDesktopItem({
                           },
                         }}
                       >
-                        {item.title === 'Dashboard' ? (
-                          <CardActionArea
-                            sx={{
-                              py: 5,
-                              px: 10,
-                              borderRadius: 2,
-                              color: 'primary.main',
-                              bgcolor: 'background.neutral',
-                            }}
-                          >
-                            <Box
-                              component={m.img}
-                              whileTap="tap"
-                              whileHover="hover"
-                              variants={{
-                                hover: { scale: 1.02 },
-                                tap: { scale: 0.98 },
-                              }}
-                              src="https://minimal-assets-api.vercel.app/assets/illustrations/illustration_dashboard.png"
-                            />
-                          </CardActionArea>
-                        ) : (
-                          <>
-                            <IconBullet />
-                            {item.title}
-                          </>
-                        )}
+                        <IconBullet />
+                        {item.title}
                       </ListItemStyle>
                     ))}
                   </List>

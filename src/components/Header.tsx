@@ -1,21 +1,19 @@
-import { m } from 'framer-motion';
+import { ReactNode } from 'react';
 // @mui
 import { styled } from '@mui/material/styles';
 import { Container, Typography } from '@mui/material';
-// components
-import { MotionContainer, TextAnimate, varFade } from './animate';
 
 // ----------------------------------------------------------------------
 
 const RootStyle = styled('div')(({ theme }) => ({
   backgroundSize: 'cover',
   backgroundPosition: 'center',
-  backgroundImage:
-    'url(/assets/overlay.svg), url(https://minimal-assets-api.vercel.app/assets/images/about/hero.jpg)',
+  backgroundImage: 'url(/assets/overlay.svg), url(/images/background.webp)',
   padding: theme.spacing(10, 0),
   [theme.breakpoints.up('md')]: {
     height: 460,
     padding: 0,
+    backgroundImage: 'url(/assets/overlay.svg), url(/images/background-wide.webp)',
   },
 }));
 
@@ -36,40 +34,38 @@ const ContentStyle = styled('div')(({ theme }) => ({
 // ----------------------------------------------------------------------
 
 interface HeaderProps {
-  title: string | React.ReactNode;
-  subtitle?: string | React.ReactNode;
+  title: string | ReactNode;
+  subtitle?: string | ReactNode;
 }
 
-export const Header: React.FC<HeaderProps> = (props) => {
-  const { title, subtitle } = props;
-  return (
-    <RootStyle>
-      <Container component={MotionContainer} sx={{ position: 'relative', height: '100%' }}>
-        <ContentStyle>
-          {typeof title === 'string' ? (
-            <TextAnimate text={title} sx={{ mr: 2, color: 'common.white' }} />
-          ) : (
-            title
-          )}
+export const Header = ({ title, subtitle }: HeaderProps) => (
+  <RootStyle>
+    <Container sx={{ position: 'relative', height: '100%' }}>
+      <ContentStyle>
+        {typeof title === 'string' ? (
+          <Typography variant="h1" sx={{ mr: 2, color: 'common.white' }}>
+            {title}
+          </Typography>
+        ) : (
+          title
+        )}
 
-          <m.div variants={varFade().inRight}>
-            {typeof subtitle === 'string' ? (
-              <Typography
-                variant="h4"
-                sx={{
-                  mt: 5,
-                  color: 'common.white',
-                  fontWeight: 'fontWeightMedium',
-                }}
-              >
-                {subtitle}
-              </Typography>
-            ) : (
-              subtitle
-            )}
-          </m.div>
-        </ContentStyle>
-      </Container>
-    </RootStyle>
-  );
-};
+        {typeof subtitle === 'string' ? (
+          <Typography
+            component="h2"
+            variant="h4"
+            sx={{
+              mt: 5,
+              color: 'common.white',
+              fontWeight: 'fontWeightMedium',
+            }}
+          >
+            {subtitle}
+          </Typography>
+        ) : (
+          subtitle
+        )}
+      </ContentStyle>
+    </Container>
+  </RootStyle>
+);

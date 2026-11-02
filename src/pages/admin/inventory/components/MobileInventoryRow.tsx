@@ -33,12 +33,20 @@ export const MobileInventoryRow: FC<MobileInventoryRowProps> = ({
       >
         <Grid>
           <Typography variant="caption">Limit: {row.limit}</Typography>
-          <Typography variant="h6" sx={{ mr: 2 }}>
+          <Typography component="p" variant="h6" sx={{ mr: 2 }}>
             {row.name}
           </Typography>
-          <Typography variant="subtitle1">In Stock: {row.amount}</Typography>
-          <Typography variant="subtitle1">Location(s): {row.locationKeys?.join(', ')}</Typography>
-          <Typography variant="subtitle2">{row.description}</Typography>
+          <Typography component="p" variant="subtitle1">
+            In Stock: {row.amount}
+          </Typography>
+          <Typography component="p" variant="subtitle1">
+            Location(s): {row.locationKeys?.join(', ')}
+          </Typography>
+          {row.description ? (
+            <Typography component="p" variant="subtitle2">
+              {row.description}
+            </Typography>
+          ) : null}
         </Grid>
         {isEditable && (
           <Grid>
