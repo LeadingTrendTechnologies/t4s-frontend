@@ -94,7 +94,7 @@ interface ReportTableProps {
 
 const headerCellSx = (column: ReportColumn) => ({
   whiteSpace: 'nowrap',
-  width: column.narrow ? '1%' : undefined,
+  ...(column.narrow ? { width: '1%' } : {}),
   px: 1.5,
   py: 1.25,
   borderRadius: 0,
@@ -177,10 +177,9 @@ function ReportTable({ title, columns, rows, emptyLabel, toolbar }: ReportTableP
                     <TableCell
                       key={columns[cellIndex].label}
                       align={columns[cellIndex].align}
-                      sx={{
-                        whiteSpace: columns[cellIndex].narrow ? 'nowrap' : undefined,
-                        width: columns[cellIndex].narrow ? '1%' : undefined,
-                      }}
+                      sx={
+                        columns[cellIndex].narrow ? { whiteSpace: 'nowrap', width: '1%' } : undefined
+                      }
                     >
                       {cell}
                     </TableCell>
