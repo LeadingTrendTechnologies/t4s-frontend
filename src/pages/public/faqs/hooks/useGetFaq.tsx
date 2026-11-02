@@ -42,7 +42,7 @@ export const useGetFaq = (schools: string[] = []) => {
       details: schools,
     },
     {
-      id: 'question5',
+      id: 'question6',
       heading: t('faq:questions.whatIfYouDontCarryItem.title'),
       details: [t('faq:questions.whatIfYouDontCarryItem.bullet1')],
     },

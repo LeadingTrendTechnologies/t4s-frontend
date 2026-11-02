@@ -7,6 +7,7 @@ import { Shopper } from 'src/@types/shopping';
 import { getEvent } from 'src/api/events';
 import { createReservation } from 'src/api/reservation';
 import { useGetData } from 'src/hooks/useQueryHook';
+import { routerFuture } from 'src/test/routerFuture';
 import { buildShopper } from 'src/test/shoppingFixtures';
 import ThemeProvider from 'src/theme';
 import { vi } from 'vitest';
@@ -81,7 +82,10 @@ const renderReserveSpot = (eventId = 'event-1') => {
   const hasEventId = eventId !== '';
 
   return render(
-    <MemoryRouter initialEntries={[hasEventId ? `/reserve/${eventId}` : '/']}>
+    <MemoryRouter
+      future={routerFuture}
+      initialEntries={[hasEventId ? `/reserve/${eventId}` : '/']}
+    >
       <HelmetProvider>
         <ThemeProvider>
           <Routes>

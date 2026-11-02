@@ -14,7 +14,7 @@ export const CheckoutCartItems: FC<CheckoutCartItemsProps> = ({ items }) => {
     <Grid sx={{ mt: 3 }}>
       <Grid
         display="flex"
-        direction="row"
+        flexDirection="row"
         alignItems="center"
         justifyContent="space-between"
         sx={{ pb: 2 }}
@@ -28,7 +28,7 @@ export const CheckoutCartItems: FC<CheckoutCartItemsProps> = ({ items }) => {
         .map((item) => (
           <Grid
             display="flex"
-            direction="row"
+            flexDirection="row"
             alignItems="flex-start"
             justifyContent="space-between"
             key={item._id}

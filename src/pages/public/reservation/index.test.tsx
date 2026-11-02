@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router';
 import { Event } from 'src/@types/calendar';
 import { getEvents } from 'src/api/events';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
+import { routerFuture } from 'src/test/routerFuture';
 import ThemeProvider from 'src/theme';
 import { vi } from 'vitest';
 import 'src/test/registerMocks';
@@ -64,7 +65,7 @@ const mockEventsQuery = ({
 
 const renderReservation = () =>
   render(
-    <MemoryRouter>
+    <MemoryRouter future={routerFuture}>
       <HelmetProvider>
         <ThemeProvider>
           <Reservation />

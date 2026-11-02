@@ -5,6 +5,7 @@ import { MemoryRouter } from 'react-router';
 import { Item } from 'src/@types/item';
 import { getInventory } from 'src/api/inventory';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
+import { routerFuture } from 'src/test/routerFuture';
 import { buildItem } from 'src/test/shoppingFixtures';
 import { vi } from 'vitest';
 import 'src/test/registerMocks';
@@ -69,7 +70,7 @@ const renderInventory = () => {
 
   return render(
     <QueryClientProvider client={queryClient}>
-      <MemoryRouter>
+      <MemoryRouter future={routerFuture}>
         <HelmetProvider>
           <Inventory />
         </HelmetProvider>
