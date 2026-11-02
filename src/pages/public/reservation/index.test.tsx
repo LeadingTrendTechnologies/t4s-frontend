@@ -6,6 +6,7 @@ import { getEvents } from 'src/api/events';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
 import { routerFuture } from 'src/test/routerFuture';
 import ThemeProvider from 'src/theme';
+import { fDateTimeWithoutTime, formatTime } from 'src/utils/formatTime';
 import { vi } from 'vitest';
 import 'src/test/registerMocks';
 import Reservation from './index';
@@ -101,21 +102,77 @@ describe('Reservation', () => {
     expect(useGetData).toHaveBeenCalledWith(QueryKey.events, getEvents);
   });
 
-  it('Reservation_eventsLoaded_showsEventName', async () => {
+  it('Reservation_eventsLoaded_showsCardLinkDateAndDescription', () => {
+    const event = buildEvent({
+      _id: 'event-1',
+      name: 'Supply Pickup',
+      description: 'Pick up school supplies',
+    });
     mockEventsQuery({
-      data: [buildEvent({ name: 'Supply Pickup' })],
+      data: [event],
       status: 'success',
     });
     renderReservation();
 
-    expect(await screen.findByText('Supply Pickup')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Supply Pickup' })).toBeInTheDocument();
+    expect(screen.getByText(fDateTimeWithoutTime(event.start))).toBeInTheDocument();
+    expect(
+      screen.getByText(`${formatTime(event.start)} - ${formatTime(event.end)}`)
+    ).toBeInTheDocument();
+    expect(screen.getByText('Pick up school supplies')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Supply Pickup/ })).toHaveAttribute(
+      'href',
+      '/reserve/event-1'
+    );
   });
 
-  it('Reservation_noEventData_showsCalendarWithoutEvents', () => {
+  it('Reservation_eventsLoaded_sortsCardsByStartTime', () => {
+    mockEventsQuery({
+      data: [
+        buildEvent({
+          _id: 'later',
+          name: 'Later Pickup',
+          start: '2026-06-01T16:00:00.000Z',
+          end: '2026-06-01T17:00:00.000Z',
+        }),
+        buildEvent({
+          _id: 'earlier',
+          name: 'Earlier Pickup',
+          start: '2026-04-01T16:00:00.000Z',
+          end: '2026-04-01T17:00:00.000Z',
+        }),
+      ],
+      status: 'success',
+    });
+    renderReservation();
+
+    const links = screen.getAllByRole('link');
+    expect(links[0]).toHaveAttribute('href', '/reserve/earlier');
+    expect(links[1]).toHaveAttribute('href', '/reserve/later');
+  });
+
+  it('Reservation_noEventData_showsEmptyMessage', () => {
     mockEventsQuery({ status: 'success' });
     renderReservation();
 
-    expect(document.querySelector('.fc-daygrid')).toBeInTheDocument();
+    expect(screen.getByText('reservation:events.empty')).toBeInTheDocument();
+    expect(screen.getByText('reservation:events.emptyDetail')).toBeInTheDocument();
     expect(screen.queryByText('Supply Pickup')).not.toBeInTheDocument();
+  });
+
+  it('Reservation_eventsLoading_showsSkeletons', () => {
+    mockEventsQuery({ status: 'loading' });
+    renderReservation();
+
+    expect(screen.getByLabelText('reservation:events.loading')).toBeInTheDocument();
+    expect(document.querySelectorAll('.MuiSkeleton-root')).toHaveLength(3);
+    expect(screen.queryByText('reservation:events.empty')).not.toBeInTheDocument();
+  });
+
+  it('Reservation_eventsError_showsErrorMessage', () => {
+    mockEventsQuery({ status: 'error' });
+    renderReservation();
+
+    expect(screen.getByText('reservation:events.error')).toBeInTheDocument();
   });
 });

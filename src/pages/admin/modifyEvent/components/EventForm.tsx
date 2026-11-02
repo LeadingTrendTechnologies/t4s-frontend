@@ -2,6 +2,8 @@ import * as Yup from 'yup';
 
 import { FC, useEffect, useMemo, useState } from 'react';
 import { DateTimePicker, LoadingButton } from '@mui/lab';
+import AdapterDateFns from '@mui/lab/AdapterDateFns';
+import LocalizationProvider from '@mui/lab/LocalizationProvider';
 import {
   Button,
   Card,
@@ -179,68 +181,70 @@ export const EventForm: FC<EventFormProps> = (props) => {
   );
 
   return (
-    <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
-      <Card sx={{ p: 4 }}>
-        <Grid container>
-          <Stack spacing={3} sx={{ mr: isMobile ? 0 : 3, width: isMobile ? '100%' : '50%' }}>
-            <RHFTextField fullWidth name="name" label="Event Name*" />
-            <DateTimePicker
-              label="Start Date*"
-              value={values.start}
-              onChange={(date: any) => handleChange(date, true)}
-              disabled={!isNew}
-              renderInput={(params) => <TextField {...params} />}
-            />
-            <DateTimePicker
-              label="End Date*"
-              value={values.end}
-              onChange={(date: any) => handleChange(date, false)}
-              disabled={!isNew}
-              renderInput={(params) => (
-                <TextField {...params} error={!!endDateError} helperText={endDateError} />
+    <LocalizationProvider dateAdapter={AdapterDateFns}>
+      <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
+        <Card sx={{ p: 4 }}>
+          <Grid container>
+            <Stack spacing={3} sx={{ mr: isMobile ? 0 : 3, width: isMobile ? '100%' : '50%' }}>
+              <RHFTextField fullWidth name="name" label="Event Name*" />
+              <DateTimePicker
+                label="Start Date*"
+                value={values.start}
+                onChange={(date: any) => handleChange(date, true)}
+                disabled={!isNew}
+                renderInput={(params) => <TextField {...params} />}
+              />
+              <DateTimePicker
+                label="End Date*"
+                value={values.end}
+                onChange={(date: any) => handleChange(date, false)}
+                disabled={!isNew}
+                renderInput={(params) => (
+                  <TextField {...params} error={!!endDateError} helperText={endDateError} />
+                )}
+              />
+              {!isNew && (
+                <Typography variant="subtitle2">
+                  Reservations: {event.reservationCount ?? 0}
+                </Typography>
               )}
-            />
-            {!isNew && (
-              <Typography variant="subtitle2">
-                Reservations: {event.reservationCount ?? 0}
-              </Typography>
-            )}
-          </Stack>
-          <Grid flexGrow={1} sx={{ mt: isMobile ? 3 : 0 }}>
-            <RHFTextField
-              fullWidth
-              name="description"
-              label="Description"
-              placeholder="Enter your message here."
-              InputLabelProps={{ shrink: true }}
-              multiline
-              rows={8}
-            />
+            </Stack>
+            <Grid flexGrow={1} sx={{ mt: isMobile ? 3 : 0 }}>
+              <RHFTextField
+                fullWidth
+                name="description"
+                label="Description"
+                placeholder="Enter your message here."
+                InputLabelProps={{ shrink: true }}
+                multiline
+                rows={8}
+              />
+            </Grid>
           </Grid>
-        </Grid>
-        <Grid container justifyContent="flex-end" sx={{ mt: 3 }}>
-          {showCancelButton && (
-            <Button
-              onClick={onCancel}
-              sx={{ mr: 3 }}
+          <Grid container justifyContent="flex-end" sx={{ mt: 3 }}>
+            {showCancelButton && (
+              <Button
+                onClick={onCancel}
+                sx={{ mr: 3 }}
+                variant="contained"
+                size="large"
+                color="secondary"
+              >
+                Cancel
+              </Button>
+            )}
+            <LoadingButton
+              disabled={!validateForm}
+              type="submit"
               variant="contained"
               size="large"
-              color="secondary"
+              loading={isSaving}
             >
-              Cancel
-            </Button>
-          )}
-          <LoadingButton
-            disabled={!validateForm}
-            type="submit"
-            variant="contained"
-            size="large"
-            loading={isSaving}
-          >
-            {isNew ? 'Create Item' : 'Save Changes'}
-          </LoadingButton>
-        </Grid>
-      </Card>
-    </FormProvider>
+              {isNew ? 'Create Event' : 'Save Changes'}
+            </LoadingButton>
+          </Grid>
+        </Card>
+      </FormProvider>
+    </LocalizationProvider>
   );
 };
