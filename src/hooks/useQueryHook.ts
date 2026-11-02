@@ -4,6 +4,7 @@ import { useCallback } from 'react';
 export enum QueryKey {
   reservationEmailText = 'reservation-email-text',
   schools = 'schools',
+  schoolList = 'school-list',
   userInventory = 'user-Inventory',
   adminInventory = 'admin-Inventory',
   shoppers = 'shoppers',

@@ -62,4 +62,10 @@ export const PATH_DASHBOARD = {
     new: path(ROOTS_DASHBOARD, '/user/new'),
     edit: (username: string) => path(ROOTS_DASHBOARD, `/user/${encodeURIComponent(username)}/edit`),
   },
+  school: {
+    root: path(ROOTS_DASHBOARD, '/school'),
+    list: path(ROOTS_DASHBOARD, '/school/list'),
+    new: path(ROOTS_DASHBOARD, '/school/new'),
+    edit: (schoolId: string) => path(ROOTS_DASHBOARD, `/school/${encodeURIComponent(schoolId)}/edit`),
+  },
 };

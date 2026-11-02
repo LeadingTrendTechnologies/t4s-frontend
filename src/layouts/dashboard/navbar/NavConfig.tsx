@@ -58,6 +58,11 @@ const navConfig = [
         icon: ICONS.user,
       },
       {
+        title: 'schools',
+        path: PATH_DASHBOARD.school.list,
+        icon: ICONS.user,
+      },
+      {
         title: 'users',
         path: PATH_DASHBOARD.user.list,
         icon: ICONS.user,
