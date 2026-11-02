@@ -129,7 +129,7 @@ const ReserveSpot = () => {
             onClick={() => navigate(PATH_PAGE.reservation, { replace: true })}
           >
             <Iconify icon={appIcons.arrow.full.left} width={32} height={32} sx={{ mr: 1 }} />{' '}
-            {t('reservation:reserveSpot.backToCalendar')}
+            {t('reservation:reserveSpot.backToEvents')}
           </Button>
 
           {reservationSaved ? (

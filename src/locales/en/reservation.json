@@ -1,10 +1,16 @@
 {
   "title": "Reservation",
   "subtitle": "Currently we are only allowing 10 people every 30 minutes, <BreakComponent /> so make sure to reserve a spot!",
+  "events": {
+    "empty": "We have no upcoming events right now.",
+    "emptyDetail": "Please come back later to reserve a spot.",
+    "error": "We couldn't load events. Please try again.",
+    "loading": "Loading events"
+  },
   "reserveSpot": {
     "titlePart1": "Reserve",
     "titlePart2": "a spot!",
-    "backToCalendar": "Back to calendar",
+    "backToEvents": "Back to events",
     "success": {
       "title": "Your spot has been reserved!",
       "description": "An email has been sent to provide details about the event. <BreakComponent /> We can't wait to see you there!"

@@ -110,8 +110,8 @@ const ModifyEvent = () => {
             heading={`${isNew ? 'Create a new event' : 'Edit event'}`}
             links={[
               { name: 'Dashboard', href: PATH_DASHBOARD.root },
-              { name: 'Calendar', href: PATH_DASHBOARD.calendar.root },
-              { name: isNew ? 'New item' : 'Edit Item' },
+              { name: 'Events', href: PATH_DASHBOARD.calendar.root },
+              { name: isNew ? 'Create Event' : 'Edit Item' },
             ]}
             action={
               !isNew && (

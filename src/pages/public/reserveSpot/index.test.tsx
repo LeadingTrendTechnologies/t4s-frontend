@@ -136,7 +136,7 @@ describe('ReserveSpot', () => {
     expect(screen.getByText('reservation:reserveSpot.titlePart1')).toBeInTheDocument();
     expect(screen.getByText('reservation:reserveSpot.titlePart2')).toBeInTheDocument();
     expect(
-      screen.getByRole('button', { name: 'reservation:reserveSpot.backToCalendar' })
+      screen.getByRole('button', { name: 'reservation:reserveSpot.backToEvents' })
     ).toBeInTheDocument();
     expect(screen.getByTestId('make-reservation')).toBeInTheDocument();
     expect(screen.queryByText('reservation:reserveSpot.success.title')).not.toBeInTheDocument();
@@ -245,12 +245,12 @@ describe('ReserveSpot', () => {
     expect(screen.getByTestId('make-reservation').textContent).toBe('');
   });
 
-  it('ReserveSpot_backToCalendar_navigatesToReservation', async () => {
+  it('ReserveSpot_backToEvents_navigatesToReservation', async () => {
     mockEventQuery(buildEvent());
     renderReserveSpot('event-1');
 
     await userEvent.click(
-      screen.getByRole('button', { name: 'reservation:reserveSpot.backToCalendar' })
+      screen.getByRole('button', { name: 'reservation:reserveSpot.backToEvents' })
     );
 
     expect(screen.getByText('calendar page')).toBeInTheDocument();

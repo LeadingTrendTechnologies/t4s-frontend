@@ -1,14 +1,13 @@
-import 'react-calendar/dist/Calendar.css';
+import { Container, Typography } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import { Header } from 'src/components/Header';
-import { Typography } from '@mui/material';
-import { EventCalendar } from 'src/pages/admin/calendar/components';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
 import { getEvents } from 'src/api/events';
 import { Event } from 'src/@types/calendar';
 import Page from 'src/components/Page';
 import { Trans, useTranslation } from 'react-i18next';
 import { Status } from 'src/components/RenderComponent';
+import { EventCardList } from './components/EventCardList';
 
 const RootStyle = styled('div')(({ theme }) => ({
   paddingTop: theme.spacing(8),
@@ -39,7 +38,13 @@ export default function Reservation() {
             </Typography>
           }
         />
-        <EventCalendar events={(data as Event[]) || []} status={status as Status} />
+        <Container sx={{ my: 7 }}>
+          <EventCardList
+            events={(data as Event[]) || []}
+            status={status as Status}
+            showEmptyDetail
+          />
+        </Container>
       </RootStyle>
     </Page>
   );

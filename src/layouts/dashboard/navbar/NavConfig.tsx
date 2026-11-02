@@ -39,7 +39,7 @@ const navConfig = [
     subheader: 'management',
     items: [
       {
-        title: 'calendar',
+        title: 'Events',
         path: PATH_DASHBOARD.calendar.root,
         icon: ICONS.calendar,
       },
