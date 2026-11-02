@@ -1,11 +1,16 @@
 import { Alert, Box, Button, Grid, Stack, Typography } from '@mui/material';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { prefetchShoppingContainer } from '../loadShoppingContainer';
 import { InputReservationNumber } from './InputReservationNumber';
 import { ShopperInfoForm } from './ShopperInfoForm';
 import { useTranslation } from 'react-i18next';
 
 export const GetShoppersInfo = () => {
   const { t } = useTranslation(['common', 'shopping']);
+
+  useEffect(() => {
+    prefetchShoppingContainer();
+  }, []);
 
   const [showReservationCode, setShowReservationCode] = useState<boolean>(true);
   const [error, setError] = useState<string>('');

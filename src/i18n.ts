@@ -1,29 +1,43 @@
 import i18n from 'i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 import { initReactI18next } from 'react-i18next';
-import ChainedBackend from 'i18next-chained-backend';
-import HttpBackend from 'i18next-http-backend';
+import checkoutSuccess from './locales/en/checkoutSuccess.json';
+import common from './locales/en/common.json';
+import contact from './locales/en/contact.json';
+import faq from './locales/en/faq.json';
+import footer from './locales/en/footer.json';
+import home from './locales/en/home.json';
+import inventory from './locales/en/inventory.json';
+import login from './locales/en/login.json';
+import publicNavbar from './locales/en/publicNavbar.json';
+import reservation from './locales/en/reservation.json';
+import shopping from './locales/en/shopping.json';
 
 // ----------------------------------------------------------------------
 
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
-  .use(ChainedBackend)
   .init({
     fallbackLng: 'en',
-    // Only base-language folders exist under public/locales (e.g. en, not en-US).
+    // Only base-language folders exist (en, not en-US).
     load: 'languageOnly',
-    // There is no translation.json; every page already loads common.
     ns: ['common'],
     defaultNS: 'common',
-    backend: {
-      backends: [HttpBackend],
-      backendOptions: [
-        {
-          loadPath: '/locales/{{lng}}/{{ns}}.json',
-        },
-      ],
+    resources: {
+      en: {
+        checkoutSuccess,
+        common,
+        contact,
+        faq,
+        footer,
+        home,
+        inventory,
+        login,
+        publicNavbar,
+        reservation,
+        shopping,
+      },
     },
   });
 

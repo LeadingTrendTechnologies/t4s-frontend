@@ -1,4 +1,4 @@
-import { Grid } from '@mui/material';
+import { Box, Grid } from '@mui/material';
 import { useSnackbar } from 'notistack';
 import { useContext, useEffect, useRef } from 'react';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
@@ -39,7 +39,10 @@ export const ShoppingContainer = () => {
         width: '100%',
       }}
     >
-      {showScanner ? <ScanBin /> : <ShoppingCart />}
+      <Box sx={{ display: showScanner ? 'contents' : 'none', width: '100%' }}>
+        <ScanBin />
+      </Box>
+      {!showScanner && <ShoppingCart />}
     </Grid>
   );
 };

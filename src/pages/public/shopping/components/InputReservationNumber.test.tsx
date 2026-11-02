@@ -24,12 +24,17 @@ const pasteCode = (code: string) => {
 const verifyButton = () => screen.getByRole('button', { name: 'shopping:userInfo.userCode.verify' });
 
 describe('InputReservationNumber', () => {
+  beforeEach(() => {
+    vi.mocked(getShopper).mockReset();
+  });
+
   it('verify_fewerThanFourCharacters_staysDisabled', async () => {
     render(<InputReservationNumber setError={vi.fn()} />);
 
     await userEvent.type(screen.getAllByRole('textbox')[0], 'A');
 
     expect(verifyButton()).toBeDisabled();
+    expect(getShopper).not.toHaveBeenCalled();
   });
 
   it('verify_pastedCode_enablesButton', async () => {
@@ -51,8 +56,6 @@ describe('InputReservationNumber', () => {
     );
 
     pasteCode('AB12');
-    await waitFor(() => expect(verifyButton()).toBeEnabled());
-    await userEvent.click(verifyButton());
 
     await waitFor(() =>
       expect(JSON.parse(localStorage.getItem(storageKeys.shopper) || 'null')).toEqual(shopper)
@@ -75,8 +78,6 @@ describe('InputReservationNumber', () => {
 
     render(<Host />);
     pasteCode('ZZ99');
-    await waitFor(() => expect(verifyButton()).toBeEnabled());
-    await userEvent.click(verifyButton());
 
     expect(await screen.findByText('Shopper not found')).toBeInTheDocument();
   });

@@ -40,8 +40,11 @@ function Status() {
   return <div data-testid="status">{`${auth?.isInitialized}:${auth?.isAuthenticated}`}</div>;
 }
 
+const cachedUserKey = 'CognitoIdentityServiceProvider.test.LastAuthUser';
+
 describe('AuthProvider', () => {
   beforeEach(() => {
+    localStorage.setItem(cachedUserKey, 'ada');
     cognito.user.getSession.mockReset();
     cognito.user.signOut.mockReset();
     cognito.user.getUserAttributes.mockReset();
@@ -51,6 +54,7 @@ describe('AuthProvider', () => {
   });
 
   afterEach(() => {
+    localStorage.removeItem(cachedUserKey);
     vi.useRealTimers();
   });
 

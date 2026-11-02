@@ -11,20 +11,27 @@
     <link rel="manifest" href="/manifest.json" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
 
-    <link
-      rel="preload"
-      as="image"
-      href="/images/background.webp"
-      media="(max-width: 899px)"
-      fetchpriority="high"
-    />
-    <link
-      rel="preload"
-      as="image"
-      href="/images/background-wide.webp"
-      media="(min-width: 900px)"
-      fetchpriority="high"
-    />
+    <script>
+      (function () {
+        var path = location.pathname.replace(/\/$/, '') || '/';
+        if (
+          path === '/shop' ||
+          path === '/login' ||
+          path === '/checkout-success' ||
+          path.indexOf('/admin') === 0
+        ) {
+          return;
+        }
+        var link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'image';
+        link.href = window.matchMedia('(min-width: 900px)').matches
+          ? '/images/background-wide.webp'
+          : '/images/background.webp';
+        link.setAttribute('fetchpriority', 'high');
+        document.head.appendChild(link);
+      })();
+    </script>
 
     <!-- Using Local Font -->
     <link
