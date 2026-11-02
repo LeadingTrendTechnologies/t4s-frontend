@@ -18,7 +18,7 @@ export const Banner = () => {
           underline="always"
           textAlign="center"
           variant="h6"
-          sx={{ fontSize: '0.9rem', zIndex: '1100' }}
+          sx={{ fontSize: '0.9rem', zIndex: '1100', color: 'secondary.main' }}
         >
           {t('home:banner.subtitle', { address })}
         </Link>

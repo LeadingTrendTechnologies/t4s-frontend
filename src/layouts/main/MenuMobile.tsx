@@ -82,6 +82,7 @@ export default function MenuMobile({ isOffset, isHome, navConfig }: MenuProps) {
   return (
     <>
       <IconButtonAnimate
+        aria-label="Open menu"
         onClick={handleDrawerOpen}
         size="large"
         sx={{
@@ -98,6 +99,7 @@ export default function MenuMobile({ isOffset, isHome, navConfig }: MenuProps) {
       {pathname === PATH_PAGE.shop && timer && (
         <>
           <IconButtonAnimate
+            aria-label={`Time remaining ${minutes}:${seconds}`}
             size="large"
             sx={{
               ...(isHome && { color: 'common.white' }),
@@ -112,6 +114,7 @@ export default function MenuMobile({ isOffset, isHome, navConfig }: MenuProps) {
           </IconButtonAnimate>
           {!showScanner && (
             <IconButtonAnimate
+              aria-label="Scan bin"
               onClick={() => toggleScanner(true)}
               size="large"
               color="primary"

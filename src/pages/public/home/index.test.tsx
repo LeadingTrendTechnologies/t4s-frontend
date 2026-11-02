@@ -1,8 +1,5 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import { HelmetProvider } from 'react-helmet-async';
-import Background from 'src/assets/background.jpg';
-import Kids from 'src/assets/compressed-children.png';
-import Logo from 'src/assets/compressed-logo.png';
 import 'src/test/registerMocks';
 import HomePage from './index';
 
@@ -54,11 +51,24 @@ describe('HomePage', () => {
   it('HomePage_mount_showsBackgroundAndHeroImages', () => {
     renderHomePage();
 
-    expect(screen.getByRole('img', { name: 'overlay' })).toHaveAttribute('src', Background);
+    const background = screen.getByRole('img', { name: 'School supplies on a chalkboard' });
+    expect(background).toHaveAttribute('src', '/images/background.webp');
+    expect(background).toHaveAttribute('fetchpriority', 'high');
+    expect(background).toHaveAttribute('width', '824');
+    expect(background).toHaveAttribute('height', '1646');
+    expect(background.parentElement?.querySelector('source')).toHaveAttribute(
+      'srcset',
+      '/images/background-wide.webp'
+    );
 
-    const heroImages = screen.getAllByRole('img', { name: 'hero' });
-    expect(heroImages[0]).toHaveAttribute('src', Kids);
-    expect(heroImages[1]).toHaveAttribute('src', Logo);
+    expect(screen.getByRole('img', { name: 'Cartoon children jumping' })).toHaveAttribute(
+      'src',
+      '/images/children.webp'
+    );
+    expect(screen.getByRole('img', { name: 'Kiwanis International logo' })).toHaveAttribute(
+      'src',
+      '/images/logo-hero.webp'
+    );
   });
 
   it('HomePage_nonIos_linksBannerToGoogleMaps', async () => {

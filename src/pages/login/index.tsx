@@ -3,8 +3,6 @@ import { styled } from '@mui/material/styles';
 import { Box, Stack, Tooltip, Container, Typography } from '@mui/material';
 import useAuth from '../../hooks/useAuth';
 import Page from '../../components/Page';
-import Image from '../../components/Image';
-import Logo from '../../assets/compressed-logo.png';
 import { useTranslation } from 'react-i18next';
 import LoginForm from './components/LoginForm';
 
@@ -43,7 +41,14 @@ export default function Login() {
 
               <Tooltip title={capitalCase(method)} placement="right">
                 <>
-                  <Image disabledEffect src={Logo} sx={{ width: 50, height: 50 }} />
+                  <Box
+                    component="img"
+                    src="/images/logo-small.webp"
+                    alt="Tools 4 Schools logo"
+                    width={160}
+                    height={152}
+                    sx={{ width: 50, height: 'auto', objectFit: 'contain' }}
+                  />
                 </>
               </Tooltip>
             </Stack>
