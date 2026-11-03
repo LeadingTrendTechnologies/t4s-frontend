@@ -82,7 +82,7 @@ export function UserTable(props: ResponsiveTableProps<AccountListItem>) {
       })
       .catch((error: unknown) => {
         if (!isConnectionError(error)) {
-          enqueueSnackbar(getApiErrorMessage(error, 'Error when trying to delete user. Please try again.'), {
+          enqueueSnackbar(getApiErrorMessage(error, 'Error when trying to delete admin. Please try again.'), {
             variant: 'error',
           });
         }
@@ -96,8 +96,8 @@ export function UserTable(props: ResponsiveTableProps<AccountListItem>) {
     <ModifyItemProvider>
       <MemoizedConfirmDialog
         open={!!deleteUsername}
-        title="Delete User"
-        subtitle="Are you sure you want to delete this user?"
+        title="Delete Admin"
+        subtitle="Are you sure you want to delete this admin?"
         onConfirm={onDelete}
         onCancel={onCancelDelete}
         confirmButtonText="Delete"

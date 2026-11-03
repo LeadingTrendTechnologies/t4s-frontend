@@ -42,14 +42,14 @@ export default function ShopperCreate() {
   });
 
   return (
-    <Page title="Shopper: Create a new shopper">
+    <Page title="Teacher: Create a new teacher">
       <Container maxWidth={themeStretch ? false : 'lg'}>
         <HeaderBreadcrumbs
-          heading={!isEdit ? 'Create a new shopper' : 'Edit shopper'}
+          heading={!isEdit ? 'Create a new teacher' : 'Edit teacher'}
           links={[
             { name: 'Dashboard', href: PATH_DASHBOARD.root },
-            { name: 'Shopper', href: PATH_DASHBOARD.shopper.list },
-            { name: !isEdit ? 'New shopper' : capitalCase(data?.shopper?.firstName ?? '') + ' ' + capitalCase(data?.shopper?.lastName ?? '') },
+            { name: 'Teachers', href: PATH_DASHBOARD.shopper.list },
+            { name: !isEdit ? 'New teacher' : capitalCase(data?.shopper?.firstName ?? '') + ' ' + capitalCase(data?.shopper?.lastName ?? '') },
           ]}
         />
         <Grid

@@ -40,11 +40,11 @@ export default function UserList() {
   );
 
   return (
-    <Page title="User: List">
+    <Page title="Admin: List">
       <Container>
         <HeaderBreadcrumbs
-          heading="User List"
-          links={[{ name: 'Dashboard', href: PATH_DASHBOARD.root }, { name: 'Users' }]}
+          heading="Admin List"
+          links={[{ name: 'Dashboard', href: PATH_DASHBOARD.root }, { name: 'Admin' }]}
           action={
             assignableGroups.length > 0 && (
               <Button
@@ -53,7 +53,7 @@ export default function UserList() {
                 to={PATH_DASHBOARD.user.new}
                 startIcon={<Iconify icon={appIcons.plus} />}
               >
-                New User
+                New Admin
               </Button>
             )
           }

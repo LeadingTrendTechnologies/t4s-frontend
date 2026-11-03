@@ -7,6 +7,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { LoadingButton } from '@mui/lab';
 import { Box, Card, Grid, Stack } from '@mui/material';
 import { PATH_DASHBOARD } from 'src/routes/paths';
+import PasswordRequirements from 'src/components/PasswordRequirements';
 import { FormProvider, RHFSelect, RHFTextField } from 'src/components/hook-form';
 import { QueryKey, useMutateData } from 'src/hooks/useQueryHook';
 import {
@@ -17,6 +18,7 @@ import {
   updateAccount,
 } from 'src/api/account';
 import { getApiErrorMessage, isConnectionError } from 'src/utils/axios';
+import { passwordPolicySchema } from 'src/utils/password';
 import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
 import UserPasswordForm from './UserPasswordForm';
 
@@ -39,7 +41,7 @@ type Props = {
 const userSchema = (isCreate: boolean) =>
   Yup.object().shape({
     username: Yup.string().trim().required('Username is required'),
-    password: isCreate ? Yup.string().required('Password is required') : Yup.string(),
+    password: isCreate ? passwordPolicySchema('Password is required') : Yup.string(),
     confirmPassword: Yup.string().test('match', 'Passwords must match', function match(value) {
       const password = this.parent.password ?? '';
       if (!isCreate && !password) {
@@ -123,7 +125,7 @@ export default function UserEditForm({ isCreate = false, account, groupOptions }
             group: data.group,
           },
         });
-        enqueueSnackbar('User created successfully!');
+        enqueueSnackbar('Admin created successfully!');
       } else if (account) {
         await updateUser({
           id: account.cognitoUsername || account.username,
@@ -135,7 +137,7 @@ export default function UserEditForm({ isCreate = false, account, groupOptions }
             group: data.group,
           },
         });
-        enqueueSnackbar('User updated successfully!');
+        enqueueSnackbar('Admin updated successfully!');
       }
       navigate(PATH_DASHBOARD.user.list, { replace: true });
     } catch (error) {
@@ -144,8 +146,8 @@ export default function UserEditForm({ isCreate = false, account, groupOptions }
           getApiErrorMessage(
             error,
             isCreate
-              ? 'Error when trying to create user. Please try again.'
-              : 'Error when trying to update user. Please try again.'
+              ? 'Error when trying to create admin. Please try again.'
+              : 'Error when trying to update admin. Please try again.'
           ),
           { variant: 'error' }
         );
@@ -179,7 +181,7 @@ export default function UserEditForm({ isCreate = false, account, groupOptions }
     <MemoizedConfirmDialog
       open={!!pendingUpdate}
       title="Change group"
-      subtitle={`Are you sure you want to change this user's group from ${currentGroups} to ${pendingUpdate?.group}?`}
+      subtitle={`Are you sure you want to change this admin's group from ${currentGroups} to ${pendingUpdate?.group}?`}
       confirmButtonText="Update"
       confirmButtonLoading={confirming}
       onCancel={() => setPendingUpdate(null)}
@@ -242,6 +244,7 @@ export default function UserEditForm({ isCreate = false, account, groupOptions }
                   <RHFTextField name="password" label="Password*" type="password" />
                   <RHFTextField name="confirmPassword" label="Confirm password*" type="password" />
                 </Stack>
+                <PasswordRequirements name="password" />
               </Box>
               <Stack alignItems="flex-end" sx={{ mt: 3 }}>
                 <LoadingButton
@@ -250,7 +253,7 @@ export default function UserEditForm({ isCreate = false, account, groupOptions }
                   variant="contained"
                   loading={isSubmitting}
                 >
-                  Create User
+                  Create Admin
                 </LoadingButton>
               </Stack>
             </Card>

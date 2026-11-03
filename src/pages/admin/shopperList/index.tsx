@@ -42,11 +42,11 @@ export default function ShopperList() {
   const { data = [], isLoading, status } = useGetData<Shopper[]>(QueryKey.shoppers, getShoppers);
 
   return (
-    <Page title="Shopper: List">
+    <Page title="Teacher: List">
       <Container>
         <HeaderBreadcrumbs
-          heading="Shopper List"
-          links={[{ name: 'Dashboard', href: PATH_DASHBOARD.root }, { name: 'Shopper' }]}
+          heading="Teacher List"
+          links={[{ name: 'Dashboard', href: PATH_DASHBOARD.root }, { name: 'Teachers' }]}
           action={
             <Button
               variant="contained"
@@ -54,7 +54,7 @@ export default function ShopperList() {
               to={PATH_DASHBOARD.shopper.new}
               startIcon={<Iconify icon={appIcons.plus} />}
             >
-              New Shopper
+              New Teacher
             </Button>
           }
         />

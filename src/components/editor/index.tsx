@@ -1,4 +1,5 @@
 import { ReactNode } from 'react';
+import 'src/utils/highlight';
 import ReactQuill, { ReactQuillProps } from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 // @mui

@@ -5,8 +5,10 @@ import { LoadingButton } from '@mui/lab';
 import { Box, Card, Stack, Typography } from '@mui/material';
 import { useSnackbar } from 'notistack';
 import { FormProvider, RHFTextField } from 'src/components/hook-form';
+import PasswordRequirements from 'src/components/PasswordRequirements';
 import { AccountListItem, setAccountPassword } from 'src/api/account';
 import { getApiErrorMessage, isConnectionError } from 'src/utils/axios';
+import { passwordPolicySchema } from 'src/utils/password';
 
 type FormValues = {
   password: string;
@@ -14,7 +16,7 @@ type FormValues = {
 };
 
 const PasswordSchema = Yup.object().shape({
-  password: Yup.string().required('New password is required'),
+  password: passwordPolicySchema('New password is required'),
   confirmPassword: Yup.string()
     .required('Confirm the new password')
     .oneOf([Yup.ref('password')], 'Passwords must match'),
@@ -67,6 +69,7 @@ export default function UserPasswordForm({ account }: Props) {
             <RHFTextField name="password" label="New password*" type="password" />
             <RHFTextField name="confirmPassword" label="Confirm new password*" type="password" />
           </Stack>
+          <PasswordRequirements name="password" />
         </Box>
         <Stack alignItems="flex-end" sx={{ mt: 3 }}>
           <LoadingButton disabled={!isDirty} type="submit" variant="contained" loading={isSubmitting}>

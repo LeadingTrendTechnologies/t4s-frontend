@@ -91,7 +91,7 @@ const ModifyEvent = () => {
           reservationCount === 1 ? '' : 's'
         }. Deleting it will cancel ${
           reservationCount === 1 ? 'it' : 'them'
-        } and an email will be sent to these shoppers letting them know the event was deleted. Are you sure you want to delete this event?`
+        } and an email will be sent to these teachers letting them know the event was deleted. Are you sure you want to delete this event?`
       : 'Are you sure you want to delete this event?';
 
   return (
