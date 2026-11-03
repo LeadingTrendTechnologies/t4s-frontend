@@ -19,7 +19,7 @@ export const ShopperMobileRow: FC<ShopperMobileRowProps> = ({ shopper, onModify 
   >
     <Grid container justifyContent="space-between" alignItems="center" wrap="nowrap" sx={{ p: 3 }}>
       <Grid>
-        <Typography variant="caption">Shopper Id: {shopper.shopperId}</Typography>
+        <Typography variant="caption">Teacher Id: {shopper.shopperId}</Typography>
         <Typography variant="h6" sx={{ mr: 2 }}>
           {shopper.firstName} {shopper.lastName}
         </Typography>

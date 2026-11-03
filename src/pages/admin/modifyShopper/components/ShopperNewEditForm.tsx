@@ -136,7 +136,7 @@ export default function UserNewEditForm({ isEdit, currentShopper, isLoading }: P
       };
 
       await makeApiRequest(body, isEdit ? currentShopper?.shopperId ?? '' : '');
-      enqueueSnackbar(!isEdit ? 'Shopper created successfully!' : 'Shopper updated successfully!');
+      enqueueSnackbar(!isEdit ? 'Teacher created successfully!' : 'Teacher updated successfully!');
       navigate(PATH_DASHBOARD.shopper.list, { replace: true });
     } catch (error) {
       console.log(error);
@@ -152,7 +152,7 @@ export default function UserNewEditForm({ isEdit, currentShopper, isLoading }: P
       })
       .catch((error: unknown) => {
         if (!isConnectionError(error)) {
-          enqueueSnackbar('Error when trying to delete shopper. Please try again.', {
+          enqueueSnackbar('Error when trying to delete teacher. Please try again.', {
             variant: 'error',
           });
         }
@@ -171,8 +171,8 @@ export default function UserNewEditForm({ isEdit, currentShopper, isLoading }: P
     <>
       <MemoizedConfirmDialog
         open={confirmDelete}
-        title="Delete Shopper"
-        subtitle="Are you sure you want to delete this shopper?"
+        title="Delete Teacher"
+        subtitle="Are you sure you want to delete this teacher?"
         onConfirm={onDelete}
         onCancel={onCancelDelete}
         confirmButtonText="Delete"
@@ -268,7 +268,7 @@ export default function UserNewEditForm({ isEdit, currentShopper, isLoading }: P
                       variant="contained"
                       loading={isSubmitting}
                     >
-                      {!isEdit ? 'Create Shopper' : 'Save Changes'}
+                      {!isEdit ? 'Create Teacher' : 'Save Changes'}
                     </LoadingButton>
                   </Stack>
                 </Grid>

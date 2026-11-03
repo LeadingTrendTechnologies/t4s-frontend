@@ -95,7 +95,7 @@ export const TransactionShopperInfo: FC<TransactionUserInfosProps> = (props) => 
         <Stack sx={{ width: isMobile ? '100%' : '50%' }}>
           <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1 }}>
             <Typography variant="h6" sx={{ color: 'text.disabled' }}>
-              Shopper:
+              Teacher:
             </Typography>
 
             {(isNew || !isDirector) && (
@@ -104,7 +104,7 @@ export const TransactionShopperInfo: FC<TransactionUserInfosProps> = (props) => 
                 startIcon={<Iconify icon={isNew ? appIcons.editPencil : appIcons.trash} />}
                 onClick={addUserClick}
               >
-                {isNew ? 'Select Shopper' : 'Delete Transaction'}
+                {isNew ? 'Select Teacher' : 'Delete Transaction'}
               </Button>
             )}
           </Stack>
@@ -131,7 +131,7 @@ export const TransactionShopperInfo: FC<TransactionUserInfosProps> = (props) => 
               </Typography>
             </>
           ) : (
-            <Typography>No shopper data</Typography>
+            <Typography>No teacher data</Typography>
           )}
         </Stack>
         <Stack sx={{ width: '50%' }} alignItems="flex-end">

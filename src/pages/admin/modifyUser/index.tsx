@@ -30,16 +30,16 @@ export default function UserEdit() {
   ).filter((group) => group !== 'Owner');
 
   return (
-    <Page title={isCreate ? 'User: Create' : 'User: Edit'}>
+    <Page title={isCreate ? 'Admin: Create' : 'Admin: Edit'}>
       <Container>
         <HeaderBreadcrumbs
-          heading={isCreate ? 'Create a new user' : 'Edit user'}
+          heading={isCreate ? 'Create a new admin' : 'Edit admin'}
           links={[
             { name: 'Dashboard', href: PATH_DASHBOARD.root },
-            { name: 'Users', href: PATH_DASHBOARD.user.list },
+            { name: 'Admin', href: PATH_DASHBOARD.user.list },
             {
               name: isCreate
-                ? 'New user'
+                ? 'New admin'
                 : account
                   ? `${account.firstName} ${account.lastName}`
                   : username,
@@ -54,7 +54,7 @@ export default function UserEdit() {
         </Grid>
 
         {isCreate && <UserEditForm isCreate groupOptions={groupOptions} />}
-        {!isCreate && isLoading && <Typography>Loading user...</Typography>}
+        {!isCreate && isLoading && <Typography>Loading admin...</Typography>}
         {!isCreate && isSuccess && !account && <Typography>Account not found.</Typography>}
         {!isCreate && isSuccess && account && !canEdit && (
           <Typography>You cannot edit this account.</Typography>

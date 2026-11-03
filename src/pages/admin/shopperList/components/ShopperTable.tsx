@@ -90,7 +90,7 @@ export const ShopperTable: React.FC<ResponsiveTableProps<Shopper>> = (props) => 
       })
       .catch((error: unknown) => {
         if (!isConnectionError(error)) {
-          enqueueSnackbar('Error when trying to delete user. Please try again.', {
+          enqueueSnackbar('Error when trying to delete teacher. Please try again.', {
             variant: 'error',
           });
         }
@@ -109,8 +109,8 @@ export const ShopperTable: React.FC<ResponsiveTableProps<Shopper>> = (props) => 
     <>
       <MemoizedConfirmDialog
         open={!!deleteItemId}
-        title="Delete Shopper"
-        subtitle="Are you sure you want to delete this shopper?"
+        title="Delete Teacher"
+        subtitle="Are you sure you want to delete this teacher?"
         onConfirm={onDelete}
         onCancel={onCancelDelete}
         confirmButtonText="Delete"

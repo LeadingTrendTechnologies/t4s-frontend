@@ -16,8 +16,10 @@ import { useSnackbar } from 'notistack';
 import appIcons from 'src/appIcons';
 import { updatePassword } from 'src/api/account';
 import Iconify from 'src/components/Iconify';
+import PasswordRequirements from 'src/components/PasswordRequirements';
 import { FormProvider, RHFTextField } from 'src/components/hook-form';
 import { getApiErrorMessage, isConnectionError } from 'src/utils/axios';
+import { passwordPolicySchema } from 'src/utils/password';
 
 type FormValues = {
   oldPassword: string;
@@ -27,15 +29,13 @@ type FormValues = {
 
 const ChangePasswordSchema = Yup.object().shape({
   oldPassword: Yup.string().required('Current password is required'),
-  newPassword: Yup.string()
-    .required('New password is required')
-    .test(
-      'different',
-      'New password must be different from the current password',
-      function different(value) {
-        return value !== this.parent.oldPassword;
-      }
-    ),
+  newPassword: passwordPolicySchema('New password is required').test(
+    'different',
+    'New password must be different from the current password',
+    function different(value) {
+      return value !== this.parent.oldPassword;
+    }
+  ),
   confirmNewPassword: Yup.string()
     .required('Confirm your new password')
     .oneOf([Yup.ref('newPassword')], 'Passwords must match'),
@@ -145,6 +145,7 @@ export const ChangePassword = () => {
               show={showConfirmPassword}
               onToggle={() => setShowConfirmPassword((show) => !show)}
             />
+            <PasswordRequirements name="newPassword" confirmName="confirmNewPassword" />
             <LoadingButton
               type="submit"
               variant="contained"

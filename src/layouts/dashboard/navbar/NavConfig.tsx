@@ -39,6 +39,11 @@ const navConfig = [
     subheader: 'management',
     items: [
       {
+        title: 'Admin',
+        path: PATH_DASHBOARD.user.list,
+        icon: ICONS.user,
+      },
+      {
         title: 'Events',
         path: PATH_DASHBOARD.calendar.root,
         icon: ICONS.calendar,
@@ -54,18 +59,13 @@ const navConfig = [
         icon: ICONS.blog,
       },
       {
-        title: 'shoppers',
-        path: PATH_DASHBOARD.shopper.list,
-        icon: ICONS.user,
-      },
-      {
         title: 'schools',
         path: PATH_DASHBOARD.school.list,
         icon: ICONS.user,
       },
       {
-        title: 'users',
-        path: PATH_DASHBOARD.user.list,
+        title: 'Teachers',
+        path: PATH_DASHBOARD.shopper.list,
         icon: ICONS.user,
       },
       {

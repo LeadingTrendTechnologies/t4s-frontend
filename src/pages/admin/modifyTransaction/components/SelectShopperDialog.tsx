@@ -84,7 +84,7 @@ export const SelectShopperDialog: FC<SelectShopperDialogProps> = (props) => {
         aria-labelledby="form-dialog-title"
       >
         <Grid sx={{ width: isMobile ? '90vw' : '500px' }}>
-          <DialogTitle id="form-dialog-title">Select a Shopper</DialogTitle>
+          <DialogTitle id="form-dialog-title">Select a Teacher</DialogTitle>
           <DialogContent>
             <Autocomplete
               value={shopperSelected}
@@ -101,7 +101,7 @@ export const SelectShopperDialog: FC<SelectShopperDialogProps> = (props) => {
                 </li>
               )}
               renderInput={(params) => (
-                <TextField {...params} label="Shopper" fullWidth sx={{ mt: 2 }} />
+                <TextField {...params} label="Teacher" fullWidth sx={{ mt: 2 }} />
               )}
             />
           </DialogContent>
