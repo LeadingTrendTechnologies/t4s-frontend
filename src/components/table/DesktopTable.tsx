@@ -9,7 +9,7 @@ import {
   Button,
   Tooltip,
 } from '@mui/material';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ModifyType, Row, TableProps } from 'src/@types/table';
 import useTable, { getComparator } from 'src/hooks/useTable';
 import { ModifyItemTableCell } from './ModifyItemTableCell';
@@ -50,6 +50,13 @@ function applySortFilter<T extends Row>({
   return tableData;
 }
 
+const rowKey = (row: Row, index: number) => {
+  const candidate = row._id ?? row.id ?? row.shopperId ?? row.username;
+  return typeof candidate === 'string' || typeof candidate === 'number'
+    ? `id:${candidate}`
+    : `row-${index}`;
+};
+
 export function DesktopTable<T extends Row = Row>(props: TableProps<T>) {
   const {
     status,
@@ -72,11 +79,15 @@ export function DesktopTable<T extends Row = Row>(props: TableProps<T>) {
 
   const [filterName] = useState('');
 
-  const dataFiltered = applySortFilter({
-    tableData: rows,
-    comparator: getComparator(order, orderBy),
-    filterName,
-  });
+  const dataFiltered = useMemo(
+    () =>
+      applySortFilter({
+        tableData: rows,
+        comparator: getComparator(order, orderBy),
+        filterName,
+      }),
+    [rows, order, orderBy, filterName]
+  );
 
   return (
     <>
@@ -102,7 +113,7 @@ export function DesktopTable<T extends Row = Row>(props: TableProps<T>) {
                       const canDeleteRow = actions ? !!actions.canDelete : canDelete;
 
                       return (
-                      <TableRow key={idx}>
+                      <TableRow key={rowKey(row, idx)}>
                         {props.columns.map((column, columnIdx) => (
                           <TableCell key={column.key ?? columnIdx}>
                             {column.value

@@ -1,11 +1,11 @@
-import { useState, ReactNode } from 'react';
+import { useState, ReactNode, Suspense, lazy } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 // hooks
 import useAuth from '../hooks/useAuth';
-// pages
-import Login from '../pages/login';
 // components
 import LoadingScreen from '../components/LoadingScreen';
+
+const Login = lazy(() => import('../pages/login'));
 
 // ----------------------------------------------------------------------
 
@@ -26,7 +26,11 @@ export default function AuthGuard({ children }: AuthGuardProps) {
     if (pathname !== requestedLocation) {
       setRequestedLocation(pathname);
     }
-    return <Login />;
+    return (
+      <Suspense fallback={<LoadingScreen />}>
+        <Login />
+      </Suspense>
+    );
   }
 
   if (requestedLocation && pathname !== requestedLocation) {

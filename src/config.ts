@@ -8,6 +8,7 @@ import { PATH_DASHBOARD } from './routes/paths';
 export const HOST_API = import.meta.env.VITE_HOST_API_KEY || '';
 export const AWS_API = import.meta.env.VITE_AWS_API || '';
 export const AWS_API_KEY = import.meta.env.VITE_AWS_API_KEY || '';
+export const APPSYNC_GRAPHQL_URL = import.meta.env.VITE_AWS_APPSYNC_GRAPHQL_URL || '';
 
 export const COGNITO_API = {
   userPoolId: import.meta.env.VITE_AWS_COGNITO_USER_POOL_ID,

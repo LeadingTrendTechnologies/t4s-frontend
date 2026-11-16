@@ -12,7 +12,7 @@ import {
 } from '@mui/material';
 import { ResponsiveTable } from 'src/components/table/ResponsiveTable';
 import { Icon } from '@iconify/react';
-import { useEffect, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Row, ResponsiveTableProps, ModifyType } from 'src/@types/table';
 import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
 import { deleteItem, downloadCart } from 'src/api/inventory';
@@ -29,6 +29,7 @@ import { useTranslation } from 'react-i18next';
 import { QueryKey, useInvalidateQueries } from 'src/hooks/useQueryHook';
 import { Item } from 'src/@types/item';
 import { isConnectionError } from 'src/utils/axios';
+import { filterRows } from 'src/utils/filterRows';
 
 const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props} />)(
   ({ theme }) => ({
@@ -54,7 +55,6 @@ function InventoryTable(props: InventoryTableProps) {
   const { t } = useTranslation(['common', 'inventory']);
   const invalidateQueries = useInvalidateQueries([QueryKey.adminInventory, QueryKey.userInventory]);
 
-  const [data, setData] = useState<Item[]>([]);
   const [searchText, setSearchText] = useState<string>(
     props.storageKey ? sessionStorage.getItem(props.storageKey) ?? '' : ''
   );
@@ -62,26 +62,7 @@ function InventoryTable(props: InventoryTableProps) {
   const [downloadingCart, setDownloadingCart] = useState<boolean>(false);
   const [deletedItem, setDeletedItem] = useState<Item>();
   const [confirmButtonLoading, setConfirmButtonLoading] = useState<boolean>(false);
-
-  useEffect(() => {
-    if (searchText) {
-      setData(
-        props.rows.filter((row: Item) => {
-          const rowValues = Object.values(row);
-          for (let index = 0; index < rowValues.length; index++) {
-            if (JSON.stringify(rowValues[index]).toLowerCase().includes(searchText.toLowerCase())) {
-              return true;
-            }
-          }
-
-          return false;
-        })
-      );
-    } else {
-      setData(props.rows);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchText, props.rows]);
+  const data = useMemo(() => filterRows(props.rows, searchText), [props.rows, searchText]);
 
   const onModify = (modifyType: ModifyType, row: Item) => {
     if (modifyType === ModifyType.Delete) {

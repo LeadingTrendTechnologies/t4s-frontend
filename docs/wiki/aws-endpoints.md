@@ -1,15 +1,10 @@
 # Endpoints to move to AWS
 
-The app talks to two hosts.
+Live auth is Cognito. `src/index.tsx` mounts `AuthProvider` from `src/contexts/AwsCognitoContext.tsx`. `src/contexts/JWTContext.tsx` and `src/utils/jwt.ts` are not the login path.
 
-| Client | Base URL | Auth | Defined in |
-| --- | --- | --- | --- |
-| `axiosInstance` | `VITE_HOST_API_KEY` (`HOST_API`) | `Authorization: Bearer <access_token>` after login | `src/utils/axios.ts` |
-| `awsAxiosInstance` | `VITE_AWS_API` (`AWS_API`) | `x-api-key: VITE_AWS_API_KEY` | `src/utils/axios.ts` |
+The live client is the single `axiosInstance` in `src/utils/axios.ts`. Base URL is `VITE_AWS_API`. Every request sends `x-api-key: VITE_AWS_API_KEY`. After login the Cognito access token is also sent as `Authorization: Bearer`. `VITE_HOST_API_KEY` is still in `src/config.ts` and is not used by this client. Screen behavior is in [shared/api.md](shared/api.md).
 
-Login (`src/utils/jwt.ts`) writes the bearer token onto `axiosInstance` only. A call switched to `awsAxiosInstance` keeps the API key and drops the JWT unless that header is added there too.
-
-Paths below are relative to the base URL. “Caller” is the screen that actually invokes the function.
+Paths below are an inventory from the move. Confirm a path in `src/api` before changing a caller. “Caller” is the screen that invoked the function when the row was written.
 
 ## Already on AWS
 
@@ -17,20 +12,22 @@ Paths below are relative to the base URL. “Caller” is the screen that actual
 | --- | --- | --- | --- |
 | GET | `/item/list` | `getInventory` in `src/api/inventory.ts` | Public inventory (`onlyInStock=true`). Admin edit-item dialog (`showAdminFields=true`). |
 
-Optional query params: `onlyInStock`, `location`, `showAdminFields`. Each flag is appended in that order. `location` and `showAdminFields` are prefixed with `&`, so a request that sets either of those without `onlyInStock` produces `/item/list&location=...` instead of `?location=...`.
+Optional query params: `onlyInStock`, `location`, `showAdminFields`. `getInventory` sends them with `URLSearchParams`.
 
 ## Still on the old host
+
+These calls use the same AWS `axiosInstance` as the rest of the app. This heading is the original move list, not a second client.
 
 48 HTTP calls. 45 are used by a screen. 3 are defined and unused.
 
 ### Auth
 
-`src/contexts/JWTContext.tsx`. This is the active auth provider (`src/index.tsx`). Cognito exists in `src/contexts/AwsCognitoContext.tsx` and is not wired up.
+Live login is Cognito (`login` on `AwsCognitoContext`). `/login` does not call the routes in this table.
 
 | Method | Path | Function | Body | Response | Caller |
 | --- | --- | --- | --- | --- | --- |
-| POST | `/auth/login` | `login` | `{ username, password }` | `{ access_token }` | Admin login |
-| POST | `/api/account/register` | `register` | `{ email, password, firstName, lastName }` | `{ accessToken, user }` | Exposed on the auth context. No screen calls it. |
+| POST | `/auth/login` | `login` | `{ username, password }` | `{ access_token }` | Not used. Admin login calls Cognito. |
+| POST | `/api/account/register` | `register` | `{ email, password, firstName, lastName }` | `{ accessToken, user }` | Not used. No screen calls it. |
 
 `GET /api/account/my-account` is commented out inside `initialize` and is not a live call.
 
@@ -129,6 +126,8 @@ Update body: `{ oldTransaction, newTransaction }`.
 | POST | `/transaction` | `createTransaction` | Admin transaction details |
 | PUT | `/transaction/:id` | `updateTransaction` | Admin transaction details |
 | DELETE | `/transaction/:transactionId` | `deleteTransaction` | Admin transaction list and transaction details |
+
+Live updates for the admin transaction list are not a REST call. When `VITE_AWS_APPSYNC_GRAPHQL_URL` is set, the list subscribes to AppSync `onTransactionChange`. The API that writes the transaction publishes `publishTransactionChange` with IAM after the save. Contract: [admin-transaction-list.md](pages/admin-transaction-list.md).
 
 ### Shopping
 

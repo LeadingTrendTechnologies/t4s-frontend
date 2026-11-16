@@ -11,7 +11,7 @@ import {
   useTheme,
 } from '@mui/material';
 import { Icon } from '@iconify/react';
-import { useEffect, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ResponsiveTable } from 'src/components/table/ResponsiveTable';
 import { ModifyType, ResponsiveTableProps } from 'src/@types/table';
 import { useNavigate } from 'react-router';
@@ -23,6 +23,7 @@ import RenderComponent from 'src/components/RenderComponent';
 import TableWithSearchLoadingScreen from 'src/components/loadingScreens/TableWithSearchLoadingScreen';
 import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
 import { getApiErrorMessage, isConnectionError } from 'src/utils/axios';
+import { filterRows } from 'src/utils/filterRows';
 import { ModifyItemProvider } from 'src/contexts/ModifyItemContext';
 import { SchoolMobileRow } from './SchoolMobileRow';
 
@@ -42,24 +43,10 @@ export function SchoolTable(props: ResponsiveTableProps<School>) {
     QueryKey.schools,
   ]);
 
-  const [data, setData] = useState<School[]>([]);
   const [searchText, setSearchText] = useState('');
   const [deleteId, setDeleteId] = useState('');
   const [confirmButtonLoading, setConfirmButtonLoading] = useState(false);
-
-  useEffect(() => {
-    if (!searchText) {
-      setData(props.rows);
-      return;
-    }
-
-    const query = searchText.toLowerCase();
-    setData(
-      props.rows.filter((row) =>
-        Object.values(row).some((value) => JSON.stringify(value).toLowerCase().includes(query))
-      )
-    );
-  }, [searchText, props.rows]);
+  const data = useMemo(() => filterRows(props.rows, searchText), [props.rows, searchText]);
 
   const onModify = (modifyType: ModifyType, item: School) => {
     if (modifyType === ModifyType.Edit) {

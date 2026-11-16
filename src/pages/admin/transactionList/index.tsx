@@ -7,6 +7,7 @@ import { PATH_DASHBOARD } from 'src/routes/paths';
 import { Link as RouterLink } from 'react-router-dom';
 import { Transaction } from 'src/@types/transactions';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
+import { useTransactionSubscription } from 'src/hooks/useTransactionSubscription';
 import { getTransactions } from 'src/api/transactions';
 import appIcons from 'src/appIcons';
 import { Status } from '../../../components/RenderComponent';
@@ -14,6 +15,7 @@ import { TransactionTable } from './components/TransactionTable';
 
 const TransactionList = () => {
   const { themeStretch } = useSettings();
+  useTransactionSubscription();
 
   const {
     data: transactions = [],

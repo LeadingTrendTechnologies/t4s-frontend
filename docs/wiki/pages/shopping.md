@@ -1,0 +1,37 @@
+# Shop
+
+- Route: `/shop`
+- Entry: `src/pages/public/shopping/index.tsx`
+- Layout / guard: `MainLayout`. Footer is hidden. `ShoppingProvider` wraps the router in `src/App.tsx`.
+
+## What it does
+
+Teacher checkout. On mount it deletes `storageKeys.checkoutInfo` so a finished trip does not linger.
+
+No `shopper` on `ShoppingContext` renders `GetShoppersInfo` (reservation code, or a form to type teacher info). `GetShoppersInfo` prefetches the shopping bundle. A shopper lazy-loads `ShoppingContainer`, which starts the countdown and shows either the bin scanner or the cart.
+
+## Files
+
+- `components/GetShoppersInfo.tsx` — toggles code entry vs `ShopperInfoForm`.
+- `components/InputReservationNumber.tsx` — four-character code, `getShopper`, then `setShopper` and opens the scanner.
+- `components/ShoppingContainer.tsx` — scanner vs cart. Expired timer shows a persistent error snackbar (`CHECKOUT_TIME_MESSAGE`).
+- `components/scanningBin/ScanBin.tsx` — QR or manual bin. `getInventory({ location, onlyInStock: true })`.
+- `components/cart/CartDisplay.tsx` — checkout.
+- `loadShoppingContainer.ts` — lazy import and prefetch.
+- Context: `src/contexts/ShoppingContext.tsx`. Shopper, cart, and timer are persisted with `src/constants/storageKeys.ts`.
+
+## Data
+
+- `getShopper` (`src/api/shopper.ts`) for the code lookup.
+- `getInventory` for a scanned location.
+- `checkout` (`POST /shopping/checkout` in `src/api/shopping.ts`). On success, `CartDisplay` stores `checkoutInfo` and replaces the route with `/checkout-success`.
+
+## Constraints
+
+The public mobile menu reads `timer`, `toggleScanner`, and `showScanner` from this context (`src/layouts/main/MenuMobile.tsx`). Clearing shopper state also changes that header.
+
+## Touch also
+
+- [checkout-success.md](checkout-success.md)
+- [public-inventory.md](public-inventory.md)
+- [../shared/routing.md](../shared/routing.md)

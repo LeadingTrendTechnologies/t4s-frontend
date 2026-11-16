@@ -4,10 +4,7 @@ import FullCalendar, { EventClickArg, EventDropArg } from '@fullcalendar/react';
 import { Card, Container, Stack, StackProps, styled } from '@mui/material';
 import React, { FC, useEffect, useRef, useState } from 'react';
 import { CalendarView, Event } from 'src/@types/calendar';
-import listPlugin from '@fullcalendar/list';
 import dayGridPlugin from '@fullcalendar/daygrid';
-import timeGridPlugin from '@fullcalendar/timegrid';
-import timelinePlugin from '@fullcalendar/timeline';
 import interactionPlugin from '@fullcalendar/interaction';
 import { useNavigate } from 'react-router';
 import { PATH_DASHBOARD, PATH_PAGE } from 'src/routes/paths';
@@ -143,13 +140,7 @@ export const DesktopCalendar: FC<DesktopCalendarProps> = (props) => {
               eventClick={handleSelectEvent}
               // eventResize={handleResizeEvent}
               height={720}
-              plugins={[
-                listPlugin,
-                dayGridPlugin,
-                timelinePlugin,
-                timeGridPlugin,
-                interactionPlugin,
-              ]}
+              plugins={[dayGridPlugin, interactionPlugin]}
             />
           </CalendarStyle>
         </Card>

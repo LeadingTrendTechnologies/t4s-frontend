@@ -1,0 +1,16 @@
+---
+description: Read the page wiki before editing app code, and update that wiki after the change
+alwaysApply: true
+---
+
+# Page wikis
+
+Before editing application code, read [docs/wiki/README.md](docs/wiki/README.md). Then open only the note whose route or source path matches the files you are about to change. Do not open the other page notes.
+
+Use the note as a map to the entry file, data calls, and related screens. Confirm the details in source. If the note and the code disagree, the code wins, and fixing the note is part of the same change.
+
+After the change, update that note when behavior, files, routes, data calls, or constraints changed. Update [docs/wiki/README.md](docs/wiki/README.md) only when a route, entry file, or wiki path is added, removed, or renamed.
+
+Keep a page note to the existing sections: route, entry, layout and guard, what it does, files, data, constraints, and touch also.
+
+Example: a change to the public shop flow starts at `docs/wiki/README.md`, then `docs/wiki/pages/shopping.md`, then the source. Afterward, update `docs/wiki/pages/shopping.md` if the flow, files, or API calls changed.
