@@ -9,7 +9,7 @@ import { ProgressBarStyle } from './components/ProgressBar';
 import NotistackProvider from './components/NotistackProvider';
 import ThemeColorPresets from './components/ThemeColorPresets';
 import MotionLazyContainer from './components/animate/MotionLazyContainer';
-import { QueryClient, QueryClientProvider } from 'react-query';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { isConnectionError } from 'src/utils/axios';
 import { ShoppingProvider } from './contexts/ShoppingContext';
 import { Suspense } from 'react';

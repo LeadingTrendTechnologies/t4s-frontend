@@ -1,6 +1,6 @@
 // @mui
 import { styled } from '@mui/material/styles';
-import { List, Box, ListSubheader } from '@mui/material';
+import { List, Box, ListSubheader, ListSubheaderProps } from '@mui/material';
 // type
 import { NavSectionProps } from '../type';
 //
@@ -8,7 +8,7 @@ import { NavListRoot } from './NavList';
 
 // ----------------------------------------------------------------------
 
-export const ListSubheaderStyle = styled((props) => (
+export const ListSubheaderStyle = styled((props: ListSubheaderProps) => (
   <ListSubheader disableSticky disableGutters {...props} />
 ))(({ theme }) => ({
   ...theme.typography.overline,

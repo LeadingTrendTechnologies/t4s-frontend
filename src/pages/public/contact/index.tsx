@@ -82,7 +82,7 @@ export default function Contact() {
             </>
           }
           subtitle={
-            <Grid item sx={{ color: 'common.white' }}>
+            <Grid sx={{ color: 'common.white' }}>
               <m.div variants={varFade().inRight}>
                 <Typography variant="body1">
                   <a
@@ -108,7 +108,7 @@ export default function Contact() {
 
         <Container sx={{ my: 10 }}>
           <Grid container spacing={10}>
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <ContactForm
                 title={
                   <Typography component='h2' variant="h3">
@@ -122,7 +122,7 @@ export default function Contact() {
                 }
               />
             </Grid>
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <DeferredContactMap />
             </Grid>
           </Grid>

@@ -1,5 +1,5 @@
 import { act, render } from '@testing-library/react';
-import { QueryClient, QueryClientProvider } from 'react-query';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Transaction } from 'src/@types/transactions';
 import { TransactionChange } from 'src/api/applyTransactionChange';
 import { QueryKey } from 'src/hooks/useQueryHook';
@@ -81,7 +81,7 @@ describe('useTransactionSubscription', () => {
       onChange()({ type: 'CREATED', transactionId: 'a', transaction: created });
     });
 
-    expect(client.getQueryData(QueryKey.getTransactions)).toEqual([created]);
+    expect(client.getQueryData([QueryKey.getTransactions])).toEqual([created]);
   });
 
   it('useTransactionSubscription_unmount_closesTheSocket', () => {

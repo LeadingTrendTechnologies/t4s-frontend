@@ -1,5 +1,5 @@
 import { Box, Button, Container, Grid, styled, Typography } from '@mui/material';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Header } from 'src/components/Header';
 import { TextAnimate, varFade } from 'src/components/animate';
 import { getEvent } from 'src/api/events';
@@ -36,13 +36,14 @@ const ReserveSpot = () => {
   const [spotsList, setSpotsList] = useState<AvailableSpots>({});
 
   const { data } = useGetData<Event>(`${QueryKey.event}/${params.eventId}`, () =>
-    getEvent({ id: params.eventId || '' }),
-    {
-      onSuccess: (data: Event) => {
-        setSpotsList(data?.availableSpots ?? {} as AvailableSpots);
-      },
-    }
+    getEvent({ id: params.eventId || '' })
   );
+
+  useEffect(() => {
+    if (data) {
+      setSpotsList(data.availableSpots ?? ({} as AvailableSpots));
+    }
+  }, [data]);
 
   const makeReservation = async (user: Shopper | null, selectedTime: string): Promise<string> => {
     if (user) {

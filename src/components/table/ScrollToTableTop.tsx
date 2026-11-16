@@ -16,7 +16,7 @@ type Placement = {
 };
 
 type Props = {
-  tableRef: RefObject<HTMLElement>;
+  tableRef: RefObject<HTMLElement | null>;
 };
 
 function smoothScrollTo(target: number, frameRef: { current: number }) {

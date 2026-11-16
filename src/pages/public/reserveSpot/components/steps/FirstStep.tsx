@@ -88,11 +88,15 @@ export const FirstStep: FC<FirstStepProps> = (props) => {
       <Grid sx={{ mt: 4 }}>
         <InfoContainer
           container
-          sx={{ mb: 4 }}
-          flexDirection="column"
-          alignContent={showInputInfo ? 'flex-start' : 'center'}
+          sx={{
+            mb: 4,
+            flexDirection: 'column',
+            alignContent: showInputInfo ? 'flex-start' : 'center',
+          }}
         >
-          <Typography textAlign={showInputInfo ? 'start' : 'center'} variant="h6">
+          <Typography variant="h6" sx={{
+            textAlign: showInputInfo ? 'start' : 'center'
+          }}>
             {t(
               `reservation:reserveSpot.firstStep.${showInputInfo ? 'inputInfo' : 'inputCode'}.title`
             )}
@@ -117,10 +121,14 @@ export const FirstStep: FC<FirstStepProps> = (props) => {
         </InfoContainer>
         <Grid
           container
-          justifyContent={showInputInfo ? 'flex-start' : 'center'}
-          sx={{ mb: 2, mt: isMobile ? 1 : 0 }}
-        >
-          <Typography variant="subtitle2" textAlign="center">
+          sx={{
+            justifyContent: showInputInfo ? 'flex-start' : 'center',
+            mb: 2,
+            mt: isMobile ? 1 : 0
+          }}>
+          <Typography variant="subtitle2" sx={{
+            textAlign: "center"
+          }}>
             {t(
               `reservation:reserveSpot.firstStep.${
                 showInputInfo ? 'inputInfo' : 'inputCode'

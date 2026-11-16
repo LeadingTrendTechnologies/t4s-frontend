@@ -19,7 +19,7 @@ Cognito accounts: first name, last name, username, groups. "New Admin" shows onl
 
 ## Constraints
 
-Who can create, edit, or delete is `useAccountPermissions`, not `usePermissions`. Owner is not in the assignable list for the New button's gate; Owner still gets Chairman, Co-Chairman, and Director. See [../shared/permissions.md](../shared/permissions.md).
+Who can create, edit, or delete is `useAccountPermissions`, not `usePermissions`. Owner is not in the assignable list for the New button's gate; Owner still gets Chairman, Co-Chairman, and Director. See [../shared/permissions.md](../shared/permissions.md). Search is hidden when the account list has no rows.
 
 ## Touch also
 

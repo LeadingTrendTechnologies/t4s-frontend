@@ -41,7 +41,9 @@ export default function ComingSoon() {
       <RootStyle>
         <Container>
           <Box sx={{ maxWidth: 480, margin: 'auto', textAlign: 'center' }}>
-            <Typography variant="h3" paragraph>
+            <Typography variant="h3" sx={{
+              marginBottom: "16px"
+            }}>
               Coming Soon!
             </Typography>
             <Typography sx={{ color: 'text.secondary' }}>
@@ -81,19 +83,23 @@ export default function ComingSoon() {
             <InputStyle
               fullWidth
               placeholder="Enter your email"
-              InputProps={{
-                endAdornment: (
-                  <InputAdornment position="end">
-                    <Button variant="contained" size="large">
-                      Notify Me
-                    </Button>
-                  </InputAdornment>
-                ),
+              slotProps={{
+                input: {
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <Button variant="contained" size="large">
+                        Notify Me
+                      </Button>
+                    </InputAdornment>
+                  ),
+                },
               }}
               sx={{ my: 5, '& .MuiOutlinedInput-root': { pr: 0.5 } }}
             />
 
-            <Stack alignItems="center">
+            <Stack sx={{
+              alignItems: "center"
+            }}>
               <SocialsButton size="large" initialColor />
             </Stack>
           </Box>

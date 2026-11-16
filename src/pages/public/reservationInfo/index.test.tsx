@@ -1,11 +1,10 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import { HelmetProvider } from 'react-helmet-async';
-import { QueryClient, QueryClientProvider } from 'react-query';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { ShopperReservation, ShopperReservationsResponse } from 'src/@types/shopper';
 import { getShopperReservations } from 'src/api/shopper';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
-import { routerFuture } from 'src/test/routerFuture';
 import ThemeProvider from 'src/theme';
 import { vi } from 'vitest';
 import 'src/test/registerMocks';
@@ -79,7 +78,7 @@ const renderReservationInfo = (shopperId = 'shopper-1') => {
   return render(
     <QueryClientProvider client={queryClient}>
       <MemoryRouter
-        future={routerFuture}
+
         initialEntries={[hasShopperId ? `/shopper-reservations/${shopperId}` : '/']}
       >
         <HelmetProvider>

@@ -13,7 +13,7 @@ export default function Chip(theme: Theme) {
 
       styleOverrides: {
         colorDefault: {
-          '& .MuiChip-avatarMedium, .MuiChip-avatarSmall': {
+          "&.MuiChip-sizeMedium > .MuiChip-avatar, .MuiChip-avatarSmall": {
             color: theme.palette.text.secondary,
           },
         },

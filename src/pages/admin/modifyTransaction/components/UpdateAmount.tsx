@@ -14,7 +14,11 @@ interface UpdateAmountProps {
 export const UpdateAmount: FC<UpdateAmountProps> = (props) => {
   const { decreaseAmount, increaseAmount, amount, onChange, error } = props;
   return (
-    <Grid display="flex" alignItems="center">
+    <Grid
+      sx={{
+        display: "flex",
+        alignItems: "center"
+      }}>
       <Button sx={{ mr: -1, minWidth: 'auto' }} onClick={decreaseAmount}>
         <Iconify
           color="black"
@@ -34,13 +38,15 @@ export const UpdateAmount: FC<UpdateAmountProps> = (props) => {
         value={amount}
         onChange={onChange}
         placeholder="0"
-        inputProps={{
-          type: 'number',
-          min: 0,
-          style: { textAlign: 'center' },
-        }}
         error={!!error}
         helperText={error}
+        slotProps={{
+          htmlInput: {
+            type: 'number',
+            min: 0,
+            style: { textAlign: 'center' },
+          }
+        }}
       />
       <Button sx={{ ml: -1, minWidth: 'auto' }} onClick={increaseAmount}>
         <Iconify

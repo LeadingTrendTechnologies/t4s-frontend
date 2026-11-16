@@ -1,6 +1,6 @@
 import * as Yup from 'yup';
 import { useSnackbar } from 'notistack';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -105,7 +105,7 @@ export default function ProductNewEditForm({ isEdit, currentProduct, isLoading }
   }, [locations]);
 
   const methods = useForm<AdminInputItem>({
-    resolver: yupResolver(NewProductSchema),
+    resolver: yupResolver(NewProductSchema) as any,
     defaultValues,
   });
 
@@ -270,16 +270,15 @@ export default function ProductNewEditForm({ isEdit, currentProduct, isLoading }
       <AddNewBinDialog open={openNewBinDialog} onCancel={onCancelUpdate} onSave={onModifyAmount} />
       <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
         <Grid container spacing={3}>
-          <Grid item xs={12} md={8}>
+          <Grid size={{ xs: 12, md: 8 }}>
             {isEdit && (
               <Grid
-                sx={{
-                  pb: 3,
-                  mt: -7.5,
-                }}
                 container
-                justifyContent="end"
-              >
+                sx={{
+                  justifyContent: "end",
+                  pb: 3,
+                  mt: -7.5
+                }}>
                 <Button
                   variant="contained"
                   color="secondary"
@@ -319,7 +318,7 @@ export default function ProductNewEditForm({ isEdit, currentProduct, isLoading }
             </Card>
           </Grid>
 
-          <Grid item xs={12} md={4}>
+          <Grid size={{ xs: 12, md: 4 }}>
             <Stack spacing={3}>
               <Card sx={{ p: 3 }}>
                 {isLoading ? (
@@ -328,7 +327,12 @@ export default function ProductNewEditForm({ isEdit, currentProduct, isLoading }
                   </Grid>
                 ) : (
                   <>
-                    <Stack direction="row" justifyContent="space-between" alignItems="center">
+                    <Stack
+                      direction="row"
+                      sx={{
+                        justifyContent: "space-between",
+                        alignItems: "center"
+                      }}>
                       <Typography variant="h6" gutterBottom>
                         Location (s)
                       </Typography>
@@ -345,13 +349,20 @@ export default function ProductNewEditForm({ isEdit, currentProduct, isLoading }
                         {Object.entries(locations).map((location) => (
                           <Stack
                             spacing={1}
-                            mt={1}
                             direction="row"
-                            justifyContent="space-between"
-                            alignItems="center"
                             key={location[0]}
-                          >
-                            <Stack spacing={1} mt={1} direction="row" alignItems="center">
+                            sx={{
+                              mt: 1,
+                              justifyContent: "space-between",
+                              alignItems: "center"
+                            }}>
+                            <Stack
+                              spacing={1}
+                              direction="row"
+                              sx={{
+                                mt: 1,
+                                alignItems: "center"
+                              }}>
                               <Typography>{`${location[0]} (${location[1]})`}</Typography>
                               <ButtonGroup>
                                 <Tooltip title="Add Amount">
@@ -397,10 +408,12 @@ export default function ProductNewEditForm({ isEdit, currentProduct, isLoading }
                     <Skeleton sx={{ width: '100%', height: 400 }} />
                   </Grid>
                 ) : (
-                  <Stack spacing={3} mb={2}>
+                  <Stack spacing={3} sx={{
+                    mb: 2
+                  }}>
                     <RHFTextField
                       name="limit"
-                      InputLabelProps={{ shrink: true }}
+                      slotProps={{ inputLabel: { shrink: true } }}
                       placeholder="0"
                       label="Limit"
                       type="number"
@@ -410,17 +423,19 @@ export default function ProductNewEditForm({ isEdit, currentProduct, isLoading }
                       name="retail"
                       label="Retail"
                       placeholder="0.00"
-                      InputLabelProps={{ shrink: true }}
-                      InputProps={{
-                        startAdornment: <InputAdornment position="start">$</InputAdornment>,
-                        type: 'number',
+                      slotProps={{
+                        inputLabel: { shrink: true },
+                        input: {
+                          startAdornment: <InputAdornment position="start">$</InputAdornment>,
+                          type: 'number',
+                        },
                       }}
                     />
 
                     <RHFTextField
                       name="minimum"
                       placeholder="0"
-                      InputLabelProps={{ shrink: true }}
+                      slotProps={{ inputLabel: { shrink: true } }}
                       label="Minimum Amount in Locations"
                       type="number"
                     />

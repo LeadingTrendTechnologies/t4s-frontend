@@ -26,11 +26,12 @@ export const MobileInventoryRow: FC<MobileInventoryRowProps> = ({
     >
       <Grid
         container
-        justifyContent="space-between"
-        alignItems="center"
         wrap="nowrap"
-        sx={{ p: 3 }}
-      >
+        sx={{
+          justifyContent: "space-between",
+          alignItems: "center",
+          p: 3
+        }}>
         <Grid>
           <Typography variant="caption">Limit: {row.limit}</Typography>
           <Typography component="p" variant="h6" sx={{ mr: 2 }}>

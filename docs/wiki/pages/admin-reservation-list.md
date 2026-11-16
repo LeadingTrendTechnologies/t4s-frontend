@@ -20,7 +20,7 @@ Reservations for one event. The event defaults to the first returned event, or s
 
 ## Constraints
 
-`staleTime: Infinity` means switching back to an event does not refetch until delete calls `refetchReservations` or the query is invalidated. Public reservation editing uses the same event reservation APIs from `/shopper-reservations/:id`.
+`staleTime: Infinity` means switching back to an event does not refetch until delete calls `refetchReservations` or the query is invalidated. Public reservation editing uses the same event reservation APIs from `/shopper-reservations/:id`. Search is hidden when the selected event has no reservations. While events or that event's reservations are loading, the shared table keeps its column headers and shows skeleton rows in the body. Every list that uses that table does the same while its status is loading.
 
 ## Touch also
 

@@ -59,19 +59,21 @@ const PasswordField = ({ name, label, show, onToggle }: PasswordFieldProps) => (
     name={name}
     label={label}
     type={show ? 'text' : 'password'}
-    InputProps={{
-      endAdornment: (
-        <InputAdornment position="end">
-          <IconButton
-            onClick={onToggle}
-            edge="end"
-            aria-label={show ? 'Hide password' : 'Show password'}
-          >
-            <Iconify icon={show ? appIcons.eye : appIcons.eyeOff} />
-          </IconButton>
-        </InputAdornment>
-      ),
-      autoCapitalize: 'none',
+    slotProps={{
+      htmlInput: { autoCapitalize: 'none' },
+      input: {
+        endAdornment: (
+          <InputAdornment position="end">
+            <IconButton
+              onClick={onToggle}
+              edge="end"
+              aria-label={show ? 'Hide password' : 'Show password'}
+            >
+              <Iconify icon={show ? appIcons.eye : appIcons.eyeOff} />
+            </IconButton>
+          </InputAdornment>
+        ),
+      },
     }}
   />
 );

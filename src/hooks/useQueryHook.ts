@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback } from 'react';
 
 export enum QueryKey {
@@ -24,12 +24,24 @@ export enum QueryKey {
   accounts = 'accounts',
 }
 
-export const useGetData = <T>(key: any, api: (params?: any) => any, settings?: any) =>
-  useQuery<T>(key, api, {
+const toQueryKey = (key: unknown) => (Array.isArray(key) ? key : [key]);
+
+const asLoadingStatus = (status: string) => (status === 'pending' ? 'loading' : status);
+
+export const useGetData = <T>(key: any, api: (params?: any) => any, settings?: any) => {
+  const query = useQuery<T>({
+    queryKey: toQueryKey(key),
+    queryFn: () => api(),
     refetchOnWindowFocus: false,
     refetchOnMount: false,
     ...settings,
   });
+
+  return {
+    ...query,
+    status: asLoadingStatus(query.status),
+  };
+};
 
 interface MutateDataProps<T extends object> {
   id?: string;
@@ -41,9 +53,7 @@ export const useInvalidateQueries = (invalidateKey?: QueryKey[]) => {
   return useCallback(async () => {
     if (invalidateKey) {
       for (const key of invalidateKey) {
-        // String keys and [key, ...] query keys are matched separately in react-query v3.
-        await queryClient.invalidateQueries(key, { refetchInactive: true });
-        await queryClient.invalidateQueries([key], { refetchInactive: true });
+        await queryClient.invalidateQueries({ queryKey: [key], refetchType: 'all' });
       }
     }
   }, [queryClient, invalidateKey]);
@@ -56,19 +66,23 @@ export const useMutateData = <T extends object>(
 ) => {
   const invalidateQueries = useInvalidateQueries(invalidateKey);
 
-  return useMutation(
-    async (data: MutateDataProps<T>) => {
+  const mutation = useMutation({
+    ...options,
+    mutationFn: async (data: MutateDataProps<T>) => {
       if (data.id) {
         return api(data.id, data.data);
       }
       return api(data.data);
     },
-    {
-      ...options,
-      onSuccess: async () => {
-        await invalidateQueries();
-        options?.onSuccess?.();
-      },
-    }
-  );
+    onSuccess: async (...args: unknown[]) => {
+      await invalidateQueries();
+      await options?.onSuccess?.(...args);
+    },
+  });
+
+  return {
+    ...mutation,
+    isLoading: mutation.isPending,
+    status: asLoadingStatus(mutation.status),
+  };
 };

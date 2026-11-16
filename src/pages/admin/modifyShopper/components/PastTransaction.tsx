@@ -23,14 +23,14 @@ export const PastTransaction: FC<PastTransactionProps> = ({ transaction }) => {
       </AccordionSummary>
       <AccordionDetails>
         <Grid container>
-          <Grid item xs={12} sm={6}>
+          <Grid size={{ xs: 12, sm: 6 }}>
             {firstHalf.map((item: TransactionItem) => (
               <Typography sx={{ my: 1 }} key={item._id}>
                 {item.name} x{item.quantity}
               </Typography>
             ))}
           </Grid>
-          <Grid item xs={12} sm={6}>
+          <Grid size={{ xs: 12, sm: 6 }}>
             {secondHalf.map((item) => (
               <Typography sx={{ my: 1 }} key={item._id}>
                 {item.name} x{item.quantity}

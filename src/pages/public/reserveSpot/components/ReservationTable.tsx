@@ -1,12 +1,12 @@
 import styled from '@emotion/styled';
 import {
+  Box,
   StackProps,
   Container,
   Card,
   useMediaQuery,
   useTheme,
   Stack,
-  Grid,
   InputAdornment,
   Skeleton,
   TextField,
@@ -51,40 +51,50 @@ export const ReservationTable: FC<ReservationTableProps> = (props) => {
     <Container disableGutters={isMobile}>
       <ContentStyle>
         <Card variant="outlined" sx={{ borderRadius: isMobile ? 0 : '6px' }}>
-          <Grid
-            container
+          <Box
             sx={{
               mt: 3,
               px: 3,
               pb: 3,
               borderBottom: isMobile ? 'thin solid rgba(0, 0, 0, 0.12)' : '',
             }}
-            justifyContent="flex-start"
           >
             {!props.isLoading ? (
-              <Grid container justifyContent="space-between">
+              <Stack
+                direction={isMobile ? 'column' : 'row'}
+                spacing={2}
+                sx={{
+                  justifyContent: props.rows.length > 0 ? 'space-between' : 'flex-end',
+                  alignItems: isMobile ? 'stretch' : 'center',
+                  width: '100%',
+                }}
+              >
+                {props.rows.length > 0 && (
                 <TextField
                   fullWidth={isMobile}
                   label="Search"
                   sx={{ width: isMobile ? '100%' : '400px' }}
                   onChange={(e) => setSearchText(e.target.value)}
                   value={searchText}
-                  InputProps={{
-                    endAdornment: (
-                      <InputAdornment position="end">
-                        {searchText && (
-                          <Icon
-                            icon="bi:x-lg"
-                            width={20}
-                            style={{ marginRight: '0.5rem' }}
-                            onClick={() => setSearchText('')}
-                          />
-                        )}
-                        <Icon icon="ant-design:search-outlined" width={25} />
-                      </InputAdornment>
-                    ),
+                  slotProps={{
+                    input: {
+                      endAdornment: (
+                        <InputAdornment position="end">
+                          {searchText && (
+                            <Icon
+                              icon="bi:x-lg"
+                              width={20}
+                              style={{ marginRight: '0.5rem' }}
+                              onClick={() => setSearchText('')}
+                            />
+                          )}
+                          <Icon icon="ant-design:search-outlined" width={25} />
+                        </InputAdornment>
+                      ),
+                    }
                   }}
                 />
+                )}
                 <Tooltip
                   title="No Upcoming Events"
                   disableHoverListener={!!props.events}
@@ -96,7 +106,7 @@ export const ReservationTable: FC<ReservationTableProps> = (props) => {
                     <TextField
                       value={props.selectedEvent}
                       select
-                      sx={{ width: isMobile ? '100%' : '400px', mt: isMobile ? 3 : 0 }}
+                      sx={{ width: isMobile ? '100%' : '400px' }}
                       onChange={handleChange}
                       disabled={!props.events}
                     >
@@ -111,16 +121,18 @@ export const ReservationTable: FC<ReservationTableProps> = (props) => {
                       ))}
                     </TextField>
                   ) : (
-                    <Grid item style={{ display: 'flex', alignItems: 'center' }} sx={{ mt: isMobile ? 2 : 0 }}>
-                      <Typography variant="h5">
-                        No Upcoming Events
-                      </Typography>
-                    </Grid>
+                    <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                      <Typography variant="h5">No Upcoming Events</Typography>
+                    </Box>
                   )}
                 </Tooltip>
-              </Grid>
+              </Stack>
             ) : (
-              <Grid container justifyContent="space-between">
+              <Stack
+                direction={isMobile ? 'column' : 'row'}
+                spacing={2}
+                sx={{ justifyContent: 'space-between', width: '100%' }}
+              >
                 <Skeleton
                   animation="pulse"
                   variant="rectangular"
@@ -133,11 +145,11 @@ export const ReservationTable: FC<ReservationTableProps> = (props) => {
                   variant="rectangular"
                   width={isMobile ? '100%' : '400px'}
                   height={55}
-                  sx={{ borderRadius: '6px', mt: isMobile ? 3 : 0 }}
+                  sx={{ borderRadius: '6px' }}
                 />
-              </Grid>
+              </Stack>
             )}
-          </Grid>
+          </Box>
 
           <ResponsiveTable<EventReservation> {...props} rows={rows} />
         </Card>

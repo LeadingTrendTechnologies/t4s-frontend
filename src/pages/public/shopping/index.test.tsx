@@ -8,8 +8,16 @@ import { buildShopper } from 'src/test/shoppingFixtures';
 import { vi } from 'vitest';
 import Shopping from './index';
 
-vi.mock('react-qr-reader', () => ({
-  default: () => <div data-testid="qr-reader" />,
+vi.mock('html5-qrcode', () => ({
+  Html5Qrcode: class {
+    start() {
+      return Promise.resolve();
+    }
+
+    stop() {
+      return Promise.resolve();
+    }
+  },
 }));
 
 const renderShoppingPage = () =>

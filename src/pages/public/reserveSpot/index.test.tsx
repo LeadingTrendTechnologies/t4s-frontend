@@ -7,7 +7,6 @@ import { Shopper } from 'src/@types/shopping';
 import { getEvent } from 'src/api/events';
 import { createReservation } from 'src/api/reservation';
 import { useGetData } from 'src/hooks/useQueryHook';
-import { routerFuture } from 'src/test/routerFuture';
 import { buildShopper } from 'src/test/shoppingFixtures';
 import ThemeProvider from 'src/theme';
 import { vi } from 'vitest';
@@ -82,10 +81,7 @@ const renderReserveSpot = (eventId = 'event-1') => {
   const hasEventId = eventId !== '';
 
   return render(
-    <MemoryRouter
-      future={routerFuture}
-      initialEntries={[hasEventId ? `/reserve/${eventId}` : '/']}
-    >
+    <MemoryRouter initialEntries={[hasEventId ? `/reserve/${eventId}` : '/']}>
       <HelmetProvider>
         <ThemeProvider>
           <Routes>
@@ -104,14 +100,6 @@ const currentForm = () => {
   }
 
   return harness.latestProps;
-};
-
-const querySuccess = () => {
-  const settings = vi.mocked(useGetData).mock.calls[0][2] as {
-    onSuccess: (loadedEvent: Event) => void;
-  };
-
-  return settings.onSuccess;
 };
 
 describe('ReserveSpot', () => {
@@ -190,11 +178,7 @@ describe('ReserveSpot', () => {
     mockEventQuery(buildEvent());
     renderReserveSpot('event-1');
 
-    expect(useGetData).toHaveBeenCalledWith(
-      'event/event-1',
-      expect.any(Function),
-      expect.objectContaining({ onSuccess: expect.any(Function) })
-    );
+    expect(useGetData).toHaveBeenCalledWith('event/event-1', expect.any(Function));
 
     const queryFn = vi.mocked(useGetData).mock.calls[0][1] as () => Promise<unknown>;
     await queryFn();
@@ -207,11 +191,7 @@ describe('ReserveSpot', () => {
     renderReserveSpot('');
 
     // NOTE: current behavior may be a bug — a missing eventId is stringified into the query key
-    expect(useGetData).toHaveBeenCalledWith(
-      'event/undefined',
-      expect.any(Function),
-      expect.objectContaining({ onSuccess: expect.any(Function) })
-    );
+    expect(useGetData).toHaveBeenCalledWith('event/undefined', expect.any(Function));
 
     const queryFn = vi.mocked(useGetData).mock.calls[0][1] as () => Promise<unknown>;
     await queryFn();
@@ -219,30 +199,21 @@ describe('ReserveSpot', () => {
     expect(getEvent).toHaveBeenCalledWith({ id: '' });
   });
 
-  it('ReserveSpot_availableSpotsLoaded_passesSpotsToForm', () => {
+  it('ReserveSpot_availableSpotsLoaded_passesSpotsToForm', async () => {
     const event = buildEvent({ availableSpots: { '10:00 AM': 8 } });
     mockEventQuery(event);
     renderReserveSpot();
 
-    expect(screen.getByTestId('make-reservation').textContent).toBe('');
-
-    act(() => {
-      querySuccess()(event);
-    });
-
-    expect(screen.getByTestId('make-reservation').textContent).toBe('10:00 AM');
+    await waitFor(() =>
+      expect(screen.getByTestId('make-reservation').textContent).toBe('10:00 AM')
+    );
   });
 
-  it('ReserveSpot_missingAvailableSpots_passesEmptySpots', () => {
-    const event = buildEvent();
-    mockEventQuery(event);
+  it('ReserveSpot_missingAvailableSpots_passesEmptySpots', async () => {
+    mockEventQuery(buildEvent());
     renderReserveSpot();
 
-    act(() => {
-      querySuccess()(event);
-    });
-
-    expect(screen.getByTestId('make-reservation').textContent).toBe('');
+    await waitFor(() => expect(screen.getByTestId('make-reservation').textContent).toBe(''));
   });
 
   it('ReserveSpot_backToEvents_navigatesToReservation', async () => {

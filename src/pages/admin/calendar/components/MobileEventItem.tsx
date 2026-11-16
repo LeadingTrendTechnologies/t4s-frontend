@@ -26,7 +26,13 @@ export const MobileEventItem: FC<MobileEventItemProps> = (props) => {
   };
   return (
     <Grid>
-      <Grid container sx={{ pb: 2 }} wrap="nowrap" justifyContent="space-between">
+      <Grid
+        container
+        wrap="nowrap"
+        sx={{
+          justifyContent: "space-between",
+          pb: 2
+        }}>
         <Grid sx={{ pr: 2 }}>
           <Typography variant="body1">{event.name}</Typography>
           <Typography variant="body2" sx={{ pt: 1 }}>

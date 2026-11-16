@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 // @mui
 import { styled, useTheme } from '@mui/material/styles';
 import { Box, Stack, Drawer } from '@mui/material';
@@ -73,7 +73,12 @@ export default function NavbarVertical({ isOpenSidebar, onCloseSidebar }: Props)
           ...(isCollapse && { alignItems: 'center' }),
         }}
       >
-        <Stack direction="row" alignItems="center" justifyContent="space-between">
+        <Stack
+          direction="row"
+          sx={{
+            alignItems: "center",
+            justifyContent: "space-between"
+          }}>
           <Logo />
           {isDesktop && !isCollapse && (
             <CollapseButton onToggleCollapse={onToggleCollapse} collapseClick={collapseClick} />
@@ -102,7 +107,9 @@ export default function NavbarVertical({ isOpenSidebar, onCloseSidebar }: Props)
         <Drawer
           open={isOpenSidebar}
           onClose={onCloseSidebar}
-          PaperProps={{ sx: { width: NAVBAR.DASHBOARD_WIDTH } }}
+          slotProps={{
+            paper: { sx: { width: NAVBAR.DASHBOARD_WIDTH } }
+          }}
         >
           {renderContent}
         </Drawer>
@@ -114,23 +121,25 @@ export default function NavbarVertical({ isOpenSidebar, onCloseSidebar }: Props)
           variant="persistent"
           onMouseEnter={onHoverEnter}
           onMouseLeave={onHoverLeave}
-          PaperProps={{
-            sx: {
-              width: NAVBAR.DASHBOARD_WIDTH,
-              borderRightStyle: 'dashed',
-              bgcolor: 'background.default',
-              transition: (theme) =>
-                theme.transitions.create('width', {
-                  duration: theme.transitions.duration.standard,
+          slotProps={{
+            paper: {
+              sx: {
+                width: NAVBAR.DASHBOARD_WIDTH,
+                borderRightStyle: 'dashed',
+                bgcolor: 'background.default',
+                transition: (theme) =>
+                  theme.transitions.create('width', {
+                    duration: theme.transitions.duration.standard,
+                  }),
+                ...(isCollapse && {
+                  width: NAVBAR.DASHBOARD_COLLAPSE_WIDTH,
                 }),
-              ...(isCollapse && {
-                width: NAVBAR.DASHBOARD_COLLAPSE_WIDTH,
-              }),
-              ...(collapseHover && {
-                ...cssStyles(theme).bgBlur(),
-                boxShadow: (theme) => theme.customShadows.z24,
-              }),
-            },
+                ...(collapseHover && {
+                  ...cssStyles(theme).bgBlur(),
+                  boxShadow: (theme) => theme.customShadows.z24,
+                }),
+              },
+            }
           }}
         >
           {renderContent}

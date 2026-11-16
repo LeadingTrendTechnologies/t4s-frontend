@@ -32,13 +32,15 @@ export const EventCardList: FC<EventCardListProps> = ({
       <Grid
         container
         spacing={3}
-        justifyContent="center"
         role="status"
         aria-busy="true"
         aria-label={t('reservation:events.loading')}
+        sx={{
+          justifyContent: "center"
+        }}
       >
         {[0, 1, 2].map((item) => (
-          <Grid item xs={12} sm={6} md={4} key={item}>
+          <Grid key={item} size={{ xs: 12, sm: 6, md: 4 }}>
             <Skeleton variant="rectangular" height={180} sx={{ borderRadius: 2 }} />
           </Grid>
         ))}
@@ -48,7 +50,9 @@ export const EventCardList: FC<EventCardListProps> = ({
 
   if (status === Status.error) {
     return (
-      <Typography variant="h6" textAlign="center">
+      <Typography variant="h6" sx={{
+        textAlign: "center"
+      }}>
         {t('reservation:events.error')}
       </Typography>
     );
@@ -58,16 +62,27 @@ export const EventCardList: FC<EventCardListProps> = ({
 
   if (sortedEvents.length === 0) {
     return (
-      <Grid container justifyContent="center">
-        <Grid item xs={12} sm={8} md={6}>
+      <Grid container sx={{
+        justifyContent: "center"
+      }}>
+        <Grid size={{ xs: 12, sm: 8, md: 6 }}>
           <Card variant="outlined" sx={{ boxShadow: 'none' }}>
             <CardContent>
-              <Stack spacing={1} alignItems="center">
-                <Typography variant="h6" textAlign="center">
+              <Stack spacing={1} sx={{
+                alignItems: "center"
+              }}>
+                <Typography variant="h6" sx={{
+                  textAlign: "center"
+                }}>
                   {emptyMessage ?? t('reservation:events.empty')}
                 </Typography>
                 {showEmptyDetail ? (
-                  <Typography variant="body1" textAlign="center" color="text.secondary">
+                  <Typography
+                    variant="body1"
+                    sx={{
+                      textAlign: "center",
+                      color: "text.secondary"
+                    }}>
                     {t('reservation:events.emptyDetail')}
                   </Typography>
                 ) : null}
@@ -80,9 +95,11 @@ export const EventCardList: FC<EventCardListProps> = ({
   }
 
   return (
-    <Grid container spacing={3} justifyContent="center">
+    <Grid container spacing={3} sx={{
+      justifyContent: "center"
+    }}>
       {sortedEvents.map((event) => (
-        <Grid item xs={12} sm={6} md={4} key={event._id}>
+        <Grid key={event._id} size={{ xs: 12, sm: 6, md: 4 }}>
           <EventCard event={event} to={to?.(event)} />
         </Grid>
       ))}

@@ -31,7 +31,12 @@ export default function Login() {
       <RootStyle>
         <Container maxWidth="sm">
           <ContentStyle>
-            <Stack direction="row" alignItems="center" sx={{ mb: 5 }}>
+            <Stack
+              direction="row"
+              sx={{
+                alignItems: "center",
+                mb: 5
+              }}>
               <Box sx={{ flexGrow: 1 }}>
                 <Typography variant="h4" gutterBottom>
                   {t('login:title', { name: t('common:name') })}
@@ -40,16 +45,16 @@ export default function Login() {
               </Box>
 
               <Tooltip title={capitalCase(method)} placement="right">
-                <>
-                  <Box
-                    component="img"
-                    src="/images/logo-small.webp"
-                    alt="Tools 4 Schools logo"
-                    width={160}
-                    height={152}
-                    sx={{ width: 50, height: 'auto', objectFit: 'contain' }}
-                  />
-                </>
+                <Box
+                  component="img"
+                  src="/images/logo-small.webp"
+                  alt="Tools 4 Schools logo"
+                  sx={{
+                    width: 50,
+                    height: 'auto',
+                    objectFit: 'contain',
+                  }}
+                />
               </Tooltip>
             </Stack>
 

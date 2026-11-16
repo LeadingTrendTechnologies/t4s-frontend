@@ -1,11 +1,10 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import { HelmetProvider } from 'react-helmet-async';
-import { QueryClient, QueryClientProvider } from 'react-query';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter } from 'react-router';
 import { Item } from 'src/@types/item';
 import { getInventory } from 'src/api/inventory';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
-import { routerFuture } from 'src/test/routerFuture';
 import { buildItem } from 'src/test/shoppingFixtures';
 import { vi } from 'vitest';
 import 'src/test/registerMocks';
@@ -70,7 +69,7 @@ const renderInventory = () => {
 
   return render(
     <QueryClientProvider client={queryClient}>
-      <MemoryRouter future={routerFuture}>
+      <MemoryRouter>
         <HelmetProvider>
           <Inventory />
         </HelmetProvider>
@@ -173,6 +172,7 @@ describe('Inventory', () => {
 
     expectColumnHeaders();
     expect(screen.getByRole('img', { name: 'No data' })).toBeInTheDocument();
+    expect(screen.queryByRole('textbox', { name: 'common:search' })).not.toBeInTheDocument();
     expect(screen.queryByRole('cell', { name: 'Pencils' })).not.toBeInTheDocument();
   });
 
@@ -184,11 +184,9 @@ describe('Inventory', () => {
     });
     const { container } = renderInventory();
 
-    expect(container.querySelectorAll('.MuiSkeleton-root')).toHaveLength(2);
+    expect(container.querySelectorAll('.MuiSkeleton-root').length).toBeGreaterThan(2);
     expect(screen.queryByRole('textbox', { name: 'common:search' })).not.toBeInTheDocument();
-    expect(
-      screen.queryByRole('columnheader', { name: /^inventory:table.name/ })
-    ).not.toBeInTheDocument();
+    expect(screen.getByRole('columnheader', { name: /^inventory:table.name/ })).toBeInTheDocument();
     expect(screen.queryByText('Pencils')).not.toBeInTheDocument();
   });
 

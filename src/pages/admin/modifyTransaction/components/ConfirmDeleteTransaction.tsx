@@ -16,13 +16,22 @@ export const ConfirmDeleteTransaction: FC<ConfirmDeleteTransactionProps> = ({
   isDeleting,
 }) => (
   <Dialog onClose={onCancel} open={open}>
-    <Grid justifyContent="center">
+    <Grid sx={{
+      justifyContent: "center"
+    }}>
       <DialogTitle sx={{ textAlign: 'center' }}>Delete Transaction</DialogTitle>
       <DialogContent sx={{ mt: 1 }}>
-        <Typography textAlign="center">
+        <Typography sx={{
+          textAlign: "center"
+        }}>
           Are you sure you want to delete this transaction?
         </Typography>
-        <Grid sx={{ mt: 3 }} container justifyContent="center">
+        <Grid
+          container
+          sx={{
+            justifyContent: "center",
+            mt: 3
+          }}>
           <Button onClick={onCancel} variant="contained" sx={{ mr: 3 }}>
             Cancel
           </Button>

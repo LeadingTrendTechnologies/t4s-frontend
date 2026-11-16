@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useQueryClient } from 'react-query';
+import { useQueryClient } from '@tanstack/react-query';
 import { Transaction } from 'src/@types/transactions';
 import { applyTransactionChange } from 'src/api/applyTransactionChange';
 import { getCognitoIdToken, subscribeToTransactions } from 'src/api/transactionSubscription';
@@ -20,7 +20,7 @@ export const useTransactionSubscription = () => {
       graphqlUrl: APPSYNC_GRAPHQL_URL,
       getIdToken: getCognitoIdToken,
       onChange: (change) => {
-        queryClient.setQueryData<Transaction[] | undefined>(QueryKey.getTransactions, (current) =>
+        queryClient.setQueryData<Transaction[] | undefined>([QueryKey.getTransactions], (current) =>
           applyTransactionChange(current, change)
         );
       },

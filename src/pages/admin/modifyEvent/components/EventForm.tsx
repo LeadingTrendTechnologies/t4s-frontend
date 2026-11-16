@@ -1,15 +1,15 @@
 import * as Yup from 'yup';
 
 import { FC, useEffect, useMemo, useState } from 'react';
-import { DateTimePicker, LoadingButton } from '@mui/lab';
-import AdapterDateFns from '@mui/lab/AdapterDateFns';
-import LocalizationProvider from '@mui/lab/LocalizationProvider';
+import { LoadingButton } from '@mui/lab';
+import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
+import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
+import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import {
   Button,
   Card,
   Grid,
   Stack,
-  TextField,
   Typography,
   useMediaQuery,
   useTheme,
@@ -72,7 +72,7 @@ export const EventForm: FC<EventFormProps> = (props) => {
   );
 
   const methods = useForm<ModifyEvent>({
-    resolver: yupResolver(EventSchema),
+    resolver: yupResolver(EventSchema) as any,
     defaultValues,
   });
 
@@ -190,18 +190,17 @@ export const EventForm: FC<EventFormProps> = (props) => {
               <DateTimePicker
                 label="Start Date*"
                 value={values.start}
-                onChange={(date: any) => handleChange(date, true)}
+                onChange={(date) => handleChange(date, true)}
                 disabled={!isNew}
-                renderInput={(params) => <TextField {...params} />}
               />
               <DateTimePicker
                 label="End Date*"
                 value={values.end}
-                onChange={(date: any) => handleChange(date, false)}
+                onChange={(date) => handleChange(date, false)}
                 disabled={!isNew}
-                renderInput={(params) => (
-                  <TextField {...params} error={!!endDateError} helperText={endDateError} />
-                )}
+                slotProps={{
+                  textField: { error: !!endDateError, helperText: endDateError },
+                }}
               />
               {!isNew && (
                 <Typography variant="subtitle2">
@@ -209,19 +208,28 @@ export const EventForm: FC<EventFormProps> = (props) => {
                 </Typography>
               )}
             </Stack>
-            <Grid flexGrow={1} sx={{ mt: isMobile ? 3 : 0 }}>
+            <Grid
+              sx={{
+                flexGrow: 1,
+                mt: isMobile ? 3 : 0
+              }}>
               <RHFTextField
                 fullWidth
                 name="description"
                 label="Description"
                 placeholder="Enter your message here."
-                InputLabelProps={{ shrink: true }}
+                slotProps={{ inputLabel: { shrink: true } }}
                 multiline
                 rows={8}
               />
             </Grid>
           </Grid>
-          <Grid container justifyContent="flex-end" sx={{ mt: 3 }}>
+          <Grid
+            container
+            sx={{
+              justifyContent: "flex-end",
+              mt: 3
+            }}>
             {showCancelButton && (
               <Button
                 onClick={onCancel}

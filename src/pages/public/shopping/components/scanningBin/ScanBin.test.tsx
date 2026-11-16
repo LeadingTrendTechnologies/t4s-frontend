@@ -12,10 +12,27 @@ const qr = vi.hoisted(() => ({
   onScan: undefined as undefined | ((data: string | null) => void),
 }));
 
-vi.mock('react-qr-reader', () => ({
-  default: (props: { onScan: (data: string | null) => void }) => {
-    qr.onScan = props.onScan;
-    return <div data-testid="qr-reader" />;
+vi.mock('html5-qrcode', () => ({
+  Html5Qrcode: class {
+    start(
+      _camera: unknown,
+      _config: unknown,
+      onSuccess: (decodedText: string) => void,
+      onError: () => void
+    ) {
+      qr.onScan = (data: string | null) => {
+        if (data) {
+          onSuccess(data);
+        } else {
+          onError();
+        }
+      };
+      return Promise.resolve();
+    }
+
+    stop() {
+      return Promise.resolve();
+    }
   },
 }));
 
@@ -28,7 +45,9 @@ const renderScanner = (ui: ReactNode = <ScanBin />) =>
 
 const scan = async (code: string | null) => {
   await waitFor(() => expect(qr.onScan).toBeTypeOf('function'));
-  qr.onScan?.(code);
+  await act(async () => {
+    qr.onScan?.(code);
+  });
 };
 
 describe('ScanBin', () => {

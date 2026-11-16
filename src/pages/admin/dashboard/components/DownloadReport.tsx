@@ -1,10 +1,11 @@
-import { Box, Card, CardHeader, Grid, TextField } from '@mui/material';
+import { Box, Card, CardHeader, Grid } from '@mui/material';
 import Iconify from 'src/components/Iconify';
-import { DesktopDatePicker, LoadingButton } from '@mui/lab';
-import AdapterDateFns from '@mui/lab/AdapterDateFns';
-import LocalizationProvider from '@mui/lab/LocalizationProvider';
+import { LoadingButton } from '@mui/lab';
+import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
+import { DesktopDatePicker } from '@mui/x-date-pickers/DesktopDatePicker';
+import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { useEffect, useState } from 'react';
-import { useQueryClient } from 'react-query';
+import { useQueryClient } from '@tanstack/react-query';
 import download from 'downloadjs';
 import { useSnackbar } from 'notistack';
 import { generateItemReport } from 'src/api/inventory';
@@ -12,8 +13,6 @@ import { QueryKey } from 'src/hooks/useQueryHook';
 import appIcons from 'src/appIcons';
 import { isConnectionError } from 'src/utils/axios';
 import { waitForPaint } from 'src/utils/waitForPaint';
-
-const MONTH_YEAR_MASK = '__/____';
 
 const toReportDate = (date: Date) => {
   const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -64,11 +63,12 @@ export default function DownloadReport() {
       await waitForPaint();
       const [{ buildItemReportWorkbook }, report] = await Promise.all([
         import('src/utils/itemReportWorkbook'),
-        queryClient.fetchQuery(
-          [QueryKey.itemReport, startDateString, endDateString],
-          () => generateItemReport(startDateString, endDateString),
-          { staleTime: Infinity, cacheTime: Infinity }
-        ),
+        queryClient.fetchQuery({
+          queryKey: [QueryKey.itemReport, startDateString, endDateString],
+          queryFn: () => generateItemReport(startDateString, endDateString),
+          staleTime: Infinity,
+          gcTime: Infinity,
+        }),
       ]);
       const file = await buildItemReportWorkbook(report);
       download(file, 'Report.xlsx', file.type);
@@ -86,40 +86,40 @@ export default function DownloadReport() {
 
   return (
     <LocalizationProvider dateAdapter={AdapterDateFns}>
-      <Card sx={{ display: 'flex', flexDirection: 'column' }}>
+      <Card>
         <CardHeader title="Download Report" />
 
-        <Box sx={{ flexGrow: 1, px: 3, pb: 3 }}>
-          <Grid container justifyContent="center" sx={{ mt: 2 }}>
+        <Box sx={{ px: 3, pb: 3 }}>
+          <Grid
+            container
+            sx={{
+              justifyContent: "center",
+              mt: 2
+            }}>
             <DesktopDatePicker
               views={['year', 'month']}
               label="Start Date"
-              inputFormat="MM/yyyy"
-              mask={MONTH_YEAR_MASK}
-              disableMaskedInput={false}
+              format="MM/yyyy"
               disabled={isGettingDetails}
               value={startDate}
               onChange={(date: Date | null) => handleChange(date, true)}
-              renderInput={(params) => <TextField {...params} fullWidth />}
+              slotProps={{ textField: { fullWidth: true } }}
             />
             <DesktopDatePicker
               views={['year', 'month']}
               label="End Date"
-              inputFormat="MM/yyyy"
-              mask={MONTH_YEAR_MASK}
-              disableMaskedInput={false}
+              format="MM/yyyy"
               disabled={isGettingDetails}
               value={endDate}
               onChange={(date: Date | null) => handleChange(date, false)}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  fullWidth
-                  sx={{ mt: 3 }}
-                  error={!!error}
-                  helperText={error}
-                />
-              )}
+              slotProps={{
+                textField: {
+                  fullWidth: true,
+                  sx: { mt: 3 },
+                  error: !!error,
+                  helperText: error,
+                },
+              }}
             />
             <LoadingButton
               loading={isGettingDetails}

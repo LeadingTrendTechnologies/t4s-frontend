@@ -1,6 +1,6 @@
 import { Card, CardActionArea, CardContent, Typography } from '@mui/material';
 import { FC } from 'react';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router';
 import { Event } from 'src/@types/calendar';
 import { PATH_PAGE } from 'src/routes/paths';
 import { fDateTimeWithoutTime, formatTime } from 'src/utils/formatTime';
@@ -26,10 +26,17 @@ export const EventCard: FC<EventCardProps> = ({ event, to }) => (
         <Typography variant="h5" component="h2">
           {event.name}
         </Typography>
-        <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+        <Typography
+          variant="body2"
+          sx={{
+            color: "text.secondary",
+            mt: 1
+          }}>
           {fDateTimeWithoutTime(event.start)}
         </Typography>
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant="body2" sx={{
+          color: "text.secondary"
+        }}>
           {formatTime(event.start)} - {formatTime(event.end)}
         </Typography>
         {event.description ? (

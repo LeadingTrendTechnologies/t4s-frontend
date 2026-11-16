@@ -93,7 +93,13 @@ export const TransactionShopperInfo: FC<TransactionUserInfosProps> = (props) => 
         sx={{ p: 3, pb: 2 }}
       >
         <Stack sx={{ width: isMobile ? '100%' : '50%' }}>
-          <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1 }}>
+          <Stack
+            direction="row"
+            sx={{
+              alignItems: "center",
+              justifyContent: "space-between",
+              mb: 1
+            }}>
             <Typography variant="h6" sx={{ color: 'text.disabled' }}>
               Teacher:
             </Typography>
@@ -134,7 +140,11 @@ export const TransactionShopperInfo: FC<TransactionUserInfosProps> = (props) => 
             <Typography>No teacher data</Typography>
           )}
         </Stack>
-        <Stack sx={{ width: '50%' }} alignItems="flex-end">
+        <Stack
+          sx={{
+            alignItems: "flex-end",
+            width: '50%'
+          }}>
           {showUpdateOptions && !isMobile && (
             <Stack direction="row">
               <Button onClick={onCancel} variant="contained" sx={{ mr: 2 }}>

@@ -1,4 +1,4 @@
-import { ReactNode, useEffect, useRef } from 'react';
+import { ReactNode, useEffect } from 'react';
 import { IconifyIcon } from '@iconify/react';
 import { SnackbarProvider, SnackbarKey, useSnackbar } from 'notistack';
 // @mui
@@ -74,19 +74,22 @@ type Props = {
   children: ReactNode;
 };
 
+function SnackbarCloseButton({ snackbarKey }: { snackbarKey: SnackbarKey }) {
+  const { closeSnackbar } = useSnackbar();
+
+  return (
+    <IconButtonAnimate size="small" onClick={() => closeSnackbar(snackbarKey)} sx={{ p: 0.5 }}>
+      <Iconify icon={appIcons.close} />
+    </IconButtonAnimate>
+  );
+}
+
 export default function NotistackProvider({ children }: Props) {
-  const notistackRef = useRef<any>(null);
-
-  const onClose = (key: SnackbarKey) => () => {
-    notistackRef.current.closeSnackbar(key);
-  };
-
   return (
     <>
       <SnackbarStyles />
 
       <SnackbarProvider
-        ref={notistackRef}
         dense
         maxSnack={5}
         preventDuplicate
@@ -99,12 +102,7 @@ export default function NotistackProvider({ children }: Props) {
           warning: <SnackbarIcon icon={appIcons.triangleAlert} color="warning" />,
           error: <SnackbarIcon icon={appIcons.circleAlert} color="error" />,
         }}
-        // With close as default
-        action={(key) => (
-          <IconButtonAnimate size="small" onClick={onClose(key)} sx={{ p: 0.5 }}>
-            <Iconify icon={appIcons.close} />
-          </IconButtonAnimate>
-        )}
+        action={(key) => <SnackbarCloseButton snackbarKey={key} />}
       >
         <ConnectionErrorNotifier />
         {children}

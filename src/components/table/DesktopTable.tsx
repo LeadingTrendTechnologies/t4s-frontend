@@ -17,8 +17,8 @@ import TableHeadCustom from './TableHeadCustom';
 import NoDataImage from '../../assets/nodata-found.png';
 import Iconify from '../Iconify';
 import appIcons from 'src/appIcons';
-import RenderComponent from '../RenderComponent';
-import TableContentsLoadingScreen from '../loadingScreens/TableContentsLoadingScreen';
+import RenderComponent, { Status } from '../RenderComponent';
+import { DesktopTableLoadingSkeleton, TablePaginationSkeleton } from './TableLoadingSkeleton';
 import { useTranslation } from 'react-i18next';
 
 function applySortFilter<T extends Row>({
@@ -156,7 +156,9 @@ export function DesktopTable<T extends Row = Row>(props: TableProps<T>) {
                 <TableBody>
                   <TableRow>
                     <TableCell colSpan={7}>
-                      <Grid container justifyContent="center">
+                      <Grid container sx={{
+                        justifyContent: "center"
+                      }}>
                         <img alt="No data" src={NoDataImage} />
                       </Grid>
                     </TableCell>
@@ -166,10 +168,18 @@ export function DesktopTable<T extends Row = Row>(props: TableProps<T>) {
             </Table>
           </RenderComponent.Content>
           <RenderComponent.Loading>
-            <TableContentsLoadingScreen />
+            <DesktopTableLoadingSkeleton
+              columns={props.columns}
+              order={order}
+              orderBy={orderBy}
+              onSort={onSort}
+            />
           </RenderComponent.Loading>
         </RenderComponent>
       </TableContainer>
+      {status === Status.loading ? (
+        <TablePaginationSkeleton />
+      ) : (
       <TablePagination
         rowsPerPageOptions={[10, 30, { value: rows.length, label: t('common:table.all') }]}
         labelRowsPerPage={t('common:table.rowsPerPage')}
@@ -180,6 +190,7 @@ export function DesktopTable<T extends Row = Row>(props: TableProps<T>) {
         onPageChange={onChangePage}
         onRowsPerPageChange={onChangeRowsPerPage}
       />
+      )}
     </>
   );
 }

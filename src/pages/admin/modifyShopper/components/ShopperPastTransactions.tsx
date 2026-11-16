@@ -8,7 +8,7 @@ interface ShopperPastTransactionsProps {
 }
 
 export const ShopperPastTransactions: FC<ShopperPastTransactionsProps> = ({ transactions }) => (
-  <Grid xs={12} md={8} sx={{ mt: 6 }}>
+  <Grid sx={{ mt: 6 }} size={{ xs: 12, md: 8 }}>
     <Typography variant="h3">Past Transactions</Typography>
     <Typography variant="subtitle1">Within the last two years</Typography>
     <Grid sx={{ mt: 2 }}>

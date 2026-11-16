@@ -1,4 +1,4 @@
-import jwtDecode from 'jwt-decode';
+import { jwtDecode } from 'jwt-decode';
 import axiosInstance from './axios';
 import storageKeys from 'src/constants/storageKeys';
 

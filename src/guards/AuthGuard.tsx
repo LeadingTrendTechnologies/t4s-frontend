@@ -1,5 +1,5 @@
 import { useState, ReactNode, Suspense, lazy } from 'react';
-import { Navigate, useLocation } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router';
 // hooks
 import useAuth from '../hooks/useAuth';
 // components

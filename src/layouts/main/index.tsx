@@ -1,4 +1,4 @@
-import { useLocation, Outlet } from 'react-router-dom';
+import { useLocation, Outlet } from 'react-router';
 // @mui
 import { Box, Stack } from '@mui/material';
 // components

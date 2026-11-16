@@ -19,7 +19,7 @@ import { PATH_DASHBOARD } from 'src/routes/paths';
 import { QueryKey, useMutateData } from 'src/hooks/useQueryHook';
 import { deleteShopper } from 'src/api/shopper';
 import { useSnackbar } from 'notistack';
-import RenderComponent from 'src/components/RenderComponent';
+import RenderComponent, { Status } from 'src/components/RenderComponent';
 import TableWithSearchLoadingScreen from 'src/components/loadingScreens/TableWithSearchLoadingScreen';
 import { ShopperMobileRow } from './ShopperMobileRow';
 import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
@@ -94,16 +94,16 @@ export const ShopperTable: React.FC<ResponsiveTableProps<Shopper>> = (props) => 
       <Container disableGutters={isMobile}>
         <ContentStyle>
           <Card variant="outlined" sx={{ borderRadius: isMobile ? 0 : '6px' }}>
+            {(props.status === Status.loading || props.rows.length > 0) && (
             <Grid
               container
               sx={{
+                justifyContent: "flex-start",
                 mt: 3,
                 px: 3,
                 pb: 3,
-                borderBottom: isMobile ? 'thin solid rgba(0, 0, 0, 0.12)' : '',
-              }}
-              justifyContent="flex-start"
-            >
+                borderBottom: isMobile ? 'thin solid rgba(0, 0, 0, 0.12)' : ''
+              }}>
               <RenderComponent status={props.status}>
                 <RenderComponent.Content>
                   <TextField
@@ -112,20 +112,22 @@ export const ShopperTable: React.FC<ResponsiveTableProps<Shopper>> = (props) => 
                     sx={{ width: isMobile ? '100%' : '400px' }}
                     onChange={(e) => setSearchText(e.target.value)}
                     value={searchText}
-                    InputProps={{
-                      endAdornment: (
-                        <InputAdornment position="end">
-                          {searchText && (
-                            <Icon
-                              icon="bi:x-lg"
-                              width={20}
-                              style={{ marginRight: '0.5rem' }}
-                              onClick={() => setSearchText('')}
-                            />
-                          )}
-                          <Icon icon="ant-design:search-outlined" width={25} />
-                        </InputAdornment>
-                      ),
+                    slotProps={{
+                      input: {
+                        endAdornment: (
+                          <InputAdornment position="end">
+                            {searchText && (
+                              <Icon
+                                icon="bi:x-lg"
+                                width={20}
+                                style={{ marginRight: '0.5rem' }}
+                                onClick={() => setSearchText('')}
+                              />
+                            )}
+                            <Icon icon="ant-design:search-outlined" width={25} />
+                          </InputAdornment>
+                        ),
+                      }
                     }}
                   />
                 </RenderComponent.Content>
@@ -134,6 +136,7 @@ export const ShopperTable: React.FC<ResponsiveTableProps<Shopper>> = (props) => 
                 </RenderComponent.Loading>
               </RenderComponent>
             </Grid>
+            )}
 
             <ResponsiveTable<Shopper>
               {...props}

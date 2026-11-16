@@ -80,7 +80,13 @@ export const TransactionItemDisplay: FC<TransactionItemDisplayProps> = (props) =
       />
 
       <Stack sx={{ px: 3, pt: 2, pb: 3 }}>
-        <Stack direction="row" justifyContent="space-between" sx={{ width: '100%', mb: 1 }}>
+        <Stack
+          direction="row"
+          sx={{
+            justifyContent: "space-between",
+            width: '100%',
+            mb: 1
+          }}>
           <Typography variant="h6" sx={{ color: 'text.disabled' }}>
             Items:
           </Typography>
@@ -96,7 +102,13 @@ export const TransactionItemDisplay: FC<TransactionItemDisplayProps> = (props) =
         </Stack>
         {itemList.length ? (
           <Stack>
-            <Stack direction="row" justifyContent="space-between" sx={{ width: '100%', mb: 2 }}>
+            <Stack
+              direction="row"
+              sx={{
+                justifyContent: "space-between",
+                width: '100%',
+                mb: 2
+              }}>
               <Typography variant="body1">Name</Typography>
               <Typography variant="body1">Amount</Typography>
             </Stack>

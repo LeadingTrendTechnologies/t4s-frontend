@@ -1,4 +1,4 @@
-import { createContext, FC, useContext } from 'react';
+import { createContext, FC, ReactNode, useContext } from 'react';
 
 export enum Status {
   error = 'error',
@@ -22,12 +22,13 @@ const useRenderComponentContext = () => {
 
 interface RenderComponentProps {
   status: Status;
+  children?: ReactNode;
 }
 
 interface CompoundComponentProps {
-  Error: FC;
-  Loading: FC;
-  Content: FC;
+  Error: FC<{ children?: ReactNode }>;
+  Loading: FC<{ children?: ReactNode }>;
+  Content: FC<{ children?: ReactNode }>;
 }
 
 const RenderComponent: FC<RenderComponentProps> & CompoundComponentProps = ({
@@ -44,7 +45,7 @@ const RenderComponent: FC<RenderComponentProps> & CompoundComponentProps = ({
   </RenderComponentContext.Provider>
 );
 
-const ContentsScreen: FC = ({ children }) => {
+const ContentsScreen: FC<{ children?: ReactNode }> = ({ children }) => {
   const { status } = useRenderComponentContext();
 
   if (status !== Status.success) {
@@ -54,7 +55,7 @@ const ContentsScreen: FC = ({ children }) => {
   return <>{children}</>;
 };
 
-const ErrorScreen: FC = ({ children }) => {
+const ErrorScreen: FC<{ children?: ReactNode }> = ({ children }) => {
   const { status } = useRenderComponentContext();
 
   if (status !== Status.error) {
@@ -64,7 +65,7 @@ const ErrorScreen: FC = ({ children }) => {
   return <>{children}</>;
 };
 
-const LoadingScreen: FC = ({ children }) => {
+const LoadingScreen: FC<{ children?: ReactNode }> = ({ children }) => {
   const { status } = useRenderComponentContext();
 
   if (status !== Status.loading) {

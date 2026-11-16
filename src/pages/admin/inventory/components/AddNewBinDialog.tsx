@@ -48,7 +48,11 @@ export const AddNewBinDialog: FC<AddNewBinDialogProps> = (props) => {
 
   return (
     <Dialog onClose={onCancelChange} open={open}>
-      <Grid justifyContent="center" width={isMobile ? '90%' : '400px'}>
+      <Grid
+        sx={{
+          justifyContent: "center",
+          width: isMobile ? '90%' : '400px'
+        }}>
         <DialogTitle sx={{ textAlign: 'center' }}>Add Item to New Location</DialogTitle>
         <DialogContent sx={{ mt: 1 }}>
           <Stack direction="row">
@@ -56,19 +60,28 @@ export const AddNewBinDialog: FC<AddNewBinDialogProps> = (props) => {
               sx={{ my: 1, mr: 2 }}
               value={bin}
               label={'Location ID'}
-              inputProps={{ style: { textTransform: 'uppercase' } }}
               onChange={handleLocationChange}
+              slotProps={{
+                htmlInput: { style: { textTransform: 'uppercase' } }
+              }}
             />
             <TextField
               sx={{ my: 1 }}
               value={amount}
               label={'Amount'}
               onChange={handleChange}
-              inputProps={{ type: 'number' }}
+              slotProps={{
+                htmlInput: { type: 'number' }
+              }}
             />
           </Stack>
 
-          <Grid sx={{ mt: 3 }} container justifyContent="center">
+          <Grid
+            container
+            sx={{
+              justifyContent: "center",
+              mt: 3
+            }}>
             <Button onClick={onCancelChange} variant="contained" sx={{ mr: 3 }}>
               Cancel
             </Button>

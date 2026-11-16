@@ -1,4 +1,4 @@
-import { Grid, styled, Typography } from '@mui/material';
+import { Stack, styled, Typography } from '@mui/material';
 import { useParams } from 'react-router';
 import { ShopperReservationsResponse } from 'src/@types/shopper';
 import { getShopperReservations } from 'src/api/shopper';
@@ -58,18 +58,18 @@ const ReservationInfo = () => {
           }
         />
         {!isError && (
-          <Grid
-            container
-            direction="column"
-            alignItems="center"
-            justifyContent="center"
-            sx={{ p: 3, mb: 4 }}
-          >
+          <Stack
+            sx={{
+              alignItems: "center",
+              justifyContent: "center",
+              p: 3,
+              mb: 4
+            }}>
             <Typography variant="h3" sx={{ my: 3 }}>
               Upcoming Reservations
             </Typography>
             <ReservationDisplay reservations={data?.reservations ?? []} shopperId={id} />
-          </Grid>
+          </Stack>
         )}
       </RootStyle>
     </Page>

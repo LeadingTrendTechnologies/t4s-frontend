@@ -1,12 +1,11 @@
 // @mui
-import { useTheme } from '@mui/material/styles';
-import { Variant } from '@mui/material/styles/createTypography';
+import { TypographyVariant, useTheme } from '@mui/material/styles';
 // hooks
 import useResponsive from '../hooks/useResponsive';
 
 // ----------------------------------------------------------------------
 
-export default function GetFontValue(variant: Variant) {
+export default function GetFontValue(variant: TypographyVariant) {
   const theme = useTheme();
   const breakpoints = useWidth();
 

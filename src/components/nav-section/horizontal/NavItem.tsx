@@ -1,5 +1,5 @@
 import { ReactElement, forwardRef } from 'react';
-import { NavLink as RouterLink } from 'react-router-dom';
+import { NavLink as RouterLink } from 'react-router';
 // @mui
 import { Box, Link } from '@mui/material';
 // config

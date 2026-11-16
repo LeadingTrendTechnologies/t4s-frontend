@@ -19,7 +19,7 @@ In-stock item list for visitors. Header uses the `inventory` namespace. The tabl
 
 ## Constraints
 
-Admin list uses `QueryKey.adminInventory` and `onlyInStock: false`. A column or table change here also hits the admin screen. Do not turn on `isAdmin` or `isEditable` for this route.
+Admin list uses `QueryKey.adminInventory` and `onlyInStock: false`. A column or table change here also hits the admin screen. Do not turn on `isAdmin` or `isEditable` for this route. Search is hidden when there are no in-stock items.
 
 ## Touch also
 

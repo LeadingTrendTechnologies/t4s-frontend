@@ -1,3 +1,4 @@
+import { ReactElement } from 'react';
 import { Status } from '../components/RenderComponent';
 
 export enum ModifyType {
@@ -28,7 +29,7 @@ export interface ResponsiveTableProps<T extends Row = Row> {
   deleteOnly?: boolean;
   canDelete?: boolean;
   rowActions?: (row: T) => { canEdit?: boolean; canDelete?: boolean };
-  CustomMobileRow?: (props: { row: T }) => JSX.Element;
+  CustomMobileRow?: (props: { row: T }) => ReactElement;
   storageKey?: string;
 }
 

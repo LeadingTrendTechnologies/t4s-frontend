@@ -5,7 +5,7 @@ import Iconify from 'src/components/Iconify';
 import Page from 'src/components/Page';
 import useSettings from 'src/hooks/useSettings';
 import { PATH_DASHBOARD } from 'src/routes/paths';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router';
 import { getInventory } from 'src/api/inventory';
 import InventoryTable from 'src/pages/admin/inventory/components/InventoryTable';
 import appIcons from 'src/appIcons';

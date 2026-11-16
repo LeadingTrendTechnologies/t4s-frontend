@@ -1,5 +1,5 @@
 import { m } from 'framer-motion';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router';
 // @mui
 import { styled } from '@mui/material/styles';
 import { Box, Button, Typography, Container } from '@mui/material';
@@ -27,7 +27,9 @@ export default function Page404() {
         <Container component={MotionContainer}>
           <Box sx={{ maxWidth: 480, margin: 'auto', textAlign: 'center' }}>
             <m.div variants={varBounce().in}>
-              <Typography variant="h3" paragraph>
+              <Typography variant="h3" sx={{
+                marginBottom: "16px"
+              }}>
                 Sorry, page not found!
               </Typography>
             </m.div>

@@ -21,7 +21,7 @@ Account tabs, defaulting to "email text": reservation email copy, a local QR gen
 
 ## Constraints
 
-QR content never leaves the browser. Password change uses the account API, not the Cognito `login` flow.
+QR content never leaves the browser. Password change uses the account API, not the Cognito `login` flow. While the reservation email is loading, the card keeps its heading and shows a skeleton shaped like the editor toolbar and text area.
 
 ## Touch also
 

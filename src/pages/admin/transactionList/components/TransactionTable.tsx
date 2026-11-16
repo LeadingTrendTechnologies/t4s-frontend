@@ -143,16 +143,16 @@ export const TransactionTable: FC<TransactionTableProps> = ({
       <Container disableGutters={isMobile}>
         <ContentStyle>
           <Card variant="outlined" sx={{ borderRadius: isMobile ? 0 : '6px' }}>
+            {(status === Status.loading || transactions.length > 0) && (
             <Grid
               container
               sx={{
+                justifyContent: "flex-start",
                 mt: 3,
                 px: 3,
                 pb: 3,
-                borderBottom: isMobile ? 'thin solid rgba(0, 0, 0, 0.12)' : '',
-              }}
-              justifyContent="flex-start"
-            >
+                borderBottom: isMobile ? 'thin solid rgba(0, 0, 0, 0.12)' : ''
+              }}>
               <RenderComponent status={status}>
                 <RenderComponent.Content>
                   <TextField
@@ -161,20 +161,22 @@ export const TransactionTable: FC<TransactionTableProps> = ({
                     sx={{ width: isMobile ? '100%' : '400px', mt: isMobile ? 3 : 0 }}
                     onChange={(e) => setSearchText(e.target.value)}
                     value={searchText}
-                    InputProps={{
-                      endAdornment: (
-                        <InputAdornment position="end">
-                          {searchText && (
-                            <Icon
-                              icon="bi:x-lg"
-                              width={20}
-                              style={{ marginRight: '0.5rem' }}
-                              onClick={() => setSearchText('')}
-                            />
-                          )}
-                          <Icon icon="ant-design:search-outlined" width={25} />
-                        </InputAdornment>
-                      ),
+                    slotProps={{
+                      input: {
+                        endAdornment: (
+                          <InputAdornment position="end">
+                            {searchText && (
+                              <Icon
+                                icon="bi:x-lg"
+                                width={20}
+                                style={{ marginRight: '0.5rem' }}
+                                onClick={() => setSearchText('')}
+                              />
+                            )}
+                            <Icon icon="ant-design:search-outlined" width={25} />
+                          </InputAdornment>
+                        ),
+                      }
                     }}
                   />
                 </RenderComponent.Content>
@@ -183,6 +185,7 @@ export const TransactionTable: FC<TransactionTableProps> = ({
                 </RenderComponent.Loading>
               </RenderComponent>
             </Grid>
+            )}
             <ResponsiveTable<Transaction>
               status={status}
               isEditable

@@ -10,16 +10,10 @@ import {
   DialogActions,
 } from '@mui/material';
 import React, { FC, useEffect, useState } from 'react';
-import { TransitionProps } from 'react-transition-group/Transition';
 import { Shopper } from 'src/@types/shopping';
 import useResponsive from 'src/hooks/useResponsive';
 
-const Transition = React.forwardRef(function Transition(
-  props: TransitionProps & {
-    children: React.ReactElement;
-  },
-  ref: React.Ref<unknown>
-) {
+const Transition = React.forwardRef(function Transition(props: any, ref: React.Ref<unknown>) {
   return <Slide direction="up" ref={ref} {...props} />;
 });
 
@@ -80,8 +74,10 @@ export const SelectShopperDialog: FC<SelectShopperDialogProps> = (props) => {
       <Dialog
         open={openDialog}
         onClose={onCancel}
-        TransitionComponent={Transition}
         aria-labelledby="form-dialog-title"
+        slots={{
+          transition: Transition
+        }}
       >
         <Grid sx={{ width: isMobile ? '90vw' : '500px' }}>
           <DialogTitle id="form-dialog-title">Select a Teacher</DialogTitle>

@@ -53,7 +53,7 @@ export const ContactForm: FC<ContactFormProps> = (props) => {
   });
 
   const methods = useForm<ContactValuesProps>({
-    resolver: yupResolver(ContactSchema),
+    resolver: yupResolver(ContactSchema) as any,
     defaultValues,
   });
 

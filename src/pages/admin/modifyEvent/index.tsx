@@ -1,7 +1,7 @@
 import { Button, Container, Grid } from '@mui/material';
 import { useSnackbar } from 'notistack';
 import { useEffect, useState } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router';
 import { Event, ModifyEvent as ModifyEventInterface } from 'src/@types/calendar';
 import { deleteEvent, getEvent } from 'src/api/events';
 import appIcons from 'src/appIcons';

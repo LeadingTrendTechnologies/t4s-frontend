@@ -48,9 +48,13 @@ export const IncrementAmountDialog: FC<IncrementAmountDialogProps> = (props) => 
     <Dialog
       onClose={onCancelChange}
       open={open}
-      PaperProps={{ sx: { width: isMobile ? '90%' : '400px' } }}
+      slotProps={{
+        paper: { sx: { width: isMobile ? '90%' : '400px' } }
+      }}
     >
-      <Grid justifyContent="center">
+      <Grid sx={{
+        justifyContent: "center"
+      }}>
         <DialogTitle sx={{ textAlign: 'center' }}>
           {addAmount ? 'Add' : 'Subtract'} Amount {addAmount ? 'to' : 'from'} {bin}
         </DialogTitle>
@@ -61,9 +65,16 @@ export const IncrementAmountDialog: FC<IncrementAmountDialogProps> = (props) => 
             value={amount}
             label={`Amount to ${addAmount ? 'add' : 'subtract'}`}
             onChange={handleChange}
-            inputProps={{ type: 'number' }}
+            slotProps={{
+              htmlInput: { type: 'number' }
+            }}
           />
-          <Grid sx={{ mt: 3 }} container justifyContent="center">
+          <Grid
+            container
+            sx={{
+              justifyContent: "center",
+              mt: 3
+            }}>
             <Button onClick={onCancelChange} variant="contained" sx={{ mr: 3 }}>
               Cancel
             </Button>

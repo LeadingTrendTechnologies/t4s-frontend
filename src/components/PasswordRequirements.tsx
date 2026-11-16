@@ -38,7 +38,9 @@ export default function PasswordRequirements({ name, confirmName }: Props) {
       sx={{ m: 0, p: 0, listStyle: 'none' }}
     >
       {requirements.map((rule) => (
-        <Stack key={rule.id} component="li" direction="row" spacing={1} alignItems="center">
+        <Stack key={rule.id} component="li" direction="row" spacing={1} sx={{
+          alignItems: "center"
+        }}>
           <Iconify
             icon={rule.met ? appIcons.checkCircle : appIcons.radioOff}
             sx={{ width: 16, height: 16, color: rule.met ? 'success.main' : 'text.disabled' }}

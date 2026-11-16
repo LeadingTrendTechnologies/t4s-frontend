@@ -16,8 +16,10 @@ export default function Card(theme: Theme) {
     },
     MuiCardHeader: {
       defaultProps: {
-        titleTypographyProps: { variant: 'h6' },
-        subheaderTypographyProps: { variant: 'body2', marginTop: theme.spacing(0.5) },
+        slotProps: {
+          title: { variant: 'h6' },
+          subheader: { variant: 'body2', marginTop: theme.spacing(0.5) }
+        }
       },
       styleOverrides: {
         root: {

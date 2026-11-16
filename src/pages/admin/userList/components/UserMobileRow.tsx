@@ -17,7 +17,14 @@ export const UserMobileRow: FC<UserMobileRowProps> = ({ user, onModify }) => (
     }}
     onClick={onModify ? () => onModify(ModifyType.Edit, user) : undefined}
   >
-    <Grid container justifyContent="space-between" alignItems="center" wrap="nowrap" sx={{ p: 3 }}>
+    <Grid
+      container
+      wrap="nowrap"
+      sx={{
+        justifyContent: "space-between",
+        alignItems: "center",
+        p: 3
+      }}>
       <Grid>
         <Typography variant="caption">Username: {user.username}</Typography>
         <Typography variant="h6" sx={{ mr: 2 }}>

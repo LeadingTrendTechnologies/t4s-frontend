@@ -71,7 +71,11 @@ export default function UserPasswordForm({ account }: Props) {
           </Stack>
           <PasswordRequirements name="password" />
         </Box>
-        <Stack alignItems="flex-end" sx={{ mt: 3 }}>
+        <Stack
+          sx={{
+            alignItems: "flex-end",
+            mt: 3
+          }}>
           <LoadingButton disabled={!isDirty} type="submit" variant="contained" loading={isSubmitting}>
             Update password
           </LoadingButton>

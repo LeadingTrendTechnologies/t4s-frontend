@@ -1,7 +1,7 @@
 import * as Yup from 'yup';
 import { useEffect, useMemo } from 'react';
 import { useSnackbar } from 'notistack';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { LoadingButton } from '@mui/lab';
@@ -58,7 +58,7 @@ export default function SchoolForm({ isCreate = false, school }: Props) {
   );
 
   const methods = useForm<FormValues>({
-    resolver: yupResolver(schoolSchema),
+    resolver: yupResolver(schoolSchema) as any,
     defaultValues,
   });
 
@@ -106,7 +106,7 @@ export default function SchoolForm({ isCreate = false, school }: Props) {
   return (
     <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
       <Grid container spacing={3}>
-        <Grid item xs={12} md={8}>
+        <Grid size={{ xs: 12, md: 8 }}>
           <Card sx={{ p: 3 }}>
             <Box
               sx={{
@@ -119,7 +119,11 @@ export default function SchoolForm({ isCreate = false, school }: Props) {
               <RHFTextField name="liaisonEmail" label="Liaison email" />
             </Box>
 
-            <Stack alignItems="flex-end" sx={{ mt: 3 }}>
+            <Stack
+              sx={{
+                alignItems: "flex-end",
+                mt: 3
+              }}>
               <LoadingButton
                 disabled={!isDirty}
                 type="submit"

@@ -1,5 +1,5 @@
 import { Suspense, lazy, ElementType } from 'react';
-import { Navigate, useRoutes, useLocation } from 'react-router-dom';
+import { Navigate, useRoutes, useLocation } from 'react-router';
 import useAuth from '../hooks/useAuth';
 import MainLayout from '../layouts/main';
 import DashboardLayout from '../layouts/dashboard';

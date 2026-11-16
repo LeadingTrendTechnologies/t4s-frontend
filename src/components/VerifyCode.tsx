@@ -71,7 +71,9 @@ const VerifyCode: React.FC<VerifyCodeProps> = (props) => {
 
   return (
     <form style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-      <Stack direction="row" spacing={2} justifyContent="center">
+      <Stack direction="row" spacing={2} sx={{
+        justifyContent: "center"
+      }}>
         {Object.keys(values).map((name, index) => (
           <Controller
             key={name}
@@ -88,13 +90,15 @@ const VerifyCode: React.FC<VerifyCodeProps> = (props) => {
                 onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
                   handleChangeWithNextField(event, field.onChange)
                 }
-                inputProps={{
-                  maxLength: 1,
-                  sx: {
-                    p: 0,
-                    textAlign: 'center',
-                    width: { xs: 36, sm: 40 },
-                    height: { xs: 36, sm: 40 },
+                slotProps={{
+                  input: {
+                    maxLength: 1,
+                    sx: {
+                      p: 0,
+                      textAlign: 'center',
+                      width: { xs: 36, sm: 40 },
+                      height: { xs: 36, sm: 40 },
+                    },
                   },
                 }}
               />
