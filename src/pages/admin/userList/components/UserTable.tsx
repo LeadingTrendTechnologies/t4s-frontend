@@ -11,7 +11,7 @@ import {
   useTheme,
 } from '@mui/material';
 import { Icon } from '@iconify/react';
-import { useEffect, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ResponsiveTable } from 'src/components/table/ResponsiveTable';
 import { ModifyType, ResponsiveTableProps } from 'src/@types/table';
 import { useNavigate } from 'react-router';
@@ -23,6 +23,7 @@ import RenderComponent from 'src/components/RenderComponent';
 import TableWithSearchLoadingScreen from 'src/components/loadingScreens/TableWithSearchLoadingScreen';
 import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
 import { getApiErrorMessage, isConnectionError } from 'src/utils/axios';
+import { filterRows } from 'src/utils/filterRows';
 import { ModifyItemProvider } from 'src/contexts/ModifyItemContext';
 import { useAccountPermissions } from 'src/hooks/accountPermissions';
 import { UserMobileRow } from './UserMobileRow';
@@ -41,24 +42,10 @@ export function UserTable(props: ResponsiveTableProps<AccountListItem>) {
   const { canEditAccount, canDeleteAccount } = useAccountPermissions();
   const { mutateAsync } = useMutateData<Record<string, never>>(deleteAccount, [QueryKey.accounts]);
 
-  const [data, setData] = useState<AccountListItem[]>([]);
   const [searchText, setSearchText] = useState('');
   const [deleteUsername, setDeleteUsername] = useState('');
   const [confirmButtonLoading, setConfirmButtonLoading] = useState(false);
-
-  useEffect(() => {
-    if (!searchText) {
-      setData(props.rows);
-      return;
-    }
-
-    const query = searchText.toLowerCase();
-    setData(
-      props.rows.filter((row) =>
-        Object.values(row).some((value) => JSON.stringify(value).toLowerCase().includes(query))
-      )
-    );
-  }, [searchText, props.rows]);
+  const data = useMemo(() => filterRows(props.rows, searchText), [props.rows, searchText]);
 
   const onModify = (modifyType: ModifyType, item: AccountListItem) => {
     if (modifyType === ModifyType.Edit) {

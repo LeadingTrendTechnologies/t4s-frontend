@@ -2,7 +2,7 @@
 
 - Route: `/contact-us`
 - Entry: `src/pages/public/contact/index.tsx`
-- Layout / guard: `MainLayout`. This page is imported directly in the router, not through `Loadable`.
+- Layout / guard: `MainLayout`. The page is loaded through `Loadable`, same as the other public screens.
 
 ## What it does
 

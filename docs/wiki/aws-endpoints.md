@@ -127,6 +127,8 @@ Update body: `{ oldTransaction, newTransaction }`.
 | PUT | `/transaction/:id` | `updateTransaction` | Admin transaction details |
 | DELETE | `/transaction/:transactionId` | `deleteTransaction` | Admin transaction list and transaction details |
 
+Live updates for the admin transaction list are not a REST call. When `VITE_AWS_APPSYNC_GRAPHQL_URL` is set, the list subscribes to AppSync `onTransactionChange`. The API that writes the transaction publishes `publishTransactionChange` with IAM after the save. Contract: [admin-transaction-list.md](pages/admin-transaction-list.md).
+
 ### Shopping
 
 `src/api/shopping.ts`, plus feedback posted from the checkout-success page.

@@ -5,7 +5,7 @@
 
 ## What it does
 
-`useRoutes` in `src/routes/index.tsx` is the route table. Path constants live in `src/routes/paths.ts`. Most screens are `Loadable` (lazy plus a `LoadingScreen`). Login and contact are imported directly.
+`useRoutes` in `src/routes/index.tsx` is the route table. Path constants live in `src/routes/paths.ts`. Screens, including login and contact, are `Loadable` (lazy plus a `LoadingScreen`).
 
 ## Layouts
 
@@ -15,7 +15,7 @@
 
 ## Guards
 
-- `AuthGuard`: `/admin`. Waits for auth init, then renders `Login` in place when signed out and returns to the requested path after sign-in.
+- `AuthGuard`: `/admin`. Waits for auth init, then lazy-loads `Login` and renders it in place when signed out. The fallback is `LoadingScreen`. After sign-in it returns to the requested path.
 - `AdminAccessGuard`: inside `AuthGuard`. No Cognito group renders `src/pages/Page403.tsx`. A director off the transaction path is sent to `/admin/transaction/list`.
 - `GuestGuard`: `/login` only. A signed-in user is sent to `/admin`.
 

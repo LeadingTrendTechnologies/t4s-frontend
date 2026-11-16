@@ -11,7 +11,7 @@ import {
   useTheme,
 } from '@mui/material';
 import { useSnackbar } from 'notistack';
-import { FC, useEffect, useState } from 'react';
+import { FC, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { ModifyType } from 'src/@types/table';
 import { Transaction } from 'src/@types/transactions';
@@ -27,6 +27,7 @@ import MobileTransactionRow from '../../modifyTransaction/components/MobileTrans
 import { formatTime } from 'src/utils/formatTime';
 import usePermissions from 'src/hooks/usePermissions';
 import { isConnectionError } from 'src/utils/axios';
+import { filterTransactions } from '../filterTransactions';
 
 interface TransactionTableProps {
   transactions: Transaction[];
@@ -87,33 +88,10 @@ export const TransactionTable: FC<TransactionTableProps> = ({
   const [transactionId, setTransactionId] = useState<string>('');
   const [isDeleting, setIsDeleting] = useState<boolean>(false);
   const [searchText, setSearchText] = useState<string>('');
-  const [data, setData] = useState<Transaction[]>([]);
-
-  useEffect(() => {
-    if (transactions) {
-      setData(transactions);
-    }
-  }, [transactions]);
-
-  useEffect(() => {
-    if (searchText) {
-      setData(
-        transactions.filter((row) => {
-          const rowValues = Object.values(row);
-          for (let index = 0; index < rowValues.length; index++) {
-            if (JSON.stringify(rowValues[index]).toLowerCase().includes(searchText.toLowerCase())) {
-              return true;
-            }
-          }
-
-          return false;
-        })
-      );
-    } else {
-      setData(transactions);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchText]);
+  const data = useMemo(
+    () => filterTransactions(transactions, searchText),
+    [transactions, searchText]
+  );
 
   const onModify = (type: ModifyType, transaction: Transaction) => {
     if (type === ModifyType.Edit) {

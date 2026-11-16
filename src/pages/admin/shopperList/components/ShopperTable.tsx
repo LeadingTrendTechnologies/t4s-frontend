@@ -11,7 +11,7 @@ import {
   useTheme,
 } from '@mui/material';
 import { Icon } from '@iconify/react';
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState } from 'react';
 import { ResponsiveTable } from 'src/components/table/ResponsiveTable';
 import { ModifyType, ResponsiveTableProps } from 'src/@types/table';
 import { useNavigate } from 'react-router';
@@ -25,6 +25,7 @@ import { ShopperMobileRow } from './ShopperMobileRow';
 import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
 import { Shopper } from 'src/@types/shopping';
 import { isConnectionError } from 'src/utils/axios';
+import { filterRows } from 'src/utils/filterRows';
 
 const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props} />)(
   ({ theme }) => ({
@@ -42,36 +43,10 @@ export const ShopperTable: React.FC<ResponsiveTableProps<Shopper>> = (props) => 
   const { mutateAsync } = useMutateData<{}>(deleteShopper, [QueryKey.shoppers]);
   const { enqueueSnackbar } = useSnackbar();
 
-  const [data, setData] = useState<Shopper[]>([]);
   const [searchText, setSearchText] = useState<string>('');
   const [deleteItemId, setDeleteItemId] = useState<string>('');
   const [confirmButtonLoading, setConfirmButtonLoading] = useState<boolean>(false);
-
-  useEffect(() => {
-    if (props.rows) {
-      setData(props.rows);
-    }
-  }, [props.rows]);
-
-  useEffect(() => {
-    if (searchText) {
-      setData(
-        props.rows.filter((row) => {
-          const rowValues = Object.values(row);
-          for (let index = 0; index < rowValues.length; index++) {
-            if (JSON.stringify(rowValues[index]).toLowerCase().includes(searchText.toLowerCase())) {
-              return true;
-            }
-          }
-
-          return false;
-        })
-      );
-    } else {
-      setData(props.rows);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchText]);
+  const data = useMemo(() => filterRows(props.rows, searchText), [props.rows, searchText]);
 
   const onModify = async (modifyType: ModifyType, item: Shopper) => {
     if (modifyType === ModifyType.Edit) {

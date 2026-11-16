@@ -24,6 +24,8 @@ Three download cards in a masonry grid (1 column on small, 2 under `md`, 3 other
 
 The on-screen Reports page uses the same `generateItemReport` helper but renders tables instead of a file. Directors never see this dashboard; they land on the transaction list.
 
+The workbook and PDF builders load when a download starts, not when the dashboard opens.
+
 ## Touch also
 
 - [admin-reports.md](admin-reports.md)

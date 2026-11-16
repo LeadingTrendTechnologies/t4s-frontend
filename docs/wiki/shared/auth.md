@@ -13,6 +13,8 @@
 
 This is the live auth provider. `src/contexts/JWTContext.tsx` and `src/utils/jwt.ts` are not mounted from `src/index.tsx`.
 
+`AuthGuard` loads the login screen on demand when a signed-out visitor opens `/admin`. See [routing.md](routing.md).
+
 Group checks for admin screens are not in this file. See [permissions.md](permissions.md).
 
 ## Touch also

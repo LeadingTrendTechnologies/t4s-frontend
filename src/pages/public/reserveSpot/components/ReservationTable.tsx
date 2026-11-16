@@ -19,6 +19,7 @@ import { Event, EventReservation } from 'src/@types/calendar';
 import { ResponsiveTableProps } from 'src/@types/table';
 import { ResponsiveTable } from 'src/components/table/ResponsiveTable';
 import { Icon } from '@iconify/react';
+import { filterRows } from 'src/utils/filterRows';
 
 const ContentStyle = styled((props: StackProps) => <Stack spacing={5} {...props} />)(
   ({ theme }) => ({
@@ -44,22 +45,7 @@ export const ReservationTable: FC<ReservationTableProps> = (props) => {
     props.updateSelectedEvent(event.target.value);
   };
 
-  const rows = useMemo(() => {
-    if (searchText) {
-      return props.rows.filter((row: EventReservation) => {
-        const rowValues = Object.values(row);
-        for (let index = 0; index < rowValues.length; index++) {
-          if (JSON.stringify(rowValues[index]).toLowerCase().includes(searchText.toLowerCase())) {
-            return true;
-          }
-        }
-
-        return false;
-      });
-    } else {
-      return props.rows;
-    }
-  }, [searchText, props.rows]);
+  const rows = useMemo(() => filterRows(props.rows, searchText), [searchText, props.rows]);
 
   return (
     <Container disableGutters={isMobile}>

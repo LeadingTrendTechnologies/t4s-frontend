@@ -10,7 +10,6 @@ import { useSnackbar } from 'notistack';
 import appIcons from '../../../../appIcons';
 import { Event } from '../../../../@types/calendar';
 import { isConnectionError } from 'src/utils/axios';
-import { buildPastEventPdf, pastEventPdfFilename } from 'src/utils/pastEventPdf';
 import { waitForPaint } from 'src/utils/waitForPaint';
 
 
@@ -45,11 +44,14 @@ export default function DownloadTransactions() {
     setIsGettingDetails(true);
     try {
       await waitForPaint();
-      const report = await queryClient.fetchQuery(
-        [QueryKey.pastEventTransactions, event._id],
-        () => downloadPastEvent(event._id),
-        { staleTime: Infinity, cacheTime: Infinity }
-      );
+      const [{ buildPastEventPdf, pastEventPdfFilename }, report] = await Promise.all([
+        import('src/utils/pastEventPdf'),
+        queryClient.fetchQuery(
+          [QueryKey.pastEventTransactions, event._id],
+          () => downloadPastEvent(event._id),
+          { staleTime: Infinity, cacheTime: Infinity }
+        ),
+      ]);
       const blob = await buildPastEventPdf(report);
       download(blob, pastEventPdfFilename(report.start), 'application/pdf');
       enqueueSnackbar('Download Complete!');

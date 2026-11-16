@@ -9,8 +9,6 @@ import AuthGuard from '../guards/AuthGuard';
 import AdminAccessGuard from '../guards/AdminAccessGuard';
 import { PATH_AFTER_LOGIN } from '../config';
 import LoadingScreen from '../components/LoadingScreen';
-import Login from '../pages/login';
-import Contact from '../pages/public/contact';
 
 const Loadable = (Component: ElementType) => (props: any) => {
   const { pathname } = useLocation();
@@ -140,6 +138,8 @@ export default function Router() {
   ]);
 }
 
+const Login = Loadable(lazy(() => import('../pages/login')));
+const Contact = Loadable(lazy(() => import('../pages/public/contact')));
 const PrivacyPolicy = Loadable(lazy(() => import('../pages/PrivacyPolicy')));
 
 // GENERAL

@@ -10,7 +10,6 @@ import download from 'downloadjs';
 import { useSnackbar } from 'notistack';
 import appIcons from '../../../../appIcons';
 import { isConnectionError } from 'src/utils/axios';
-import { buildReservationPdf } from 'src/utils/reservationPdf';
 import { waitForPaint } from 'src/utils/waitForPaint';
 
 export default function DownloadReservations() {
@@ -36,11 +35,14 @@ export default function DownloadReservations() {
     setIsGettingDetails(true);
     try {
       await waitForPaint();
-      const reservations = await queryClient.fetchQuery(
-        [QueryKey.reservations, selectedEvent],
-        () => getEventReservationList(selectedEvent),
-        { staleTime: Infinity, cacheTime: Infinity }
-      );
+      const [{ buildReservationPdf }, reservations] = await Promise.all([
+        import('src/utils/reservationPdf'),
+        queryClient.fetchQuery(
+          [QueryKey.reservations, selectedEvent],
+          () => getEventReservationList(selectedEvent),
+          { staleTime: Infinity, cacheTime: Infinity }
+        ),
+      ]);
       const blob = await buildReservationPdf(new Date(event.start), reservations);
       download(blob, 'Reservation.pdf', 'application/pdf');
       enqueueSnackbar('Download Complete!');

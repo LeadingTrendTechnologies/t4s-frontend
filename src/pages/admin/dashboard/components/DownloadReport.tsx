@@ -10,7 +10,6 @@ import { useSnackbar } from 'notistack';
 import { generateItemReport } from 'src/api/inventory';
 import { QueryKey } from 'src/hooks/useQueryHook';
 import appIcons from 'src/appIcons';
-import { buildItemReportWorkbook } from 'src/utils/itemReportWorkbook';
 import { isConnectionError } from 'src/utils/axios';
 import { waitForPaint } from 'src/utils/waitForPaint';
 
@@ -63,11 +62,14 @@ export default function DownloadReport() {
     setIsGettingDetails(true);
     try {
       await waitForPaint();
-      const report = await queryClient.fetchQuery(
-        [QueryKey.itemReport, startDateString, endDateString],
-        () => generateItemReport(startDateString, endDateString),
-        { staleTime: Infinity, cacheTime: Infinity }
-      );
+      const [{ buildItemReportWorkbook }, report] = await Promise.all([
+        import('src/utils/itemReportWorkbook'),
+        queryClient.fetchQuery(
+          [QueryKey.itemReport, startDateString, endDateString],
+          () => generateItemReport(startDateString, endDateString),
+          { staleTime: Infinity, cacheTime: Infinity }
+        ),
+      ]);
       const file = await buildItemReportWorkbook(report);
       download(file, 'Report.xlsx', file.type);
       enqueueSnackbar('Download Complete!');
