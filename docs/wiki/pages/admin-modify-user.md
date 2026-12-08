@@ -10,7 +10,7 @@ Create is an exact path match on `PATH_DASHBOARD.user.new`. Edit loads the accou
 
 ## Files
 
-- `components/UserEditForm.tsx` — `createAccount` and `updateAccount`.
+- `components/UserEditForm.tsx` — `createAccount` and `updateAccount`. Create includes password fields.
 - `components/UserPasswordForm.tsx` — `setAccountPassword` for an existing user.
 
 ## Data
@@ -21,6 +21,8 @@ Create is an exact path match on `PATH_DASHBOARD.user.new`. Edit loads the accou
 ## Constraints
 
 Edit does not call a get-by-username endpoint. It filters the list. A username that exists only by a different encoding will show "Account not found."
+
+Password fields use `RHFPasswordField`. The show/hide control stays in the field after the browser autofills a password, and revealing it shows that filled value.
 
 ## Touch also
 

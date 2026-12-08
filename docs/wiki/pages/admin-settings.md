@@ -12,7 +12,7 @@ Account tabs, defaulting to "email text": reservation email copy, a local QR gen
 
 - `components/UpdatedEmailText.tsx` — load and save the reservation email.
 - `components/CreateQRCode.tsx` — `qrcode.react` canvas from a text field, download only. No API.
-- `components/ChangePassword.tsx` — current password plus the shared `PasswordRequirements` rules, then `updatePassword`.
+- `components/ChangePassword.tsx` — current password plus the shared `PasswordRequirements` rules, then `updatePassword`. Fields use `RHFPasswordField`.
 
 ## Data
 
@@ -21,7 +21,7 @@ Account tabs, defaulting to "email text": reservation email copy, a local QR gen
 
 ## Constraints
 
-QR content never leaves the browser. Password change uses the account API, not the Cognito `login` flow. While the reservation email is loading, the card keeps its heading and shows a skeleton shaped like the editor toolbar and text area.
+QR content never leaves the browser. Password change uses the account API, not the Cognito `login` flow. The show/hide control on each password field stays available after browser autofill, and revealing a field shows the filled value. While the reservation email is loading, the card keeps its heading and shows a skeleton shaped like the editor toolbar and text area.
 
 ## Touch also
 

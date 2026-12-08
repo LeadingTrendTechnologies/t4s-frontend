@@ -8,7 +8,7 @@ import { LoadingButton } from '@mui/lab';
 import { Box, Card, Grid, Stack } from '@mui/material';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import PasswordRequirements from 'src/components/PasswordRequirements';
-import { FormProvider, RHFSelect, RHFTextField } from 'src/components/hook-form';
+import { FormProvider, RHFPasswordField, RHFSelect, RHFTextField } from 'src/components/hook-form';
 import { QueryKey, useMutateData } from 'src/hooks/useQueryHook';
 import {
   AccountListItem,
@@ -245,8 +245,8 @@ export default function UserEditForm({ isCreate = false, account, groupOptions }
                   }}
                 >
                   <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-                    <RHFTextField name="password" label="Password*" type="password" />
-                    <RHFTextField name="confirmPassword" label="Confirm password*" type="password" />
+                    <RHFPasswordField name="password" label="Password*" />
+                    <RHFPasswordField name="confirmPassword" label="Confirm password*" />
                   </Stack>
                   <PasswordRequirements name="password" />
                 </Box>

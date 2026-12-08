@@ -4,7 +4,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { LoadingButton } from '@mui/lab';
 import { Box, Card, Stack, Typography } from '@mui/material';
 import { useSnackbar } from 'notistack';
-import { FormProvider, RHFTextField } from 'src/components/hook-form';
+import { FormProvider, RHFPasswordField } from 'src/components/hook-form';
 import PasswordRequirements from 'src/components/PasswordRequirements';
 import { AccountListItem, setAccountPassword } from 'src/api/account';
 import { getApiErrorMessage, isConnectionError } from 'src/utils/axios';
@@ -66,8 +66,8 @@ export default function UserPasswordForm({ account }: Props) {
           }}
         >
           <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-            <RHFTextField name="password" label="New password*" type="password" />
-            <RHFTextField name="confirmPassword" label="Confirm new password*" type="password" />
+            <RHFPasswordField name="password" label="New password*" />
+            <RHFPasswordField name="confirmPassword" label="Confirm new password*" />
           </Stack>
           <PasswordRequirements name="password" />
         </Box>

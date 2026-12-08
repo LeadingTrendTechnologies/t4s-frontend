@@ -10,7 +10,7 @@
 ## Layouts
 
 - `MainLayout` (`src/layouts/main`): public pages, including `/login`. Header always. Footer is hidden on `/` and `/shop`.
-- `DashboardLayout` (`src/layouts/dashboard`): every `/admin` child.
+- `DashboardLayout` (`src/layouts/dashboard`): every `/admin` child. The left nav (`NavbarVertical`) pins Logout to the bottom. It calls `useAuth().logout` and goes to `/login`. The header account menu still has Logout. Directors have no left nav, so they sign out from that menu.
 - `LogoOnlyLayout`: `/coming-soon`, `/maintenance`, `/500`, `/404`.
 
 ## Guards
