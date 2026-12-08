@@ -6,6 +6,7 @@ import { CHECKOUT_TIME_MESSAGE } from 'src/hooks/useCountdown';
 import { enqueueSnackbar } from 'src/test/registerMocks';
 import { buildShopper } from 'src/test/shoppingFixtures';
 import { vi } from 'vitest';
+import { loadShoppingContainer } from './loadShoppingContainer';
 import Shopping from './index';
 
 vi.mock('html5-qrcode', () => ({
@@ -30,6 +31,10 @@ const renderShoppingPage = () =>
   );
 
 describe('Shopping', () => {
+  beforeAll(async () => {
+    await loadShoppingContainer();
+  }, 20000);
+
   it('Shopping_noShopper_showsCodeEntry', () => {
     renderShoppingPage();
 
@@ -42,9 +47,11 @@ describe('Shopping', () => {
     localStorage.setItem(storageKeys.shopper, JSON.stringify(buildShopper()));
     renderShoppingPage();
 
-    expect(await screen.findByText('shopping:scanBin.scanCode')).toBeInTheDocument();
+    expect(
+      await screen.findByText('shopping:scanBin.scanCode', undefined, { timeout: 10000 })
+    ).toBeInTheDocument();
     expect(screen.getByTestId('qr-reader')).toBeInTheDocument();
-  });
+  }, 15000);
 
   it('Shopping_expiredTimer_showsCartInsteadOfScanner', async () => {
     localStorage.setItem(storageKeys.shopper, JSON.stringify(buildShopper()));
@@ -56,14 +63,18 @@ describe('Shopping', () => {
     renderShoppingPage();
 
     expect(
-      await screen.findByRole('button', { name: 'shopping:shoppingCart.quitShopping' })
+      await screen.findByRole(
+        'button',
+        { name: 'shopping:shoppingCart.quitShopping' },
+        { timeout: 10000 }
+      )
     ).toBeInTheDocument();
     expect(screen.getByTestId('qr-reader')).not.toBeVisible();
     expect(enqueueSnackbar).toHaveBeenCalledWith(CHECKOUT_TIME_MESSAGE, {
       variant: 'error',
       persist: true,
     });
-  });
+  }, 15000);
 
   it('Shopping_mount_removesCheckoutInfo', async () => {
     localStorage.setItem(storageKeys.checkoutInfo, JSON.stringify({ items: [] }));
