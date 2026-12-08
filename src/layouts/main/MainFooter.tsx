@@ -36,7 +36,13 @@ export default function MainFooter() {
     },
     {
       headline: t('footer:legal'),
-      children: [{ name: t('footer:privacyPolicy'), href: PATH_PAGE.privacy }],
+      children: [
+        { name: t('footer:privacyPolicy'), href: PATH_PAGE.privacy },
+        { name: t('footer:termsOfService'), href: PATH_PAGE.terms },
+        { name: t('footer:refundPolicy'), href: PATH_PAGE.refund },
+        { name: t('footer:cookiePolicy'), href: PATH_PAGE.cookiePolicy },
+        { name: t('footer:dataDeletion'), href: PATH_PAGE.dataDeletion },
+      ],
     },
     {
       headline: t('footer:contact'),

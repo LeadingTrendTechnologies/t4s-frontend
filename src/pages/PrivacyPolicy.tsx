@@ -1,13 +1,21 @@
 import Page from '../components/Page';
 import { styled } from '@mui/material/styles';
-import { Grid, Typography } from '@mui/material';
+import { Grid, Link, Typography } from '@mui/material';
+import { Link as RouterLink } from 'react-router';
 import { email } from 'src/utils/getBaseInfo';
 import useAddress from 'src/hooks/useAddress';
+import { PATH_PAGE } from 'src/routes/paths';
+import { HEADER } from 'src/config';
 
 const RootStyle = styled('div')(({ theme }) => ({
-  padding: theme.spacing(8),
+  width: '100%',
+  maxWidth: 760,
+  marginLeft: 'auto',
+  marginRight: 'auto',
+  padding: theme.spacing(3),
+  paddingTop: HEADER.MOBILE_HEIGHT + 48,
   [theme.breakpoints.up('md')]: {
-    paddingTop: theme.spacing(11),
+    paddingTop: HEADER.MAIN_DESKTOP_HEIGHT + 48,
   },
 }));
 const PrivacyPolicy = () => {
@@ -271,8 +279,11 @@ const PrivacyPolicy = () => {
                   </Grid>
                   <Typography variant="body1">
                     For more information about the cookies we use and your choices regarding
-                    cookies, please visit our Cookies Policy or the Cookies section of our Privacy
-                    Policy.
+                    cookies, please visit our{' '}
+                    <Link component={RouterLink} to={PATH_PAGE.cookiePolicy}>
+                      Cookies Policy
+                    </Link>{' '}
+                    or the Cookies section of our Privacy Policy.
                   </Typography>
                 </Grid>
               </Grid>
@@ -446,9 +457,12 @@ const PrivacyPolicy = () => {
                 <Typography variant="body1">
                   You may update, amend, or delete Your information at any time by signing in to
                   Your Account, if you have one, and visiting the account settings section that
-                  allows you to manage Your personal information. You may also contact Us to request
-                  access to, correct, or delete any personal information that You have provided to
-                  Us.
+                  allows you to manage Your personal information. You may also{' '}
+                  <Link component={RouterLink} to={PATH_PAGE.dataDeletion}>
+                    contact Us
+                  </Link>{' '}
+                  to request access to, correct, or delete any personal information that You have
+                  provided to Us.
                 </Typography>
                 <Typography variant="body1">
                   Please note, however, that We may need to retain certain information when we have

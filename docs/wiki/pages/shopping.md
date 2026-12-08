@@ -30,8 +30,11 @@ No `shopper` on `ShoppingContext` renders `GetShoppersInfo` (reservation code, o
 
 The public mobile menu reads `timer`, `toggleScanner`, and `showScanner` from this context (`src/layouts/main/MenuMobile.tsx`). Clearing shopper state also changes that header.
 
+While the public cookie consent bar is open, the fixed checkout button uses `bottom: var(--cookie-bar-height, 0px)` so it sits above the bar.
+
 ## Touch also
 
 - [checkout-success.md](checkout-success.md)
 - [public-inventory.md](public-inventory.md)
+- [cookie-policy.md](cookie-policy.md)
 - [../shared/routing.md](../shared/routing.md)

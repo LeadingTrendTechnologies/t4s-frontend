@@ -43,6 +43,7 @@ export default function Reservation() {
             events={(data as Event[]) || []}
             status={status as Status}
             showEmptyDetail
+            showReserveHint
           />
         </Container>
       </RootStyle>

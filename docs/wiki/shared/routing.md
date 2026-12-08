@@ -25,6 +25,8 @@
 
 `ShoppingProvider` wraps the whole router, so the public header (`src/layouts/main/MenuMobile.tsx`) can read the shop timer and scanner. Shop session behavior is in [pages/shopping.md](../pages/shopping.md).
 
+Public pages show a cookie consent bar from `src/layouts/main/CookieConsent.tsx` until `cookieConsent` in localStorage is `accepted`. The bar is not mounted on admin routes. While it is open, pages that show the footer add bottom padding so the bar does not cover it, and the shop checkout bar sits above it.
+
 ## Touch also
 
 - [auth.md](auth.md)

@@ -29,6 +29,10 @@ Main layout, no login. `/login` adds `GuestGuard`.
 | `/contact-us` | `src/pages/public/contact/index.tsx` | [pages/contact.md](pages/contact.md) |
 | `/faqs` | `src/pages/public/faqs/index.tsx` | [pages/faqs.md](pages/faqs.md) |
 | `/privacy-policy` | `src/pages/PrivacyPolicy.tsx` | [pages/privacy-policy.md](pages/privacy-policy.md) |
+| `/terms-of-service` | `src/pages/legal/TermsOfService.tsx` | [pages/terms-of-service.md](pages/terms-of-service.md) |
+| `/refund-policy` | `src/pages/legal/RefundPolicy.tsx` | [pages/refund-policy.md](pages/refund-policy.md) |
+| `/cookie-policy` | `src/pages/legal/CookiePolicy.tsx` | [pages/cookie-policy.md](pages/cookie-policy.md) |
+| `/data-deletion` | `src/pages/legal/DataDeletion.tsx` | [pages/data-deletion.md](pages/data-deletion.md) |
 | `/login` | `src/pages/login/index.tsx` | [pages/login.md](pages/login.md) |
 | `/404`, `/500`, `/coming-soon`, `/maintenance` | `src/pages/Page404.tsx`, `Page500.tsx`, `ComingSoon.tsx`, `Maintenance.tsx` | [pages/status.md](pages/status.md) |
 

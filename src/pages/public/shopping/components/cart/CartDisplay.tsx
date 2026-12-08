@@ -101,7 +101,7 @@ export const CartDisplay = () => {
           display: 'flex',
           justifyContent: 'center',
           position: 'fixed',
-          bottom: '0',
+          bottom: 'var(--cookie-bar-height, 0px)',
           width: '100%',
         }}
       >

@@ -11,6 +11,7 @@ interface EventCardListProps {
   to?: (event: Event) => string;
   emptyMessage?: string;
   showEmptyDetail?: boolean;
+  showReserveHint?: boolean;
 }
 
 const sortByStart = (events: Event[]) =>
@@ -24,6 +25,7 @@ export const EventCardList: FC<EventCardListProps> = ({
   to,
   emptyMessage,
   showEmptyDetail = false,
+  showReserveHint = false,
 }) => {
   const { t } = useTranslation(['reservation']);
 
@@ -100,7 +102,7 @@ export const EventCardList: FC<EventCardListProps> = ({
     }}>
       {sortedEvents.map((event) => (
         <Grid key={event._id} size={{ xs: 12, sm: 6, md: 4 }}>
-          <EventCard event={event} to={to?.(event)} />
+          <EventCard event={event} to={to?.(event)} showReserveHint={showReserveHint} />
         </Grid>
       ))}
     </Grid>

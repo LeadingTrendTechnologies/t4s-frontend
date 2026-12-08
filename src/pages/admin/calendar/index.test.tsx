@@ -100,6 +100,7 @@ describe('Calendar', () => {
       'href',
       '/admin/calendar/event/new'
     );
+    expect(screen.queryByText('reservation:events.clickToReserve')).not.toBeInTheDocument();
   });
 
   it('Calendar_noEvents_showsAdminEmptyMessage', () => {

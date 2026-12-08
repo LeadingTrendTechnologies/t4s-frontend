@@ -123,6 +123,7 @@ describe('Reservation', () => {
       'href',
       '/reserve/event-1'
     );
+    expect(screen.getByText('reservation:events.clickToReserve')).toBeInTheDocument();
   });
 
   it('Reservation_eventsLoaded_sortsCardsByStartTime', () => {

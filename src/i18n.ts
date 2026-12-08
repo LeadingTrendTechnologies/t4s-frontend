@@ -4,6 +4,8 @@ import { initReactI18next } from 'react-i18next';
 import checkoutSuccess from './locales/en/checkoutSuccess.json';
 import common from './locales/en/common.json';
 import contact from './locales/en/contact.json';
+import cookieConsent from './locales/en/cookieConsent.json';
+import dataDeletion from './locales/en/dataDeletion.json';
 import faq from './locales/en/faq.json';
 import footer from './locales/en/footer.json';
 import home from './locales/en/home.json';
@@ -29,6 +31,8 @@ i18n
         checkoutSuccess,
         common,
         contact,
+        cookieConsent,
+        dataDeletion,
         faq,
         footer,
         home,

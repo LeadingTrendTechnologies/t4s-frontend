@@ -142,7 +142,13 @@ export const TransactionTable: FC<TransactionTableProps> = ({
       />
       <Container disableGutters={isMobile}>
         <ContentStyle>
-          <Card variant="outlined" sx={{ borderRadius: isMobile ? 0 : '6px' }}>
+          <Card
+            variant="outlined"
+            sx={{
+              borderRadius: isMobile ? 0 : '6px',
+              pt: status !== Status.loading && transactions.length === 0 ? 3 : 0,
+            }}
+          >
             {(status === Status.loading || transactions.length > 0) && (
             <Grid
               container
