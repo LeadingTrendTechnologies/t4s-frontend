@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { AccountListItem } from 'src/api/account';
 import 'src/test/registerMocks';
@@ -13,13 +13,14 @@ const account: AccountListItem = {
   groups: ['Admin'],
 };
 
-const fillFromBrowser = (input: HTMLElement, value: string) => {
+const fillFromBrowser = async (input: HTMLElement, value: string) => {
   const prototype = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
   prototype?.set?.call(input, value);
-  input.dispatchEvent(new Event('animationstart'));
   const autofill = new Event('animationstart');
   Object.defineProperty(autofill, 'animationName', { value: 'mui-auto-fill' });
-  input.dispatchEvent(autofill);
+  await act(async () => {
+    input.dispatchEvent(autofill);
+  });
 };
 
 describe('password visibility after autofill', () => {
@@ -32,9 +33,9 @@ describe('password visibility after autofill', () => {
     const current = screen.getByLabelText('Current password');
     const next = screen.getByLabelText('New password');
     const confirm = screen.getByLabelText('Confirm new password');
-    fillFromBrowser(current, 'Current1!');
-    fillFromBrowser(next, 'Generated1!');
-    fillFromBrowser(confirm, 'Generated1!');
+    await fillFromBrowser(current, 'Current1!');
+    await fillFromBrowser(next, 'Generated1!');
+    await fillFromBrowser(confirm, 'Generated1!');
 
     expect(screen.getAllByRole('button', { name: 'Show password' })).toHaveLength(3);
 
@@ -51,7 +52,7 @@ describe('password visibility after autofill', () => {
     expect(screen.getAllByRole('button', { name: 'Show password' })).toHaveLength(2);
 
     const password = screen.getByLabelText('New password*');
-    fillFromBrowser(password, 'Generated1!');
+    await fillFromBrowser(password, 'Generated1!');
 
     expect(screen.getAllByRole('button', { name: 'Show password' })).toHaveLength(2);
 

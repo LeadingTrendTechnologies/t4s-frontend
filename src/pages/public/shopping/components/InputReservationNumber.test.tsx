@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { getShopper } from 'src/api/shopper';
@@ -18,7 +18,9 @@ const pasteCode = (code: string) => {
   Object.defineProperty(event, 'clipboardData', {
     value: { getData: () => code },
   });
-  document.dispatchEvent(event);
+  act(() => {
+    document.dispatchEvent(event);
+  });
 };
 
 const verifyButton = () => screen.getByRole('button', { name: 'shopping:userInfo.userCode.verify' });
