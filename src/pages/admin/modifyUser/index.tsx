@@ -1,4 +1,4 @@
-import { useParams, useNavigate, useLocation } from 'react-router-dom';
+import { useParams, useNavigate, useLocation } from 'react-router';
 import { Button, Container, Grid, Typography } from '@mui/material';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import Page from 'src/components/Page';

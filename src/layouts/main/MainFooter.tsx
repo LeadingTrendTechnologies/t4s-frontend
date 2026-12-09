@@ -36,7 +36,13 @@ export default function MainFooter() {
     },
     {
       headline: t('footer:legal'),
-      children: [{ name: t('footer:privacyPolicy'), href: PATH_PAGE.privacy }],
+      children: [
+        { name: t('footer:privacyPolicy'), href: PATH_PAGE.privacy },
+        { name: t('footer:termsOfService'), href: PATH_PAGE.terms },
+        { name: t('footer:refundPolicy'), href: PATH_PAGE.refund },
+        { name: t('footer:cookiePolicy'), href: PATH_PAGE.cookiePolicy },
+        { name: t('footer:dataDeletion'), href: PATH_PAGE.dataDeletion },
+      ],
     },
     {
       headline: t('footer:contact'),
@@ -52,23 +58,26 @@ export default function MainFooter() {
       <Container sx={{ pt: 10 }}>
         <Grid
           container
-          justifyContent={{ xs: 'center', md: 'space-between' }}
-          sx={{ textAlign: { xs: 'center', md: 'left' } }}
-        >
-          <Grid item xs={12} sx={{ mb: 3 }}>
+          sx={{
+            justifyContent: { xs: 'center', md: 'space-between' },
+            textAlign: { xs: 'center', md: 'left' }
+          }}>
+          <Grid sx={{ mb: 3 }} size={12}>
             <Logo sx={{ mx: { xs: 'auto', md: 'inherit' } }} />
           </Grid>
-          <Grid item xs={8} md={3}>
+          <Grid size={{ xs: 8, md: 3 }}>
             <Typography variant="body2" sx={{ pr: { md: 5 } }}>
               {t('common:mission')}
             </Typography>
           </Grid>
 
-          <Grid item xs={12} md={7}>
+          <Grid size={{ xs: 12, md: 7 }}>
             <Stack
               spacing={5}
               direction={{ xs: 'column', md: 'row' }}
-              justifyContent="space-between"
+              sx={{
+                justifyContent: "space-between"
+              }}
             >
               {LINKS.map((list) => (
                 <Stack key={list.headline} spacing={2}>

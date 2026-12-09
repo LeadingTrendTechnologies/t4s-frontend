@@ -10,7 +10,7 @@
 ## Layouts
 
 - `MainLayout` (`src/layouts/main`): public pages, including `/login`. Header always. Footer is hidden on `/` and `/shop`.
-- `DashboardLayout` (`src/layouts/dashboard`): every `/admin` child.
+- `DashboardLayout` (`src/layouts/dashboard`): every `/admin` child. The left nav (`NavbarVertical`) pins Logout to the bottom. It calls `useAuth().logout` and goes to `/login`. The header account menu still has Logout. Directors have no left nav, so they sign out from that menu.
 - `LogoOnlyLayout`: `/coming-soon`, `/maintenance`, `/500`, `/404`.
 
 ## Guards
@@ -24,6 +24,8 @@
 `/admin` index redirects to `PATH_AFTER_LOGIN` in `src/config.ts` (`/admin/dashboard`). Unknown URLs under the logo-only layout and the final catch-all both go to `/404`.
 
 `ShoppingProvider` wraps the whole router, so the public header (`src/layouts/main/MenuMobile.tsx`) can read the shop timer and scanner. Shop session behavior is in [pages/shopping.md](../pages/shopping.md).
+
+Public pages show a cookie consent bar from `src/layouts/main/CookieConsent.tsx` until `cookieConsent` in localStorage is `accepted`. The bar is not mounted on admin routes. While it is open, pages that show the footer add bottom padding so the bar does not cover it, and the shop checkout bar sits above it.
 
 ## Touch also
 

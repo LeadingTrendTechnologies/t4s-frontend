@@ -1,4 +1,4 @@
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router';
 // @mui
 import { styled } from '@mui/material/styles';
 import { Button, Typography, Container } from '@mui/material';
@@ -23,7 +23,9 @@ export default function Maintenance() {
     <Page title="Maintenance" sx={{ height: 1 }}>
       <RootStyle>
         <Container sx={{ textAlign: 'center' }}>
-          <Typography variant="h3" paragraph>
+          <Typography variant="h3" sx={{
+            marginBottom: "16px"
+          }}>
             Website currently under maintenance
           </Typography>
           <Typography sx={{ color: 'text.secondary' }}>

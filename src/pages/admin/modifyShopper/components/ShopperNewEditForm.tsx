@@ -1,7 +1,7 @@
 import * as Yup from 'yup';
 import { useEffect, useMemo, useState } from 'react';
 import { useSnackbar } from 'notistack';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { LoadingButton } from '@mui/lab';
@@ -89,7 +89,7 @@ export default function UserNewEditForm({ isEdit, currentShopper, isLoading }: P
   );
 
   const methods = useForm<FormValuesProps>({
-    resolver: yupResolver(NewUserSchema),
+    resolver: yupResolver(NewUserSchema) as any,
     defaultValues,
   });
 
@@ -180,16 +180,15 @@ export default function UserNewEditForm({ isEdit, currentShopper, isLoading }: P
       />
       <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
         <Grid container spacing={3}>
-          <Grid item xs={12} md={8}>
+          <Grid size={{ xs: 12, md: 8 }}>
             {isEdit && (
               <Grid
-                sx={{
-                  pb: 3,
-                  mt: -7.5,
-                }}
                 container
-                justifyContent="end"
-              >
+                sx={{
+                  justifyContent: "end",
+                  pb: 3,
+                  mt: -7.5
+                }}>
                 <Button
                   variant="contained"
                   color="secondary"
@@ -261,7 +260,11 @@ export default function UserNewEditForm({ isEdit, currentShopper, isLoading }: P
                     <RHFTextField name="classLoad" label="Class Load*" />
                   </Box>
 
-                  <Stack alignItems="flex-end" sx={{ mt: 3 }}>
+                  <Stack
+                    sx={{
+                      alignItems: "flex-end",
+                      mt: 3
+                    }}>
                     <LoadingButton
                       disabled={!isDirty}
                       type="submit"

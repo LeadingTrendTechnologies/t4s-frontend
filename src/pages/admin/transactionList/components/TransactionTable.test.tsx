@@ -1,9 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter } from 'react-router';
 import { Transaction } from 'src/@types/transactions';
 import { Status } from 'src/components/RenderComponent';
-import { routerFuture } from 'src/test/routerFuture';
 import ThemeProvider from 'src/theme';
 import { vi } from 'vitest';
 import 'src/test/registerMocks';
@@ -46,7 +45,7 @@ const row = (fullName: string): Transaction => ({
 
 const renderTable = (transactions: Transaction[]) =>
   render(
-    <MemoryRouter future={routerFuture}>
+    <MemoryRouter>
       <ThemeProvider>
         <TransactionTable transactions={transactions} isLoading={false} status={Status.success} />
       </ThemeProvider>
@@ -66,7 +65,7 @@ describe('TransactionTable search', () => {
     expect(screen.queryByText('Grace Hopper')).not.toBeInTheDocument();
 
     rerender(
-      <MemoryRouter future={routerFuture}>
+      <MemoryRouter>
         <ThemeProvider>
           <TransactionTable
             transactions={[ada, grace, alan]}

@@ -1,8 +1,7 @@
 import { render, screen } from '@testing-library/react';
-import { QueryClient, QueryClientProvider } from 'react-query';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter } from 'react-router';
 import { ModifyEvent } from 'src/@types/calendar';
-import { routerFuture } from 'src/test/routerFuture';
 import ThemeProvider from 'src/theme';
 import 'src/test/registerMocks';
 import { EventForm } from './components/EventForm';
@@ -39,7 +38,7 @@ const renderNewEventForm = () => {
 
   return render(
     <QueryClientProvider client={queryClient}>
-      <MemoryRouter future={routerFuture}>
+      <MemoryRouter>
         <ThemeProvider>
           <EventForm event={event} isNew />
         </ThemeProvider>
@@ -53,8 +52,8 @@ describe('EventForm', () => {
     renderNewEventForm();
 
     expect(screen.getByLabelText('Event Name*')).toBeInTheDocument();
-    expect(screen.getByLabelText('Start Date*')).toBeInTheDocument();
-    expect(screen.getByLabelText('End Date*')).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: 'Start Date*' })).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: 'End Date*' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Create Event' })).toBeInTheDocument();
   });
 });

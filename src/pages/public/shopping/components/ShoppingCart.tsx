@@ -33,7 +33,13 @@ export const ShoppingCart = () => {
         onConfirm={onCancel}
         confirmButtonText={t('common:quit')}
       />
-      <Grid sx={{ mt: 1 }} container justifyContent="flex-end" alignItems="flex-end">
+      <Grid
+        container
+        sx={{
+          justifyContent: "flex-end",
+          alignItems: "flex-end",
+          mt: 1
+        }}>
         <Typography variant="h5" sx={{ mb: -1, mr: 1 }}>
           {t('shopping:shoppingCart.toBeingScanning')}
         </Typography>

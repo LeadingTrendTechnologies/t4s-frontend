@@ -1,11 +1,11 @@
 import { styled } from '@mui/material/styles';
 import {
+  Box,
   Container,
   StackProps,
   Stack,
   Card,
   TextField,
-  Grid,
   InputAdornment,
   useTheme,
   useMediaQuery,
@@ -144,45 +144,51 @@ function InventoryTable(props: InventoryTableProps) {
       <Container disableGutters={isMobile}>
         <ContentStyle>
           <Card variant="outlined" sx={{ borderRadius: isMobile ? 0 : '6px' }}>
-            <Grid
-              container
+            <Box
               sx={{
                 mt: 3,
                 px: 3,
                 pb: 3,
                 borderBottom: isMobile ? 'thin solid rgba(0, 0, 0, 0.12)' : '',
               }}
-              justifyContent="flex-start"
             >
               <RenderComponent status={restProps.status}>
                 <RenderComponent.Content>
-                  <Grid
-                    container
-                    justifyContent="space-between"
+                  <Stack
                     direction={isMobile ? 'column-reverse' : 'row'}
+                    spacing={2}
+                    sx={{
+                      justifyContent: restProps.rows.length > 0 ? 'space-between' : 'flex-end',
+                      alignItems: isMobile ? 'stretch' : 'center',
+                      width: '100%',
+                    }}
                   >
+                    {restProps.rows.length > 0 && (
                     <TextField
                       fullWidth={isMobile}
                       label={t('common:search')}
-                      sx={{ width: isMobile ? '100%' : '400px', mt: isMobile ? 3 : 0 }}
+                      sx={{ width: isMobile ? '100%' : '400px' }}
                       onChange={(e) => setSearchText(e.target.value)}
                       value={searchText}
-                      InputProps={{
-                        endAdornment: (
-                          <InputAdornment position="end">
-                            {searchText && (
-                              <Icon
-                                icon="bi:x-lg"
-                                width={20}
-                                style={{ marginRight: '0.5rem' }}
-                                onClick={onClear}
-                              />
-                            )}
-                            <Icon icon="ant-design:search-outlined" width={25} />
-                          </InputAdornment>
-                        ),
+                      slotProps={{
+                        input: {
+                          endAdornment: (
+                            <InputAdornment position="end">
+                              {searchText && (
+                                <Icon
+                                  icon="bi:x-lg"
+                                  width={20}
+                                  style={{ marginRight: '0.5rem' }}
+                                  onClick={onClear}
+                                />
+                              )}
+                              <Icon icon="ant-design:search-outlined" width={25} />
+                            </InputAdornment>
+                          ),
+                        }
                       }}
                     />
+                    )}
 
                     <LoadingButton
                       loading={downloadingCart}
@@ -191,13 +197,13 @@ function InventoryTable(props: InventoryTableProps) {
                     >
                       {t('inventory:downloadCart')}
                     </LoadingButton>
-                  </Grid>
+                  </Stack>
                 </RenderComponent.Content>
                 <RenderComponent.Loading>
                   <TableWithSearchLoadingScreen />
                 </RenderComponent.Loading>
               </RenderComponent>
-            </Grid>
+            </Box>
 
             <ResponsiveTable
               {...restProps}

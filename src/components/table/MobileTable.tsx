@@ -9,8 +9,8 @@ import {
 } from '@mui/material';
 import { Row, TableProps } from 'src/@types/table';
 import NoDataImage from '../../assets/nodata-found.png';
-import RenderComponent from '../RenderComponent';
-import TableContentsLoadingScreen from '../loadingScreens/TableContentsLoadingScreen';
+import RenderComponent, { Status } from '../RenderComponent';
+import { MobileTableLoadingSkeleton, TablePaginationSkeleton } from './TableLoadingSkeleton';
 import BaseMobileRow from './BaseMobileRow';
 import { useTranslation } from 'react-i18next';
 import useTable from 'src/hooks/useTable';
@@ -74,7 +74,9 @@ export function MobileTable<T extends Row = Row>(props: TableProps<T>) {
                 <TableBody>
                   <TableRow>
                     <TableCell colSpan={7}>
-                      <Grid container justifyContent="center">
+                      <Grid container sx={{
+                        justifyContent: "center"
+                      }}>
                         <img alt="No data" src={NoDataImage} />
                       </Grid>
                     </TableCell>
@@ -84,11 +86,14 @@ export function MobileTable<T extends Row = Row>(props: TableProps<T>) {
             </Table>
           </RenderComponent.Content>
           <RenderComponent.Loading>
-            <TableContentsLoadingScreen />
+            <MobileTableLoadingSkeleton />
           </RenderComponent.Loading>
         </RenderComponent>
       </TableContainer>
 
+      {status === Status.loading ? (
+        <TablePaginationSkeleton />
+      ) : (
       <TablePagination
         rowsPerPageOptions={[10, 30, { value: rows.length, label: t('common:table.all') }]}
         labelRowsPerPage={t('common:table.rowsPerPage')}
@@ -100,6 +105,7 @@ export function MobileTable<T extends Row = Row>(props: TableProps<T>) {
         onRowsPerPageChange={onChangeRowsPerPage}
         sx={{ width: '100%' }}
       />
+      )}
     </>
   );
 }

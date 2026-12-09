@@ -122,10 +122,12 @@ const ReservationList = () => {
             links={[{ name: 'Dashboard', href: PATH_DASHBOARD.root }, { name: 'Reservations' }]}
           />
           <ReservationTable
-            status={Status.success}
+            status={
+              isEventsLoading || isReservationsLoading ? Status.loading : Status.success
+            }
             columns={columns}
             rows={reservations}
-            isLoading={isEventsLoading || isReservationsLoading}
+            isLoading={isEventsLoading}
             events={events}
             defaultOrderBy="timeSlot"
             defaultOrder="asc"

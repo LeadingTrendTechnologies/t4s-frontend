@@ -3,7 +3,6 @@ import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter } from 'react-router';
 import { Event } from 'src/@types/calendar';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
-import { routerFuture } from 'src/test/routerFuture';
 import ThemeProvider from 'src/theme';
 import { fDateTimeWithoutTime, formatTime } from 'src/utils/formatTime';
 import { vi } from 'vitest';
@@ -66,7 +65,7 @@ const mockEventsQuery = ({
 
 const renderCalendar = () =>
   render(
-    <MemoryRouter future={routerFuture}>
+    <MemoryRouter>
       <HelmetProvider>
         <ThemeProvider>
           <Calendar />
@@ -101,6 +100,7 @@ describe('Calendar', () => {
       'href',
       '/admin/calendar/event/new'
     );
+    expect(screen.queryByText('reservation:events.clickToReserve')).not.toBeInTheDocument();
   });
 
   it('Calendar_noEvents_showsAdminEmptyMessage', () => {

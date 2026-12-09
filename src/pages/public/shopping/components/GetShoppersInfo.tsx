@@ -23,17 +23,22 @@ export const GetShoppersInfo = () => {
   return (
     <Grid
       container
-      justifyContent="center"
-      alignItems="center"
-      alignContent="center"
-      sx={{ p: 3, height: '100%', width: '100%', mt: showReservationCode ? 0 : 12 }}
-    >
+      sx={{
+        justifyContent: "center",
+        alignItems: "center",
+        alignContent: "center",
+        p: 3,
+        height: '100%',
+        width: '100%',
+        mt: showReservationCode ? 0 : 12
+      }}>
       <Stack
         direction="row"
-        alignItems="center"
-        justifyContent={showReservationCode ? 'center' : 'space-between'}
-        sx={{ width: '100%' }}
-      >
+        sx={{
+          alignItems: "center",
+          justifyContent: showReservationCode ? 'center' : 'space-between',
+          width: '100%'
+        }}>
         <Box>
           <Typography variant="h4" gutterBottom>
             {t('common:welcome')}!
@@ -46,22 +51,32 @@ export const GetShoppersInfo = () => {
           component="img"
           src="/images/logo-small.webp"
           alt="Tools 4 Schools logo"
-          width={160}
-          height={152}
-          sx={{ width: 50, height: 'auto', objectFit: 'contain' }}
-        />
+          sx={{
+            width: 50,
+            height: 'auto',
+            objectFit: 'contain',
+          }} />
       </Stack>
       <Grid sx={{ width: '100%', mt: 4 }}>
         {showReservationCode ? <InputReservationNumber setError={setError} /> : <ShopperInfoForm />}
       </Grid>
 
-      <Grid container justifyContent="center" sx={{ width: '100%' }}>
+      <Grid
+        container
+        sx={{
+          justifyContent: "center",
+          width: '100%'
+        }}>
         {error && (
           <Alert sx={{ mt: 3, width: '90%' }} severity="error">
             {error}
           </Alert>
         )}
-        <Grid sx={{ mt: 3 }} textAlign="center">
+        <Grid
+          sx={{
+            textAlign: "center",
+            mt: 3
+          }}>
           <Typography>
             {t(
               `shopping:userInfo.${

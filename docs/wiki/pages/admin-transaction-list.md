@@ -10,7 +10,7 @@ Lists transactions. "New Transaction" goes to `/admin/transaction/new`. Refresh 
 
 While this page is open, `useTransactionSubscription` listens for creates, updates, and deletes and writes them into the `get-transactions` cache. Leaving the page or signing out closes the socket. Refresh remains the manual fallback. If `VITE_AWS_APPSYNC_GRAPHQL_URL` is unset, the page keeps the REST list and does not open a socket.
 
-Search in `TransactionTable` stays applied when a live row arrives.
+Search in `TransactionTable` stays applied when a live row arrives. Search is hidden when the transaction list has no rows. The empty card keeps the same top padding the search bar uses, so the table does not sit against the card edge.
 
 ## Files
 

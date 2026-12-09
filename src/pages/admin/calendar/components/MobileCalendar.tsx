@@ -99,8 +99,12 @@ export const MobileCalendar: FC<MobileCalendarProps> = (props) => {
               </>
             ) : null;
           }}
-          calendarType="US"
-          onChange={setSelectedDate}
+          calendarType="gregory"
+          onChange={(value) => {
+            if (value instanceof Date) {
+              setSelectedDate(value);
+            }
+          }}
           value={selectedDate}
           prevLabel={
             <Iconify icon={appIcons.arrow.empty.left} color="black" width={25} height={25} />

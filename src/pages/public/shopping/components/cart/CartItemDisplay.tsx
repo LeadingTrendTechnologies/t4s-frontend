@@ -19,19 +19,25 @@ export const CartItemDisplay: FC<CartItemDisplayProps> = (props) => {
   return (
     <>
       <Grid
-        sx={{ py: 2 }}
         container
-        justifyContent="space-between"
-        alignItems="center"
-        flexWrap="nowrap"
-      >
+        sx={{
+          justifyContent: "space-between",
+          alignItems: "center",
+          flexWrap: "nowrap",
+          py: 2
+        }}>
         <Grid>
           <Typography variant="body1">{item.name}</Typography>
           <Typography variant="body2" sx={{ pt: 1 }}>
             {t('common:location')}: {item.bin.toUpperCase()}
           </Typography>
         </Grid>
-        <Grid display="flex" alignItems="center" sx={{ pl: 3 }}>
+        <Grid
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            pl: 3
+          }}>
           <Chip
             label={item.quantity}
             sx={{ mr: 1, borderRadius: '5px', backgroundColor: '#D7AB4E', color: 'white' }}

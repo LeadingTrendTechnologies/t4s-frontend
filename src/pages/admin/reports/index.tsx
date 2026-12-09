@@ -70,7 +70,9 @@ interface SummaryCardProps {
 function SummaryCard({ label, value }: SummaryCardProps) {
   return (
     <Card sx={{ p: 3, height: '100%' }}>
-      <Typography variant="overline" color="text.secondary">
+      <Typography variant="overline" sx={{
+        color: "text.secondary"
+      }}>
         {label}
       </Typography>
       <Typography variant="h5">{value}</Typography>
@@ -125,20 +127,22 @@ function ItemSearch({
         label="Search"
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        InputProps={{
-          endAdornment: (
-            <InputAdornment position="end">
-              {value && (
-                <Icon
-                  icon="bi:x-lg"
-                  width={20}
-                  style={{ marginRight: '0.5rem' }}
-                  onClick={() => onChange('')}
-                />
-              )}
-              <Icon icon="ant-design:search-outlined" width={25} />
-            </InputAdornment>
-          ),
+        slotProps={{
+          input: {
+            endAdornment: (
+              <InputAdornment position="end">
+                {value && (
+                  <Icon
+                    icon="bi:x-lg"
+                    width={20}
+                    style={{ marginRight: '0.5rem' }}
+                    onClick={() => onChange('')}
+                  />
+                )}
+                <Icon icon="ant-design:search-outlined" width={25} />
+              </InputAdornment>
+            ),
+          }
         }}
       />
     </Box>
@@ -165,7 +169,9 @@ function ReportTable({ title, columns, rows, emptyLabel, toolbar }: ReportTableP
             {rows.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={columns.length}>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="body2" sx={{
+                    color: "text.secondary"
+                  }}>
                     {emptyLabel}
                   </Typography>
                 </TableCell>
@@ -205,19 +211,19 @@ function ReportContent({ report }: { report: ItemReport }) {
 
   return (
     <Grid container spacing={3}>
-      <Grid item xs={12} md={4}>
+      <Grid size={{ xs: 12, md: 4 }}>
         <SummaryCard label="Date range" value={formatRange(report.startDate, report.endDate)} />
       </Grid>
-      <Grid item xs={12} md={4}>
+      <Grid size={{ xs: 12, md: 4 }}>
         <SummaryCard label="Total cost" value={currency.format(report.totalCost)} />
       </Grid>
-      <Grid item xs={12} md={4}>
+      <Grid size={{ xs: 12, md: 4 }}>
         <SummaryCard
           label="Students impacted"
           value={report.studentsImpacted.toLocaleString('en-US')}
         />
       </Grid>
-      <Grid item xs={12} md={6}>
+      <Grid size={{ xs: 12, md: 6 }}>
         <ReportTable
           title="Items"
           columns={[
@@ -238,7 +244,7 @@ function ReportContent({ report }: { report: ItemReport }) {
           }
         />
       </Grid>
-      <Grid item xs={12} md={6}>
+      <Grid size={{ xs: 12, md: 6 }}>
         <ReportTable
           title="Schools"
           columns={[

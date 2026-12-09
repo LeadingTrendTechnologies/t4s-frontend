@@ -32,7 +32,7 @@ export const useUserInfoInput = () => {
   });
 
   const methods = useForm<ShopperInfoProps>({
-    resolver: yupResolver(ShopperInfoSchema),
+    resolver: yupResolver(ShopperInfoSchema) as any,
     defaultValues: baseDefaultValues,
   });
 

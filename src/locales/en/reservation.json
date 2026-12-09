@@ -5,7 +5,8 @@
     "empty": "We have no upcoming events right now.",
     "emptyDetail": "Please come back later to reserve a spot.",
     "error": "We couldn't load events. Please try again.",
-    "loading": "Loading events"
+    "loading": "Loading events",
+    "clickToReserve": "Click to reserve a spot"
   },
   "reserveSpot": {
     "titlePart1": "Reserve",

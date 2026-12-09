@@ -1,5 +1,5 @@
 import { m } from 'framer-motion';
-import { Link as RouterLink, useNavigate } from 'react-router-dom';
+import { Link as RouterLink, useNavigate } from 'react-router';
 // @mui
 import { styled } from '@mui/material/styles';
 import { Box, Button, Typography, Container, Stack } from '@mui/material';
@@ -39,7 +39,9 @@ export default function Page403() {
         <Container component={MotionContainer}>
           <Box sx={{ maxWidth: 480, margin: 'auto', textAlign: 'center' }}>
             <m.div variants={varBounce().in}>
-              <Typography variant="h3" paragraph>
+              <Typography variant="h3" sx={{
+                marginBottom: "16px"
+              }}>
                 403 Forbidden
               </Typography>
             </m.div>
@@ -55,7 +57,9 @@ export default function Page403() {
               />
             </m.div>
 
-            <Stack direction="row" spacing={2} justifyContent="center">
+            <Stack direction="row" spacing={2} sx={{
+              justifyContent: "center"
+            }}>
               <Button to="/" size="large" variant="contained" component={RouterLink}>
                 Go to Home
               </Button>

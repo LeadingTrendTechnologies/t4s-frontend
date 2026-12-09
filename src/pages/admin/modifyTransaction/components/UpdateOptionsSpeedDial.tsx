@@ -61,15 +61,16 @@ const UpdateOptionsSpeedDial: FC<UpdateOptionsSpeedDialProps> = ({ onSaveChanges
         <SpeedDialAction
           key={action.name}
           icon={action.icon}
-          tooltipTitle={action.name}
-          tooltipOpen
-          onClick={() => onDialClick(action.onClick)}
-          FabProps={{
-            sx: {
-              backgroundColor: '#637381',
-              color: 'white',
+          slotProps={{
+            tooltip: { title: action.name, open: true },
+            fab: {
+              sx: {
+                backgroundColor: '#637381',
+                color: 'white',
+              },
             },
           }}
+          onClick={() => onDialClick(action.onClick)}
         />
       ))}
     </SpeedDialStyle>

@@ -4,7 +4,7 @@ import Iconify from 'src/components/Iconify';
 import Page from 'src/components/Page';
 import useSettings from 'src/hooks/useSettings';
 import { PATH_DASHBOARD } from 'src/routes/paths';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router';
 import { Transaction } from 'src/@types/transactions';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
 import { useTransactionSubscription } from 'src/hooks/useTransactionSubscription';

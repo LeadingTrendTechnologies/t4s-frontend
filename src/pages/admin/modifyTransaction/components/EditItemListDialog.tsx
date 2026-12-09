@@ -139,12 +139,14 @@ export const EditItemListDialog: FC<EditItemListDialogProps> = (props) => {
       fullScreen={isMobile}
       open={open}
       onClose={handleClose}
-      TransitionComponent={Transition}
       scroll="body"
       sx={{
         '& .MuiDialog-paper': {
           margin: 0,
         },
+      }}
+      slots={{
+        transition: Transition
       }}
     >
       {isMobile && (
@@ -180,7 +182,12 @@ export const EditItemListDialog: FC<EditItemListDialogProps> = (props) => {
         }}
       >
         {!isMobile && (
-          <Grid container alignItems="center" flexWrap="nowrap">
+          <Grid
+            container
+            sx={{
+              alignItems: "center",
+              flexWrap: "nowrap"
+            }}>
             <Grid container>
               <Iconify
                 sx={{ ml: 3, marginTop: '24px' }}
@@ -205,7 +212,13 @@ export const EditItemListDialog: FC<EditItemListDialogProps> = (props) => {
         )}
 
         {isLoading ? (
-          <Grid container justifyContent="center" alignItems="center" sx={{ height: '200px' }}>
+          <Grid
+            container
+            sx={{
+              justifyContent: "center",
+              alignItems: "center",
+              height: '200px'
+            }}>
             <CircularProgress />
           </Grid>
         ) : (
@@ -217,15 +230,17 @@ export const EditItemListDialog: FC<EditItemListDialogProps> = (props) => {
                   label="Search Item"
                   value={searchInput}
                   onChange={handleChange}
-                  InputProps={{
-                    endAdornment: (
-                      <Iconify
-                        icon={appIcons.close}
-                        height={30}
-                        width={30}
-                        onClick={() => setSearchInput('')}
-                      />
-                    ),
+                  slotProps={{
+                    input: {
+                      endAdornment: (
+                        <Iconify
+                          icon={appIcons.close}
+                          height={30}
+                          width={30}
+                          onClick={() => setSearchInput('')}
+                        />
+                      ),
+                    }
                   }}
                 />
               </Grid>
@@ -246,8 +261,15 @@ export const EditItemListDialog: FC<EditItemListDialogProps> = (props) => {
                     />
                   ))
                 ) : (
-                  <Grid container justifyContent="center" sx={{ mt: 5 }}>
-                    <Typography textAlign="center">No Items Available</Typography>
+                  <Grid
+                    container
+                    sx={{
+                      justifyContent: "center",
+                      mt: 5
+                    }}>
+                    <Typography sx={{
+                      textAlign: "center"
+                    }}>No Items Available</Typography>
                   </Grid>
                 )}
               </Grid>

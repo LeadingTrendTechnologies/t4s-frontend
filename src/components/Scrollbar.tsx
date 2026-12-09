@@ -1,5 +1,5 @@
 import SimpleBarReact, { Props as ScrollbarProps } from 'simplebar-react';
-import 'simplebar/src/simplebar.css';
+import 'simplebar/dist/simplebar.css';
 // @mui
 import { alpha, styled } from '@mui/material/styles';
 import { Box, SxProps } from '@mui/material';
@@ -47,14 +47,14 @@ export default function Scrollbar({ children, sx, ...other }: Props) {
   if (isMobile) {
     return (
       <Box sx={{ overflowX: 'auto', ...sx }} {...other}>
-        {children}
+        {typeof children === 'function' ? null : children}
       </Box>
     );
   }
 
   return (
     <RootStyle>
-      <SimpleBarStyle timeout={500} clickOnTrack={false} sx={sx} {...other}>
+      <SimpleBarStyle clickOnTrack={false} sx={sx} {...other}>
         {children}
       </SimpleBarStyle>
     </RootStyle>

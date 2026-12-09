@@ -72,6 +72,7 @@ const appIcons = {
   list: 'eva:list-fill',
   listSolid: 'clarity:list-solid',
   login: 'clarity:login-solid',
+  logout: 'eva:log-out-fill',
   mapPin: 'eva:pin-fill',
   media: 'ic:round-perm-media',
   menu: 'eva:menu-2-fill',

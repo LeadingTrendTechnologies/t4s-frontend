@@ -1,4 +1,4 @@
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router';
 import { styled } from '@mui/material/styles';
 // @mui
 import { Box, Button, Typography, Container } from '@mui/material';
@@ -24,7 +24,9 @@ export default function Page500() {
       <RootStyle>
         <Container>
           <Box sx={{ maxWidth: 480, margin: 'auto', textAlign: 'center' }}>
-            <Typography variant="h3" paragraph>
+            <Typography variant="h3" sx={{
+              marginBottom: "16px"
+            }}>
               500 Internal Server Error
             </Typography>
             <Typography sx={{ color: 'text.secondary' }}>

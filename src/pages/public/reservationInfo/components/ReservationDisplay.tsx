@@ -34,7 +34,9 @@ export const ReservationDisplay: React.FC<ReservationDisplayProps> = (props) => 
           />
         ))
       ) : (
-        <Grid textAlign="center">
+        <Grid sx={{
+          textAlign: "center"
+        }}>
           <Typography>No reservations available</Typography>
         </Grid>
       )}

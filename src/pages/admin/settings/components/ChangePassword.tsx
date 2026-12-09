@@ -1,23 +1,12 @@
-import { useState } from 'react';
 import * as Yup from 'yup';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { LoadingButton } from '@mui/lab';
-import {
-  Card,
-  CardContent,
-  Grid,
-  IconButton,
-  InputAdornment,
-  Stack,
-  Typography,
-} from '@mui/material';
+import { Card, CardContent, Grid, Stack, Typography } from '@mui/material';
 import { useSnackbar } from 'notistack';
-import appIcons from 'src/appIcons';
 import { updatePassword } from 'src/api/account';
-import Iconify from 'src/components/Iconify';
 import PasswordRequirements from 'src/components/PasswordRequirements';
-import { FormProvider, RHFTextField } from 'src/components/hook-form';
+import { FormProvider, RHFPasswordField } from 'src/components/hook-form';
 import { getApiErrorMessage, isConnectionError } from 'src/utils/axios';
 import { passwordPolicySchema } from 'src/utils/password';
 
@@ -47,40 +36,8 @@ const defaultValues: FormValues = {
   confirmNewPassword: '',
 };
 
-type PasswordFieldProps = {
-  name: keyof FormValues;
-  label: string;
-  show: boolean;
-  onToggle: () => void;
-};
-
-const PasswordField = ({ name, label, show, onToggle }: PasswordFieldProps) => (
-  <RHFTextField
-    name={name}
-    label={label}
-    type={show ? 'text' : 'password'}
-    InputProps={{
-      endAdornment: (
-        <InputAdornment position="end">
-          <IconButton
-            onClick={onToggle}
-            edge="end"
-            aria-label={show ? 'Hide password' : 'Show password'}
-          >
-            <Iconify icon={show ? appIcons.eye : appIcons.eyeOff} />
-          </IconButton>
-        </InputAdornment>
-      ),
-      autoCapitalize: 'none',
-    }}
-  />
-);
-
 export const ChangePassword = () => {
   const { enqueueSnackbar } = useSnackbar();
-  const [showOldPassword, setShowOldPassword] = useState(false);
-  const [showNewPassword, setShowNewPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const methods = useForm<FormValues>({
     resolver: yupResolver(ChangePasswordSchema),
@@ -101,9 +58,6 @@ export const ChangePassword = () => {
       });
       enqueueSnackbar('Password updated');
       reset();
-      setShowOldPassword(false);
-      setShowNewPassword(false);
-      setShowConfirmPassword(false);
     } catch (error: unknown) {
       if (!isConnectionError(error)) {
         enqueueSnackbar(
@@ -127,24 +81,13 @@ export const ChangePassword = () => {
         </Grid>
         <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
           <Stack spacing={3} sx={{ maxWidth: 480 }}>
-            <PasswordField
+            <RHFPasswordField
               name="oldPassword"
               label="Current password"
-              show={showOldPassword}
-              onToggle={() => setShowOldPassword((show) => !show)}
+              autoComplete="current-password"
             />
-            <PasswordField
-              name="newPassword"
-              label="New password"
-              show={showNewPassword}
-              onToggle={() => setShowNewPassword((show) => !show)}
-            />
-            <PasswordField
-              name="confirmNewPassword"
-              label="Confirm new password"
-              show={showConfirmPassword}
-              onToggle={() => setShowConfirmPassword((show) => !show)}
-            />
+            <RHFPasswordField name="newPassword" label="New password" />
+            <RHFPasswordField name="confirmNewPassword" label="Confirm new password" />
             <PasswordRequirements name="newPassword" confirmName="confirmNewPassword" />
             <LoadingButton
               type="submit"

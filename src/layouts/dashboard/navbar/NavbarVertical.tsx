@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 // @mui
 import { styled, useTheme } from '@mui/material/styles';
-import { Box, Stack, Drawer } from '@mui/material';
+import { Box, Divider, Stack, Drawer } from '@mui/material';
 // hooks
 import useResponsive from '../../../hooks/useResponsive';
 import useCollapseDrawer from '../../../hooks/useCollapseDrawer';
@@ -17,6 +17,7 @@ import { NavSectionVertical } from '../../../components/nav-section';
 //
 import { useNavConfig } from './NavConfig';
 import NavbarAccount from './NavbarAccount';
+import NavbarLogout from './NavbarLogout';
 import CollapseButton from './CollapseButton';
 
 // ----------------------------------------------------------------------
@@ -57,34 +58,58 @@ export default function NavbarVertical({ isOpenSidebar, onCloseSidebar }: Props)
   }, [pathname]);
 
   const renderContent = (
-    <Scrollbar
-      sx={{
-        height: 1,
-        '& .simplebar-content': { height: 1, display: 'flex', flexDirection: 'column' },
-      }}
-    >
-      <Stack
-        spacing={3}
+    <Box sx={{ height: 1, position: 'relative' }}>
+      <Scrollbar
         sx={{
-          pt: 3,
-          pb: 2,
-          px: 2.5,
-          flexShrink: 0,
-          ...(isCollapse && { alignItems: 'center' }),
+          height: 1,
+          '& .simplebar-content': {
+            minHeight: '100%',
+            display: 'flex',
+            flexDirection: 'column',
+            pb: 10,
+          },
         }}
       >
-        <Stack direction="row" alignItems="center" justifyContent="space-between">
-          <Logo />
-          {isDesktop && !isCollapse && (
-            <CollapseButton onToggleCollapse={onToggleCollapse} collapseClick={collapseClick} />
-          )}
-        </Stack>
+        <Stack
+          spacing={3}
+          sx={{
+            pt: 3,
+            pb: 2,
+            px: 2.5,
+            flexShrink: 0,
+            ...(isCollapse && { alignItems: 'center' }),
+          }}
+        >
+          <Stack
+            direction="row"
+            sx={{
+              alignItems: "center",
+              justifyContent: "space-between"
+            }}>
+            <Logo />
+            {isDesktop && !isCollapse && (
+              <CollapseButton onToggleCollapse={onToggleCollapse} collapseClick={collapseClick} />
+            )}
+          </Stack>
 
-        <NavbarAccount isCollapse={isCollapse} />
-      </Stack>
-      <NavSectionVertical navConfig={navConfig} isCollapse={isCollapse} />
-      <Box sx={{ flexGrow: 1 }} />
-    </Scrollbar>
+          <NavbarAccount isCollapse={isCollapse} />
+        </Stack>
+        <NavSectionVertical navConfig={navConfig} isCollapse={isCollapse} />
+      </Scrollbar>
+
+      <Box
+        sx={{
+          position: 'absolute',
+          bottom: 0,
+          left: 0,
+          right: 0,
+          bgcolor: 'background.default',
+        }}
+      >
+        <Divider sx={{ borderStyle: 'dashed' }} />
+        <NavbarLogout isCollapse={isCollapse} />
+      </Box>
+    </Box>
   );
 
   return (
@@ -102,7 +127,9 @@ export default function NavbarVertical({ isOpenSidebar, onCloseSidebar }: Props)
         <Drawer
           open={isOpenSidebar}
           onClose={onCloseSidebar}
-          PaperProps={{ sx: { width: NAVBAR.DASHBOARD_WIDTH } }}
+          slotProps={{
+            paper: { sx: { width: NAVBAR.DASHBOARD_WIDTH } }
+          }}
         >
           {renderContent}
         </Drawer>
@@ -114,23 +141,25 @@ export default function NavbarVertical({ isOpenSidebar, onCloseSidebar }: Props)
           variant="persistent"
           onMouseEnter={onHoverEnter}
           onMouseLeave={onHoverLeave}
-          PaperProps={{
-            sx: {
-              width: NAVBAR.DASHBOARD_WIDTH,
-              borderRightStyle: 'dashed',
-              bgcolor: 'background.default',
-              transition: (theme) =>
-                theme.transitions.create('width', {
-                  duration: theme.transitions.duration.standard,
+          slotProps={{
+            paper: {
+              sx: {
+                width: NAVBAR.DASHBOARD_WIDTH,
+                borderRightStyle: 'dashed',
+                bgcolor: 'background.default',
+                transition: (theme) =>
+                  theme.transitions.create('width', {
+                    duration: theme.transitions.duration.standard,
+                  }),
+                ...(isCollapse && {
+                  width: NAVBAR.DASHBOARD_COLLAPSE_WIDTH,
                 }),
-              ...(isCollapse && {
-                width: NAVBAR.DASHBOARD_COLLAPSE_WIDTH,
-              }),
-              ...(collapseHover && {
-                ...cssStyles(theme).bgBlur(),
-                boxShadow: (theme) => theme.customShadows.z24,
-              }),
-            },
+                ...(collapseHover && {
+                  ...cssStyles(theme).bgBlur(),
+                  boxShadow: (theme) => theme.customShadows.z24,
+                }),
+              },
+            }
           }}
         >
           {renderContent}

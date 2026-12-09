@@ -4,7 +4,7 @@ import { downloadPastEvent, getEvents } from 'src/api/events';
 import { useGetData, QueryKey } from 'src/hooks/useQueryHook';
 import { LoadingButton } from '@mui/lab';
 import { useState } from 'react';
-import { useQueryClient } from 'react-query';
+import { useQueryClient } from '@tanstack/react-query';
 import download from 'downloadjs';
 import { useSnackbar } from 'notistack';
 import appIcons from '../../../../appIcons';
@@ -46,11 +46,12 @@ export default function DownloadTransactions() {
       await waitForPaint();
       const [{ buildPastEventPdf, pastEventPdfFilename }, report] = await Promise.all([
         import('src/utils/pastEventPdf'),
-        queryClient.fetchQuery(
-          [QueryKey.pastEventTransactions, event._id],
-          () => downloadPastEvent(event._id),
-          { staleTime: Infinity, cacheTime: Infinity }
-        ),
+        queryClient.fetchQuery({
+          queryKey: [QueryKey.pastEventTransactions, event._id],
+          queryFn: () => downloadPastEvent(event._id),
+          staleTime: Infinity,
+          gcTime: Infinity,
+        }),
       ]);
       const blob = await buildPastEventPdf(report);
       download(blob, pastEventPdfFilename(report.start), 'application/pdf');
@@ -68,12 +69,17 @@ export default function DownloadTransactions() {
   };
 
   return (
-    <Card sx={{ display: 'flex', flexDirection: 'column' }}>
+    <Card>
       <CardHeader title="Download Past Transactions" />
 
-      <Box sx={{ flexGrow: 1, px: 3, pb: 3 }}>
+      <Box sx={{ px: 3, pb: 3 }}>
         {isLoading ? (
-          <Grid container justifyContent="center" sx={{ mt: 2 }}>
+          <Grid
+            container
+            sx={{
+              justifyContent: "center",
+              mt: 2
+            }}>
             <Skeleton
               animation="pulse"
               variant="rectangular"
@@ -90,7 +96,12 @@ export default function DownloadTransactions() {
             />
           </Grid>
         ) : data && data.length > 0 ? (
-          <Grid container justifyContent="center" sx={{ mt: 2 }}>
+          <Grid
+            container
+            sx={{
+              justifyContent: "center",
+              mt: 2
+            }}>
             <TextField
               value={selectedEvent}
               onChange={handleChange}

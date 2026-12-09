@@ -1,4 +1,4 @@
-import { Button, Card, CardContent, Grid, TextField, Typography } from '@mui/material';
+import { Button, Card, CardContent, Grid, Stack, TextField, Typography } from '@mui/material';
 import { useRef, useState } from 'react';
 import Iconify from 'src/components/Iconify';
 import { QRCodeCanvas } from 'qrcode.react';
@@ -43,7 +43,12 @@ export const CreateQRCode = () => {
             </li>
           </ul>
         </Grid>
-        <Grid container direction="column" alignItems="center" md={6} gap={2}>
+        <Stack
+          spacing={2}
+          sx={{
+            alignItems: "center",
+            width: { xs: '100%', md: '50%' }
+          }}>
           <TextField fullWidth label="QR Code Value" onChange={(e) => setCode(e.target.value)} />
 
           {code && (
@@ -61,7 +66,7 @@ export const CreateQRCode = () => {
               </Button>
             </>
           )}
-        </Grid>
+        </Stack>
       </CardContent>
     </Card>
   );

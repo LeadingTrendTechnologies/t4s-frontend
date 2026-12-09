@@ -1,10 +1,9 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { HelmetProvider } from 'react-helmet-async';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter } from 'react-router';
 import { generateItemReport, ItemReport } from 'src/api/inventory';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
-import { routerFuture } from 'src/test/routerFuture';
 import ThemeProvider from 'src/theme';
 import { vi } from 'vitest';
 import 'src/test/registerMocks';
@@ -62,7 +61,7 @@ const mockReportQuery = ({
 
 const renderReports = () =>
   render(
-    <MemoryRouter future={routerFuture}>
+    <MemoryRouter>
       <HelmetProvider>
         <ThemeProvider>
           <Reports />

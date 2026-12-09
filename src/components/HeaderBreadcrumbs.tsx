@@ -1,5 +1,4 @@
 import { ReactNode } from 'react';
-import isString from 'lodash/isString';
 // @mui
 import { Box, Typography, Link } from '@mui/material';
 //
@@ -19,7 +18,7 @@ export default function HeaderBreadcrumbs({
   links,
   action,
   heading,
-  moreLink = '' || [],
+  moreLink = [],
   sx,
   ...other
 }: Props) {
@@ -47,25 +46,19 @@ export default function HeaderBreadcrumbs({
       </Box>
 
       <Box sx={{ mt: 2 }}>
-        {isString(moreLink) ? (
-          <Link href={moreLink} target="_blank" rel="noopener" variant="body2">
-            {moreLink}
+        {(Array.isArray(moreLink) ? moreLink : [moreLink]).filter(Boolean).map((href) => (
+          <Link
+            noWrap
+            key={href}
+            href={href}
+            variant="body2"
+            target="_blank"
+            rel="noopener"
+            sx={{ display: 'table' }}
+          >
+            {href}
           </Link>
-        ) : (
-          moreLink.map((href) => (
-            <Link
-              noWrap
-              key={href}
-              href={href}
-              variant="body2"
-              target="_blank"
-              rel="noopener"
-              sx={{ display: 'table' }}
-            >
-              {href}
-            </Link>
-          ))
-        )}
+        ))}
       </Box>
     </Box>
   );

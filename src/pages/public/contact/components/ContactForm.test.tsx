@@ -44,7 +44,7 @@ const fillContact = async ({
     await userEvent.type(screen.getByRole('textbox', { name: 'common:user.email' }), email);
   }
   if (school) {
-    await userEvent.click(screen.getByRole('button', { name: /common:school/ }));
+    await userEvent.click(screen.getByRole('combobox', { name: /common:school/ }));
     await userEvent.click(await screen.findByRole('option', { name: school }));
   }
   if (message) {
@@ -122,7 +122,7 @@ describe('ContactForm', () => {
   it('ContactForm_schoolsLoaded_listsSchoolsAndOther', async () => {
     renderForm();
 
-    await userEvent.click(screen.getByRole('button', { name: /common:school/ }));
+    await userEvent.click(screen.getByRole('combobox', { name: /common:school/ }));
 
     expect(await screen.findByRole('option', { name: 'Lincoln' })).toBeInTheDocument();
     expect(screen.getByRole('option', { name: 'common:other' })).toBeInTheDocument();

@@ -53,10 +53,10 @@ export default function Faqs() {
           </Stack>
 
           <Grid container spacing={10}>
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <FaqsList />
             </Grid>
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <ContactForm title={t('faq:haventFoundRightHelp')} />
             </Grid>
           </Grid>

@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "ignoreDeprecations": "6.0",
     "baseUrl": ".",
     "target": "es2020",
     "lib": [
@@ -19,12 +20,15 @@
     "isolatedModules": true,
     "strictNullChecks": true,
     "resolveJsonModule": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "noFallthroughCasesInSwitch": true,
     "useUnknownInCatchVariables": false,
     "allowSyntheticDefaultImports": true,
     "forceConsistentCasingInFileNames": true,
     "types": ["vite/client"],
+    "paths": {
+      "@mui/material/styles/createPalette": ["./node_modules/@mui/material/styles/createPalette.d.mts"]
+    }
   },
   "include": [
     "src/**/*.ts",

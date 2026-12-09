@@ -39,7 +39,9 @@ const CheckoutSuccess = () => {
     <Page title="Shop">
       <RootStyle sx={{ mb: 4 }}>
         {checkoutInfo ? (
-          <Grid container justifyContent="center">
+          <Grid container sx={{
+            justifyContent: "center"
+          }}>
             <Typography variant="h3">{t('checkoutSuccess:title')}</Typography>
             <Typography variant="body1" sx={{ mt: 1 }}>
               <Trans
@@ -51,7 +53,13 @@ const CheckoutSuccess = () => {
             </Typography>
             <Card square sx={{ width: '90%', borderRadius: '0', mt: 3 }}>
               <CardContent>
-                <Grid container direction="row" alignItems="center" justifyContent="space-between">
+                <Grid
+                  container
+                  direction="row"
+                  sx={{
+                    alignItems: "center",
+                    justifyContent: "space-between"
+                  }}>
                   <Typography variant="h5">{t('checkoutSuccess:receipt')}</Typography>
                   <Typography variant="body1">
                     {t('checkoutSuccess:totalItems', { count: checkoutInfo?.items.length })}

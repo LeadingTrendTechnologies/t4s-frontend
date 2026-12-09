@@ -20,7 +20,7 @@ Table of teachers (shoppers): id, name, school, email, grade. "New Teacher" goes
 
 ## Constraints
 
-The same `getShoppers` query is reused when creating a transaction (`QueryKey.shoppers`, enabled only for new). Invalidating `shoppers` refreshes both.
+The same `getShoppers` query is reused when creating a transaction (`QueryKey.shoppers`, enabled only for new). Invalidating `shoppers` refreshes both. Search is hidden when the teacher list has no rows.
 
 ## Touch also
 

@@ -16,7 +16,7 @@ Item report for a preset range: current month, last 3 months, last 6 months, or 
 
 ## Constraints
 
-Loading and error replace the tables. Search only filters items already returned; it does not refetch. The dashboard download uses the same API and a different UI.
+Loading and error replace the tables. Search only filters items already returned; it does not refetch. Search is hidden when the item list is empty. The dashboard download uses the same API and a different UI.
 
 ## Touch also
 

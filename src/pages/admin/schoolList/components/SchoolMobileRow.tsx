@@ -19,7 +19,14 @@ export const SchoolMobileRow: FC<SchoolMobileRowProps> = ({ school, onModify }) 
     }}
     onClick={() => onModify?.(ModifyType.Edit, school)}
   >
-    <Grid container justifyContent="space-between" alignItems="center" wrap="nowrap" sx={{ p: 3 }}>
+    <Grid
+      container
+      wrap="nowrap"
+      sx={{
+        justifyContent: "space-between",
+        alignItems: "center",
+        p: 3
+      }}>
       <Grid>
         <Typography variant="h6" sx={{ mr: 2 }}>
           {school.name}

@@ -30,15 +30,14 @@ export const ShoppingContainer = () => {
   return (
     <Grid
       container
-      justifyContent="center"
-      alignItems="center"
-      alignContent="center"
       sx={{
+        justifyContent: "center",
+        alignItems: "center",
+        alignContent: "center",
         px: 3,
         pb: 3,
-        width: '100%',
-      }}
-    >
+        width: '100%'
+      }}>
       <Box sx={{ display: showScanner ? 'contents' : 'none', width: '100%' }}>
         <ScanBin />
       </Box>

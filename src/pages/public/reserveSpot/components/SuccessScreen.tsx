@@ -5,15 +5,31 @@ import SuccessPng from 'src/assets/success.png';
 export const SuccessScreen = () => {
   const { t } = useTranslation(['reservation']);
   return (
-    <Grid container flexDirection="column" alignItems="center" alignContent="center">
+    <Grid
+      container
+      sx={{
+        flexDirection: "column",
+        alignItems: "center",
+        alignContent: "center"
+      }}>
       <Grid>
         <img src={SuccessPng} height={150} alt="Success" />
       </Grid>
 
-      <Typography sx={{ mt: 2 }} textAlign="center" variant="h3">
+      <Typography
+        variant="h3"
+        sx={{
+          textAlign: "center",
+          mt: 2
+        }}>
         {t('reservation:reserveSpot.success.title')}
       </Typography>
-      <Typography sx={{ mt: 1 }} textAlign="center" variant="h6">
+      <Typography
+        variant="h6"
+        sx={{
+          textAlign: "center",
+          mt: 1
+        }}>
         <Trans
           i18nKey="reservation:reserveSpot.success.description"
           components={{ BreakComponent: <br /> }}

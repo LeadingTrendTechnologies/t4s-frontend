@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useParams, useNavigate, useLocation } from 'react-router-dom';
+import { useParams, useNavigate, useLocation } from 'react-router';
 import { useSnackbar } from 'notistack';
 import { Button, Container, Grid, Typography } from '@mui/material';
 import { PATH_DASHBOARD } from 'src/routes/paths';

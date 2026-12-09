@@ -9,7 +9,7 @@ import useSettings from 'src/hooks/useSettings';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
 import { EventCardList } from 'src/pages/public/reservation/components/EventCardList';
 import { PATH_DASHBOARD } from 'src/routes/paths';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router';
 import appIcons from 'src/appIcons';
 
 export default function Calendar() {

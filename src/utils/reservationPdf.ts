@@ -122,5 +122,6 @@ export const buildReservationPdf = async (
   });
 
   const bytes = await pdf.save();
-  return new Blob([bytes], { type: 'application/pdf' });
+  const copy = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
+  return new Blob([copy], { type: 'application/pdf' });
 };

@@ -20,8 +20,15 @@ export const MobileEventList: FC<MobileEventListProps> = (props) => {
           ))}
         </Grid>
       ) : (
-        <Grid container justifyContent="center">
-          <Typography textAlign="center" variant="h4" sx={{ p: 2 }}>
+        <Grid container sx={{
+          justifyContent: "center"
+        }}>
+          <Typography
+            variant="h4"
+            sx={{
+              textAlign: "center",
+              p: 2
+            }}>
             No events For This Date
           </Typography>
         </Grid>

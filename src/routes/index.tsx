@@ -1,5 +1,5 @@
 import { Suspense, lazy, ElementType } from 'react';
-import { Navigate, useRoutes, useLocation } from 'react-router-dom';
+import { Navigate, useRoutes, useLocation } from 'react-router';
 import useAuth from '../hooks/useAuth';
 import MainLayout from '../layouts/main';
 import DashboardLayout from '../layouts/dashboard';
@@ -124,6 +124,10 @@ export default function Router() {
         { path: 'contact-us', element: <Contact /> },
         { path: 'faqs', element: <Faqs /> },
         { path: 'privacy-policy', element: <PrivacyPolicy /> },
+        { path: 'terms-of-service', element: <TermsOfService /> },
+        { path: 'refund-policy', element: <RefundPolicy /> },
+        { path: 'cookie-policy', element: <CookiePolicy /> },
+        { path: 'data-deletion', element: <DataDeletion /> },
         {
           path: 'login',
           element: (
@@ -141,6 +145,10 @@ export default function Router() {
 const Login = Loadable(lazy(() => import('../pages/login')));
 const Contact = Loadable(lazy(() => import('../pages/public/contact')));
 const PrivacyPolicy = Loadable(lazy(() => import('../pages/PrivacyPolicy')));
+const TermsOfService = Loadable(lazy(() => import('../pages/legal/TermsOfService')));
+const RefundPolicy = Loadable(lazy(() => import('../pages/legal/RefundPolicy')));
+const CookiePolicy = Loadable(lazy(() => import('../pages/legal/CookiePolicy')));
+const DataDeletion = Loadable(lazy(() => import('../pages/legal/DataDeletion')));
 
 // GENERAL
 const GeneralApp = Loadable(lazy(() => import('../pages/admin/dashboard')));

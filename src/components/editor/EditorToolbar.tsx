@@ -1,4 +1,4 @@
-import { Quill } from 'react-quill';
+import { Quill } from 'react-quill-new';
 // components
 import Iconify from '../Iconify';
 //
@@ -36,13 +36,13 @@ export function redoChange() {
   this.quill.history.redo();
 }
 
-const Size = Quill.import('attributors/style/size');
+const Size = Quill.import('attributors/style/size') as { whitelist: string[] };
 Size.whitelist = FONT_SIZE;
-Quill.register(Size, true);
+Quill.register(Size as never, true);
 
-const Font = Quill.import('attributors/style/font');
+const Font = Quill.import('attributors/style/font') as { whitelist: string[] };
 Font.whitelist = FONT_FAMILY;
-Quill.register(Font, true);
+Quill.register(Font as never, true);
 
 export const formats = [
   'align',

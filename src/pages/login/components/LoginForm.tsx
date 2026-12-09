@@ -10,7 +10,7 @@ import Iconify from '../../../components/Iconify';
 import { FormProvider, RHFTextField } from '../../../components/hook-form';
 import appIcons from '../../../appIcons';
 import { PATH_PAGE } from 'src/routes/paths';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router';
 import { Trans, useTranslation } from 'react-i18next';
 
 type FormValuesProps = {
@@ -70,8 +70,8 @@ export default function LoginForm() {
         <RHFTextField
           name="username"
           label={t('login:username')}
-          inputProps={{
-            autoCapitalize: 'none',
+          slotProps={{
+            htmlInput: { autoCapitalize: 'none' },
           }}
         />
 
@@ -79,15 +79,17 @@ export default function LoginForm() {
           name="password"
           label={t('login:password')}
           type={showPassword ? 'text' : 'password'}
-          InputProps={{
-            endAdornment: (
-              <InputAdornment position="end">
-                <IconButton onClick={() => setShowPassword(!showPassword)} edge="end">
-                  <Iconify icon={showPassword ? appIcons.eye : appIcons.eyeOff} />
-                </IconButton>
-              </InputAdornment>
-            ),
-            autoCapitalize: 'none',
+          slotProps={{
+            htmlInput: { autoCapitalize: 'none' },
+            input: {
+              endAdornment: (
+                <InputAdornment position="end">
+                  <IconButton onClick={() => setShowPassword(!showPassword)} edge="end">
+                    <Iconify icon={showPassword ? appIcons.eye : appIcons.eyeOff} />
+                  </IconButton>
+                </InputAdornment>
+              ),
+            },
           }}
         />
       </Stack>

@@ -19,11 +19,12 @@ const MobileTransactionRow: FC<MobileTransactionRowProps> = ({ row, onModify }) 
     >
       <Grid
         container
-        justifyContent="space-between"
-        alignItems="center"
         wrap="nowrap"
-        sx={{ p: 3 }}
-      >
+        sx={{
+          justifyContent: "space-between",
+          alignItems: "center",
+          p: 3
+        }}>
         <Grid>
           <Typography variant="caption">{formatTime(row.createdAt)}</Typography>
           <Typography variant="h6" sx={{ mr: 2 }}>

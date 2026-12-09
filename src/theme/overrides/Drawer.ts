@@ -10,13 +10,13 @@ export default function Drawer(theme: Theme) {
       styleOverrides: {
         modal: {
           '&[role="presentation"]': {
-            '& .MuiDrawer-paperAnchorLeft': {
+            "&.MuiDrawer-anchorLeft > .MuiDrawer-paper": {
               boxShadow: `8px 24px 24px 12px ${alpha(
                 theme.palette.grey[900],
                 isLight ? 0.16 : 0.48
               )}`
             },
-            '& .MuiDrawer-paperAnchorRight': {
+            "&.MuiDrawer-anchorRight > .MuiDrawer-paper": {
               boxShadow: `-8px 24px 24px 12px ${alpha(
                 theme.palette.grey[900],
                 isLight ? 0.16 : 0.48

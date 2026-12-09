@@ -1,11 +1,10 @@
-// Must load before any @fullcalendar plugin, or the plugins throw under Vite.
-import '@fullcalendar/react/dist/vdom';
-import FullCalendar, { EventClickArg, EventDropArg } from '@fullcalendar/react';
+import 'temporal-polyfill/global';
+import FullCalendar, { CalendarRef, EventClickInfo, EventDropInfo } from '@fullcalendar/react';
 import { Card, Container, Stack, StackProps, styled } from '@mui/material';
 import React, { FC, useEffect, useRef, useState } from 'react';
 import { CalendarView, Event } from 'src/@types/calendar';
-import dayGridPlugin from '@fullcalendar/daygrid';
-import interactionPlugin from '@fullcalendar/interaction';
+import dayGridPlugin from '@fullcalendar/react/daygrid';
+import interactionPlugin from '@fullcalendar/react/interaction';
 import { useNavigate } from 'react-router';
 import { PATH_DASHBOARD, PATH_PAGE } from 'src/routes/paths';
 import CalendarStyle from './CalendarStyle';
@@ -41,7 +40,7 @@ export const DesktopCalendar: FC<DesktopCalendarProps> = (props) => {
   const [view, setView] = useState<CalendarView>('dayGridMonth');
   const [eventList, setEventList] = useState<CalendarEvent[]>([]);
 
-  const calendarRef = useRef<FullCalendar>(null);
+  const calendarRef = useRef<CalendarRef>(null);
 
   const handleClickToday = () => {
     const calendarEl = calendarRef.current;
@@ -79,7 +78,7 @@ export const DesktopCalendar: FC<DesktopCalendarProps> = (props) => {
     }
   };
 
-  const handleDrop = (arg: EventDropArg) => {
+  const handleDrop = (arg: EventDropInfo) => {
     //gets the old data
     // console.log(arg.event.start?.toISOString());
     // // gets the date moved too
@@ -90,11 +89,12 @@ export const DesktopCalendar: FC<DesktopCalendarProps> = (props) => {
     // });
   };
 
-  const handleSelectEvent = (arg: EventClickArg) => {
+  const handleSelectEvent = (arg: EventClickInfo) => {
+    const eventId = arg.event.extendedProps._id;
     if (!isAdmin) {
-      navigate(`${PATH_PAGE.reserve}/${arg.event._def.extendedProps._id}`, { replace: true });
+      navigate(`${PATH_PAGE.reserve}/${eventId}`, { replace: true });
     } else {
-      navigate(`${PATH_DASHBOARD.calendar.event}/${arg.event._def.extendedProps._id}`, {
+      navigate(`${PATH_DASHBOARD.calendar.event}/${eventId}`, {
         replace: true,
       });
     }

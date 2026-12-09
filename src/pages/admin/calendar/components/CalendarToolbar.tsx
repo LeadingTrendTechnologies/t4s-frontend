@@ -33,7 +33,13 @@ export default function CalendarToolbar({ date, onToday, onNextDate, onPrevDate 
     <RootStyle>
       {isDesktop && <Stack direction="row" spacing={0.5} />}
 
-      <Stack direction="row" alignItems="center" spacing={2} sx={{ ml: 7 }}>
+      <Stack
+        direction="row"
+        spacing={2}
+        sx={{
+          alignItems: "center",
+          ml: 7
+        }}>
         <IconButton onClick={onPrevDate}>
           <Iconify icon={appIcons.arrow.empty.left} width={20} height={20} />
         </IconButton>

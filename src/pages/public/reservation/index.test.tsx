@@ -4,7 +4,6 @@ import { MemoryRouter } from 'react-router';
 import { Event } from 'src/@types/calendar';
 import { getEvents } from 'src/api/events';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
-import { routerFuture } from 'src/test/routerFuture';
 import ThemeProvider from 'src/theme';
 import { fDateTimeWithoutTime, formatTime } from 'src/utils/formatTime';
 import { vi } from 'vitest';
@@ -66,7 +65,7 @@ const mockEventsQuery = ({
 
 const renderReservation = () =>
   render(
-    <MemoryRouter future={routerFuture}>
+    <MemoryRouter>
       <HelmetProvider>
         <ThemeProvider>
           <Reservation />
@@ -124,6 +123,7 @@ describe('Reservation', () => {
       'href',
       '/reserve/event-1'
     );
+    expect(screen.getByText('reservation:events.clickToReserve')).toBeInTheDocument();
   });
 
   it('Reservation_eventsLoaded_sortsCardsByStartTime', () => {

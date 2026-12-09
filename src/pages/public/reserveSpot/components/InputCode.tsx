@@ -27,8 +27,17 @@ export const InputCode: FC<InputCodeProps> = ({
 }) => {
   const { t } = useTranslation(['reservation']);
   return (
-    <Grid container flexDirection="column" justifyContent="center">
-      <Typography textAlign="center" sx={{ mb: 2 }}>
+    <Grid
+      container
+      sx={{
+        flexDirection: "column",
+        justifyContent: "center"
+      }}>
+      <Typography
+        sx={{
+          textAlign: "center",
+          mb: 2
+        }}>
         {t('reservation:reserveSpot.firstStep.inputCode.description')}
       </Typography>
 

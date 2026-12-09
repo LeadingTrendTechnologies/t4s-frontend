@@ -1,5 +1,5 @@
-import { useState, useEffect, ReactNode } from 'react';
-import { NavLink as RouterLink, useLocation } from 'react-router-dom';
+import { useState, useEffect, ElementType } from 'react';
+import { NavLink as RouterLink, useLocation } from 'react-router';
 // @mui
 import { styled } from '@mui/material/styles';
 import {
@@ -22,7 +22,7 @@ import appIcons from 'src/appIcons';
 // ----------------------------------------------------------------------
 
 interface RouterLinkProps extends LinkProps {
-  component?: ReactNode;
+  component?: ElementType;
   to?: string;
   end?: boolean;
 }
@@ -165,17 +165,19 @@ function MenuDesktopItem({
           anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
           transformOrigin={{ vertical: 'top', horizontal: 'center' }}
           onClose={onClose}
-          PaperProps={{
-            sx: {
-              px: 3,
-              pt: 5,
-              pb: 3,
-              right: 16,
-              m: 'auto',
-              borderRadius: 2,
-              maxWidth: (theme) => theme.breakpoints.values.lg,
-              boxShadow: (theme) => theme.customShadows.z24,
-            },
+          slotProps={{
+            paper: {
+              sx: {
+                px: 3,
+                pt: 5,
+                pb: 3,
+                right: 16,
+                m: 'auto',
+                borderRadius: 2,
+                maxWidth: (theme) => theme.breakpoints.values.lg,
+                boxShadow: (theme) => theme.customShadows.z24,
+              },
+            }
           }}
         >
           <Grid container spacing={3}>
@@ -183,7 +185,7 @@ function MenuDesktopItem({
               const { subheader, items } = list;
 
               return (
-                <Grid key={subheader} item xs={12} md={subheader === 'Dashboard' ? 6 : 2}>
+                <Grid key={subheader} size={{ xs: 12, md: subheader === 'Dashboard' ? 6 : 2 }}>
                   <List disablePadding>
                     <ListSubheader
                       disableSticky

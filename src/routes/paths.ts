@@ -24,6 +24,10 @@ export const PATH_PAGE = {
   faqs: '/faqs',
   page404: '/404',
   privacy: '/privacy-policy',
+  terms: '/terms-of-service',
+  refund: '/refund-policy',
+  cookiePolicy: '/cookie-policy',
+  dataDeletion: '/data-deletion',
 };
 
 export const PATH_DASHBOARD = {

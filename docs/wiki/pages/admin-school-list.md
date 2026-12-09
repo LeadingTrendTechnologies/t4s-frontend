@@ -19,7 +19,7 @@ Schools with name, liaison name, and liaison email. Blank liaison fields display
 
 ## Constraints
 
-Public forms use `getSchoolsNames` and `QueryKey.schools` (names only). Deleting a school should invalidate both keys, which the table already does.
+Public forms use `getSchoolsNames` and `QueryKey.schools` (names only). Deleting a school should invalidate both keys, which the table already does. Search is hidden when the school list has no rows.
 
 ## Touch also
 

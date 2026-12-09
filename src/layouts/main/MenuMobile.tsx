@@ -1,5 +1,5 @@
-import { useState, useEffect, ReactNode, useContext } from 'react';
-import { NavLink as RouterLink, useLocation } from 'react-router-dom';
+import { useState, useEffect, ElementType, useContext } from 'react';
+import { NavLink as RouterLink, useLocation } from 'react-router';
 // @mui
 import { alpha, styled } from '@mui/material/styles';
 import {
@@ -36,7 +36,7 @@ import appIcons from 'src/appIcons';
 type StyleProps = LinkProps & ListItemButtonProps;
 
 interface ListItemStyleProps extends StyleProps {
-  component?: ReactNode;
+  component?: ElementType;
   to?: string;
   end?: boolean;
 }
@@ -91,7 +91,12 @@ export default function MenuMobile({ isOffset, isHome, navConfig }: MenuProps) {
           mt: pathname === '/' ? 5 : 0,
         }}
       >
-        <Grid container justifyContent="center" alignItems="center">
+        <Grid
+          container
+          sx={{
+            justifyContent: "center",
+            alignItems: "center"
+          }}>
           <Iconify icon={appIcons.menu} />
         </Grid>
       </IconButtonAnimate>
@@ -106,7 +111,12 @@ export default function MenuMobile({ isOffset, isHome, navConfig }: MenuProps) {
               ...(isOffset && { color: 'text.primary' }),
             }}
           >
-            <Grid container justifyContent="center" alignItems="center">
+            <Grid
+              container
+              sx={{
+                justifyContent: "center",
+                alignItems: "center"
+              }}>
               <Typography>
                 {minutes}:{seconds}
               </Typography>
@@ -130,7 +140,9 @@ export default function MenuMobile({ isOffset, isHome, navConfig }: MenuProps) {
         open={drawerOpen}
         onClose={handleDrawerClose}
         ModalProps={{ keepMounted: true }}
-        PaperProps={{ sx: { pb: 5, width: 260 } }}
+        slotProps={{
+          paper: { sx: { pb: 5, width: 260 } }
+        }}
       >
         <Scrollbar>
           <Logo sx={{ mx: 2.5, my: 3 }} />

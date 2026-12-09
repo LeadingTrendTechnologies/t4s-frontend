@@ -1,14 +1,14 @@
 import * as Yup from 'yup';
 import { useEffect, useMemo, useState } from 'react';
 import { useSnackbar } from 'notistack';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { LoadingButton } from '@mui/lab';
 import { Box, Card, Grid, Stack } from '@mui/material';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import PasswordRequirements from 'src/components/PasswordRequirements';
-import { FormProvider, RHFSelect, RHFTextField } from 'src/components/hook-form';
+import { FormProvider, RHFPasswordField, RHFSelect, RHFTextField } from 'src/components/hook-form';
 import { QueryKey, useMutateData } from 'src/hooks/useQueryHook';
 import {
   AccountListItem,
@@ -89,7 +89,7 @@ export default function UserEditForm({ isCreate = false, account, groupOptions }
   );
 
   const methods = useForm<FormValues>({
-    resolver: yupResolver(userSchema(isCreate)),
+    resolver: yupResolver(userSchema(isCreate)) as any,
     defaultValues,
   });
 
@@ -178,96 +178,104 @@ export default function UserEditForm({ isCreate = false, account, groupOptions }
 
   return (
     <>
-    <MemoizedConfirmDialog
-      open={!!pendingUpdate}
-      title="Change group"
-      subtitle={`Are you sure you want to change this admin's group from ${currentGroups} to ${pendingUpdate?.group}?`}
-      confirmButtonText="Update"
-      confirmButtonLoading={confirming}
-      onCancel={() => setPendingUpdate(null)}
-      onConfirm={onConfirmGroupChange}
-    />
-    <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
-      <Grid container spacing={3}>
-        <Grid item xs={12} md={8}>
-          <Card sx={{ p: 3 }}>
-            <Box
-              sx={{
-                display: 'grid',
-                rowGap: 3,
-              }}
-            >
-              <RHFTextField
-                name="username"
-                label={isCreate ? 'Username*' : 'Username'}
-                disabled={!isCreate}
-              />
-
-              <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-                <RHFTextField name="firstName" label="First Name*" />
-                <RHFTextField name="lastName" label="Last Name*" />
-              </Stack>
-
-              <RHFTextField name="email" label="Email Address*" />
-
-              <RHFSelect name="group" label="Group*">
-                {groupOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </RHFSelect>
-            </Box>
-
-            {!isCreate && (
-              <Stack alignItems="flex-end" sx={{ mt: 3 }}>
-                <LoadingButton
-                  disabled={!isDirty && !groupNeedsSave}
-                  type="submit"
-                  variant="contained"
-                  loading={isSubmitting}
-                >
-                  Save Changes
-                </LoadingButton>
-              </Stack>
-            )}
-          </Card>
-          {isCreate && (
-            <Card sx={{ p: 3, mt: 3 }}>
+      <MemoizedConfirmDialog
+        open={!!pendingUpdate}
+        title="Change group"
+        subtitle={`Are you sure you want to change this admin's group from ${currentGroups} to ${pendingUpdate?.group}?`}
+        confirmButtonText="Update"
+        confirmButtonLoading={confirming}
+        onCancel={() => setPendingUpdate(null)}
+        onConfirm={onConfirmGroupChange}
+      />
+      <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
+        <Grid container spacing={3}>
+          <Grid size={{ xs: 12, md: 8 }}>
+            <Card sx={{ p: 3 }}>
               <Box
                 sx={{
                   display: 'grid',
                   rowGap: 3,
                 }}
               >
+                <RHFTextField
+                  name="username"
+                  label={isCreate ? 'Username*' : 'Username'}
+                  disabled={!isCreate}
+                />
+
                 <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-                  <RHFTextField name="password" label="Password*" type="password" />
-                  <RHFTextField name="confirmPassword" label="Confirm password*" type="password" />
+                  <RHFTextField name="firstName" label="First Name*" />
+                  <RHFTextField name="lastName" label="Last Name*" />
                 </Stack>
-                <PasswordRequirements name="password" />
+
+                <RHFTextField name="email" label="Email Address*" />
+
+                <RHFSelect name="group" label="Group*">
+                  {groupOptions.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </RHFSelect>
               </Box>
-              <Stack alignItems="flex-end" sx={{ mt: 3 }}>
-                <LoadingButton
-                  disabled={!isDirty}
-                  type="submit"
-                  variant="contained"
-                  loading={isSubmitting}
-                >
-                  Create Admin
-                </LoadingButton>
-              </Stack>
+
+              {!isCreate && (
+                <Stack
+                  sx={{
+                    alignItems: "flex-end",
+                    mt: 3
+                  }}>
+                  <LoadingButton
+                    disabled={!isDirty && !groupNeedsSave}
+                    type="submit"
+                    variant="contained"
+                    loading={isSubmitting}
+                  >
+                    Save Changes
+                  </LoadingButton>
+                </Stack>
+              )}
             </Card>
-          )}
+            {isCreate && (
+              <Card sx={{ p: 3, mt: 3 }}>
+                <Box
+                  sx={{
+                    display: 'grid',
+                    rowGap: 3,
+                  }}
+                >
+                  <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+                    <RHFPasswordField name="password" label="Password*" />
+                    <RHFPasswordField name="confirmPassword" label="Confirm password*" />
+                  </Stack>
+                  <PasswordRequirements name="password" />
+                </Box>
+                <Stack
+                  sx={{
+                    alignItems: "flex-end",
+                    mt: 3
+                  }}>
+                  <LoadingButton
+                    disabled={!isDirty}
+                    type="submit"
+                    variant="contained"
+                    loading={isSubmitting}
+                  >
+                    Create Admin
+                  </LoadingButton>
+                </Stack>
+              </Card>
+            )}
+          </Grid>
         </Grid>
-      </Grid>
-    </FormProvider>
-    {!isCreate && account && (
-      <Grid container spacing={3}>
-        <Grid item xs={12} md={8}>
-          <UserPasswordForm account={account} />
+      </FormProvider>
+      {!isCreate && account && (
+        <Grid container spacing={3}>
+          <Grid size={{ xs: 12, md: 8 }}>
+            <UserPasswordForm account={account} />
+          </Grid>
         </Grid>
-      </Grid>
-    )}
+      )}
     </>
   );
 }

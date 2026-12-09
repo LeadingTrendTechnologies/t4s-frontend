@@ -1,0 +1,11 @@
+{
+  "whatToDelete": "What should we delete?",
+  "submit": "Submit request",
+  "success": "Your request has been sent. We will follow up by email.",
+  "validation": {
+    "name": "Name is required",
+    "email": "Email is required",
+    "emailStructure": "Email must be a valid email",
+    "details": "Tell us what to delete"
+  }
+}

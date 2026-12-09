@@ -2,7 +2,7 @@ import { AvailableSpots, Event, EventReservation } from 'src/@types/calendar';
 import axiosInstance from 'src/utils/axios';
 import { compareTimeSlots } from 'src/utils/timeSlot';
 
-export const getEvents = async ({ after, before, sort = 'asc' }: { after?: string, before?: string, sort?: 'asc' | 'desc' }): Promise<Event[]> => {
+export const getEvents = async ({ after, before, sort = 'asc' }: { after?: string, before?: string, sort?: 'asc' | 'desc' } = {}): Promise<Event[]> => {
   const queryParams = new URLSearchParams();
   if (after) queryParams.append('after', after);
   if (before) queryParams.append('before', before);
@@ -49,7 +49,7 @@ export const getEventAvailableSpots = async (eventId: string): Promise<{ availab
   return response.data;
 };
 
-export const updateEventReservation = async ({eventId, shopperId, timeSlot}: {eventId: string, shopperId: string, timeSlot: string}): Promise<{
+export const updateEventReservation = async ({ eventId, shopperId, timeSlot }: { eventId: string; shopperId: string; timeSlot: string }): Promise<{
   shopperId: string;
   timeSlot: string;
 }> => {

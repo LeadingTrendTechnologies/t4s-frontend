@@ -67,11 +67,13 @@ export const ItemDisplay: FC<ItemDisplayProps> = (props) => {
       fullScreen
       fullWidth
       open={open}
-      TransitionComponent={Transition}
       sx={{
         '& .MuiDialog-paper': {
           margin: 0,
         },
+      }}
+      slots={{
+        transition: Transition
       }}
     >
       <AppBar sx={{ py: 1 }}>

@@ -80,7 +80,7 @@ export const ShopperInfoForm = () => {
           </m.div>
           <m.div variants={varFade().inUp}>
             <RHFTextField
-              inputProps={{ inputMode: 'numeric' }}
+              slotProps={{ htmlInput: { inputMode: 'numeric' } }}
               fullWidth
               type="number"
               name="classLoad"

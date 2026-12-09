@@ -3,6 +3,7 @@ const storageKeys = {
   cart: 'cart',
   checkoutInfo: 'checkoutInfo',
   settings: 'settings',
+  cookieConsent: 'cookieConsent',
   shopper: 'shopper',
   timer: 'timer',
 };

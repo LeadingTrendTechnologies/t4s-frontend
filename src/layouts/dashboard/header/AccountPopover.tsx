@@ -1,6 +1,6 @@
 import { useSnackbar } from 'notistack';
 import { useState } from 'react';
-import { Link as RouterLink, useNavigate } from 'react-router-dom';
+import { Link as RouterLink, useNavigate } from 'react-router';
 // @mui
 import { alpha } from '@mui/material/styles';
 import { Divider, Stack, MenuItem } from '@mui/material';

@@ -1,6 +1,6 @@
 // @mui
 import { styled } from '@mui/material/styles';
-import { Popover, PopoverProps } from '@mui/material';
+import { MenuList, Popover, PopoverProps } from '@mui/material';
 
 // ----------------------------------------------------------------------
 
@@ -102,19 +102,22 @@ export default function MenuPopover({
     <Popover
       anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
       transformOrigin={{ vertical: 'top', horizontal: 'right' }}
-      PaperProps={{
-        sx: {
-          p: 1,
-          width: 200,
-          overflow: 'inherit',
-          ...sx,
-        },
-      }}
       {...other}
-    >
+      slotProps={{
+        paper: {
+          sx: {
+            p: 1,
+            width: 200,
+            overflow: 'inherit',
+            ...sx,
+          },
+        }
+      }}>
       {!disabledArrow && <ArrowStyle arrow={arrow} />}
 
-      {children}
+      <MenuList autoFocusItem={false} disablePadding>
+        {children}
+      </MenuList>
     </Popover>
   );
 }

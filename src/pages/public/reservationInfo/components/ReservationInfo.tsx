@@ -122,9 +122,7 @@ export const ReservationInfo: React.FC<ReservationInfoProps> = ({
         <AccordionSummary>
           <ResponsiveGrid
             container
-            justifyContent="space-between"
-            alignItems="center"
-            textAlign="center"
+            sx={{ justifyContent: 'space-between', alignItems: 'center', textAlign: 'center' }}
           >
             <Typography>
               {fDateTimeWithoutTime(reservation.start)} at {reservation.timeSlot}
@@ -147,7 +145,9 @@ export const ReservationInfo: React.FC<ReservationInfoProps> = ({
           </ResponsiveGrid>
         </AccordionSummary>
         <AccordionDetails>
-          <Grid container justifyContent="center">
+          <Grid container sx={{
+            justifyContent: "center"
+          }}>
             {isLoadingAvailableSpots ? (
               <Grid sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                 <CircularProgress color="primary" sx={{ mb: 2 }} />
@@ -161,7 +161,12 @@ export const ReservationInfo: React.FC<ReservationInfoProps> = ({
                   setSelectedTime={setSelectedTime}
                   selectedTime={selectedTime}
                 />
-                <Grid container justifyContent="center" sx={{ mt: 3 }}>
+                <Grid
+                  container
+                  sx={{
+                    justifyContent: "center",
+                    mt: 3
+                  }}>
                   <Button sx={{ mr: 4 }} variant="contained" onClick={onCancel}>
                     Cancel
                   </Button>

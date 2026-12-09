@@ -6,7 +6,7 @@
 
 ## What it does
 
-Three download cards in a masonry grid (1 column on small, 2 under `md`, 3 otherwise). Each card fetches data and builds a file in the browser.
+Three download cards. One column on small screens, two from `sm`, and three from `md`. Each card is at most 400px wide and only as tall as its content. Each card fetches data and builds a file in the browser.
 
 ## Files
 

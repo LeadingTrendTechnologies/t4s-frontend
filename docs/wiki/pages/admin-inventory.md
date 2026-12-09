@@ -20,7 +20,7 @@ All items, including out of stock. "New Item" goes to `/admin/inventory/new`. Th
 
 ## Constraints
 
-Public `/inventory` uses this same table component with `QueryKey.userInventory` and `onlyInStock: true`. Column or delete-button changes need both notes.
+Public `/inventory` uses this same table component with `QueryKey.userInventory` and `onlyInStock: true`. Column or delete-button changes need both notes. Search is hidden when the item list is empty. The cart download stays.
 
 ## Touch also
 

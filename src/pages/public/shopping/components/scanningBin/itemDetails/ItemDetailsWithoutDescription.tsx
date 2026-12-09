@@ -31,11 +31,13 @@ export const ItemDetailsWithoutDescription: FC<ItemDetailsWithoutDescriptionProp
   return (
     <Grid
       container
-      justifyContent="space-between"
-      flexWrap="nowrap"
       direction="row"
-      sx={{ px: 3, pt: 3 }}
-    >
+      sx={{
+        justifyContent: "space-between",
+        flexWrap: "nowrap",
+        px: 3,
+        pt: 3
+      }}>
       <Grid
         sx={{
           pr: 3,
@@ -53,7 +55,11 @@ export const ItemDetailsWithoutDescription: FC<ItemDetailsWithoutDescriptionProp
           </Typography>
         )}
       </Grid>
-      <Grid display="flex" alignItems="center">
+      <Grid
+        sx={{
+          display: "flex",
+          alignItems: "center"
+        }}>
         <Button sx={{ mr: -1, minWidth: 'auto', color: 'black' }} onClick={decreaseAmount}>
           <Iconify
             icon={appIcons.minus}
@@ -71,13 +77,15 @@ export const ItemDetailsWithoutDescription: FC<ItemDetailsWithoutDescriptionProp
           value={amount}
           onChange={onChange}
           placeholder="0"
-          inputProps={{
-            type: 'number',
-            min: 0,
-            style: { textAlign: 'center' },
-          }}
           error={!!error}
           helperText={error}
+          slotProps={{
+            htmlInput: {
+              type: 'number',
+              min: 0,
+              style: { textAlign: 'center' },
+            }
+          }}
         />
         <Button sx={{ ml: -1, minWidth: 'auto', color: 'black' }} onClick={increaseAmount}>
           <Iconify

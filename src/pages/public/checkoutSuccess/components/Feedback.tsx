@@ -4,24 +4,19 @@ import {
   Dialog,
   Grid,
   Rating,
+  Stack,
   Slide,
   TextField,
   Typography,
 } from '@mui/material';
 import { useSnackbar } from 'notistack';
 import React, { FC, useState } from 'react';
-import { TransitionProps } from 'react-transition-group/Transition';
 import Iconify from 'src/components/Iconify';
 import appIcons from '../../../../appIcons';
 import { useTranslation } from 'react-i18next';
 import { sendFeedbackEmail } from 'src/api/email';
 
-const Transition = React.forwardRef(function Transition(
-  props: TransitionProps & {
-    children: React.ReactElement<any, any>;
-  },
-  ref: React.Ref<unknown>
-) {
+const Transition = React.forwardRef(function Transition(props: any, ref: React.Ref<unknown>) {
   return <Slide direction="up" ref={ref} {...props} />;
 });
 
@@ -74,9 +69,15 @@ export const Feedback: FC<FeedbackProps> = (props) => {
         {t('checkoutSuccess:feedBack.rateApp')}
       </Button>
 
-      <Dialog fullWidth onClose={onclick} open={openDialog} TransitionComponent={Transition}>
+      <Dialog fullWidth onClose={onclick} open={openDialog} slots={{
+        transition: Transition
+      }}>
         <Grid sx={{ p: 4 }}>
-          <Grid container direction="column" justifyContent="center" alignItems="center">
+          <Stack
+            sx={{
+              justifyContent: "center",
+              alignItems: "center"
+            }}>
             <Typography variant="h5">{t('checkoutSuccess:feedBack.title')}</Typography>
             <Rating
               value={rating}
@@ -97,15 +98,25 @@ export const Feedback: FC<FeedbackProps> = (props) => {
               value={feedbackText}
               onChange={handleChange}
             />
-            <Grid container alignItems="center" sx={{ mt: 1 }}>
+            <Grid
+              container
+              sx={{
+                alignItems: "center",
+                mt: 1
+              }}>
               <Checkbox
                 checked={checkboxState}
                 onChange={() => setCheckboxState((currentState) => !currentState)}
               />
               <Typography>{t('checkoutSuccess:feedBack.makeFeedbackAnonymous')}</Typography>
             </Grid>
-          </Grid>
-          <Grid container justifyContent="center" sx={{ mt: 2 }}>
+          </Stack>
+          <Grid
+            container
+            sx={{
+              justifyContent: "center",
+              mt: 2
+            }}>
             <Button size="large" onClick={onCancel}>
               {t('common:cancel')}
             </Button>

@@ -1,4 +1,4 @@
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router';
 // @mui
 import { styled } from '@mui/material/styles';
 import { Box, Link, Typography } from '@mui/material';

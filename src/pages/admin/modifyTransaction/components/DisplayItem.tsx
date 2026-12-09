@@ -66,8 +66,18 @@ export const DisplayItem: FC<DisplayItemProps> = (props) => {
 
   return (
     <Stack key={item._id} sx={{ width: '100%' }}>
-      <Stack direction="row" justifyContent="space-between" alignItems="center">
-        <Stack direction="row" alignItems="center" sx={{ pr: 1 }}>
+      <Stack
+        direction="row"
+        sx={{
+          justifyContent: "space-between",
+          alignItems: "center"
+        }}>
+        <Stack
+          direction="row"
+          sx={{
+            alignItems: "center",
+            pr: 1
+          }}>
           {editItems && (
             <Tooltip title="Delete Item">
               <Button

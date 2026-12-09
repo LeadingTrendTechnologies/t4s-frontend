@@ -1,4 +1,4 @@
-import { Backdrop, Button, CircularProgress, Grid, Paper, Typography } from '@mui/material';
+import { Backdrop, Button, CircularProgress, Grid, Paper, Stack, Typography } from '@mui/material';
 import { useSnackbar } from 'notistack';
 import React, { useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
@@ -65,16 +65,25 @@ export const CartDisplay = () => {
         }}
         open={isLoading}
       >
-        <Grid container direction="column" justifyContent="center" alignItems="center">
+        <Stack
+          sx={{
+            justifyContent: "center",
+            alignItems: "center"
+          }}>
           <CircularProgress color="inherit" />
           <Typography sx={{ mt: 1 }}>{t('shopping:shoppingCart.saving')}...</Typography>
-        </Grid>
+        </Stack>
       </Backdrop>
 
       <ConfirmCheckoutDialog onClick={onSave} open={confirmSave} />
 
       <Grid sx={{ width: '100%', mt: 2, paddingBottom: '96px' }}>
-        <Grid container justifyContent="space-between" sx={{ width: '100%' }}>
+        <Grid
+          container
+          sx={{
+            justifyContent: "space-between",
+            width: '100%'
+          }}>
           <Typography sx={{ fontSize: '1.25rem' }}>
             {t('shopping:shoppingCart.itemName')}
           </Typography>
@@ -92,7 +101,7 @@ export const CartDisplay = () => {
           display: 'flex',
           justifyContent: 'center',
           position: 'fixed',
-          bottom: '0',
+          bottom: 'var(--cookie-bar-height, 0px)',
           width: '100%',
         }}
       >

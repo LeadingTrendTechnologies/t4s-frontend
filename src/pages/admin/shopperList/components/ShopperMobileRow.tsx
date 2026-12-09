@@ -17,7 +17,14 @@ export const ShopperMobileRow: FC<ShopperMobileRowProps> = ({ shopper, onModify 
     }}
     onClick={() => onModify?.(ModifyType.Edit, shopper)}
   >
-    <Grid container justifyContent="space-between" alignItems="center" wrap="nowrap" sx={{ p: 3 }}>
+    <Grid
+      container
+      wrap="nowrap"
+      sx={{
+        justifyContent: "space-between",
+        alignItems: "center",
+        p: 3
+      }}>
       <Grid>
         <Typography variant="caption">Teacher Id: {shopper.shopperId}</Typography>
         <Typography variant="h6" sx={{ mr: 2 }}>

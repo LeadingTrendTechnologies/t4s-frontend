@@ -1,5 +1,5 @@
 import { capitalCase } from 'change-case';
-import { useParams, useLocation, useNavigate } from 'react-router-dom';
+import { useParams, useLocation, useNavigate } from 'react-router';
 import { Button, Container, Grid } from '@mui/material';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import useSettings from 'src/hooks/useSettings';

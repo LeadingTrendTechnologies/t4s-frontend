@@ -64,10 +64,12 @@ export const InputBinManually: FC<InputBinManuallyProps> = (props) => {
             fullWidth
             name="bin"
             label={t('shopping:rackId')}
-            inputProps={{ style: { textTransform: 'uppercase' } }}
+            slotProps={{ htmlInput: { style: { textTransform: 'uppercase' } } }}
           />
         </m.div>
-        <Stack direction="row" justifyContent="center" component={MotionViewport}>
+        <Stack direction="row" component={MotionViewport} sx={{
+          justifyContent: "center"
+        }}>
           <m.div variants={varFade().inUp}>
             <LoadingButton
               size="large"

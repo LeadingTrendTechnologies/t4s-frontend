@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 
 // Saved while the user is still on the page. Reading scrollY after a route
 // change is too late: the next page is already mounted and the browser has

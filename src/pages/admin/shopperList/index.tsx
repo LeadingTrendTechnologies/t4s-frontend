@@ -1,4 +1,4 @@
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router';
 import { Button, Container } from '@mui/material';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import Page from 'src/components/Page';

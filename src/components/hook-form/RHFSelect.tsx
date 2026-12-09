@@ -22,11 +22,12 @@ export default function RHFSelect({ name, children, ...other }: IProps & TextFie
           {...field}
           select
           fullWidth
-          SelectProps={{ native: true }}
           error={!!error}
           helperText={error?.message}
           {...other}
-        >
+          slotProps={{
+            select: { native: true }
+          }}>
           {children}
         </TextField>
       )}
