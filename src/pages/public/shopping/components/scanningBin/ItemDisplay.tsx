@@ -56,9 +56,11 @@ export const ItemDisplay: FC<ItemDisplayProps> = (props) => {
     onClose();
   };
 
-  const updateTakeAmount = (amount: number, _index: number, id: string) => {
+  const updateTakeAmount = (amount: number, index: number, _id: string) => {
     setItemsList((oldItems) =>
-      oldItems.map((item) => (item._id === id ? { ...item, quantity: amount } : item))
+      oldItems.map((item, itemIndex) =>
+        itemIndex === index ? { ...item, quantity: amount } : item
+      )
     );
   };
 
@@ -97,7 +99,7 @@ export const ItemDisplay: FC<ItemDisplayProps> = (props) => {
       >
         {itemsList.map((item: BinItem, index: number) => (
           <ItemDetails
-            key={item._id}
+            key={`${item._id}-${index}`}
             item={item}
             updateTakeAmount={updateTakeAmount}
             index={index}

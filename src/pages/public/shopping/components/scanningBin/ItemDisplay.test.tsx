@@ -55,6 +55,35 @@ describe('ItemDisplay', () => {
     expect(screen.getByRole('button', { name: 'common:save' })).toBeDisabled();
   });
 
+  it('duplicateIds_changeEachRowIndependently', async () => {
+    const updateCart = vi.fn();
+    render(
+      <ShoppingContext.Provider value={buildShoppingContext({ updateCart })}>
+        <ItemDisplay
+          open
+          onClose={vi.fn()}
+          items={[
+            buildBinItem({ _id: 'item-1', name: 'Pencils', quantity: 0, limit: 5 }),
+            buildBinItem({ _id: 'item-1', name: 'Erasers', quantity: 0, limit: 5 }),
+          ]}
+        />
+      </ShoppingContext.Provider>
+    );
+
+    const fields = screen.getAllByRole('spinbutton');
+    await userEvent.type(fields[1], '3');
+
+    expect(fields[1]).toHaveValue(3);
+    expect(fields[0]).toHaveValue(null);
+
+    await userEvent.click(screen.getByRole('button', { name: 'common:save' }));
+
+    expect(updateCart).toHaveBeenCalledWith([
+      expect.objectContaining({ name: 'Pencils', quantity: 0 }),
+      expect.objectContaining({ name: 'Erasers', quantity: 3 }),
+    ]);
+  });
+
   it('onChange_zero_removesLineOnSave', async () => {
     const { updateCart } = renderItems(buildBinItem({ quantity: 2, limit: 2 }));
 

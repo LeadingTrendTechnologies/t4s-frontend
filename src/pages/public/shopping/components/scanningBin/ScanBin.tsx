@@ -1,4 +1,3 @@
-import { Box } from '@mui/material';
 import { useContext, useEffect, useRef, useState } from 'react';
 import { BinItem, Item } from 'src/@types/item';
 import { InputBinManually } from './InputBinManually';
@@ -13,11 +12,42 @@ import { getApiErrorMessage, isConnectionError } from 'src/utils/axios';
 const isSameBin = (left?: string, right?: string) =>
   (left ?? '').toUpperCase() === (right ?? '').toUpperCase();
 
+const matchesScannedBin = (item: Item, location: string) => {
+  if (!item.locationKeys?.length) {
+    return true;
+  }
+  return item.locationKeys.some((key) => isSameBin(key, location));
+};
+
+const uniqueById = (items: Item[]) => {
+  const seen = new Set<string>();
+  return items.filter((item) => {
+    if (seen.has(item._id)) {
+      return false;
+    }
+    seen.add(item._id);
+    return true;
+  });
+};
+
+const toBinItems = (inventory: Item[], location: string, cart: BinItem[]): BinItem[] =>
+  uniqueById(inventory.filter((item) => matchesScannedBin(item, location)))
+    .map((item: Item) => ({
+      ...item,
+      quantity:
+        cart.find(
+          (cartItem: BinItem) => cartItem._id === item._id && isSameBin(cartItem.bin, location)
+        )?.quantity ?? 0,
+      bin: location,
+    }))
+    .sort((a: Item, b: Item) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
+
 export const ScanBin = () => {
   const [result, setResult] = useState<string | null>('');
   const [shouldShowScanner, setShouldShowScanner] = useState(true);
   const [items, setItems] = useState<BinItem[]>([]);
   const requestId = useRef(0);
+  const showingItems = useRef(false);
 
   const { enqueueSnackbar } = useSnackbar();
   const { t } = useTranslation(['shopping']);
@@ -26,6 +56,7 @@ export const ScanBin = () => {
   cartRef.current = cart;
 
   const closeDisplay = () => {
+    showingItems.current = false;
     requestId.current += 1;
     toggleScanner(false);
     setItems([]);
@@ -34,7 +65,7 @@ export const ScanBin = () => {
 
   useEffect(() => {
     const location = result?.trim();
-    if (!location) {
+    if (!location || showingItems.current) {
       return;
     }
 
@@ -43,32 +74,23 @@ export const ScanBin = () => {
 
     getInventory({ location, onlyInStock: true })
       .then((inventory) => {
-        if (currentRequest !== requestId.current) {
+        if (currentRequest !== requestId.current || showingItems.current) {
           return;
         }
 
-        if (inventory.length === 0) {
+        const binItems = toBinItems(inventory, location, cartAtScan);
+        if (binItems.length === 0) {
           enqueueSnackbar(t('shopping:scanBin.emptyBin'), { variant: 'error' });
           setResult('');
           return;
         }
 
-        const binItems: BinItem[] = inventory
-          .map((item: Item) => ({
-            ...item,
-            quantity:
-              cartAtScan.find(
-                (cartItem: BinItem) =>
-                  cartItem._id === item._id && isSameBin(cartItem.bin, location)
-              )?.quantity ?? 0,
-            bin: location,
-          }))
-          .sort((a: Item, b: Item) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
+        showingItems.current = true;
         setItems(binItems);
         setResult('');
       })
       .catch((err: unknown) => {
-        if (currentRequest !== requestId.current) {
+        if (currentRequest !== requestId.current || showingItems.current) {
           return;
         }
         if (!isConnectionError(err)) {
@@ -82,9 +104,9 @@ export const ScanBin = () => {
     <>
       <ItemDisplay open={!!items.length} onClose={closeDisplay} items={items} />
 
-      <Box sx={{ display: items.length === 0 && shouldShowScanner ? 'block' : 'none' }}>
+      {items.length === 0 && shouldShowScanner && (
         <QrCodeReader setData={setResult} showReader={setShouldShowScanner} />
-      </Box>
+      )}
       {items.length === 0 && !shouldShowScanner && <InputBinManually setData={setResult} />}
     </>
   );

@@ -58,54 +58,54 @@ export default function NavbarVertical({ isOpenSidebar, onCloseSidebar }: Props)
   }, [pathname]);
 
   const renderContent = (
-    <Box sx={{ height: 1, position: 'relative' }}>
-      <Scrollbar
-        sx={{
-          height: 1,
-          '& .simplebar-content': {
-            minHeight: '100%',
-            display: 'flex',
-            flexDirection: 'column',
-            pb: 10,
-          },
-        }}
-      >
-        <Stack
-          spacing={3}
+    <Box
+      sx={{
+        height: 1,
+        display: 'flex',
+        flexDirection: 'column',
+        overflow: 'hidden',
+      }}
+    >
+      <Box sx={{ flex: '1 1 0', minHeight: 0, overflow: 'hidden' }}>
+        <Scrollbar
           sx={{
-            pt: 3,
-            pb: 2,
-            px: 2.5,
-            flexShrink: 0,
-            ...(isCollapse && { alignItems: 'center' }),
+            height: 1,
+            '& .simplebar-content': {
+              display: 'flex',
+              flexDirection: 'column',
+            },
           }}
         >
           <Stack
-            direction="row"
+            spacing={3}
             sx={{
-              alignItems: "center",
-              justifyContent: "space-between"
-            }}>
-            <Logo />
-            {isDesktop && !isCollapse && (
-              <CollapseButton onToggleCollapse={onToggleCollapse} collapseClick={collapseClick} />
-            )}
+              pt: 3,
+              pb: 2,
+              px: 2.5,
+              flexShrink: 0,
+              ...(isCollapse && { alignItems: 'center' }),
+            }}
+          >
+            <Stack
+              direction="row"
+              sx={{
+                alignItems: 'center',
+                justifyContent: 'space-between',
+              }}
+            >
+              <Logo />
+              {isDesktop && !isCollapse && (
+                <CollapseButton onToggleCollapse={onToggleCollapse} collapseClick={collapseClick} />
+              )}
+            </Stack>
+
+            <NavbarAccount isCollapse={isCollapse} />
           </Stack>
+          <NavSectionVertical navConfig={navConfig} isCollapse={isCollapse} />
+        </Scrollbar>
+      </Box>
 
-          <NavbarAccount isCollapse={isCollapse} />
-        </Stack>
-        <NavSectionVertical navConfig={navConfig} isCollapse={isCollapse} />
-      </Scrollbar>
-
-      <Box
-        sx={{
-          position: 'absolute',
-          bottom: 0,
-          left: 0,
-          right: 0,
-          bgcolor: 'background.default',
-        }}
-      >
+      <Box sx={{ flexShrink: 0, bgcolor: 'background.default' }}>
         <Divider sx={{ borderStyle: 'dashed' }} />
         <NavbarLogout isCollapse={isCollapse} />
       </Box>

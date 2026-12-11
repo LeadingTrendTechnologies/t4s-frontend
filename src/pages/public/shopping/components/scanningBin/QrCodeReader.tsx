@@ -10,6 +10,16 @@ interface QrCodeReaderProps {
 }
 
 const readerId = 'qr-reader';
+export const MISSED_FRAMES_BEFORE_RESET = 3;
+
+const stopScanner = (scanner: Html5Qrcode) => {
+  try {
+    // stop() throws synchronously when the camera never reached a running state.
+    void Promise.resolve(scanner.stop()).catch(() => undefined);
+  } catch {
+    // The scanner was not running.
+  }
+};
 
 export const QrCodeReader: FC<QrCodeReaderProps> = (props) => {
   const { setData, showReader } = props;
@@ -25,13 +35,21 @@ export const QrCodeReader: FC<QrCodeReaderProps> = (props) => {
   useEffect(() => {
     const scanner = new Html5Qrcode(readerId);
     let active = true;
+    let missedFrames = 0;
 
     const handleScan = (scanData: string | null) => {
-      const location = scanData?.trim();
-      if (!location) {
-        lastScan.current = null;
+      if (!active) {
         return;
       }
+      const location = scanData?.trim();
+      if (!location) {
+        missedFrames += 1;
+        if (missedFrames >= MISSED_FRAMES_BEFORE_RESET) {
+          lastScan.current = null;
+        }
+        return;
+      }
+      missedFrames = 0;
       if (location === lastScan.current) {
         return;
       }
@@ -46,6 +64,11 @@ export const QrCodeReader: FC<QrCodeReaderProps> = (props) => {
         (decodedText) => handleScan(decodedText),
         () => handleScan(null)
       )
+      .then(() => {
+        if (!active) {
+          stopScanner(scanner);
+        }
+      })
       .catch(() => {
         if (active) {
           showReaderRef.current(false);
@@ -54,7 +77,7 @@ export const QrCodeReader: FC<QrCodeReaderProps> = (props) => {
 
     return () => {
       active = false;
-      scanner.stop().catch(() => undefined);
+      stopScanner(scanner);
     };
   }, []);
 
