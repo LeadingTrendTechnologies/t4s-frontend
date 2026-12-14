@@ -1,3 +1,4 @@
+import { Box } from '@mui/material';
 import { useContext, useEffect, useRef, useState } from 'react';
 import { BinItem, Item } from 'src/@types/item';
 import { InputBinManually } from './InputBinManually';
@@ -11,6 +12,15 @@ import { getApiErrorMessage, isConnectionError } from 'src/utils/axios';
 
 const isSameBin = (left?: string, right?: string) =>
   (left ?? '').toUpperCase() === (right ?? '').toUpperCase();
+
+const parkedScannerSx = {
+  position: 'absolute',
+  width: 320,
+  height: 320,
+  overflow: 'hidden',
+  opacity: 0,
+  pointerEvents: 'none',
+} as const;
 
 const matchesScannedBin = (item: Item, location: string) => {
   if (!item.locationKeys?.length) {
@@ -104,9 +114,13 @@ export const ScanBin = () => {
     <>
       <ItemDisplay open={!!items.length} onClose={closeDisplay} items={items} />
 
-      {items.length === 0 && shouldShowScanner && (
-        <QrCodeReader setData={setResult} showReader={setShouldShowScanner} />
-      )}
+      <Box sx={items.length === 0 && shouldShowScanner ? { display: 'block' } : parkedScannerSx}>
+        <QrCodeReader
+          listening={items.length === 0}
+          setData={setResult}
+          showReader={setShouldShowScanner}
+        />
+      </Box>
       {items.length === 0 && !shouldShowScanner && <InputBinManually setData={setResult} />}
     </>
   );

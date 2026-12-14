@@ -1,10 +1,11 @@
 import { Button, Stack, Typography, Grid } from '@mui/material';
 import { Html5Qrcode } from 'html5-qrcode';
-import React, { FC, useContext, useEffect, useRef } from 'react';
+import React, { FC, useContext, useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
 
 interface QrCodeReaderProps {
+  listening: boolean;
   setData: React.Dispatch<React.SetStateAction<string | null>>;
   showReader: React.Dispatch<React.SetStateAction<boolean>>;
 }
@@ -22,17 +23,25 @@ const stopScanner = (scanner: Html5Qrcode) => {
 };
 
 export const QrCodeReader: FC<QrCodeReaderProps> = (props) => {
-  const { setData, showReader } = props;
+  const { listening, setData, showReader } = props;
   const { t } = useTranslation(['common', 'shopping']);
 
-  const { toggleScanner } = useContext(ShoppingContext);
+  const { showScanner, toggleScanner } = useContext(ShoppingContext);
   const lastScan = useRef<string | null>(null);
+  const listeningRef = useRef(listening);
   const setDataRef = useRef(setData);
   const showReaderRef = useRef(showReader);
+  listeningRef.current = listening;
   setDataRef.current = setData;
   showReaderRef.current = showReader;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    if (showScanner) {
+      lastScan.current = null;
+    }
+  }, [showScanner]);
+
+  useLayoutEffect(() => {
     const scanner = new Html5Qrcode(readerId);
     let active = true;
     let missedFrames = 0;
@@ -41,7 +50,7 @@ export const QrCodeReader: FC<QrCodeReaderProps> = (props) => {
       if (!active) {
         return;
       }
-      const location = scanData?.trim();
+      const location = scanData?.trim().toUpperCase();
       if (!location) {
         missedFrames += 1;
         if (missedFrames >= MISSED_FRAMES_BEFORE_RESET) {
@@ -50,7 +59,7 @@ export const QrCodeReader: FC<QrCodeReaderProps> = (props) => {
         return;
       }
       missedFrames = 0;
-      if (location === lastScan.current) {
+      if (!listeningRef.current || location === lastScan.current) {
         return;
       }
       lastScan.current = location;
@@ -60,7 +69,7 @@ export const QrCodeReader: FC<QrCodeReaderProps> = (props) => {
     scanner
       .start(
         { facingMode: 'environment' },
-        { fps: 1 },
+        { fps: 10, disableFlip: true },
         (decodedText) => handleScan(decodedText),
         () => handleScan(null)
       )

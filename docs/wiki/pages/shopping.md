@@ -28,6 +28,8 @@ No `shopper` on `ShoppingContext` renders `GetShoppersInfo` (reservation code, o
 
 ## Constraints
 
+The camera stays on for the whole shopping visit. The cart and the item list park the video at a real size instead of hiding it, so the scan loop keeps running. A location is read while the item list is closed, including from the cart. Opening the scanner again accepts a code that is still in frame. A scanned location is trimmed and uppercased the same way as a typed one.
+
 The public mobile menu reads `timer`, `toggleScanner`, and `showScanner` from this context (`src/layouts/main/MenuMobile.tsx`). Clearing shopper state also changes that header.
 
 While the public cookie consent bar is open, the fixed checkout button uses `bottom: var(--cookie-bar-height, 0px)` so it sits above the bar.

@@ -38,7 +38,20 @@ export const ShoppingContainer = () => {
         pb: 3,
         width: '100%'
       }}>
-      <Box sx={{ display: showScanner ? 'contents' : 'none', width: '100%' }}>
+      <Box
+        sx={
+          showScanner
+            ? { display: 'contents', width: '100%' }
+            : {
+                position: 'absolute',
+                width: 320,
+                height: 320,
+                overflow: 'hidden',
+                opacity: 0,
+                pointerEvents: 'none',
+              }
+        }
+      >
         <ScanBin />
       </Box>
       {!showScanner && <ShoppingCart />}

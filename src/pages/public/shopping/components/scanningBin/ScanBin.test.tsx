@@ -1,9 +1,9 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { ReactNode } from 'react';
+import { ReactNode, useContext } from 'react';
 import { getInventory } from 'src/api/inventory';
 import storageKeys from 'src/constants/storageKeys';
-import { ShoppingProvider } from 'src/contexts/ShoppingContext';
+import { ShoppingContext, ShoppingProvider } from 'src/contexts/ShoppingContext';
 import { enqueueSnackbar } from 'src/test/registerMocks';
 import { buildBinItem, buildItem } from 'src/test/shoppingFixtures';
 import { vi } from 'vitest';
@@ -13,6 +13,7 @@ import { MISSED_FRAMES_BEFORE_RESET } from './QrCodeReader';
 const qr = vi.hoisted(() => ({
   onScan: undefined as undefined | ((data: string | null) => void),
   failStart: false,
+  starts: [] as Array<{ fps?: number; disableFlip?: boolean }>,
 }));
 
 vi.mock('html5-qrcode', () => ({
@@ -21,10 +22,11 @@ vi.mock('html5-qrcode', () => ({
 
     start(
       _camera: unknown,
-      _config: unknown,
+      config: { fps?: number; disableFlip?: boolean },
       onSuccess: (decodedText: string) => void,
       onError: () => void
     ) {
+      qr.starts.push(config);
       if (qr.failStart) {
         return Promise.reject(new Error('camera unavailable'));
       }
@@ -53,8 +55,22 @@ vi.mock('src/api/inventory', () => ({
   getInventory: vi.fn(),
 }));
 
+const OpenScanner = () => {
+  const { toggleScanner } = useContext(ShoppingContext);
+  return (
+    <button type="button" onClick={() => toggleScanner(true)}>
+      open-scanner
+    </button>
+  );
+};
+
 const renderScanner = (ui: ReactNode = <ScanBin />) =>
-  render(<ShoppingProvider>{ui}</ShoppingProvider>);
+  render(
+    <ShoppingProvider>
+      <OpenScanner />
+      {ui}
+    </ShoppingProvider>
+  );
 
 const scan = async (code: string | null) => {
   await waitFor(() => expect(qr.onScan).toBeTypeOf('function'));
@@ -69,11 +85,21 @@ const leaveFrame = async () => {
   }
 };
 
+const closeBin = async () => {
+  await userEvent.click(document.getElementById('close-bin-search')!);
+  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+};
+
+const reopenScanner = async () => {
+  await userEvent.click(screen.getByRole('button', { name: 'open-scanner' }));
+};
+
 describe('ScanBin', () => {
   beforeEach(() => {
     vi.mocked(getInventory).mockReset();
     qr.onScan = undefined;
     qr.failStart = false;
+    qr.starts = [];
   });
 
   it('start_cameraUnavailable_showsManualEntry', async () => {
@@ -203,5 +229,62 @@ describe('ScanBin', () => {
     expect(screen.getByRole('spinbutton')).toHaveValue(2);
     expect(screen.queryByText('Rulers')).not.toBeInTheDocument();
     expect(getInventory).toHaveBeenCalledTimes(1);
+  });
+
+  it('start_scannerVisible_disablesFlipAndScansTenTimesASecond', async () => {
+    renderScanner();
+
+    await waitFor(() => expect(qr.starts.length).toBeGreaterThan(0));
+    expect(qr.starts.at(-1)).toEqual({ fps: 10, disableFlip: true });
+  });
+
+  it('onScan_lowercaseCode_requestsUppercaseLocation', async () => {
+    vi.mocked(getInventory).mockResolvedValue([buildItem()]);
+    renderScanner();
+
+    await scan(' a1 ');
+
+    await waitFor(() =>
+      expect(getInventory).toHaveBeenCalledWith({ location: 'A1', onlyInStock: true })
+    );
+  });
+
+  it('getInventory_dialogCloses_scansTheNextLocation', async () => {
+    vi.mocked(getInventory).mockResolvedValue([buildItem({ name: 'Pencils' })]);
+    renderScanner();
+
+    await scan('A1');
+    expect(await screen.findByText('Pencils')).toBeInTheDocument();
+    expect(qr.onScan).toBeTypeOf('function');
+    expect(qr.starts).toHaveLength(1);
+
+    await scan('B2');
+    expect(getInventory).toHaveBeenCalledTimes(1);
+
+    await closeBin();
+    expect(qr.onScan).toBeTypeOf('function');
+    expect(qr.starts).toHaveLength(1);
+
+    vi.mocked(getInventory).mockResolvedValue([
+      buildItem({ _id: 'markers', name: 'Markers', locationKeys: ['B2'] }),
+    ]);
+    await scan('B2');
+
+    expect(await screen.findByText('Markers')).toBeInTheDocument();
+    expect(getInventory).toHaveBeenCalledWith({ location: 'B2', onlyInStock: true });
+  });
+
+  it('onScan_sameCodeAfterDialogCloses_fetchesAgain', async () => {
+    vi.mocked(getInventory).mockResolvedValue([buildItem({ name: 'Pencils' })]);
+    renderScanner();
+
+    await scan('A1');
+    expect(await screen.findByText('Pencils')).toBeInTheDocument();
+
+    await closeBin();
+    await reopenScanner();
+    await scan('A1');
+
+    await waitFor(() => expect(getInventory).toHaveBeenCalledTimes(2));
   });
 });
