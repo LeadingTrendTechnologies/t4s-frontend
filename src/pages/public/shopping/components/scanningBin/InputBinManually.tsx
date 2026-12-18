@@ -1,6 +1,5 @@
 import { yupResolver } from '@hookform/resolvers/yup';
-import { LoadingButton } from '@mui/lab';
-import { Stack, Typography } from '@mui/material';
+import { Button, Stack, Typography } from '@mui/material';
 import { m } from 'framer-motion';
 import React, { FC, useContext } from 'react';
 import { useForm } from 'react-hook-form';
@@ -71,7 +70,7 @@ export const InputBinManually: FC<InputBinManuallyProps> = (props) => {
           justifyContent: "center"
         }}>
           <m.div variants={varFade().inUp}>
-            <LoadingButton
+            <Button
               size="large"
               type="button"
               variant="contained"
@@ -79,10 +78,10 @@ export const InputBinManually: FC<InputBinManuallyProps> = (props) => {
               sx={{ mr: 5 }}
             >
               {t('common:cancel')}
-            </LoadingButton>
-            <LoadingButton size="large" type="submit" variant="contained" loading={isSubmitting}>
+            </Button>
+            <Button size="large" type="submit" variant="contained" loading={isSubmitting}>
               {t('shopping:scanBin.getItems')}
-            </LoadingButton>
+            </Button>
           </m.div>
         </Stack>
       </Stack>

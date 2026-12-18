@@ -1,7 +1,5 @@
 {
   "compilerOptions": {
-    "ignoreDeprecations": "6.0",
-    "baseUrl": ".",
     "target": "es2020",
     "lib": [
       "es2020",
@@ -27,6 +25,7 @@
     "forceConsistentCasingInFileNames": true,
     "types": ["vite/client"],
     "paths": {
+      "src/*": ["./src/*"],
       "@mui/material/styles/createPalette": ["./node_modules/@mui/material/styles/createPalette.d.mts"]
     }
   },

@@ -6,7 +6,6 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { Icon } from '@iconify/react';
 import { styled } from '@mui/material/styles';
-import { LoadingButton } from '@mui/lab';
 import {
   Card,
   Grid,
@@ -443,7 +442,7 @@ export default function ProductNewEditForm({ isEdit, currentProduct, isLoading }
                 )}
               </Card>
 
-              <LoadingButton
+              <Button
                 disabled={disableButton()}
                 type="submit"
                 variant="contained"
@@ -451,7 +450,7 @@ export default function ProductNewEditForm({ isEdit, currentProduct, isLoading }
                 loading={isSubmitting}
               >
                 {!isEdit ? 'Create Item' : 'Save Changes'}
-              </LoadingButton>
+              </Button>
               {(isDirty || locationsModified) && (
                 <Button variant="contained" size="large" color="secondary" onClick={onCancelTotal}>
                   Cancel

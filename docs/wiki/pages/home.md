@@ -18,7 +18,7 @@ None. Copy is i18n. Address comes from `src/hooks/useAddress.ts`.
 
 ## Constraints
 
-The background is `position: fixed` and `100vh`, so layout changes here affect the first screen only. The hero image uses `fetchpriority="high"`.
+The background is `position: fixed` and `100vh`, so layout changes here affect the first screen only. The hero image uses `fetchPriority="high"`.
 
 ## Touch also
 

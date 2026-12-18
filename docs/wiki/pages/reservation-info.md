@@ -20,7 +20,7 @@ Public page for one teacher's upcoming reservations, opened by id in the URL. Th
 
 ## Constraints
 
-Connection failures use `isConnectionError` / `getConnectionErrorMessage` and skip the list. A bad id still shows the error header rather than an empty list.
+Connection failures use `isConnectionError` / `getConnectionErrorMessage` and skip the list. A bad id still shows the error header rather than an empty list. Each reservation row keeps Edit and Delete inside the accordion header, so that header renders as a `div` rather than a button.
 
 ## Touch also
 

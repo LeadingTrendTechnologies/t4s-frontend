@@ -1,6 +1,5 @@
-import { Box, Card, CardHeader, Grid } from '@mui/material';
+import { Button, Box, Card, CardHeader, Grid } from '@mui/material';
 import Iconify from 'src/components/Iconify';
-import { LoadingButton } from '@mui/lab';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { DesktopDatePicker } from '@mui/x-date-pickers/DesktopDatePicker';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
@@ -121,7 +120,7 @@ export default function DownloadReport() {
                 },
               }}
             />
-            <LoadingButton
+            <Button
               loading={isGettingDetails}
               disabled={disableButton}
               onClick={onClick}
@@ -131,7 +130,7 @@ export default function DownloadReport() {
             >
               <Iconify icon={appIcons.download} width={23} height={23} sx={{ mb: 0.5, mr: 1 }} />
               Generate Report
-            </LoadingButton>
+            </Button>
           </Grid>
         </Box>
       </Card>

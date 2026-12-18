@@ -1,4 +1,3 @@
-import { LoadingButton } from '@mui/lab';
 import {
   Accordion,
   AccordionSummary,
@@ -119,7 +118,7 @@ export const ReservationInfo: React.FC<ReservationInfoProps> = ({
         style={{ border: '1px solid rgba(145, 158, 171, 0.24)' }}
         expanded={open}
       >
-        <AccordionSummary>
+        <AccordionSummary component="div">
           <ResponsiveGrid
             container
             sx={{ justifyContent: 'space-between', alignItems: 'center', textAlign: 'center' }}
@@ -170,14 +169,14 @@ export const ReservationInfo: React.FC<ReservationInfoProps> = ({
                   <Button sx={{ mr: 4 }} variant="contained" onClick={onCancel}>
                     Cancel
                   </Button>
-                  <LoadingButton
+                  <Button
                     loading={isUpdatingEventReservation}
                     disabled={!selectedTime}
                     variant="contained"
                     onClick={onSave}
                   >
                     Save
-                  </LoadingButton>
+                  </Button>
                 </Grid>
               </Grid>
             )}

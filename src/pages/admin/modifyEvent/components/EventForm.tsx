@@ -1,7 +1,6 @@
 import * as Yup from 'yup';
 
 import { FC, useEffect, useMemo, useState } from 'react';
-import { LoadingButton } from '@mui/lab';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
@@ -241,7 +240,7 @@ export const EventForm: FC<EventFormProps> = (props) => {
                 Cancel
               </Button>
             )}
-            <LoadingButton
+            <Button
               disabled={!validateForm}
               type="submit"
               variant="contained"
@@ -249,7 +248,7 @@ export const EventForm: FC<EventFormProps> = (props) => {
               loading={isSaving}
             >
               {isNew ? 'Create Event' : 'Save Changes'}
-            </LoadingButton>
+            </Button>
           </Grid>
         </Card>
       </FormProvider>

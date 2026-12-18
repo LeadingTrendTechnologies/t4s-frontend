@@ -19,7 +19,6 @@ import { QueryKey, useGetData } from '../../../../../hooks/useQueryHook';
 import { getSchoolsNames } from '../../../../../api/schools';
 import { FormProvider, RHFTextField } from '../../../../../components/hook-form';
 import { useUserInfoInput } from '../../../../../hooks/useUserInfoInput';
-import { LoadingButton } from '@mui/lab';
 import { updateUser } from '../../../../../api/shopper';
 import { ShopperRequestBody } from '../../../../../@types/shopper';
 import { useTranslation } from 'react-i18next';
@@ -119,9 +118,9 @@ export const UpdateUserInfo: FC<UpdateUserInfoProps> = (props) => {
             <Button onClick={toggleOpen} variant="contained">
               {t('reservation:reserveSpot.updateUserInfo.updateLater')}
             </Button>
-            <LoadingButton type="submit" variant="contained">
+            <Button type="submit" variant="contained">
               {t('reservation:reserveSpot.updateUserInfo.looksGood')}
-            </LoadingButton>
+            </Button>
           </Stack>
         </DialogActions>
       </FormProvider>

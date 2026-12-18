@@ -7,7 +7,7 @@
 
 `src/index.tsx` mounts `AuthProvider` from `AwsCognitoContext`. `useAuth` reads that context and throws if it is missing. `method` is `'cognito'`.
 
-`login(username, password)` calls Cognito `authenticateUser`, then loads the session. `newPasswordRequired` rejects with a message that a new password is required. `logout` clears the session. A refresher registered through `setSessionRefresher` in `src/utils/axios.ts` retries one 401.
+`src/utils/cognitoAuth.ts` lazy-loads one shared `CognitoAuth` instance for the user pool in `COGNITO_API`. `login(username, password)` calls `signIn`, then loads the session. If `signIn` returns `CONFIRM_SIGN_IN_WITH_NEW_PASSWORD_REQUIRED`, login rejects with a message that a new password is required. Session restore calls `fetchAuthSession` and `fetchUserAttributes`. `logout` calls `signOut` and clears the session. A refresher registered through `setSessionRefresher` in `src/utils/axios.ts` retries one 401 by calling `fetchAuthSession({ forceRefresh: true })`. Existing Cognito `localStorage` sessions keep working because v10 uses the same storage keys.
 
 ## Constraints
 

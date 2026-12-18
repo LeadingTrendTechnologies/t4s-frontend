@@ -1,4 +1,3 @@
-import { LoadingButton } from '@mui/lab';
 import { Button, Dialog, DialogContent, DialogTitle, Grid, Typography } from '@mui/material';
 import React, { FC, memo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -43,9 +42,9 @@ const ConfirmDialog: FC<ConfirmDialogProps> = ({
             <Button onClick={onCancel} variant="contained" sx={{ mr: 3 }}>
               {t('common:cancel')}
             </Button>
-            <LoadingButton loading={confirmButtonLoading} onClick={onConfirm} variant="contained">
+            <Button loading={confirmButtonLoading} onClick={onConfirm} variant="contained">
               {confirmButtonText}
-            </LoadingButton>
+            </Button>
           </Grid>
         </DialogContent>
       </Grid>

@@ -1,8 +1,7 @@
-import { Box, Card, CardHeader, Grid, MenuItem, Skeleton, TextField } from '@mui/material';
+import { Button, Box, Card, CardHeader, Grid, MenuItem, Skeleton, TextField } from '@mui/material';
 import Iconify from 'src/components/Iconify';
 import { downloadPastEvent, getEvents } from 'src/api/events';
 import { useGetData, QueryKey } from 'src/hooks/useQueryHook';
-import { LoadingButton } from '@mui/lab';
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import download from 'downloadjs';
@@ -116,7 +115,7 @@ export default function DownloadTransactions() {
                 </MenuItem>
               ))}
             </TextField>
-            <LoadingButton
+            <Button
               loading={isGettingDetails}
               disabled={!selectedEvent}
               onClick={onClick}
@@ -126,7 +125,7 @@ export default function DownloadTransactions() {
             >
               <Iconify icon={appIcons.download} width={23} height={23} sx={{ mb: 0.5, mr: 1 }} />
               Download Past Event
-            </LoadingButton>
+            </Button>
           </Grid>
         ) : (
           <Grid sx={{ mt: 1 }}>No upcoming events</Grid>

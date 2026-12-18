@@ -1,5 +1,4 @@
-import { LoadingButton } from '@mui/lab';
-import { Grid, MenuItem, Stack, styled } from '@mui/material';
+import { Button, Grid, MenuItem, Stack, styled } from '@mui/material';
 import { m } from 'framer-motion';
 import { useSnackbar } from 'notistack';
 import { useState, useEffect, useContext } from 'react';
@@ -88,7 +87,7 @@ export const ShopperInfoForm = () => {
             />
           </m.div>
           <m.div variants={varFade().inUp}>
-            <LoadingButton
+            <Button
               fullWidth
               size="large"
               type="submit"
@@ -96,7 +95,7 @@ export const ShopperInfoForm = () => {
               loading={isSaving}
             >
               {t('shopping:userInfo.inputInfo.startShopping')}
-            </LoadingButton>
+            </Button>
           </m.div>
         </Stack>
       </FormProvider>

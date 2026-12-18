@@ -1,12 +1,11 @@
 import * as Yup from 'yup';
 import { m } from 'framer-motion';
-import { Typography, Stack, MenuItem, Alert, Snackbar } from '@mui/material';
+import { Button, Typography, Stack, MenuItem, Alert, Snackbar } from '@mui/material';
 import { MotionViewport, varFade } from '../../../../components/animate';
 import { yupResolver } from '@hookform/resolvers/yup';
 import useIsMountedRef from 'src/hooks/useIsMountedRef';
 import { FormProvider, RHFTextField } from '../../../../components/hook-form';
 import { useForm } from 'react-hook-form';
-import { LoadingButton } from '@mui/lab';
 import React, { FC, ReactNode, useState } from 'react';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
 import { getSchoolsNames } from 'src/api/schools';
@@ -146,9 +145,9 @@ export const ContactForm: FC<ContactFormProps> = (props) => {
         </Stack>
 
         <m.div variants={varFade().inUp}>
-          <LoadingButton size="large" type="submit" variant="contained" loading={isSubmitting}>
+          <Button size="large" type="submit" variant="contained" loading={isSubmitting}>
             {t('contact:form.submitNow')}
-          </LoadingButton>
+          </Button>
         </m.div>
       </Stack>
       <Snackbar

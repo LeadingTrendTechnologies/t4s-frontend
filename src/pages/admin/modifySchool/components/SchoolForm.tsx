@@ -4,8 +4,7 @@ import { useSnackbar } from 'notistack';
 import { useNavigate } from 'react-router';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { LoadingButton } from '@mui/lab';
-import { Box, Card, Grid, Stack } from '@mui/material';
+import { Button, Box, Card, Grid, Stack } from '@mui/material';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import { FormProvider, RHFTextField } from 'src/components/hook-form';
 import { QueryKey, useMutateData } from 'src/hooks/useQueryHook';
@@ -124,14 +123,14 @@ export default function SchoolForm({ isCreate = false, school }: Props) {
                 alignItems: "flex-end",
                 mt: 3
               }}>
-              <LoadingButton
+              <Button
                 disabled={!isDirty}
                 type="submit"
                 variant="contained"
                 loading={isSubmitting}
               >
                 {isCreate ? 'Create School' : 'Save Changes'}
-              </LoadingButton>
+              </Button>
             </Stack>
           </Card>
         </Grid>

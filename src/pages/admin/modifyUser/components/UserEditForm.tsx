@@ -4,8 +4,7 @@ import { useSnackbar } from 'notistack';
 import { useNavigate } from 'react-router';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { LoadingButton } from '@mui/lab';
-import { Box, Card, Grid, Stack } from '@mui/material';
+import { Button, Box, Card, Grid, Stack } from '@mui/material';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import PasswordRequirements from 'src/components/PasswordRequirements';
 import { FormProvider, RHFPasswordField, RHFSelect, RHFTextField } from 'src/components/hook-form';
@@ -225,14 +224,14 @@ export default function UserEditForm({ isCreate = false, account, groupOptions }
                     alignItems: "flex-end",
                     mt: 3
                   }}>
-                  <LoadingButton
+                  <Button
                     disabled={!isDirty && !groupNeedsSave}
                     type="submit"
                     variant="contained"
                     loading={isSubmitting}
                   >
                     Save Changes
-                  </LoadingButton>
+                  </Button>
                 </Stack>
               )}
             </Card>
@@ -255,14 +254,14 @@ export default function UserEditForm({ isCreate = false, account, groupOptions }
                     alignItems: "flex-end",
                     mt: 3
                   }}>
-                  <LoadingButton
+                  <Button
                     disabled={!isDirty}
                     type="submit"
                     variant="contained"
                     loading={isSubmitting}
                   >
                     Create Admin
-                  </LoadingButton>
+                  </Button>
                 </Stack>
               </Card>
             )}

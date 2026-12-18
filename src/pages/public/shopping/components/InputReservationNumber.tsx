@@ -1,5 +1,4 @@
-import { LoadingButton } from '@mui/lab';
-import { Box } from '@mui/material';
+import { Button, Box } from '@mui/material';
 import { useSnackbar } from 'notistack';
 import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -79,7 +78,7 @@ export const InputReservationNumber: React.FC<InputReservationNumberProps> = (pr
       }}
     >
       <VerifyCode methods={methods} disabled={loading} />
-      <LoadingButton
+      <Button
         fullWidth
         size="large"
         onClick={() => lookup(shopperId)}
@@ -89,7 +88,7 @@ export const InputReservationNumber: React.FC<InputReservationNumberProps> = (pr
         sx={{ mt: 3, width: '10rem' }}
       >
         {t('shopping:userInfo.userCode.verify')}
-      </LoadingButton>
+      </Button>
     </Box>
   );
 };

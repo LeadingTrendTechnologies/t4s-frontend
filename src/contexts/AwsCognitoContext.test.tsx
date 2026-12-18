@@ -3,28 +3,41 @@ import { useContext } from 'react';
 import { vi } from 'vitest';
 import { AuthContext, AuthProvider } from './AwsCognitoContext';
 
-const cognito = vi.hoisted(() => {
-  const user = {
-    getSession: vi.fn(),
-    signOut: vi.fn(),
-    getUserAttributes: vi.fn(),
-    refreshSession: vi.fn(),
-  };
-  return {
-    user,
-    getCurrentUser: vi.fn(() => user),
-  };
-});
+const cognito = vi.hoisted(() => ({
+  fetchAuthSession: vi.fn(),
+  fetchUserAttributes: vi.fn(),
+  getCurrentUser: vi.fn(),
+  signOut: vi.fn(),
+  signIn: vi.fn(),
+  signUp: vi.fn(),
+}));
 
 vi.mock('amazon-cognito-identity-js', () => ({
-  CognitoUserPool: class {
-    getCurrentUser() {
-      return cognito.getCurrentUser();
+  CognitoAuth: class {
+    fetchAuthSession(...args: unknown[]) {
+      return cognito.fetchAuthSession(...args);
+    }
+
+    fetchUserAttributes(...args: unknown[]) {
+      return cognito.fetchUserAttributes(...args);
+    }
+
+    getCurrentUser(...args: unknown[]) {
+      return cognito.getCurrentUser(...args);
+    }
+
+    signOut(...args: unknown[]) {
+      return cognito.signOut(...args);
+    }
+
+    signIn(...args: unknown[]) {
+      return cognito.signIn(...args);
+    }
+
+    signUp(...args: unknown[]) {
+      return cognito.signUp(...args);
     }
   },
-  CognitoUser: class {},
-  AuthenticationDetails: class {},
-  CognitoUserAttribute: class {},
 }));
 
 const accessToken = (exp: number) => {
@@ -45,12 +58,14 @@ const cachedUserKey = 'CognitoIdentityServiceProvider.test.LastAuthUser';
 describe('AuthProvider', () => {
   beforeEach(() => {
     localStorage.setItem(cachedUserKey, 'ada');
-    cognito.user.getSession.mockReset();
-    cognito.user.signOut.mockReset();
-    cognito.user.getUserAttributes.mockReset();
-    cognito.user.refreshSession.mockReset();
+    cognito.fetchAuthSession.mockReset();
+    cognito.fetchUserAttributes.mockReset();
     cognito.getCurrentUser.mockReset();
-    cognito.getCurrentUser.mockImplementation(() => cognito.user);
+    cognito.signOut.mockReset();
+    cognito.signIn.mockReset();
+    cognito.signUp.mockReset();
+    cognito.signOut.mockResolvedValue(undefined);
+    cognito.getCurrentUser.mockResolvedValue({ username: 'ada', userId: '1' });
   });
 
   afterEach(() => {
@@ -60,17 +75,15 @@ describe('AuthProvider', () => {
 
   it('AuthProvider_sessionRestores_marksAuthenticated', async () => {
     const token = accessToken(Math.floor(Date.now() / 1000) + 60 * 60);
-    cognito.user.getSession.mockImplementation((callback) => {
-      callback(null, {
-        getAccessToken: () => ({
-          getJwtToken: () => token,
+    cognito.fetchAuthSession.mockResolvedValue({
+      tokens: {
+        accessToken: {
+          toString: () => token,
           payload: { 'cognito:groups': ['admin'] },
-        }),
-      });
+        },
+      },
     });
-    cognito.user.getUserAttributes.mockImplementation((callback) => {
-      callback(null, [{ Name: 'name', Value: 'Ada' }]);
-    });
+    cognito.fetchUserAttributes.mockResolvedValue({ name: 'Ada' });
 
     render(
       <AuthProvider>
@@ -83,7 +96,7 @@ describe('AuthProvider', () => {
 
   it('AuthProvider_sessionRestoreHangs_signsOutInsteadOfStayingOnLoader', async () => {
     vi.useFakeTimers();
-    cognito.user.getSession.mockImplementation(() => undefined);
+    cognito.fetchAuthSession.mockImplementation(() => new Promise(() => undefined));
 
     render(
       <AuthProvider>
@@ -98,6 +111,6 @@ describe('AuthProvider', () => {
     });
 
     expect(screen.getByTestId('status')).toHaveTextContent('true:false');
-    expect(cognito.user.signOut).toHaveBeenCalled();
+    expect(cognito.signOut).toHaveBeenCalled();
   });
 });

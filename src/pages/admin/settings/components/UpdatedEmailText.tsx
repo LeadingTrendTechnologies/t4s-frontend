@@ -1,4 +1,3 @@
-import { LoadingButton } from '@mui/lab';
 import { Box, Button, Card, CardActions, CardContent, Grid, Skeleton, Stack, Typography } from '@mui/material';
 import { useSnackbar } from 'notistack';
 import { useEffect, useMemo, useState } from 'react';
@@ -118,9 +117,9 @@ export const UpdatedEmailText = () => {
             <Button onClick={onCancel} sx={{ mr: 3 }} variant="contained">
               Cancel
             </Button>
-            <LoadingButton onClick={onSave} loading={isSaving} variant="contained">
+            <Button onClick={onSave} loading={isSaving} variant="contained">
               Save
-            </LoadingButton>
+            </Button>
           </Grid>
         </CardActions>
       )}

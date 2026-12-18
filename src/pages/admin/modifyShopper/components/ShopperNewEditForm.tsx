@@ -4,7 +4,6 @@ import { useSnackbar } from 'notistack';
 import { useNavigate } from 'react-router';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { LoadingButton } from '@mui/lab';
 import { Box, Button, Card, Grid, Skeleton, Stack } from '@mui/material';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import { Shopper, ShopperRequestBody } from 'src/@types/shopper';
@@ -265,14 +264,14 @@ export default function UserNewEditForm({ isEdit, currentShopper, isLoading }: P
                       alignItems: "flex-end",
                       mt: 3
                     }}>
-                    <LoadingButton
+                    <Button
                       disabled={!isDirty}
                       type="submit"
                       variant="contained"
                       loading={isSubmitting}
                     >
                       {!isEdit ? 'Create Teacher' : 'Save Changes'}
-                    </LoadingButton>
+                    </Button>
                   </Stack>
                 </Grid>
               )}

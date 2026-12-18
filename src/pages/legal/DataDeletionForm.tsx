@@ -1,6 +1,5 @@
 import * as Yup from 'yup';
-import { Alert, Snackbar, Stack } from '@mui/material';
-import { LoadingButton } from '@mui/lab';
+import { Button, Alert, Snackbar, Stack } from '@mui/material';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useForm } from 'react-hook-form';
 import { SyntheticEvent, useState } from 'react';
@@ -87,9 +86,9 @@ export default function DataDeletionForm() {
           multiline
           rows={4}
         />
-        <LoadingButton size="large" type="submit" variant="contained" loading={isSubmitting}>
+        <Button size="large" type="submit" variant="contained" loading={isSubmitting}>
           {t('dataDeletion:submit')}
-        </LoadingButton>
+        </Button>
       </Stack>
       <Snackbar
         open={open}
