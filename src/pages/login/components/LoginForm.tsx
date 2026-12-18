@@ -2,8 +2,7 @@ import * as Yup from 'yup';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { Stack, Alert, IconButton, InputAdornment, Typography, Grid, Link } from '@mui/material';
-import { LoadingButton } from '@mui/lab';
+import { Button, Stack, Alert, IconButton, InputAdornment, Typography, Grid, Link } from '@mui/material';
 import useAuth from '../../../hooks/useAuth';
 import useIsMountedRef from '../../../hooks/useIsMountedRef';
 import Iconify from '../../../components/Iconify';
@@ -110,7 +109,7 @@ export default function LoginForm() {
         </Typography>
       </Grid>
 
-      <LoadingButton
+      <Button
         fullWidth
         size="large"
         type="submit"
@@ -118,7 +117,7 @@ export default function LoginForm() {
         loading={isSubmitting}
       >
         {t('login:login')}
-      </LoadingButton>
+      </Button>
     </FormProvider>
   );
 }

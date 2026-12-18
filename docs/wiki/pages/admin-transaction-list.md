@@ -17,7 +17,7 @@ Search in `TransactionTable` stays applied when a live row arrives. Search is hi
 - `components/TransactionTable.tsx` — row opens `/admin/transaction/:id`. Delete calls `deleteTransaction`. Search uses `filterTransactions`.
 - `filterTransactions.ts` — the search filter.
 - `src/hooks/useTransactionSubscription.ts` — cache updates while this page is mounted.
-- `src/api/transactionSubscription.ts` — AppSync realtime client. Auth is the Cognito ID token.
+- `src/api/transactionSubscription.ts` — AppSync realtime client. Auth is the Cognito ID token from `CognitoAuth.fetchAuthSession`.
 - `src/api/applyTransactionChange.ts` — inserts, replaces, or removes a list row.
 
 ## Data

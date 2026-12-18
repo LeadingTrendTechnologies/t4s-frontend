@@ -1,8 +1,7 @@
 import * as Yup from 'yup';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { LoadingButton } from '@mui/lab';
-import { Box, Card, Stack, Typography } from '@mui/material';
+import { Button, Box, Card, Stack, Typography } from '@mui/material';
 import { useSnackbar } from 'notistack';
 import { FormProvider, RHFPasswordField } from 'src/components/hook-form';
 import PasswordRequirements from 'src/components/PasswordRequirements';
@@ -76,9 +75,9 @@ export default function UserPasswordForm({ account }: Props) {
             alignItems: "flex-end",
             mt: 3
           }}>
-          <LoadingButton disabled={!isDirty} type="submit" variant="contained" loading={isSubmitting}>
+          <Button disabled={!isDirty} type="submit" variant="contained" loading={isSubmitting}>
             Update password
-          </LoadingButton>
+          </Button>
         </Stack>
       </Card>
     </FormProvider>

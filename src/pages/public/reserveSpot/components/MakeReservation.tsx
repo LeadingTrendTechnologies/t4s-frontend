@@ -1,4 +1,3 @@
-import { LoadingButton } from '@mui/lab';
 import {
   Box,
   Button,
@@ -143,13 +142,13 @@ export const MakeReservation: FC<MakeReservationProps> = (props) => {
           {t('common:back')}
         </Button>
         <Box sx={{ flex: '1 1 auto' }} />
-        <LoadingButton
+        <Button
           disabled={disableButton(message, activeStep, gotInfoSuccessfully, selectedTime)}
           onClick={handleNext}
           loading={isSaving}
         >
           {t(`common:${activeStep === steps.length - 1 ? 'finish' : 'next'}`)}
-        </LoadingButton>
+        </Button>
       </Box>
     </SectionContainer>
   );

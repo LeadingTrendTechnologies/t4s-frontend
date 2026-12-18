@@ -1,10 +1,6 @@
-import {
-  CognitoUser,
-  CognitoUserPool,
-  CognitoUserSession,
-} from 'amazon-cognito-identity-js';
-import { COGNITO_API } from 'src/config';
+import type { AuthSession } from 'amazon-cognito-identity-js';
 import { setSession } from 'src/utils/jwt';
+import { getCognitoAuth } from 'src/utils/cognitoAuth';
 import { readTransactionChange, TransactionChange } from './applyTransactionChange';
 
 const TOKEN_LEEWAY_MS = 60 * 1000;
@@ -101,54 +97,31 @@ export const buildRealtimeSocketUrl = (graphqlUrl: string, authorization: string
   return `wss://${realtimeHost}${pathname}?header=${encodeURIComponent(header)}&payload=${encodeURIComponent(payload)}`;
 };
 
-const readSession = (user: CognitoUser) =>
-  new Promise<CognitoUserSession>((resolve, reject) => {
-    user.getSession((error: Error | null, session: CognitoUserSession | null) => {
-      if (error || !session) {
-        reject(error ?? new Error('No session'));
-        return;
-      }
-      resolve(session);
-    });
-  });
-
-const refreshSession = (user: CognitoUser, session: CognitoUserSession) =>
-  new Promise<CognitoUserSession>((resolve, reject) => {
-    user.refreshSession(session.getRefreshToken(), (error, next) => {
-      if (error || !next) {
-        reject(error ?? new Error('Unable to refresh session'));
-        return;
-      }
-      resolve(next);
-    });
-  });
-
-const toIdToken = (session: CognitoUserSession): IdToken => {
-  const idToken = session.getIdToken();
+const toIdToken = (session: AuthSession): IdToken => {
+  const idToken = session.tokens?.idToken;
+  const expiresAt = idToken?.payload.exp;
+  if (!idToken || typeof expiresAt !== 'number') {
+    throw new SubscriptionAuthError('No signed-in user');
+  }
   return {
-    token: idToken.getJwtToken(),
-    expiresAt: idToken.getExpiration(),
+    token: idToken.toString(),
+    expiresAt,
   };
 };
 
 export const getCognitoIdToken = async (): Promise<IdToken> => {
-  const pool = new CognitoUserPool({
-    UserPoolId: COGNITO_API.userPoolId || '',
-    ClientId: COGNITO_API.clientId || '',
-  });
-  const user = pool.getCurrentUser();
-  if (!user) {
-    throw new SubscriptionAuthError('No signed-in user');
-  }
-
-  const session = await readSession(user);
+  const auth = await getCognitoAuth();
+  const session = await auth.fetchAuthSession();
   const current = toIdToken(session);
   if (current.expiresAt * 1000 - Date.now() > TOKEN_LEEWAY_MS) {
     return current;
   }
 
-  const next = await refreshSession(user, session);
-  setSession(next.getAccessToken().getJwtToken());
+  const next = await auth.fetchAuthSession({ forceRefresh: true });
+  const accessToken = next.tokens?.accessToken.toString();
+  if (accessToken) {
+    setSession(accessToken);
+  }
   return toIdToken(next);
 };
 

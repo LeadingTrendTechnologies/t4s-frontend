@@ -9,21 +9,14 @@ import {
   SubscriptionAuthError,
 } from './transactionSubscription';
 
-const cognito = vi.hoisted(() => {
-  const user = {
-    getSession: vi.fn(),
-    refreshSession: vi.fn(),
-  };
-  return {
-    user,
-    getCurrentUser: vi.fn(() => user),
-  };
-});
+const cognito = vi.hoisted(() => ({
+  fetchAuthSession: vi.fn(),
+}));
 
 vi.mock('amazon-cognito-identity-js', () => ({
-  CognitoUserPool: class {
-    getCurrentUser() {
-      return cognito.getCurrentUser();
+  CognitoAuth: class {
+    fetchAuthSession(...args: unknown[]) {
+      return cognito.fetchAuthSession(...args);
     }
   },
 }));
@@ -31,14 +24,15 @@ vi.mock('amazon-cognito-identity-js', () => ({
 const GRAPHQL_URL = 'https://abc.appsync-api.us-east-1.amazonaws.com/graphql';
 
 const sessionWith = (idJwt: string, expiresAt: number, accessJwt: string) => ({
-  getIdToken: () => ({
-    getJwtToken: () => idJwt,
-    getExpiration: () => expiresAt,
-  }),
-  getAccessToken: () => ({
-    getJwtToken: () => accessJwt,
-  }),
-  getRefreshToken: () => ({ getToken: () => 'refresh' }),
+  tokens: {
+    idToken: {
+      toString: () => idJwt,
+      payload: { exp: expiresAt },
+    },
+    accessToken: {
+      toString: () => accessJwt,
+    },
+  },
 });
 
 class FakeSocket implements RealtimeSocket {
@@ -120,38 +114,31 @@ describe('buildRealtimeSocketUrl', () => {
 
 describe('getCognitoIdToken', () => {
   beforeEach(() => {
-    cognito.user.getSession.mockReset();
-    cognito.user.refreshSession.mockReset();
-    cognito.getCurrentUser.mockReset();
-    cognito.getCurrentUser.mockImplementation(() => cognito.user);
+    cognito.fetchAuthSession.mockReset();
   });
 
   it('getCognitoIdToken_validSession_returnsTheIdToken', async () => {
     const expiresAt = Math.floor(Date.now() / 1000) + 60 * 60;
-    cognito.user.getSession.mockImplementation((callback) => {
-      callback(null, sessionWith('id-token', expiresAt, 'access-token'));
-    });
+    cognito.fetchAuthSession.mockResolvedValue(sessionWith('id-token', expiresAt, 'access-token'));
 
     await expect(getCognitoIdToken()).resolves.toEqual({ token: 'id-token', expiresAt });
-    expect(cognito.user.refreshSession).not.toHaveBeenCalled();
+    expect(cognito.fetchAuthSession).toHaveBeenCalledTimes(1);
   });
 
   it('getCognitoIdToken_expiringSession_refreshesAndStoresTheAccessToken', async () => {
     const expiresAt = Math.floor(Date.now() / 1000) + 30;
     const refreshedAt = Math.floor(Date.now() / 1000) + 60 * 60;
-    cognito.user.getSession.mockImplementation((callback) => {
-      callback(null, sessionWith('old-id', expiresAt, 'old-access'));
-    });
-    cognito.user.refreshSession.mockImplementation((_token, callback) => {
-      callback(null, sessionWith('new-id', refreshedAt, 'new-access'));
-    });
+    cognito.fetchAuthSession
+      .mockResolvedValueOnce(sessionWith('old-id', expiresAt, 'old-access'))
+      .mockResolvedValueOnce(sessionWith('new-id', refreshedAt, 'new-access'));
 
     await expect(getCognitoIdToken()).resolves.toEqual({ token: 'new-id', expiresAt: refreshedAt });
+    expect(cognito.fetchAuthSession).toHaveBeenLastCalledWith({ forceRefresh: true });
     expect(localStorage.getItem(storageKeys.accessToken)).toBe('new-access');
   });
 
   it('getCognitoIdToken_signedOut_rejects', async () => {
-    cognito.getCurrentUser.mockReturnValue(null);
+    cognito.fetchAuthSession.mockResolvedValue({});
 
     await expect(getCognitoIdToken()).rejects.toBeInstanceOf(SubscriptionAuthError);
   });

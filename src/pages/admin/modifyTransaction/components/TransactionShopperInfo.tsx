@@ -1,4 +1,3 @@
-import { LoadingButton } from '@mui/lab';
 import { Button, Divider, Stack, Typography } from '@mui/material';
 import React, { FC, useState } from 'react';
 import { Transaction } from 'src/@types/transactions';
@@ -150,14 +149,14 @@ export const TransactionShopperInfo: FC<TransactionUserInfosProps> = (props) => 
               <Button onClick={onCancel} variant="contained" sx={{ mr: 2 }}>
                 Cancel Changes
               </Button>
-              <LoadingButton
+              <Button
                 loading={isSaving}
                 disabled={disableSaveButton}
                 onClick={onSave}
                 variant="contained"
               >
                 Save Changes
-              </LoadingButton>
+              </Button>
             </Stack>
           )}
         </Stack>

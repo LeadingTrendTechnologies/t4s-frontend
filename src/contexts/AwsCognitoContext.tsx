@@ -1,58 +1,15 @@
 import { createContext, ReactNode, useCallback, useEffect, useReducer, useRef } from 'react';
-import type { CognitoUser, CognitoUserPool, CognitoUserSession } from 'amazon-cognito-identity-js';
 // utils
 import { getTokenExpiration, isValidToken, setSession } from '../utils/jwt';
 import { setSessionRefresher } from '../utils/axios';
+import { getCognitoAuth, hasCachedCognitoUser } from '../utils/cognitoAuth';
 import storageKeys from '../constants/storageKeys';
 // routes
 import { PATH_AUTH } from '../routes/paths';
 // @types
 import { ActionMap, AuthState, AuthUser, AWSCognitoContextType } from '../@types/auth';
-//
-import { COGNITO_API } from '../config';
 
 // ----------------------------------------------------------------------
-
-// CAUTION: User Cognito is slily difference from firebase, so be sure to read the doc carefully.
-
-type CognitoModule = typeof import('amazon-cognito-identity-js');
-
-let cognitoModulePromise: Promise<CognitoModule> | null = null;
-let userPool: CognitoUserPool | null = null;
-let userPoolPromise: Promise<CognitoUserPool> | null = null;
-
-const hasCachedCognitoUser = () => {
-  for (let index = 0; index < localStorage.length; index += 1) {
-    const key = localStorage.key(index);
-    if (key?.startsWith('CognitoIdentityServiceProvider.') && key.endsWith('.LastAuthUser')) {
-      return true;
-    }
-  }
-  return false;
-};
-
-const loadCognito = () => {
-  if (!cognitoModulePromise) {
-    cognitoModulePromise = import('amazon-cognito-identity-js');
-  }
-  return cognitoModulePromise;
-};
-
-const getUserPool = () => {
-  if (userPool) {
-    return Promise.resolve(userPool);
-  }
-  if (!userPoolPromise) {
-    userPoolPromise = loadCognito().then(({ CognitoUserPool: Pool }) => {
-      userPool = new Pool({
-        UserPoolId: COGNITO_API.userPoolId || '',
-        ClientId: COGNITO_API.clientId || '',
-      });
-      return userPool;
-    });
-  }
-  return userPoolPromise;
-};
 
 const initialState: AuthState = {
   isAuthenticated: false,
@@ -117,6 +74,11 @@ const withTimeout = <T,>(promise: Promise<T>, ms: number) =>
     );
   });
 
+const readGroups = (payload: Record<string, unknown> | undefined) => {
+  const groups = payload?.['cognito:groups'];
+  return Array.isArray(groups) ? groups.filter((group): group is string => typeof group === 'string') : [];
+};
+
 // ----------------------------------------------------------------------
 
 type AuthProviderProps = {
@@ -141,16 +103,12 @@ function AuthProvider({ children }: AuthProviderProps) {
     attemptRef.current += 1;
     clearRefreshTimer();
     const signOut = () => {
-      try {
-        userPool?.getCurrentUser()?.signOut();
-      } catch {
-        // The stored app session is cleared below either way.
-      }
+      void getCognitoAuth()
+        .then((auth) => auth.signOut())
+        .catch(() => undefined);
     };
-    if (userPool) {
+    if (hasCachedCognitoUser()) {
       signOut();
-    } else if (hasCachedCognitoUser()) {
-      void getUserPool().then(signOut);
     }
     setSession(null);
     dispatch({ type: Types.logout });
@@ -187,118 +145,63 @@ function AuthProvider({ children }: AuthProviderProps) {
   }, []);
 
   const refreshAccessToken = useCallback(() => {
-    if (!userPool && !hasCachedCognitoUser()) {
+    if (!hasCachedCognitoUser()) {
       return Promise.resolve(null);
     }
 
     const attempt = attemptRef.current;
     return withTimeout(
-      getUserPool().then(
-        (pool) =>
-          new Promise<string | null>((resolve) => {
-            const user = pool.getCurrentUser();
-            if (!user) {
-              resolve(null);
-              return;
-            }
-
-            user.getSession((err: Error | null, session: CognitoUserSession | null) => {
-              if (attempt !== attemptRef.current || err || !session) {
-                resolve(null);
-                return;
-              }
-
-              user.refreshSession(session.getRefreshToken(), (refreshErr, nextSession) => {
-                if (attempt !== attemptRef.current || refreshErr || !nextSession) {
-                  resolve(null);
-                  return;
-                }
-                const token = nextSession.getAccessToken().getJwtToken();
-                setSession(token);
-                resolve(token);
-              });
-            });
-          })
-      ),
+      getCognitoAuth().then(async (auth) => {
+        const session = await auth.fetchAuthSession({ forceRefresh: true });
+        if (attempt !== attemptRef.current) {
+          return null;
+        }
+        const token = session.tokens?.accessToken.toString();
+        if (!token) {
+          return null;
+        }
+        setSession(token);
+        return token;
+      }),
       SESSION_TIMEOUT_MS
     ).catch(() => null);
   }, []);
   refreshAccessTokenRef.current = refreshAccessToken;
 
-  const getUserAttributes = useCallback(
-    (currentUser: CognitoUser): Record<string, any> =>
-      new Promise((resolve, reject) => {
-        currentUser.getUserAttributes((err, attributes) => {
-          if (err) {
-            reject(err);
-          } else {
-            const results: Record<string, any> = {};
-
-            attributes?.forEach((attribute) => {
-              results[attribute.Name] = attribute.Value;
-            });
-            resolve(results);
-          }
-        });
-      }),
-    []
-  );
-
   const getSession = useCallback(() => {
     const attempt = ++attemptRef.current;
 
-    const readSession = new Promise((resolve, reject) => {
-      void getUserPool().then(
-        (pool) => {
-          if (attempt !== attemptRef.current) {
-            resolve({ user: null, session: null, headers: {} });
-            return;
-          }
+    const readSession = getCognitoAuth().then(async (auth) => {
+      if (attempt !== attemptRef.current) {
+        return { user: null, session: null, headers: {} };
+      }
 
-          const user = pool.getCurrentUser();
-          if (!user) {
-            setSession(null);
-            dispatch({ type: Types.logout });
-            resolve({ user: null, session: null, headers: {} });
-            return;
-          }
+      const session = await auth.fetchAuthSession();
+      const accessToken = session.tokens?.accessToken;
+      if (!accessToken) {
+        setSession(null);
+        dispatch({ type: Types.logout });
+        return { user: null, session: null, headers: {} };
+      }
 
-          user.getSession(async (err: Error | null, session: CognitoUserSession | null) => {
-            if (attempt !== attemptRef.current) {
-              resolve({ user: null, session: null, headers: {} });
-              return;
-            }
-            if (err || !session) {
-              reject(err ?? new Error('No session'));
-              return;
-            }
-            try {
-              const attributes = await getUserAttributes(user);
-              if (attempt !== attemptRef.current) {
-                resolve({ user: null, session: null, headers: {} });
-                return;
-              }
-              const accessToken = session.getAccessToken();
-              const token = accessToken.getJwtToken();
-              const groups: string[] = accessToken.payload['cognito:groups'] ?? [];
-              setSession(token);
-              dispatch({
-                type: Types.auth,
-                payload: { isAuthenticated: true, user: { ...attributes, groups } },
-              });
-              scheduleRefresh(token);
-              resolve({
-                user,
-                session,
-                headers: { Authorization: `Bearer ${token}` },
-              });
-            } catch (error) {
-              reject(error);
-            }
-          });
-        },
-        (error) => reject(error)
-      );
+      const attributes = await auth.fetchUserAttributes();
+      if (attempt !== attemptRef.current) {
+        return { user: null, session: null, headers: {} };
+      }
+
+      const token = accessToken.toString();
+      const groups = readGroups(accessToken.payload);
+      setSession(token);
+      dispatch({
+        type: Types.auth,
+        payload: { isAuthenticated: true, user: { ...attributes, groups } },
+      });
+      scheduleRefresh(token);
+      return {
+        user: await auth.getCurrentUser().catch(() => null),
+        session,
+        headers: { Authorization: `Bearer ${token}` },
+      };
     });
 
     return withTimeout(readSession, SESSION_TIMEOUT_MS).catch((error) => {
@@ -307,7 +210,7 @@ function AuthProvider({ children }: AuthProviderProps) {
       }
       throw error;
     });
-  }, [getUserAttributes, scheduleRefresh]);
+  }, [scheduleRefresh]);
 
   const initial = useCallback(async () => {
     if (!hasCachedCognitoUser()) {
@@ -376,62 +279,33 @@ function AuthProvider({ children }: AuthProviderProps) {
   // a message that our React components can use.
   const login = useCallback(
     (email: string, password: string) =>
-      new Promise((resolve, reject) => {
-        void loadCognito().then(async ({ CognitoUser: User, AuthenticationDetails: Details }) => {
-          const pool = await getUserPool();
-          const user = new User({
-            Username: email,
-            Pool: pool,
-          });
-
-          const authDetails = new Details({
-            Username: email,
-            Password: password,
-          });
-
-          user.authenticateUser(authDetails, {
-            onSuccess: async (data) => {
-              try {
-                await getSession();
-                resolve(data);
-              } catch (error) {
-                reject(error);
-              }
-            },
-            onFailure: (err) => {
-              reject(err);
-            },
-            newPasswordRequired: () => {
-              reject(new Error('A new password is required before you can sign in.'));
-            },
-          });
-        }, reject);
+      getCognitoAuth().then(async (auth) => {
+        const result = await auth.signIn({ username: email, password });
+        if (!result.isSignedIn) {
+          if (result.nextStep.signInStep === 'CONFIRM_SIGN_IN_WITH_NEW_PASSWORD_REQUIRED') {
+            throw new Error('A new password is required before you can sign in.');
+          }
+          throw new Error('Additional sign-in steps are required before you can sign in.');
+        }
+        await getSession();
+        return result;
       }),
     [getSession]
   );
 
   const register = (email: string, password: string, firstName: string, lastName: string) =>
-    new Promise((resolve, reject) => {
-      void loadCognito().then(async ({ CognitoUserAttribute: Attribute }) => {
-        const pool = await getUserPool();
-        pool.signUp(
-          email,
-          password,
-          [
-            new Attribute({ Name: 'email', Value: email }),
-            new Attribute({ Name: 'name', Value: `${firstName} ${lastName}` }),
-          ],
-          [],
-          async (err) => {
-            if (err) {
-              reject(err);
-              return;
-            }
-            resolve(undefined);
-            window.location.href = PATH_AUTH.login;
-          }
-        );
-      }, reject);
+    getCognitoAuth().then(async (auth) => {
+      await auth.signUp({
+        username: email,
+        password,
+        options: {
+          userAttributes: {
+            email,
+            name: `${firstName} ${lastName}`,
+          },
+        },
+      });
+      window.location.href = PATH_AUTH.login;
     });
 
   return (

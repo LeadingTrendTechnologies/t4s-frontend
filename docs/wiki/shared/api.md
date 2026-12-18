@@ -23,7 +23,7 @@ No HTTP response (offline, DNS, timeout) becomes `{ message, isConnectionError: 
 | `reservation.ts` | Public `createReservation` |
 | `inventory.ts` | Item list and CRUD, item report, cart download |
 | `transactions.ts` | Admin transactions |
-| `transactionSubscription.ts` | AppSync `onTransactionChange` for the admin transaction list. See [admin-transaction-list.md](../pages/admin-transaction-list.md). |
+| `transactionSubscription.ts` | AppSync `onTransactionChange` for the admin transaction list. `getCognitoIdToken` reads the ID token from the shared `CognitoAuth` session. See [admin-transaction-list.md](../pages/admin-transaction-list.md). |
 | `shopping.ts` | `POST /shopping/checkout` |
 | `schools.ts` | School names for public forms, and admin school CRUD |
 | `settings.ts` | `getSetting` / `saveSetting` by type string |

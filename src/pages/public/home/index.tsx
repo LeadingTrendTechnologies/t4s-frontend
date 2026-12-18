@@ -112,7 +112,7 @@ export default function HomePage() {
                 src={BACKGROUND_SRC}
                 width={824}
                 height={1646}
-                {...({ fetchpriority: 'high' } as { fetchpriority: 'high' })}
+                fetchPriority="high"
               />
             </picture>
 

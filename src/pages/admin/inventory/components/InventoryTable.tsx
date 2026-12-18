@@ -1,5 +1,6 @@
 import { styled } from '@mui/material/styles';
 import {
+  Button,
   Box,
   Container,
   StackProps,
@@ -20,7 +21,6 @@ import { useSnackbar } from 'notistack';
 import { useNavigate } from 'react-router';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import { ModifyItemProvider } from 'src/contexts/ModifyItemContext';
-import { LoadingButton } from '@mui/lab';
 // import download from 'downloadjs';
 import RenderComponent from '../../../../components/RenderComponent';
 import TableWithSearchLoadingScreen from '../../../../components/loadingScreens/TableWithSearchLoadingScreen';
@@ -190,13 +190,13 @@ function InventoryTable(props: InventoryTableProps) {
                     />
                     )}
 
-                    <LoadingButton
+                    <Button
                       loading={downloadingCart}
                       onClick={onDownloadCart}
                       variant="contained"
                     >
                       {t('inventory:downloadCart')}
-                    </LoadingButton>
+                    </Button>
                   </Stack>
                 </RenderComponent.Content>
                 <RenderComponent.Loading>

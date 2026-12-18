@@ -41,7 +41,6 @@ import CssBaseline from './CssBaseline';
 import Autocomplete from './Autocomplete';
 import ToggleButton from './ToggleButton';
 import ControlLabel from './ControlLabel';
-import LoadingButton from './LoadingButton';
 
 // ----------------------------------------------------------------------
 
@@ -87,7 +86,6 @@ export default function ComponentsOverrides(theme: Theme) {
     CssBaseline(theme),
     Autocomplete(theme),
     ControlLabel(theme),
-    ToggleButton(theme),
-    LoadingButton(theme)
+    ToggleButton(theme)
   );
 }

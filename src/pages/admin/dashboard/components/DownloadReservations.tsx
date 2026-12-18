@@ -1,9 +1,8 @@
-import { Box, Card, CardHeader, Grid, MenuItem, Skeleton, TextField } from '@mui/material';
+import { Button, Box, Card, CardHeader, Grid, MenuItem, Skeleton, TextField } from '@mui/material';
 import Iconify from 'src/components/Iconify';
 import { getEventReservationList, getEvents } from 'src/api/events';
 import { useGetData, QueryKey } from 'src/hooks/useQueryHook';
 import { Event } from 'src/@types/calendar';
-import { LoadingButton } from '@mui/lab';
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import download from 'downloadjs';
@@ -106,7 +105,7 @@ export default function DownloadReservations() {
                 </MenuItem>
               ))}
             </TextField>
-            <LoadingButton
+            <Button
               loading={isGettingDetails}
               disabled={!selectedEvent}
               onClick={onClick}
@@ -116,7 +115,7 @@ export default function DownloadReservations() {
             >
               <Iconify icon={appIcons.download} width={23} height={23} sx={{ mb: 0.5, mr: 1 }} />
               Download Reservation List
-            </LoadingButton>
+            </Button>
           </Grid>
         ) : (
           <Grid sx={{ mt: 1 }}>No upcoming events</Grid>

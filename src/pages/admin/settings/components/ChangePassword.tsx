@@ -1,8 +1,7 @@
 import * as Yup from 'yup';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { LoadingButton } from '@mui/lab';
-import { Card, CardContent, Grid, Stack, Typography } from '@mui/material';
+import { Button, Card, CardContent, Grid, Stack, Typography } from '@mui/material';
 import { useSnackbar } from 'notistack';
 import { updatePassword } from 'src/api/account';
 import PasswordRequirements from 'src/components/PasswordRequirements';
@@ -89,14 +88,14 @@ export const ChangePassword = () => {
             <RHFPasswordField name="newPassword" label="New password" />
             <RHFPasswordField name="confirmNewPassword" label="Confirm new password" />
             <PasswordRequirements name="newPassword" confirmName="confirmNewPassword" />
-            <LoadingButton
+            <Button
               type="submit"
               variant="contained"
               loading={isSubmitting}
               sx={{ alignSelf: 'flex-start' }}
             >
               Save
-            </LoadingButton>
+            </Button>
           </Stack>
         </FormProvider>
       </CardContent>
