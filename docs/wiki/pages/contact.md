@@ -15,7 +15,7 @@ Header shows the address (`useAddress`) and the contact email from `src/utils/ge
 
 ## Data
 
-- `sendContactEmail` in `src/api/email.ts` (`POST /email/contact`).
+- `sendContactEmail` in `src/api/email.ts` (`POST /email/contact`). The server stores the message for the admin Contacts inbox.
 - `getSchoolsNames` (`QueryKey.schools`) for the school field.
 
 ## Constraints
@@ -26,3 +26,4 @@ Header shows the address (`useAddress`) and the contact email from `src/utils/ge
 
 - [faqs.md](faqs.md)
 - [home.md](home.md)
+- [admin-contact-list.md](admin-contact-list.md)

@@ -60,3 +60,5 @@ Main layout, no login. `/login` adds `GuestGuard`.
 | `/admin/user/new`, `/admin/user/:username/edit` | `src/pages/admin/modifyUser/index.tsx` | [pages/admin-modify-user.md](pages/admin-modify-user.md) |
 | `/admin/school/list` | `src/pages/admin/schoolList/index.tsx` | [pages/admin-school-list.md](pages/admin-school-list.md) |
 | `/admin/school/new`, `/admin/school/:id/edit` | `src/pages/admin/modifySchool/index.tsx` | [pages/admin-modify-school.md](pages/admin-modify-school.md) |
+| `/admin/contact/list` | `src/pages/admin/contactList/index.tsx` | [pages/admin-contact-list.md](pages/admin-contact-list.md) |
+| `/admin/contact/:id` | `src/pages/admin/contactDetail/index.tsx` | [pages/admin-contact-detail.md](pages/admin-contact-detail.md) |

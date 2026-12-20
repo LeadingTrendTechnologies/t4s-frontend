@@ -1,0 +1,210 @@
+import { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router';
+import { useSnackbar } from 'notistack';
+import {
+  Alert,
+  Box,
+  Button,
+  Card,
+  Container,
+  Stack,
+  TextField,
+  Typography,
+} from '@mui/material';
+import { PATH_DASHBOARD } from 'src/routes/paths';
+import Page from 'src/components/Page';
+import HeaderBreadcrumbs from 'src/components/HeaderBreadcrumbs';
+import appIcons from 'src/appIcons';
+import Iconify from 'src/components/Iconify';
+import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
+import { QueryKey, useGetData, useInvalidateQueries, useMutateData } from 'src/hooks/useQueryHook';
+import { Contact, deleteContact, getContact, replyToContact } from 'src/api/contacts';
+import { getApiErrorMessage, isConnectionError } from 'src/utils/axios';
+import { fDateTime } from 'src/utils/formatTime';
+
+export default function ContactDetail() {
+  const { id = '' } = useParams();
+  const navigate = useNavigate();
+  const { enqueueSnackbar } = useSnackbar();
+  const invalidateInbox = useInvalidateQueries([
+    QueryKey.contactList,
+    QueryKey.contactUnreadCount,
+  ]);
+  const [reply, setReply] = useState('');
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [confirmButtonLoading, setConfirmButtonLoading] = useState(false);
+  const { mutateAsync: sendReply, isLoading: sendingReply } = useMutateData<{ message: string }>(
+    replyToContact,
+    [QueryKey.contactList, QueryKey.contactUnreadCount]
+  );
+  const { mutateAsync: removeContact } = useMutateData<Record<string, never>>(deleteContact, [
+    QueryKey.contactList,
+    QueryKey.contactUnreadCount,
+  ]);
+
+  const { data: contact, isLoading, isSuccess, isError, refetch } = useGetData<Contact>(
+    [QueryKey.contact, id],
+    () => getContact(id),
+    { enabled: Boolean(id), refetchOnMount: true }
+  );
+
+  useEffect(() => {
+    if (contact) {
+      void invalidateInbox();
+    }
+  }, [contact, invalidateInbox]);
+
+  const onCancelDelete = () => {
+    setConfirmButtonLoading(false);
+    setConfirmDelete(false);
+  };
+
+  const onDelete = () => {
+    if (!contact) {
+      return;
+    }
+
+    setConfirmButtonLoading(true);
+    removeContact({ id: contact._id })
+      .then(() => {
+        enqueueSnackbar('Delete success!');
+        navigate(PATH_DASHBOARD.contact.list, { replace: true });
+      })
+      .catch((error: unknown) => {
+        if (!isConnectionError(error)) {
+          enqueueSnackbar(
+            getApiErrorMessage(error, 'Error when trying to delete contact. Please try again.'),
+            { variant: 'error' }
+          );
+        }
+      })
+      .finally(() => {
+        onCancelDelete();
+      });
+  };
+
+  const onReply = () => {
+    const message = reply.trim();
+    if (!contact || !message) {
+      return;
+    }
+
+    sendReply({ id: contact._id, data: { message } })
+      .then(() => {
+        setReply('');
+        enqueueSnackbar('Reply sent');
+        void refetch();
+      })
+      .catch((error: unknown) => {
+        if (!isConnectionError(error)) {
+          enqueueSnackbar(
+            getApiErrorMessage(error, 'Error when trying to send reply. Please try again.'),
+            { variant: 'error' }
+          );
+        }
+      });
+  };
+
+  return (
+    <Page title="Contact: Detail">
+      <MemoizedConfirmDialog
+        open={confirmDelete}
+        title="Delete Contact"
+        subtitle="Are you sure you want to delete this contact?"
+        onConfirm={onDelete}
+        onCancel={onCancelDelete}
+        confirmButtonText="Delete"
+        confirmButtonLoading={confirmButtonLoading}
+      />
+      <Container>
+        <HeaderBreadcrumbs
+          heading={contact?.name || 'Contact'}
+          links={[
+            { name: 'Dashboard', href: PATH_DASHBOARD.root },
+            { name: 'Contacts', href: PATH_DASHBOARD.contact.list },
+            { name: contact?.name || id },
+          ]}
+          action={
+            contact && (
+              <Button
+                variant="contained"
+                color="error"
+                onClick={() => setConfirmDelete(true)}
+                startIcon={<Iconify icon={appIcons.trash} />}
+              >
+                Delete Contact
+              </Button>
+            )
+          }
+        />
+        <Box sx={{ pb: 3 }}>
+          <Button variant="contained" onClick={() => navigate(PATH_DASHBOARD.contact.list)}>
+            <Iconify icon={appIcons.arrow.filled.left} width={20} height={20} />
+            Back
+          </Button>
+        </Box>
+
+        {isLoading && <Typography>Loading contact...</Typography>}
+        {isError && <Alert severity="error">Could not load this contact.</Alert>}
+        {isSuccess && !contact && <Typography>Contact not found.</Typography>}
+        {contact && (
+          <Stack spacing={3}>
+            <Card variant="outlined" sx={{ p: 3 }}>
+              <Typography variant="h6" gutterBottom>
+                {contact.name}
+              </Typography>
+              <Typography>Email: {contact.email}</Typography>
+              <Typography>Phone: {contact.phone?.trim() || 'N/A'}</Typography>
+              <Typography>School: {contact.school?.trim() || 'N/A'}</Typography>
+              <Typography color="text.secondary" sx={{ mt: 1 }}>
+                Received {fDateTime(contact.createdAt)}
+              </Typography>
+              <Typography sx={{ mt: 2, whiteSpace: 'pre-wrap' }}>{contact.message}</Typography>
+            </Card>
+
+            {contact.replies.length > 0 && (
+              <Card variant="outlined" sx={{ p: 3 }}>
+                <Typography variant="h6" gutterBottom>
+                  Replies
+                </Typography>
+                <Stack spacing={2}>
+                  {contact.replies.map((item, index) => (
+                    <Box key={`${item.createdAt}-${index}`}>
+                      <Typography variant="subtitle2">
+                        {item.sentBy} · {fDateTime(item.createdAt)}
+                      </Typography>
+                      <Typography sx={{ whiteSpace: 'pre-wrap' }}>{item.body}</Typography>
+                    </Box>
+                  ))}
+                </Stack>
+              </Card>
+            )}
+
+            <Card variant="outlined" sx={{ p: 3 }}>
+              <Typography variant="h6" gutterBottom>
+                Reply
+              </Typography>
+              <TextField
+                fullWidth
+                multiline
+                minRows={4}
+                label="Message"
+                value={reply}
+                onChange={(event) => setReply(event.target.value)}
+              />
+              <Button
+                sx={{ mt: 2 }}
+                variant="contained"
+                onClick={onReply}
+                disabled={!reply.trim()}
+                loading={sendingReply}
+              >
+                Send reply
+              </Button>
+            </Card>
+          </Stack>
+        )}
+      </Container>
+    </Page>
+  );
+}

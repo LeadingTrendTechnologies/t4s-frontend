@@ -2,9 +2,12 @@
 import { PATH_DASHBOARD, PATH_PAGE } from '../../../routes/paths';
 // hooks
 import usePermissions from '../../../hooks/usePermissions';
+import { QueryKey, useGetData } from '../../../hooks/useQueryHook';
+import { getContactUnreadCount } from '../../../api/contacts';
 // components
 import SvgIconStyle from '../../../components/SvgIconStyle';
 import { isStandaloneDisplay } from 'src/utils/pwaDisplay';
+import { Box } from '@mui/material';
 
 // ----------------------------------------------------------------------
 
@@ -20,6 +23,7 @@ const ICONS = {
   calendar: getIcon('ic_calendar'),
   dashboard: getIcon('ic_dashboard'),
   settings: getIcon('ic_gear'),
+  mail: getIcon('ic_mail'),
 };
 
 const navConfig = [
@@ -74,6 +78,11 @@ const navConfig = [
         path: PATH_DASHBOARD.transaction.list,
         icon: ICONS.invoice,
       },
+      {
+        title: 'Contacts',
+        path: PATH_DASHBOARD.contact.list,
+        icon: ICONS.mail,
+      },
     ],
   },
 
@@ -99,9 +108,54 @@ function withStandaloneShop(config: typeof navConfig) {
   );
 }
 
+function unreadBadge(count: number) {
+  if (count <= 0) {
+    return undefined;
+  }
+
+  return (
+    <Box
+      component="span"
+      sx={{
+        minWidth: 20,
+        height: 20,
+        px: 0.75,
+        borderRadius: 10,
+        bgcolor: 'error.main',
+        color: 'error.contrastText',
+        typography: 'caption',
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
+      {count}
+    </Box>
+  );
+}
+
+function withUnreadContacts(config: typeof navConfig, count: number) {
+  const info = unreadBadge(count);
+  if (!info) {
+    return config;
+  }
+
+  return config.map((group) => ({
+    ...group,
+    items: group.items.map((item) =>
+      item.path === PATH_DASHBOARD.contact.list ? { ...item, info } : item
+    ),
+  }));
+}
+
 export function useNavConfig() {
   const { isDirector } = usePermissions();
-  const config = withStandaloneShop(navConfig);
+  const { data } = useGetData<{ count: number }>(
+    QueryKey.contactUnreadCount,
+    getContactUnreadCount,
+    { enabled: !isDirector, refetchOnMount: true }
+  );
+  const config = withUnreadContacts(withStandaloneShop(navConfig), data?.count ?? 0);
 
   if (!isDirector) {
     return config;

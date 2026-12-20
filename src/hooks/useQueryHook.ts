@@ -22,6 +22,9 @@ export enum QueryKey {
   shopperReservations = 'shopper-reservations',
   eventAvailableSpots = 'event-available-spots',
   accounts = 'accounts',
+  contactList = 'contact-list',
+  contact = 'contact',
+  contactUnreadCount = 'contact-unread-count',
 }
 
 const toQueryKey = (key: unknown) => (Array.isArray(key) ? key : [key]);
