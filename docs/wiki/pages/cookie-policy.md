@@ -13,7 +13,7 @@ The consent bar (`src/layouts/main/CookieConsent.tsx`) stays visible until Accep
 ## Files
 
 - `src/pages/legal/LegalPage.tsx` — shared page shell.
-- `src/layouts/main/CookieConsent.tsx` — fixed public bar. Sets `--cookie-bar-height` while open.
+- `src/layouts/main/CookieConsent.tsx` — fixed public bar. Sets `--cookie-bar-height` while open. Bottom padding includes `env(safe-area-inset-bottom)`.
 - `src/constants/storageKeys.js` — `cookieConsent` key.
 
 ## Data

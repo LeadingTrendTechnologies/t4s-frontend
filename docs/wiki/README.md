@@ -12,6 +12,8 @@ Shared notes apply when the change is not owned by one screen.
 | Auth | `src/contexts/AwsCognitoContext.tsx`, `src/hooks/useAuth.ts` | [shared/auth.md](shared/auth.md) |
 | HTTP client and API modules | `src/utils/axios.ts`, `src/api` | [shared/api.md](shared/api.md) |
 | Admin permissions and nav | `src/hooks/usePermissions.ts`, `src/hooks/accountPermissions.ts`, `src/layouts/dashboard/navbar/NavConfig.tsx` | [shared/permissions.md](shared/permissions.md) |
+| PWA launch, install, updates, standalone layout | `vite.config.mts`, `public/manifest.json`, `src/layouts/dashboard/header/PwaInstallMenuItem.tsx` | [shared/pwa.md](shared/pwa.md) |
+| Admin push notifications | `src/sw.ts`, `src/pages/admin/settings/components/PushNotifications.tsx`, `src/api/push.ts` | [pages/admin-settings.md](pages/admin-settings.md) |
 
 ## Public
 

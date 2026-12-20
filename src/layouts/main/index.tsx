@@ -7,6 +7,7 @@ import { Box, Stack } from '@mui/material';
 import CookieConsent, { acceptCookieConsent, hasAcceptedCookieConsent } from './CookieConsent';
 import MainFooter from './MainFooter';
 import MainHeader from './MainHeader';
+import { isStandaloneDisplay } from 'src/utils/pwaDisplay';
 
 // ----------------------------------------------------------------------
 
@@ -16,7 +17,7 @@ export default function MainLayout() {
 
   const isHome = pathname === '/';
   const isShopping = pathname === '/shop';
-  const showFooter = !isHome && !isShopping;
+  const showFooter = !isHome && !isShopping && !isStandaloneDisplay();
 
   const onAccept = () => {
     acceptCookieConsent();
@@ -32,7 +33,15 @@ export default function MainLayout() {
     >
       <MainHeader />
 
-      <Box component="main" sx={{ display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
+      <Box
+        component="main"
+        sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          flexGrow: 1,
+          pt: 'env(safe-area-inset-top, 0px)',
+        }}
+      >
         <Outlet />
       </Box>
 

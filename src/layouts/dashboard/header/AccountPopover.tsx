@@ -14,6 +14,9 @@ import usePermissions from '../../../hooks/usePermissions';
 import MyAvatar from '../../../components/MyAvatar';
 import MenuPopover from '../../../components/MenuPopover';
 import { IconButtonAnimate } from '../../../components/animate';
+import PwaInstallDialog from './PwaInstallDialog';
+import PwaInstallMenuItem from './PwaInstallMenuItem';
+import { isStandaloneDisplay } from 'src/utils/pwaDisplay';
 
 // ----------------------------------------------------------------------
 
@@ -37,15 +40,18 @@ export default function AccountPopover() {
 
   const { isDirector } = usePermissions();
 
-  const menuOptions = isDirector
-    ? MENU_OPTIONS.filter((option) => option.linkTo !== PATH_DASHBOARD.general.settings)
-    : MENU_OPTIONS;
+  const menuOptions = (
+    isDirector
+      ? MENU_OPTIONS.filter((option) => option.linkTo !== PATH_DASHBOARD.general.settings)
+      : MENU_OPTIONS
+  ).filter((option) => !(isStandaloneDisplay() && option.linkTo === '/'));
 
   const isMountedRef = useIsMountedRef();
 
   const { enqueueSnackbar } = useSnackbar();
 
   const [open, setOpen] = useState<HTMLElement | null>(null);
+  const [installInstructionsOpen, setInstallInstructionsOpen] = useState(false);
 
   const handleOpen = (event: React.MouseEvent<HTMLElement>) => {
     setOpen(event.currentTarget);
@@ -117,6 +123,10 @@ export default function AccountPopover() {
               {option.label}
             </MenuItem>
           ))}
+          <PwaInstallMenuItem
+            onDone={handleClose}
+            onShowInstructions={() => setInstallInstructionsOpen(true)}
+          />
         </Stack>
 
         <Divider sx={{ borderStyle: 'dashed' }} />
@@ -125,6 +135,11 @@ export default function AccountPopover() {
           Logout
         </MenuItem>
       </MenuPopover>
+
+      <PwaInstallDialog
+        open={installInstructionsOpen}
+        onClose={() => setInstallInstructionsOpen(false)}
+      />
     </>
   );
 }

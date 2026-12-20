@@ -13,8 +13,9 @@ Cognito `user.groups` drives both hooks.
 - `hasGroup` is true when the user has any group. `AdminAccessGuard` shows `src/pages/Page403.tsx` when it is false.
 - `isDirector` matches `Director` or `Directors`.
 - `canAccessAdminPath` allows a director only on paths under `/admin/transaction`. Anything else redirects to `/admin/transaction/list`.
+- `homePath` is `/admin/transaction/list` for a director and `/admin` for everyone else. Sign-in and standalone redirects use that path.
 
-`useNavConfig` uses the same director check. Directors see only the Transactions item. Everyone else sees Dashboard, Reports, Settings, Admin, Events, Inventory, Reservations, Schools, Teachers, and Transactions.
+`useNavConfig` uses the same director check. Directors see only the Transactions item. Everyone else sees Dashboard, Reports, Settings, Admin, Events, Inventory, Reservations, Schools, Teachers, and Transactions. In the installed standalone PWA, that staff nav also includes Shop (`/shop`). Directors do not get Shop.
 
 `useAccountPermissions` is for the admin-user screens, not for hiding nav:
 

@@ -11,6 +11,7 @@ import appIcons from '../../../appIcons';
 import { PATH_PAGE } from 'src/routes/paths';
 import { Link as RouterLink } from 'react-router';
 import { Trans, useTranslation } from 'react-i18next';
+import { isStandaloneDisplay } from 'src/utils/pwaDisplay';
 
 type FormValuesProps = {
   username: string;
@@ -96,17 +97,19 @@ export default function LoginForm() {
         <Typography variant="body2">
           <b>{t('login:adminOnlySignin')}</b>
         </Typography>
-        <Typography variant="body2" sx={{ my: 1 }}>
-          <Trans
-            i18nKey="login:ifTeacher"
-            components={{
-              LinkComponent: (
-                <Link component={RouterLink} to={PATH_PAGE.reservation} color="primary" />
-              ),
-              BoldComponent: <b />,
-            }}
-          />
-        </Typography>
+        {!isStandaloneDisplay() && (
+          <Typography variant="body2" sx={{ my: 1 }}>
+            <Trans
+              i18nKey="login:ifTeacher"
+              components={{
+                LinkComponent: (
+                  <Link component={RouterLink} to={PATH_PAGE.reservation} color="primary" />
+                ),
+                BoldComponent: <b />,
+              }}
+            />
+          </Typography>
+        )}
       </Grid>
 
       <Button

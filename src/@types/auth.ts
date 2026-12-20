@@ -31,5 +31,5 @@ export type AWSCognitoContextType = {
     firstName: string,
     lastName: string
   ) => Promise<unknown>;
-  logout: VoidFunction;
+  logout: () => void | Promise<void>;
 };

@@ -1,20 +1,38 @@
 {
+  "id": "/",
   "name": "Tools-4-Schools",
   "short_name": "T4S",
+  "description": "Supporting local teachers with the tools to help children succeed in the classroom.",
+  "lang": "en",
   "display": "standalone",
   "start_url": "/login",
-  "theme_color": "#000000",
+  "scope": "/",
+  "theme_color": "#E3642C",
   "background_color": "#ffffff",
   "icons": [
     {
       "src": "favicon/android-chrome-192x192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "favicon/android-chrome-512x512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "favicon/android-chrome-192x192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "favicon/android-chrome-512x512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

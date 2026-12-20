@@ -13,6 +13,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { isConnectionError } from 'src/utils/axios';
 import { ShoppingProvider } from './contexts/ShoppingContext';
 import { Suspense } from 'react';
+import PwaUpdatePrompt from './components/PwaUpdatePrompt';
+import PwaStandaloneGuard from './components/PwaStandaloneGuard';
 
 // ----------------------------------------------------------------------
 const queryClient = new QueryClient({
@@ -35,7 +37,10 @@ export default function App() {
                   <ProgressBarStyle />
                   <ScrollToTop />
                   <ShoppingProvider>
-                    <Router />
+                    <PwaUpdatePrompt />
+                    <PwaStandaloneGuard>
+                      <Router />
+                    </PwaStandaloneGuard>
                   </ShoppingProvider>
                 </MotionLazyContainer>
               </NotistackProvider>

@@ -67,7 +67,8 @@ export default function CookieConsent({ open, onAccept }: CookieConsentProps) {
         left: 0,
         right: 0,
         zIndex: (theme) => theme.zIndex.snackbar,
-        py: 2,
+        pt: 2,
+        pb: 'calc(16px + env(safe-area-inset-bottom, 0px))',
       }}
     >
       <Container>

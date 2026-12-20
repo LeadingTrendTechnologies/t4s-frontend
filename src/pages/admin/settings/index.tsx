@@ -9,6 +9,7 @@ import { PATH_DASHBOARD } from 'src/routes/paths';
 import appIcons from 'src/appIcons';
 import { ChangePassword } from './components/ChangePassword';
 import { CreateQRCode } from './components/CreateQRCode';
+import { PushNotifications } from './components/PushNotifications';
 import { UpdatedEmailText } from './components/UpdatedEmailText';
 
 const Settings = () => {
@@ -31,6 +32,11 @@ const Settings = () => {
       value: 'change password',
       icon: <Iconify icon={appIcons.key} width={20} height={20} />,
       component: <ChangePassword />,
+    },
+    {
+      value: 'notifications',
+      icon: <Iconify icon={appIcons.bell} width={20} height={20} />,
+      component: <PushNotifications />,
     },
   ];
   return (

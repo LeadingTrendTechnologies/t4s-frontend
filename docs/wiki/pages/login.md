@@ -6,7 +6,7 @@
 
 ## What it does
 
-Username and password form. The tooltip shows the auth `method` (`cognito`). Submit calls `login` from `useAuth`.
+Username and password form. The tooltip shows the auth `method` (`cognito`). Submit calls `login` from `useAuth`. The installed PWA also opens this screen. In standalone, the public menu, marketing footer, and teacher reservation link stay hidden.
 
 ## Files
 
@@ -18,10 +18,11 @@ Cognito only. See [../shared/auth.md](../shared/auth.md). No app API login call.
 
 ## Constraints
 
-`GuestGuard` sends an authenticated user to `PATH_DASHBOARD.root`, which then redirects to `/admin/dashboard`. Directors are bounced from that dashboard to the transaction list by `AdminAccessGuard`.
+`GuestGuard` sends an authenticated user to `homePath` from `usePermissions`: `/admin` for staff, or `/admin/transaction/list` for a director. Staff `/admin` then redirects to `/admin/dashboard`. `AdminAccessGuard` still sends a director off any non-transaction admin path to the transaction list.
 
 ## Touch also
 
 - [../shared/auth.md](../shared/auth.md)
 - [../shared/routing.md](../shared/routing.md)
 - [../shared/permissions.md](../shared/permissions.md)
+- [../shared/pwa.md](../shared/pwa.md)

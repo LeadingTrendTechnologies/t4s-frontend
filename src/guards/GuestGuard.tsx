@@ -2,8 +2,7 @@ import { ReactNode } from 'react';
 import { Navigate } from 'react-router';
 // hooks
 import useAuth from '../hooks/useAuth';
-// routes
-import { PATH_DASHBOARD } from '../routes/paths';
+import usePermissions from '../hooks/usePermissions';
 
 // ----------------------------------------------------------------------
 
@@ -13,9 +12,10 @@ type GuestGuardProps = {
 
 export default function GuestGuard({ children }: GuestGuardProps) {
   const { isAuthenticated } = useAuth();
+  const { homePath } = usePermissions();
 
   if (isAuthenticated) {
-    return <Navigate to={PATH_DASHBOARD.root} />;
+    return <Navigate to={homePath} />;
   }
 
   return <>{children}</>;
