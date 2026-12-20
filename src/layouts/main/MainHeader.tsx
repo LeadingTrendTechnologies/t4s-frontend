@@ -9,7 +9,9 @@ import Logo from '../../components/Logo';
 import MenuDesktop from './MenuDesktop';
 import MenuMobile from './MenuMobile';
 import useNavMenu from './MenuConfig';
-import { PATH_PAGE } from 'src/routes/paths';
+import { PATH_DASHBOARD, PATH_PAGE } from 'src/routes/paths';
+import { isStandaloneDisplay } from 'src/utils/pwaDisplay';
+import StandaloneShopControls from './StandaloneShopControls';
 
 const ToolbarStyle = styled(Toolbar)(({ theme }) => ({
   height: HEADER.MOBILE_HEIGHT,
@@ -48,8 +50,12 @@ export default function MainHeader() {
 
   const isHome = pathname === '/';
   const isShopping = pathname === PATH_PAGE.shop;
+  const isCheckoutSuccess = pathname === PATH_PAGE.checkoutSuccess;
 
   const navConfig = useNavMenu();
+  const standalone = isStandaloneDisplay();
+  const standaloneShopChrome = standalone && (isShopping || isCheckoutSuccess);
+  const showLogo = (isDesktop && !isHome) || standaloneShopChrome;
 
   return (
     <AppBar
@@ -59,6 +65,7 @@ export default function MainHeader() {
           : 0,
         bgcolor: isShopping ? 'white' : 'transparent',
         mt: isHome ? (isDesktop ? 11 : 15) : 0,
+        pt: 'env(safe-area-inset-top, 0px)',
       }}
     >
       <ToolbarStyle
@@ -77,12 +84,18 @@ export default function MainHeader() {
             justifyContent: 'space-between',
           }}
         >
-          {isDesktop && !isHome && <Logo />}
-          {isDesktop && <Box sx={{ flexGrow: 1 }} />}
-          {isDesktop && (
+          {showLogo && (
+            <Logo
+              disabledLink={standalone && !standaloneShopChrome}
+              to={standaloneShopChrome ? PATH_DASHBOARD.root : '/'}
+            />
+          )}
+          {(isDesktop || standaloneShopChrome) && <Box sx={{ flexGrow: 1 }} />}
+          {standaloneShopChrome && <StandaloneShopControls />}
+          {!standalone && isDesktop && (
             <MenuDesktop isOffset={isOffset} isHome={isHome} navConfig={navConfig || []} />
           )}
-          {!isDesktop && (
+          {!standalone && !isDesktop && (
             <MenuMobile isOffset={isOffset} isHome={isHome} navConfig={navConfig || []} />
           )}
         </Container>

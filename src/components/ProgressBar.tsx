@@ -15,7 +15,7 @@ export function ProgressBarStyle() {
         '#nprogress': {
           pointerEvents: 'none',
           '& .bar': {
-            top: 0,
+            top: 'env(safe-area-inset-top, 0px)',
             left: 0,
             height: 2,
             width: '100%',

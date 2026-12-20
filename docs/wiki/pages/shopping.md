@@ -2,7 +2,7 @@
 
 - Route: `/shop`
 - Entry: `src/pages/public/shopping/index.tsx`
-- Layout / guard: `MainLayout`. Footer is hidden. `ShoppingProvider` wraps the router in `src/App.tsx`.
+- Layout / guard: `MainLayout`. Footer is hidden. `ShoppingProvider` wraps the router in `src/App.tsx`. In the installed PWA, `PwaStandaloneGuard` allows this page only when signed in and not a director. Staff open it from the admin Shop nav item.
 
 ## What it does
 
@@ -30,9 +30,9 @@ No `shopper` on `ShoppingContext` renders `GetShoppersInfo` (reservation code, o
 
 The camera stays on for the whole shopping visit. The cart and the item list park the video at a real size instead of hiding it, so the scan loop keeps running. A location is read while the item list is closed, including from the cart. Opening the scanner again accepts a code that is still in frame. A scanned location is trimmed and uppercased the same way as a typed one.
 
-The public mobile menu reads `timer`, `toggleScanner`, and `showScanner` from this context (`src/layouts/main/MenuMobile.tsx`). Clearing shopper state also changes that header.
+The public mobile menu reads `timer`, `toggleScanner`, and `showScanner` from this context (`src/layouts/main/MenuMobile.tsx`). Clearing shopper state also changes that header. In standalone, `src/layouts/main/StandaloneShopControls.tsx` shows the same timer and Scan bin controls, plus Admin back to `/admin`.
 
-While the public cookie consent bar is open, the fixed checkout button uses `bottom: var(--cookie-bar-height, 0px)` so it sits above the bar.
+While the public cookie consent bar is open, the fixed checkout button uses `bottom: var(--cookie-bar-height, 0px)` so it sits above the bar. When the bar is closed, the checkout bar pads `env(safe-area-inset-bottom)` so it clears the home indicator.
 
 ## Touch also
 
@@ -40,3 +40,4 @@ While the public cookie consent bar is open, the fixed checkout button uses `bot
 - [public-inventory.md](public-inventory.md)
 - [cookie-policy.md](cookie-policy.md)
 - [../shared/routing.md](../shared/routing.md)
+- [../shared/pwa.md](../shared/pwa.md)

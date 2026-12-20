@@ -8,30 +8,18 @@ export default defineConfig({
     react(),
     nodePolyfills({ include: ['buffer', 'process'] }),
     VitePWA({
-      registerType: 'autoUpdate',
+      strategies: 'injectManifest',
+      srcDir: 'src',
+      filename: 'sw.ts',
+      registerType: 'prompt',
+      injectRegister: false,
       manifest: false,
       includeManifestIcons: false,
-      workbox: {
+      injectManifest: {
         // Route scripts stay out of the install precache so the first visit
         // only downloads the screen that was opened. Hashed chunks are
         // cached the first time that route loads.
         globPatterns: ['**/*.{css,html,woff2}'],
-        runtimeCaching: [
-          {
-            urlPattern: /\/assets\/.*\.js$/,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'js-chunks',
-              expiration: {
-                maxEntries: 80,
-                maxAgeSeconds: 60 * 60 * 24 * 30,
-              },
-              cacheableResponse: {
-                statuses: [200],
-              },
-            },
-          },
-        ],
       },
     }),
   ],

@@ -1,9 +1,10 @@
 // routes
-import { PATH_DASHBOARD } from '../../../routes/paths';
+import { PATH_DASHBOARD, PATH_PAGE } from '../../../routes/paths';
 // hooks
 import usePermissions from '../../../hooks/usePermissions';
 // components
 import SvgIconStyle from '../../../components/SvgIconStyle';
+import { isStandaloneDisplay } from 'src/utils/pwaDisplay';
 
 // ----------------------------------------------------------------------
 
@@ -80,14 +81,33 @@ const navConfig = [
   // ----------------------------------------------------------------------
 ];
 
-export function useNavConfig() {
-  const { isDirector } = usePermissions();
+const standaloneShopItem = {
+  title: 'Shop',
+  path: PATH_PAGE.shop,
+  icon: ICONS.cart,
+};
 
-  if (!isDirector) {
-    return navConfig;
+function withStandaloneShop(config: typeof navConfig) {
+  if (!isStandaloneDisplay()) {
+    return config;
   }
 
-  return navConfig
+  return config.map((group) =>
+    group.subheader === 'general'
+      ? { ...group, items: [...group.items, standaloneShopItem] }
+      : group
+  );
+}
+
+export function useNavConfig() {
+  const { isDirector } = usePermissions();
+  const config = withStandaloneShop(navConfig);
+
+  if (!isDirector) {
+    return config;
+  }
+
+  return config
     .map((group) => ({
       ...group,
       items: group.items.filter((item) => item.path === PATH_DASHBOARD.transaction.list),

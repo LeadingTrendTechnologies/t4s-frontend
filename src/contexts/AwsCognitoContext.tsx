@@ -3,6 +3,7 @@ import { createContext, ReactNode, useCallback, useEffect, useReducer, useRef } 
 import { getTokenExpiration, isValidToken, setSession } from '../utils/jwt';
 import { setSessionRefresher } from '../utils/axios';
 import { getCognitoAuth, hasCachedCognitoUser } from '../utils/cognitoAuth';
+import { unsubscribeThisDevice } from '../utils/pushNotifications';
 import storageKeys from '../constants/storageKeys';
 // routes
 import { PATH_AUTH } from '../routes/paths';
@@ -89,7 +90,7 @@ function AuthProvider({ children }: AuthProviderProps) {
   const [state, dispatch] = useReducer(reducer, initialState);
   const attemptRef = useRef(0);
   const refreshTimerRef = useRef<number | null>(null);
-  const logoutRef = useRef<() => void>(() => undefined);
+  const logoutRef = useRef<() => void | Promise<void>>(() => undefined);
   const refreshAccessTokenRef = useRef<() => Promise<string | null>>(async () => null);
 
   const clearRefreshTimer = () => {
@@ -102,16 +103,20 @@ function AuthProvider({ children }: AuthProviderProps) {
   const logout = () => {
     attemptRef.current += 1;
     clearRefreshTimer();
-    const signOut = () => {
-      void getCognitoAuth()
-        .then((auth) => auth.signOut())
-        .catch(() => undefined);
+    const finishLogout = () => {
+      const signOut = () => {
+        void getCognitoAuth()
+          .then((auth) => auth.signOut())
+          .catch(() => undefined);
+      };
+      if (hasCachedCognitoUser()) {
+        signOut();
+      }
+      setSession(null);
+      dispatch({ type: Types.logout });
     };
-    if (hasCachedCognitoUser()) {
-      signOut();
-    }
-    setSession(null);
-    dispatch({ type: Types.logout });
+
+    return unsubscribeThisDevice().finally(finishLogout);
   };
   logoutRef.current = logout;
 

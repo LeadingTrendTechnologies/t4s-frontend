@@ -103,6 +103,7 @@ export const CartDisplay = () => {
           position: 'fixed',
           bottom: 'var(--cookie-bar-height, 0px)',
           width: '100%',
+          pb: 'max(0px, calc(env(safe-area-inset-bottom, 0px) - var(--cookie-bar-height, 0px)))',
         }}
       >
         <Button

@@ -1,7 +1,7 @@
 # HTTP client and API modules
 
 - Client: `src/utils/axios.ts` (default export `axiosInstance`)
-- Modules: `src/api/account.ts`, `events.ts`, `inventory.ts`, `reservation.ts`, `schools.ts`, `settings.ts`, `shopper.ts`, `shopping.ts`, `transactions.ts`, `email.ts`
+- Modules: `src/api/account.ts`, `events.ts`, `inventory.ts`, `reservation.ts`, `schools.ts`, `settings.ts`, `shopper.ts`, `shopping.ts`, `transactions.ts`, `email.ts`, `push.ts`
 - Query cache: `QueryKey` and `useGetData` / `useMutateData` / `useInvalidateQueries` in `src/hooks/useQueryHook.ts`
 - Path inventory: [aws-endpoints.md](../aws-endpoints.md)
 
@@ -28,6 +28,7 @@ No HTTP response (offline, DNS, timeout) becomes `{ message, isConnectionError: 
 | `schools.ts` | School names for public forms, and admin school CRUD |
 | `settings.ts` | `getSetting` / `saveSetting` by type string |
 | `email.ts` | `POST /email/contact` and `POST /email/feedback` |
+| `push.ts` | `GET /push/public-key`, `POST /push/subscription`, `DELETE /push/subscription` |
 
 ## Constraints
 

@@ -25,13 +25,13 @@ const MainStyle = styled('main', {
   shouldForwardProp: (prop) => prop !== 'collapseClick',
 })<MainStyleProps>(({ collapseClick, theme }) => ({
   flexGrow: 1,
-  paddingTop: HEADER.MOBILE_HEIGHT + 24,
-  paddingBottom: HEADER.MOBILE_HEIGHT + 24,
+  paddingTop: `calc(${HEADER.MOBILE_HEIGHT + 24}px + env(safe-area-inset-top, 0px))`,
+  paddingBottom: `calc(${HEADER.MOBILE_HEIGHT + 24}px + env(safe-area-inset-bottom, 0px))`,
   [theme.breakpoints.up('lg')]: {
     paddingLeft: 16,
     paddingRight: 16,
-    paddingTop: HEADER.DASHBOARD_DESKTOP_HEIGHT + 24,
-    paddingBottom: HEADER.DASHBOARD_DESKTOP_HEIGHT + 24,
+    paddingTop: `calc(${HEADER.DASHBOARD_DESKTOP_HEIGHT + 24}px + env(safe-area-inset-top, 0px))`,
+    paddingBottom: `calc(${HEADER.DASHBOARD_DESKTOP_HEIGHT + 24}px + env(safe-area-inset-bottom, 0px))`,
     width: `calc(100% - ${NAVBAR.DASHBOARD_WIDTH}px)`,
     transition: theme.transitions.create('margin-left', {
       duration: theme.transitions.duration.shorter,
@@ -67,12 +67,12 @@ export default function DashboardLayout() {
           sx={{
             px: { lg: 2 },
             pt: {
-              xs: `${HEADER.MOBILE_HEIGHT + 24}px`,
-              lg: `${HEADER.DASHBOARD_DESKTOP_OFFSET_HEIGHT + 24}px`,
+              xs: `calc(${HEADER.MOBILE_HEIGHT + 24}px + env(safe-area-inset-top, 0px))`,
+              lg: `calc(${HEADER.DASHBOARD_DESKTOP_OFFSET_HEIGHT + 24}px + env(safe-area-inset-top, 0px))`,
             },
             pb: {
-              xs: `${HEADER.MOBILE_HEIGHT + 24}px`,
-              lg: `${HEADER.DASHBOARD_DESKTOP_HEIGHT + 24}px`,
+              xs: `calc(${HEADER.MOBILE_HEIGHT + 24}px + env(safe-area-inset-bottom, 0px))`,
+              lg: `calc(${HEADER.DASHBOARD_DESKTOP_HEIGHT + 24}px + env(safe-area-inset-bottom, 0px))`,
             },
           }}
         >
@@ -98,12 +98,12 @@ export default function DashboardLayout() {
           sx={{
             px: { lg: 2 },
             pt: {
-              xs: `${HEADER.MOBILE_HEIGHT + 24}px`,
-              lg: `${HEADER.DASHBOARD_DESKTOP_HEIGHT + 80}px`,
+              xs: `calc(${HEADER.MOBILE_HEIGHT + 24}px + env(safe-area-inset-top, 0px))`,
+              lg: `calc(${HEADER.DASHBOARD_DESKTOP_HEIGHT + 80}px + env(safe-area-inset-top, 0px))`,
             },
             pb: {
-              xs: `${HEADER.MOBILE_HEIGHT + 24}px`,
-              lg: `${HEADER.DASHBOARD_DESKTOP_HEIGHT + 24}px`,
+              xs: `calc(${HEADER.MOBILE_HEIGHT + 24}px + env(safe-area-inset-bottom, 0px))`,
+              lg: `calc(${HEADER.DASHBOARD_DESKTOP_HEIGHT + 24}px + env(safe-area-inset-bottom, 0px))`,
             },
           }}
         >

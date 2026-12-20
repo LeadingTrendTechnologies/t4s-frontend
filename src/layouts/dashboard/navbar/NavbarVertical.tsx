@@ -128,7 +128,13 @@ export default function NavbarVertical({ isOpenSidebar, onCloseSidebar }: Props)
           open={isOpenSidebar}
           onClose={onCloseSidebar}
           slotProps={{
-            paper: { sx: { width: NAVBAR.DASHBOARD_WIDTH } }
+            paper: {
+              sx: {
+                width: NAVBAR.DASHBOARD_WIDTH,
+                pt: 'env(safe-area-inset-top, 0px)',
+                pb: 'env(safe-area-inset-bottom, 0px)',
+              },
+            },
           }}
         >
           {renderContent}
@@ -147,6 +153,8 @@ export default function NavbarVertical({ isOpenSidebar, onCloseSidebar }: Props)
                 width: NAVBAR.DASHBOARD_WIDTH,
                 borderRightStyle: 'dashed',
                 bgcolor: 'background.default',
+                pt: 'env(safe-area-inset-top, 0px)',
+                pb: 'env(safe-area-inset-bottom, 0px)',
                 transition: (theme) =>
                   theme.transitions.create('width', {
                     duration: theme.transitions.duration.standard,

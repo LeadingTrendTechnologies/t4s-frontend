@@ -1,7 +1,7 @@
 # Routing, layouts, and guards
 
 - Source: `src/routes/index.tsx`, `src/routes/paths.ts`, `src/layouts`, `src/guards`
-- App shell: `src/App.tsx` wraps the router in React Query and `ShoppingProvider`
+- App shell: `src/App.tsx` wraps the router in React Query and `ShoppingProvider`, and mounts `PwaUpdatePrompt` and `PwaStandaloneGuard`
 
 ## What it does
 
@@ -10,14 +10,14 @@
 ## Layouts
 
 - `MainLayout` (`src/layouts/main`): public pages, including `/login`. Header always. Footer is hidden on `/` and `/shop`.
-- `DashboardLayout` (`src/layouts/dashboard`): every `/admin` child. The left nav (`NavbarVertical`) pins Logout to the bottom. It calls `useAuth().logout` and goes to `/login`. The header account menu still has Logout. Directors have no left nav, so they sign out from that menu.
+- `DashboardLayout` (`src/layouts/dashboard`): every `/admin` child. The left nav (`NavbarVertical`) pins Logout to the bottom. It calls `useAuth().logout` and goes to `/login`. In the installed PWA, that nav also includes Shop (`/shop`). The header account menu still has Logout, and Install app when the signed-in browser is not already a standalone PWA. Directors have no left nav, so they sign out from that menu.
 - `LogoOnlyLayout`: `/coming-soon`, `/maintenance`, `/500`, `/404`.
 
 ## Guards
 
 - `AuthGuard`: `/admin`. Waits for auth init, then lazy-loads `Login` and renders it in place when signed out. The fallback is `LoadingScreen`. After sign-in it returns to the requested path.
 - `AdminAccessGuard`: inside `AuthGuard`. No Cognito group renders `src/pages/Page403.tsx`. A director off the transaction path is sent to `/admin/transaction/list`.
-- `GuestGuard`: `/login` only. A signed-in user is sent to `/admin`.
+- `GuestGuard`: `/login` only. A signed-in staff user is sent to `/admin`. A signed-in director is sent to `/admin/transaction/list`.
 
 ## Constraints
 
@@ -27,8 +27,11 @@
 
 Public pages show a cookie consent bar from `src/layouts/main/CookieConsent.tsx` until `cookieConsent` in localStorage is `accepted`. The bar is not mounted on admin routes. While it is open, pages that show the footer add bottom padding so the bar does not cover it, and the shop checkout bar sits above it.
 
+Public and admin headers, dashboard main padding, the cookie bar, and the shop checkout bar add `env(safe-area-inset-*)` so standalone notches and the home indicator do not cover controls. In the installed PWA, `PwaStandaloneGuard` sends public routes to `/login`, `/admin`, or the director transaction list. Signed-in staff can open `/shop` and `/checkout-success`. Directors cannot. See [pwa.md](pwa.md).
+
 ## Touch also
 
 - [auth.md](auth.md)
 - [permissions.md](permissions.md)
+- [pwa.md](pwa.md)
 - [pages/status.md](../pages/status.md)

@@ -13,6 +13,122 @@
   "downloadComplete": "Download Complete!",
   "downloadError": "Error when downloading, please try again.",
   "connectionError": "Could not reach the server. Check your connection and try again.",
+  "push": {
+    "title": "Push notifications",
+    "description": "Get a notification on this device when someone sends a contact message or shopping feedback.",
+    "enable": "Enable notifications",
+    "disable": "Disable notifications",
+    "enabled": "Notifications are on for this device.",
+    "disabled": "Notifications are off for this device.",
+    "enabledToast": "Notifications enabled",
+    "disabledToast": "Notifications disabled",
+    "enableError": "Could not enable notifications. Please try again.",
+    "disableError": "Could not disable notifications. Please try again.",
+    "unsupported": "This browser does not support push notifications.",
+    "iosInstall": "On iPhone or iPad, install the app first, then open it from the Home Screen to enable notifications.",
+    "denied": "Notifications are blocked for this site. Allow them in the browser settings, then return here."
+  },
+  "pwa": {
+    "updateAvailable": "A new version is ready.",
+    "reload": "Reload",
+    "install": "Install app",
+    "installTitle": "Install Tools-4-Schools",
+    "installIntro": "Leave this window open and follow the numbered steps. When you finish, a Tools-4-Schools icon will be ready to open.",
+    "close": "Close",
+    "browsers": {
+      "chromium": {
+        "title": "Chrome on a computer",
+        "step1": "Look at the top right corner of Chrome. Click the three dots.",
+        "step2": "Click \"Cast, save, and share\".",
+        "step3": "Click \"Install page as app\". If you see an install icon in the address bar instead, you can click that.",
+        "step4": "Click \"Install\".",
+        "step5": "Tools-4-Schools will open in its own window. You can also open it later from your desktop or Start menu."
+      },
+      "edge": {
+        "title": "Edge on a computer",
+        "step1": "Look at the top right corner of Edge. Click the three dots.",
+        "step2": "Click \"Apps\". If you do not see Apps, click \"More tools\", then click \"Apps\".",
+        "step3": "Click \"Install this site as an app\".",
+        "step4": "Click \"Install\".",
+        "step5": "Tools-4-Schools will open in its own window. You can also open it later from your desktop or Start menu."
+      },
+      "android": {
+        "title": "Chrome on Android",
+        "step1": "Look at the top right corner. Tap the three dots.",
+        "step2": "Tap \"Install app\" or \"Install and create shortcut\".",
+        "step3": "Tap \"Install\". If you see \"Create shortcut\" instead, tap that, then tap \"Add\". If another box appears, tap \"Add automatically\".",
+        "step4": "Look for the Tools-4-Schools icon on your home screen. Tap that icon to open the app."
+      },
+      "androidEdge": {
+        "title": "Edge on Android",
+        "step1": "Look at the bottom of the screen. Tap the three dots.",
+        "step2": "Tap \"Add to phone\" or \"Install app\".",
+        "step3": "Tap \"Install\".",
+        "step4": "Look for the Tools-4-Schools icon on your home screen. Tap that icon to open the app."
+      },
+      "androidFirefox": {
+        "title": "Firefox on Android",
+        "step1": "Look at the top right corner. Tap the three dots.",
+        "step2": "Tap \"Install\", \"Add app to Home screen\", or \"Add to Home screen\". If you do not see those words, tap \"More\", then tap \"Add app to Home screen\".",
+        "step3": "Tap \"Add\" or \"Add automatically\".",
+        "step4": "Look for the Tools-4-Schools icon on your home screen. Tap that icon to open the app."
+      },
+      "androidSamsung": {
+        "title": "Samsung Internet on Android",
+        "step1": "Look at the bottom of the screen. Tap the three dots.",
+        "step2": "Tap \"Add page to\".",
+        "step3": "Tap \"Home screen\".",
+        "step4": "Tap \"Add\".",
+        "step5": "Look for the Tools-4-Schools icon on your home screen. Tap that icon to open the app."
+      },
+      "ios": {
+        "title": "Safari on iPhone or iPad",
+        "step1": "If the address bar is small, tap it so the buttons come back.",
+        "step2": "Tap the three stacked lines on the left side of the address bar. If you see a Share button instead, a square with an arrow pointing up, tap that and skip the next step.",
+        "step3": "Tap \"Share\".",
+        "step4": "Scroll down and tap \"Add to Home Screen\". If you do not see it, tap \"View More\". If it is still missing, scroll to the bottom, tap \"Edit Actions\", then tap \"Add to Home Screen\".",
+        "step5": "Turn on \"Open as Web App\" if you see it. Tap \"Add\" in the top right corner.",
+        "step6": "Look for the Tools-4-Schools icon on your home screen. Tap that icon to open the app."
+      },
+      "safari": {
+        "title": "Safari on Mac",
+        "step1": "Look at the top of the screen, next to the Apple menu. Click \"File\".",
+        "step2": "Click \"Add to Dock\". You can also click the Share button in the toolbar and choose \"Add to Dock\".",
+        "step3": "Click \"Add\".",
+        "step4": "Open Tools-4-Schools from the Dock at the bottom of the screen."
+      },
+      "firefox": {
+        "title": "Firefox on a computer",
+        "step1": "Firefox often cannot install this app.",
+        "step2": "Open this same website in Chrome, Edge, or Safari.",
+        "step3": "Sign in, tap Install app again, and follow those steps."
+      },
+      "edgeIos": {
+        "title": "Edge on iPhone or iPad",
+        "step1": "Look at the bottom of the screen. Tap the three dots.",
+        "step2": "Tap \"Share\". If you do not see Share, swipe across the menu until you find it.",
+        "step3": "Scroll down. If you do not see \"Add to Home Screen\", tap \"View More\", then tap \"Add to Home Screen\".",
+        "step4": "Tap \"Add\" in the top right corner.",
+        "step5": "Look for the Tools-4-Schools icon on your home screen. Tap that icon to open the app."
+      },
+      "chromeIos": {
+        "title": "Chrome on iPhone or iPad",
+        "step1": "Look at the right side of the address bar. Tap Share. It looks like a square with an arrow pointing up.",
+        "step2": "Scroll down. If you do not see \"Add to Home Screen\", tap \"View More\".",
+        "step3": "Tap \"Add to Home Screen\".",
+        "step4": "Tap \"Add\" in the top right corner.",
+        "step5": "Look for the Tools-4-Schools icon on your home screen. Tap that icon to open the app."
+      },
+      "firefoxIos": {
+        "title": "Firefox on iPhone or iPad",
+        "step1": "Look at the bottom of the screen. Tap the menu button. It looks like three lines.",
+        "step2": "Tap \"Share\".",
+        "step3": "Scroll down. If you do not see \"Add to Home Screen\", tap \"View More\", then tap \"Add to Home Screen\".",
+        "step4": "Tap \"Add\" in the top right corner.",
+        "step5": "Look for the Tools-4-Schools icon on your home screen. Tap that icon to open the app."
+      }
+    }
+  },
   "classLoad": "Class Load",
   "classLoadDescription": "This helps us know how many students we are helping!",
   "back": "Back",

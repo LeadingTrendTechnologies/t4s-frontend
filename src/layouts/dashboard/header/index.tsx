@@ -30,23 +30,24 @@ const RootStyle = styled(AppBar, {
 })<RootStyleProps>(({ isCollapse, isOffset, verticalLayout, theme }) => ({
   ...cssStyles(theme).bgBlur(),
   boxShadow: 'none',
-  height: HEADER.MOBILE_HEIGHT,
+  height: `calc(${HEADER.MOBILE_HEIGHT}px + env(safe-area-inset-top, 0px))`,
+  paddingTop: 'env(safe-area-inset-top, 0px)',
   zIndex: theme.zIndex.appBar + 1,
   transition: theme.transitions.create(['width', 'height'], {
     duration: theme.transitions.duration.shorter,
   }),
   [theme.breakpoints.up('lg')]: {
-    height: HEADER.DASHBOARD_DESKTOP_HEIGHT,
+    height: `calc(${HEADER.DASHBOARD_DESKTOP_HEIGHT}px + env(safe-area-inset-top, 0px))`,
     width: `calc(100% - ${NAVBAR.DASHBOARD_WIDTH + 1}px)`,
     ...(isCollapse && {
       width: `calc(100% - ${NAVBAR.DASHBOARD_COLLAPSE_WIDTH}px)`,
     }),
     ...(isOffset && {
-      height: HEADER.DASHBOARD_DESKTOP_OFFSET_HEIGHT,
+      height: `calc(${HEADER.DASHBOARD_DESKTOP_OFFSET_HEIGHT}px + env(safe-area-inset-top, 0px))`,
     }),
     ...(verticalLayout && {
       width: '100%',
-      height: HEADER.DASHBOARD_DESKTOP_OFFSET_HEIGHT,
+      height: `calc(${HEADER.DASHBOARD_DESKTOP_OFFSET_HEIGHT}px + env(safe-area-inset-top, 0px))`,
       backgroundColor: theme.palette.background.default,
     }),
   },

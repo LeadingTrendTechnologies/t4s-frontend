@@ -6,6 +6,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import { SettingsProvider } from './contexts/SettingsContext';
 import { CollapseDrawerProvider } from './contexts/CollapseDrawerContext';
 import './index.css';
+import './utils/pwaInstall';
 
 import { AuthProvider } from './contexts/AwsCognitoContext';
 

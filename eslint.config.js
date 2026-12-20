@@ -15,6 +15,7 @@ export default [
       'src/reportWebVitals.ts',
       'src/service-worker.ts',
       'src/serviceWorkerRegistration.ts',
+      'src/sw.ts',
       'src/setupTests.ts',
     ],
   },

@@ -23,7 +23,7 @@
     "useUnknownInCatchVariables": false,
     "allowSyntheticDefaultImports": true,
     "forceConsistentCasingInFileNames": true,
-    "types": ["vite/client"],
+    "types": ["vite/client", "vite-plugin-pwa/client"],
     "paths": {
       "src/*": ["./src/*"],
       "@mui/material/styles/createPalette": ["./node_modules/@mui/material/styles/createPalette.d.mts"]
@@ -37,6 +37,7 @@
     "node_modules",
     "src/**/*.test.ts",
     "src/**/*.test.tsx",
-    "src/test"
+    "src/test",
+    "src/sw.ts"
   ]
 }

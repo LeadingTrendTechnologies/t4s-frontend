@@ -2,7 +2,7 @@
 
 - Route: `/checkout-success`
 - Entry: `src/pages/public/checkoutSuccess/index.tsx`
-- Layout / guard: `MainLayout`
+- Layout / guard: `MainLayout`. In the installed PWA, `PwaStandaloneGuard` allows this page only when signed in and not a director. The header Admin control returns to `/admin`.
 
 ## What it does
 

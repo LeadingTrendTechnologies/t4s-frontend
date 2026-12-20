@@ -6,9 +6,10 @@ import { Box, BoxProps } from '@mui/material';
 
 interface Props extends BoxProps {
   disabledLink?: boolean;
+  to?: string;
 }
 
-export default function Logo({ disabledLink = false, sx }: Props) {
+export default function Logo({ disabledLink = false, to = '/', sx }: Props) {
   const logo = (
     <Box sx={{ width: 50, height: 50, display: 'flex', alignItems: 'center', ...sx }}>
       <img
@@ -25,5 +26,5 @@ export default function Logo({ disabledLink = false, sx }: Props) {
     return <>{logo}</>;
   }
 
-  return <RouterLink to="/">{logo}</RouterLink>;
+  return <RouterLink to={to}>{logo}</RouterLink>;
 }

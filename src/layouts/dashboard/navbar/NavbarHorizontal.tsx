@@ -21,7 +21,7 @@ const RootStyle = styled(AppBar)(({ theme }) => ({
   zIndex: theme.zIndex.appBar,
   padding: theme.spacing(1, 0),
   boxShadow: theme.customShadows.z8,
-  top: HEADER.DASHBOARD_DESKTOP_OFFSET_HEIGHT,
+  top: `calc(${HEADER.DASHBOARD_DESKTOP_OFFSET_HEIGHT}px + env(safe-area-inset-top, 0px))`,
   backgroundColor: theme.palette.background.default,
 }));
 

@@ -1,0 +1,39 @@
+# PWA
+
+- Source: `vite.config.mts`, `src/sw.ts`, `public/manifest.json`, `index.html`, `src/components/PwaUpdatePrompt.tsx`, `src/components/PwaStandaloneGuard.tsx`, `src/layouts/dashboard/header/PwaInstallMenuItem.tsx`
+- Hosting: `vercel.json` rewrites SPA routes and sends `Cache-Control: no-cache` for `sw.js`, `manifest.json`, and `registerSW.js`
+
+## What it does
+
+The production build registers a service worker. The install manifest launches at `/login`. Signed-in staff go to `/admin` through `GuestGuard`. Signed-in directors go to `/admin/transaction/list`. Login stays the username and password form. After sign-in, the account menu offers Install app when the browser is not already running as a standalone PWA. If Chromium has fired `beforeinstallprompt`, the click opens the install dialog. Otherwise the click opens a modal with numbered install steps for the current phone or browser only. The steps use plain language, say where to look, and end with how to open the installed app. Safari on iPhone starts with the three stacked lines on the left of the address bar, then Share. Desktop Chrome and Edge, and Chrome, Edge, Firefox, and Samsung Internet on Android, have separate steps. Edge, Chrome, and Firefox on iPhone or iPad use their own steps, not Safari’s. The modal stays open until Close.
+
+In the installed standalone app, public pages redirect to `/login`, or to the signed-in home path. Allowed standalone paths are `/login`, `/admin`, the legal pages linked from cookie consent, and staff `/shop` plus `/checkout-success`. Unsigned visits to those shop routes go to `/login`. Directors who open shop are sent to the transaction list. The public header menu and marketing footer stay hidden in standalone. On standalone shop and checkout success, the header shows Admin (and the logo) back to `/admin`, plus the shop timer and Scan bin controls.
+
+`vite-plugin-pwa` uses `strategies: 'injectManifest'`, `registerType: 'prompt'`, and `injectRegister: false`. The source worker is `src/sw.ts`. `PwaUpdatePrompt` registers the worker and, when a new version is waiting, shows a persistent snackbar with Reload. If a shop timer is still active, the snackbar waits until that session ends.
+
+Workbox precaches CSS, HTML, and `.woff2`. Hashed `/assets/*.js` chunks are cached on first visit. API, Cognito, and AppSync stay network-only. The worker also shows a notification for a push payload and opens `/admin` when that notification is clicked.
+
+## Files
+
+- `public/manifest.json` — name, `start_url` `/login`, brand `theme_color` `#E3642C`, any + maskable icons.
+- `index.html` — manifest link, iOS standalone tags, `viewport-fit=cover`.
+- `src/utils/pwaInstall.ts` — captures `beforeinstallprompt` at startup (`src/index.tsx`).
+- `src/layouts/dashboard/header/PwaInstallMenuItem.tsx` — Install app in the signed-in account menu. Hidden when signed out or already standalone. Uses the Chromium prompt when it is available, otherwise opens the install instructions modal.
+- `src/layouts/dashboard/header/PwaInstallDialog.tsx` — install steps for the detected phone or browser. Mounted from `AccountPopover` so it stays open after the account menu closes.
+- `src/components/PwaStandaloneGuard.tsx` — keeps the installed app on login, admin, legal pages, and signed-in shop checkout.
+- `src/layouts/dashboard/navbar/NavConfig.tsx` — adds Shop to the admin nav only in standalone.
+- `src/layouts/main/StandaloneShopControls.tsx` — Admin, timer, and Scan bin on standalone shop pages.
+- `src/sw.ts` — injectManifest worker: precache, JS chunk cache, `SKIP_WAITING`, push display, and notification click.
+- `src/components/PwaUpdatePrompt.tsx` — update snackbar. Mounted in `src/App.tsx` inside `ShoppingProvider`.
+- Layouts pad `env(safe-area-inset-*)` on public/admin headers, dashboard main, the cookie bar, and the shop checkout bar.
+
+## Constraints
+
+This is install and standalone polish. Inventory, reservations, and checkout still need the network. There is no offline API cache or background sync. Push is opt-in for non-director admins on Admin Settings. On iPhone or iPad, push works only in the installed Home Screen app.
+
+## Touch also
+
+- [routing.md](routing.md)
+- [../pages/login.md](../pages/login.md)
+- [../pages/shopping.md](../pages/shopping.md)
+- [../pages/admin-settings.md](../pages/admin-settings.md)

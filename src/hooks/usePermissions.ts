@@ -20,7 +20,9 @@ const usePermissions = () => {
     [isDirector]
   );
 
-  return { hasGroup, isDirector, canAccessAdminPath };
+  const homePath = isDirector ? PATH_DASHBOARD.transaction.list : PATH_DASHBOARD.root;
+
+  return { hasGroup, isDirector, canAccessAdminPath, homePath };
 };
 
 export default usePermissions;
