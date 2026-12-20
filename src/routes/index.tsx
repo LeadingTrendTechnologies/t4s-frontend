@@ -95,6 +95,14 @@ export default function Router() {
             { path: ':id/edit', element: <SchoolEdit /> },
           ],
         },
+        {
+          path: 'contact',
+          children: [
+            { element: <Navigate to="/admin/contact/list" replace />, index: true },
+            { path: 'list', element: <ContactList /> },
+            { path: ':id', element: <ContactDetail /> },
+          ],
+        },
       ],
     },
 
@@ -171,6 +179,8 @@ const UserList = Loadable(lazy(() => import('../pages/admin/userList')));
 const UserEdit = Loadable(lazy(() => import('../pages/admin/modifyUser')));
 const SchoolList = Loadable(lazy(() => import('../pages/admin/schoolList')));
 const SchoolEdit = Loadable(lazy(() => import('../pages/admin/modifySchool')));
+const ContactList = Loadable(lazy(() => import('../pages/admin/contactList')));
+const ContactDetail = Loadable(lazy(() => import('../pages/admin/contactDetail')));
 
 // APP
 const Calendar = Loadable(lazy(() => import('../pages/admin/calendar')));

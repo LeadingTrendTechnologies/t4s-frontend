@@ -21,7 +21,7 @@
 
 ## Constraints
 
-`/admin` index redirects to `PATH_AFTER_LOGIN` in `src/config.ts` (`/admin/dashboard`). Unknown URLs under the logo-only layout and the final catch-all both go to `/404`.
+`/admin` index redirects to `PATH_AFTER_LOGIN` in `src/config.ts` (`/admin/dashboard`). Contacts are at `/admin/contact/list` and `/admin/contact/:id`. Unknown URLs under the logo-only layout and the final catch-all both go to `/404`.
 
 `ShoppingProvider` wraps the whole router, so the public header (`src/layouts/main/MenuMobile.tsx`) can read the shop timer and scanner. Shop session behavior is in [pages/shopping.md](../pages/shopping.md).
 
