@@ -28,7 +28,7 @@ No HTTP response (offline, DNS, timeout) becomes `{ message, isConnectionError: 
 | `schools.ts` | School names for public forms, and admin school CRUD |
 | `settings.ts` | `getSetting` / `saveSetting` by type string |
 | `email.ts` | `POST /email/contact` and `POST /email/feedback` |
-| `push.ts` | `GET /push/public-key`, `POST /push/subscription`, `DELETE /push/subscription` |
+| `push.ts` | `GET /push/public-key`, `GET /push/subscription`, `POST /push/subscription`, `PATCH /push/subscription`, `DELETE /push/subscription` |
 
 ## Constraints
 
