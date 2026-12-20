@@ -6,7 +6,7 @@
 
 ## What it does
 
-Username and password form. The tooltip shows the auth `method` (`cognito`). Submit calls `login` from `useAuth`. The installed PWA also opens this screen. In standalone, the public menu, marketing footer, and teacher reservation link stay hidden.
+Username and password form. The tooltip shows the auth `method` (`cognito`). Submit calls `login` from `useAuth`. The installed PWA also opens this screen. In standalone, the public menu, marketing footer, cookie consent bar, and teacher reservation link stay hidden.
 
 ## Files
 

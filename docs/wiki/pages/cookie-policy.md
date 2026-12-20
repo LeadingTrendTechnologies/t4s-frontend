@@ -2,7 +2,7 @@
 
 - Route: `/cookie-policy`
 - Entry: `src/pages/legal/CookiePolicy.tsx`
-- Layout / guard: `MainLayout`. The consent bar is mounted from `MainLayout` on every public page, including `/` and `/shop`.
+- Layout / guard: `MainLayout`. The consent bar is mounted from `MainLayout` on every public page, including `/` and `/shop`, except in the installed standalone app.
 
 ## What it does
 
@@ -22,7 +22,7 @@ None. Consent is stored only in the browser.
 
 ## Constraints
 
-Policy text is inline JSX. The "Last updated" line is hard-coded (December 8, 2026). The shared shell centers the copy in a 760px column. The bar is not shown on admin routes.
+Policy text is inline JSX. The "Last updated" line is hard-coded (December 8, 2026). The shared shell centers the copy in a 760px column. The bar is not shown on admin routes or in the installed standalone app.
 
 ## Touch also
 

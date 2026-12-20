@@ -17,7 +17,9 @@ export default function MainLayout() {
 
   const isHome = pathname === '/';
   const isShopping = pathname === '/shop';
-  const showFooter = !isHome && !isShopping && !isStandaloneDisplay();
+  const standalone = isStandaloneDisplay();
+  const showFooter = !isHome && !isShopping && !standalone;
+  const showCookieConsent = !standalone && !accepted;
 
   const onAccept = () => {
     acceptCookieConsent();
@@ -28,7 +30,7 @@ export default function MainLayout() {
     <Stack
       sx={{
         minHeight: 1,
-        pb: !accepted && showFooter ? 'var(--cookie-bar-height, 96px)' : 0,
+        pb: showCookieConsent && showFooter ? 'var(--cookie-bar-height, 96px)' : 0,
       }}
     >
       <MainHeader />
@@ -46,7 +48,7 @@ export default function MainLayout() {
       </Box>
 
       {showFooter && <MainFooter />}
-      <CookieConsent open={!accepted} onAccept={onAccept} />
+      <CookieConsent open={showCookieConsent} onAccept={onAccept} />
     </Stack>
   );
 }
