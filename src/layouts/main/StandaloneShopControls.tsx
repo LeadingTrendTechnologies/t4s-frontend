@@ -12,7 +12,7 @@ export default function StandaloneShopControls() {
   const { pathname } = useLocation();
   const { timer, toggleScanner, showScanner } = useContext(ShoppingContext);
   const { minutes, seconds } = useCountdown(timer ? new Date(timer) : new Date(0));
-  const isShop = pathname === PATH_PAGE.shop;
+  const isShop = (pathname.replace(/\/$/, '') || '/') === PATH_PAGE.shop;
 
   return (
     <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>

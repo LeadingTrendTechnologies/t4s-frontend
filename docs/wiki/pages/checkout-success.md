@@ -6,7 +6,7 @@
 
 ## What it does
 
-Receipt after shop checkout. On mount it reads `storageKeys.checkoutInfo`. When present, it parses that JSON, calls `clearShoppingData()`, and shows the item count, `CheckoutCartItems`, and `Feedback`. When absent, it tells the visitor to notify a worker and links back to `/shop`.
+Receipt after shop checkout. On mount it reads `storageKeys.checkoutInfo`. When present, it parses that JSON, calls `clearShoppingData()`, and shows the item count, `CheckoutCartItems`, and `Feedback`. When absent, it tells the visitor to notify a worker and links back to `/shop`. In the installed PWA, the receipt also offers Back to Admin and Shop again, and the empty state offers Back to Admin next to Shop Now.
 
 `/shop` deletes `checkoutInfo` on its own mount, so leaving this page and opening the shop clears the receipt.
 

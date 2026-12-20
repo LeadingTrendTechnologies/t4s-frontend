@@ -7,7 +7,7 @@
 
 `src/index.tsx` mounts `AuthProvider` from `AwsCognitoContext`. `useAuth` reads that context and throws if it is missing. `method` is `'cognito'`.
 
-`src/utils/cognitoAuth.ts` lazy-loads one shared `CognitoAuth` instance for the user pool in `COGNITO_API`. `login(username, password)` calls `signIn`, then loads the session. If `signIn` returns `CONFIRM_SIGN_IN_WITH_NEW_PASSWORD_REQUIRED`, login rejects with a message that a new password is required. Session restore calls `fetchAuthSession` and `fetchUserAttributes`. `logout` unsubscribes this device from Web Push when it can, then calls `signOut` and clears the session. A refresher registered through `setSessionRefresher` in `src/utils/axios.ts` retries one 401 by calling `fetchAuthSession({ forceRefresh: true })`. Existing Cognito `localStorage` sessions keep working because v10 uses the same storage keys.
+`src/utils/cognitoAuth.ts` lazy-loads one shared `CognitoAuth` instance for the user pool in `COGNITO_API`. The website keeps Cognito tokens in the default `localStorage` keys. The installed PWA uses `createNamespacedStorage(..., 'pwa')` so a browser session and an installed-app session do not overwrite each other. On the first standalone launch, an existing website Cognito session is copied into the PWA store. `login(username, password)` calls `signIn`, then loads the session. If `signIn` returns `CONFIRM_SIGN_IN_WITH_NEW_PASSWORD_REQUIRED`, login rejects with a message that a new password is required. Website restore still calls `fetchAuthSession` and `fetchUserAttributes`, and a website session ends after 30 days from `signedInAt` in `localStorage`. Existing website sessions without `signedInAt` keep working until Cognito expires their current refresh token. Installed-PWA restore can mark the user signed in from cached access and ID tokens when the network is slow or offline, then refresh attributes in the background. In the PWA, a timeout, offline restore, or network refresh failure does not sign the user out. The PWA session ends when the user taps Logout or Cognito rejects the refresh token. `logout` unsubscribes this device from Web Push when it can, then calls `signOut` and clears the active session. A refresher registered through `setSessionRefresher` in `src/utils/axios.ts` retries one 401 by calling `fetchAuthSession({ forceRefresh: true })`. Existing website Cognito `localStorage` sessions keep working because v10 uses the same storage keys.
 
 ## Constraints
 
@@ -22,3 +22,4 @@ Group checks for admin screens are not in this file. See [permissions.md](permis
 - [api.md](api.md)
 - [pages/login.md](../pages/login.md)
 - [routing.md](routing.md)
+- [pwa.md](pwa.md)

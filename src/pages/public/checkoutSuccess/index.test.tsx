@@ -8,6 +8,18 @@ import { vi } from 'vitest';
 import 'src/test/registerMocks';
 import CheckoutSuccess from './index';
 
+const standaloneState = vi.hoisted(() => ({
+  standalone: false,
+}));
+
+vi.mock('src/utils/pwaDisplay', async () => {
+  const actual = await vi.importActual<typeof import('src/utils/pwaDisplay')>('src/utils/pwaDisplay');
+  return {
+    ...actual,
+    isStandaloneDisplay: () => standaloneState.standalone,
+  };
+});
+
 const navigate = vi.hoisted(() => vi.fn());
 
 vi.mock('react-router', async () => {
@@ -45,6 +57,7 @@ const renderCheckoutSuccess = () => {
 describe('CheckoutSuccess', () => {
   beforeEach(() => {
     navigate.mockReset();
+    standaloneState.standalone = false;
   });
 
   it('CheckoutSuccess_storedCheckout_showsReceipt', async () => {
@@ -95,5 +108,26 @@ describe('CheckoutSuccess', () => {
     await userEvent.click(screen.getByRole('button', { name: 'checkoutSuccess:shopNow' }));
 
     expect(navigate).toHaveBeenCalledWith('/shop', { replace: true });
+  });
+
+  it('CheckoutSuccess_standaloneReceipt_showsAdminAndShopAgain', async () => {
+    standaloneState.standalone = true;
+    storeCheckout();
+    renderCheckoutSuccess();
+
+    expect(await screen.findByRole('button', { name: 'checkoutSuccess:backToAdmin' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'checkoutSuccess:shopAgain' })).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'checkoutSuccess:backToAdmin' }));
+    expect(navigate).toHaveBeenCalledWith('/admin', { replace: true });
+  });
+
+  it('CheckoutSuccess_browserReceipt_hidesStandaloneActions', async () => {
+    storeCheckout();
+    renderCheckoutSuccess();
+
+    await screen.findByText('checkoutSuccess:title');
+    expect(screen.queryByRole('button', { name: 'checkoutSuccess:backToAdmin' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'checkoutSuccess:shopAgain' })).not.toBeInTheDocument();
   });
 });

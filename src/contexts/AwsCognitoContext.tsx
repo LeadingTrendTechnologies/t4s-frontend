@@ -1,10 +1,20 @@
 import { createContext, ReactNode, useCallback, useEffect, useReducer, useRef } from 'react';
+import { jwtDecode } from 'jwt-decode';
 // utils
-import { getTokenExpiration, isValidToken, setSession } from '../utils/jwt';
+import { getStoredAccessToken, getTokenExpiration, isValidToken, setSession } from '../utils/jwt';
 import { setSessionRefresher } from '../utils/axios';
-import { getCognitoAuth, hasCachedCognitoUser } from '../utils/cognitoAuth';
+import {
+  clearWebsiteSignedIn,
+  getCognitoAuth,
+  hasCachedCognitoUser,
+  isWebsiteSessionExpired,
+  markWebsiteSignedIn,
+  migrateStandaloneCognitoSession,
+  persistPwaStorage,
+  readCachedCognitoSession,
+} from '../utils/cognitoAuth';
 import { unsubscribeThisDevice } from '../utils/pushNotifications';
-import storageKeys from '../constants/storageKeys';
+import { isStandaloneDisplay } from '../utils/pwaDisplay';
 // routes
 import { PATH_AUTH } from '../routes/paths';
 // @types
@@ -80,6 +90,37 @@ const readGroups = (payload: Record<string, unknown> | undefined) => {
   return Array.isArray(groups) ? groups.filter((group): group is string => typeof group === 'string') : [];
 };
 
+const decodeTokenPayload = (token: string | null) => {
+  if (!token) {
+    return {};
+  }
+
+  try {
+    return jwtDecode<Record<string, unknown>>(token);
+  } catch {
+    return {};
+  }
+};
+
+const userFromCachedTokens = (
+  accessToken: string | null,
+  idToken: string | null,
+  attributes?: Record<string, unknown>
+) => {
+  const accessPayload = decodeTokenPayload(accessToken);
+  const idPayload = decodeTokenPayload(idToken);
+  return {
+    name: attributes?.name ?? idPayload.name,
+    given_name: attributes?.given_name ?? idPayload.given_name,
+    family_name: attributes?.family_name ?? idPayload.family_name,
+    email: attributes?.email ?? idPayload.email,
+    ...attributes,
+    groups: readGroups(accessPayload),
+  };
+};
+
+const keepPwaSession = () => isStandaloneDisplay() && hasCachedCognitoUser();
+
 // ----------------------------------------------------------------------
 
 type AuthProviderProps = {
@@ -113,6 +154,7 @@ function AuthProvider({ children }: AuthProviderProps) {
         signOut();
       }
       setSession(null);
+      clearWebsiteSignedIn();
       dispatch({ type: Types.logout });
     };
 
@@ -149,6 +191,32 @@ function AuthProvider({ children }: AuthProviderProps) {
     }, Math.min(delay, MAX_TIMEOUT_MS));
   }, []);
 
+  const restoreCachedPwaSession = useCallback(() => {
+    if (!keepPwaSession()) {
+      return false;
+    }
+
+    const cached = readCachedCognitoSession();
+    if (!cached?.refreshToken && !cached?.accessToken) {
+      return false;
+    }
+
+    if (cached.accessToken) {
+      setSession(cached.accessToken);
+      scheduleRefresh(cached.accessToken);
+    }
+
+    dispatch({
+      type: Types.auth,
+      payload: {
+        isAuthenticated: true,
+        user: userFromCachedTokens(cached.accessToken, cached.idToken),
+      },
+    });
+    persistPwaStorage();
+    return true;
+  }, [scheduleRefresh]);
+
   const refreshAccessToken = useCallback(() => {
     if (!hasCachedCognitoUser()) {
       return Promise.resolve(null);
@@ -173,6 +241,13 @@ function AuthProvider({ children }: AuthProviderProps) {
   }, []);
   refreshAccessTokenRef.current = refreshAccessToken;
 
+  const handleRefreshFailure = useCallback(() => {
+    if (keepPwaSession()) {
+      return;
+    }
+    logoutRef.current();
+  }, []);
+
   const getSession = useCallback(() => {
     const attempt = ++attemptRef.current;
 
@@ -189,19 +264,54 @@ function AuthProvider({ children }: AuthProviderProps) {
         return { user: null, session: null, headers: {} };
       }
 
-      const attributes = await auth.fetchUserAttributes();
+      const token = accessToken.toString();
+      let attributes: Record<string, unknown> | undefined;
+      try {
+        attributes = await auth.fetchUserAttributes();
+      } catch (error) {
+        if (!isStandaloneDisplay()) {
+          throw error;
+        }
+      }
+
       if (attempt !== attemptRef.current) {
         return { user: null, session: null, headers: {} };
       }
 
-      const token = accessToken.toString();
-      const groups = readGroups(accessToken.payload);
+      const cached = readCachedCognitoSession();
       setSession(token);
       dispatch({
         type: Types.auth,
-        payload: { isAuthenticated: true, user: { ...attributes, groups } },
+        payload: {
+          isAuthenticated: true,
+          user: userFromCachedTokens(
+            token,
+            cached?.idToken ?? session.tokens?.idToken?.toString() ?? null,
+            attributes
+          ),
+        },
       });
       scheduleRefresh(token);
+      persistPwaStorage();
+
+      if (isStandaloneDisplay() && !attributes) {
+        void auth
+          .fetchUserAttributes()
+          .then((nextAttributes) => {
+            if (attempt !== attemptRef.current) {
+              return;
+            }
+            dispatch({
+              type: Types.auth,
+              payload: {
+                isAuthenticated: true,
+                user: userFromCachedTokens(token, cached?.idToken ?? null, nextAttributes),
+              },
+            });
+          })
+          .catch(() => undefined);
+      }
+
       return {
         user: await auth.getCurrentUser().catch(() => null),
         session,
@@ -211,13 +321,22 @@ function AuthProvider({ children }: AuthProviderProps) {
 
     return withTimeout(readSession, SESSION_TIMEOUT_MS).catch((error) => {
       if (attempt === attemptRef.current) {
-        logoutRef.current();
+        if (!restoreCachedPwaSession()) {
+          logoutRef.current();
+        }
       }
       throw error;
     });
-  }, [scheduleRefresh]);
+  }, [restoreCachedPwaSession, scheduleRefresh]);
 
   const initial = useCallback(async () => {
+    migrateStandaloneCognitoSession();
+
+    if (isWebsiteSessionExpired()) {
+      await logoutRef.current();
+      return;
+    }
+
     if (!hasCachedCognitoUser()) {
       dispatch({ type: Types.logout });
       return;
@@ -226,7 +345,7 @@ function AuthProvider({ children }: AuthProviderProps) {
     try {
       await getSession();
     } catch {
-      // getSession already clears a stuck Cognito user and finishes initialization.
+      // Website restore still signs out. The installed PWA keeps a cached session.
     }
   }, [getSession]);
 
@@ -238,7 +357,7 @@ function AuthProvider({ children }: AuthProviderProps) {
     setSessionRefresher(async () => {
       const token = await refreshAccessTokenRef.current();
       if (!token) {
-        logoutRef.current();
+        handleRefreshFailure();
         return null;
       }
       scheduleRefresh(token, false);
@@ -249,7 +368,7 @@ function AuthProvider({ children }: AuthProviderProps) {
       if (document.visibilityState !== 'visible') {
         return;
       }
-      const token = localStorage.getItem(storageKeys.accessToken);
+      const token = getStoredAccessToken();
       const needsRefresh = !token || !isValidToken(token);
       const expiresAt = token ? getTokenExpiration(token) : null;
       const expiringSoon = !!expiresAt && expiresAt * 1000 - Date.now() <= REFRESH_LEEWAY_MS;
@@ -265,7 +384,7 @@ function AuthProvider({ children }: AuthProviderProps) {
         }
         // Cognito may already have dropped the cached user before this returns.
         if (token || hasCachedCognitoUser()) {
-          logoutRef.current();
+          handleRefreshFailure();
         }
       });
     };
@@ -277,7 +396,7 @@ function AuthProvider({ children }: AuthProviderProps) {
       document.removeEventListener('visibilitychange', onVisible);
       clearRefreshTimer();
     };
-  }, [scheduleRefresh]);
+  }, [handleRefreshFailure, scheduleRefresh]);
 
   // We make sure to handle the user update here, but return the resolve value in order for our components to be
   // able to chain additional `.then()` logic. Additionally, we `.catch` the error and "enhance it" by providing
@@ -292,7 +411,15 @@ function AuthProvider({ children }: AuthProviderProps) {
           }
           throw new Error('Additional sign-in steps are required before you can sign in.');
         }
-        await getSession();
+        try {
+          await getSession();
+        } catch (error) {
+          if (!isStandaloneDisplay() || !readCachedCognitoSession()) {
+            throw error;
+          }
+        }
+        markWebsiteSignedIn();
+        persistPwaStorage();
         return result;
       }),
     [getSession]
