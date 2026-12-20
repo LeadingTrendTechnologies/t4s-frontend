@@ -10,7 +10,7 @@ import MenuDesktop from './MenuDesktop';
 import MenuMobile from './MenuMobile';
 import useNavMenu from './MenuConfig';
 import { PATH_DASHBOARD, PATH_PAGE } from 'src/routes/paths';
-import { isStandaloneDisplay } from 'src/utils/pwaDisplay';
+import { isStandaloneDisplay, isStandaloneShopPath } from 'src/utils/pwaDisplay';
 import StandaloneShopControls from './StandaloneShopControls';
 
 const ToolbarStyle = styled(Toolbar)(({ theme }) => ({
@@ -50,11 +50,10 @@ export default function MainHeader() {
 
   const isHome = pathname === '/';
   const isShopping = pathname === PATH_PAGE.shop;
-  const isCheckoutSuccess = pathname === PATH_PAGE.checkoutSuccess;
 
   const navConfig = useNavMenu();
   const standalone = isStandaloneDisplay();
-  const standaloneShopChrome = standalone && (isShopping || isCheckoutSuccess);
+  const standaloneShopChrome = standalone && isStandaloneShopPath(pathname);
   const showLogo = (isDesktop && !isHome) || standaloneShopChrome;
 
   return (

@@ -1,4 +1,4 @@
-import { Card, Grid, Typography, CardContent, Paper, Button } from '@mui/material';
+import { Card, Grid, Typography, CardContent, Paper, Button, Stack } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import React, { useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
@@ -6,10 +6,11 @@ import { CheckoutBody } from 'src/api/shopping';
 import Page from 'src/components/Page';
 import { CheckoutCartItems } from 'src/pages/public/checkoutSuccess/components/CheckoutCartItems';
 import { Feedback } from 'src/pages/public/checkoutSuccess/components/Feedback';
-import { PATH_PAGE } from 'src/routes/paths';
+import { PATH_DASHBOARD, PATH_PAGE } from 'src/routes/paths';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
 import storageKeys from 'src/constants/storageKeys';
 import { Trans, useTranslation } from 'react-i18next';
+import { isStandaloneDisplay } from 'src/utils/pwaDisplay';
 
 const RootStyle = styled('div')(({ theme }) => ({
   paddingTop: '64px',
@@ -24,6 +25,7 @@ const CheckoutSuccess = () => {
   const { clearShoppingData } = useContext(ShoppingContext);
 
   const [checkoutInfo, setCheckoutInfo] = useState<CheckoutBody | undefined>(undefined);
+  const standalone = isStandaloneDisplay();
 
   useEffect(() => {
     const info = localStorage.getItem(storageKeys.checkoutInfo);
@@ -74,6 +76,22 @@ const CheckoutSuccess = () => {
                 id={checkoutInfo.shopper.shopperId}
               />
             </Grid>
+            {standalone && (
+              <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mt: 3 }}>
+                <Button
+                  variant="contained"
+                  onClick={() => navigate(PATH_DASHBOARD.root, { replace: true })}
+                >
+                  {t('checkoutSuccess:backToAdmin')}
+                </Button>
+                <Button
+                  variant="outlined"
+                  onClick={() => navigate(PATH_PAGE.shop, { replace: true })}
+                >
+                  {t('checkoutSuccess:shopAgain')}
+                </Button>
+              </Stack>
+            )}
           </Grid>
         ) : (
           <Grid>
@@ -82,13 +100,22 @@ const CheckoutSuccess = () => {
                 <Typography variant="h6">{t('checkoutSuccess:noInfoAvailable')}</Typography>
                 <Typography>{t('checkoutSuccess:noInfoMessage')}</Typography>
                 <Typography sx={{ mt: 2 }}>{t('checkoutSuccess:notifyWorker')}</Typography>
-                <Button
-                  variant="contained"
-                  sx={{ mt: 2 }}
-                  onClick={() => navigate(PATH_PAGE.shop, { replace: true })}
-                >
-                  {t('checkoutSuccess:shopNow')}
-                </Button>
+                <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mt: 2 }}>
+                  <Button
+                    variant="contained"
+                    onClick={() => navigate(PATH_PAGE.shop, { replace: true })}
+                  >
+                    {t('checkoutSuccess:shopNow')}
+                  </Button>
+                  {standalone && (
+                    <Button
+                      variant="outlined"
+                      onClick={() => navigate(PATH_DASHBOARD.root, { replace: true })}
+                    >
+                      {t('checkoutSuccess:backToAdmin')}
+                    </Button>
+                  )}
+                </Stack>
               </Grid>
             </Paper>
           </Grid>

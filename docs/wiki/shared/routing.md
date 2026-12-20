@@ -25,9 +25,9 @@
 
 `ShoppingProvider` wraps the whole router, so the public header (`src/layouts/main/MenuMobile.tsx`) can read the shop timer and scanner. Shop session behavior is in [pages/shopping.md](../pages/shopping.md).
 
-Public pages show a cookie consent bar from `src/layouts/main/CookieConsent.tsx` until `cookieConsent` in localStorage is `accepted`. The bar is not mounted on admin routes. While it is open, pages that show the footer add bottom padding so the bar does not cover it, and the shop checkout bar sits above it.
+Public pages show a cookie consent bar from `src/layouts/main/CookieConsent.tsx` until `cookieConsent` in localStorage is `accepted`. The bar is not mounted on admin routes or in the installed standalone app. While it is open, pages that show the footer add bottom padding so the bar does not cover it, and the shop checkout bar sits above it.
 
-Public and admin headers, dashboard main padding, the cookie bar, and the shop checkout bar add `env(safe-area-inset-*)` so standalone notches and the home indicator do not cover controls. In the installed PWA, `PwaStandaloneGuard` sends public routes to `/login`, `/admin`, or the director transaction list. Signed-in staff can open `/shop` and `/checkout-success`. Directors cannot. See [pwa.md](pwa.md).
+Public and admin headers, dashboard main padding, the cookie bar, the shop checkout bar, and snackbars add `env(safe-area-inset-*)` so standalone notches and the home indicator do not cover controls. In the installed PWA, `PwaStandaloneGuard` sends public routes to `/login`, `/admin`, or the director transaction list. Signed-in staff can open `/shop` and `/checkout-success`. Directors cannot. See [pwa.md](pwa.md).
 
 ## Touch also
 

@@ -1,4 +1,13 @@
-import { deletePushSubscription, getPushPublicKey, savePushSubscription } from 'src/api/push';
+import {
+  deletePushSubscription,
+  getPushPublicKey,
+  getPushSubscription,
+  savePushSubscription,
+  updatePushSubscription,
+  type PushPreferences,
+} from 'src/api/push';
+
+export type { PushPreferences };
 
 export function isPushSupported() {
   return (
@@ -45,6 +54,27 @@ export async function enablePushNotifications() {
   });
 
   return permission;
+}
+
+export async function getPushPreferences(): Promise<PushPreferences> {
+  const subscription = await getCurrentPushSubscription();
+  if (!subscription) {
+    throw new Error('This device is not subscribed to push notifications');
+  }
+
+  return getPushSubscription(subscription.endpoint);
+}
+
+export async function updatePushPreferences(flags: Partial<PushPreferences>) {
+  const subscription = await getCurrentPushSubscription();
+  if (!subscription) {
+    throw new Error('This device is not subscribed to push notifications');
+  }
+
+  await updatePushSubscription({
+    endpoint: subscription.endpoint,
+    ...flags,
+  });
 }
 
 export async function disablePushNotifications() {

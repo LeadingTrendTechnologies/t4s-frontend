@@ -1,6 +1,12 @@
 import { jwtDecode } from 'jwt-decode';
 import axiosInstance from './axios';
 import storageKeys from 'src/constants/storageKeys';
+import { isStandaloneDisplay } from './pwaDisplay';
+
+const accessTokenKey = () =>
+  isStandaloneDisplay() ? storageKeys.pwaAccessToken : storageKeys.accessToken;
+
+const getStoredAccessToken = () => localStorage.getItem(accessTokenKey());
 
 const getTokenExpiration = (accessToken: string) => {
   if (!accessToken) {
@@ -26,12 +32,12 @@ const isValidToken = (accessToken: string) => {
 
 const setSession = (accessToken: string | null) => {
   if (accessToken) {
-    localStorage.setItem(storageKeys.accessToken, accessToken);
+    localStorage.setItem(accessTokenKey(), accessToken);
     axiosInstance.defaults.headers.common.Authorization = `Bearer ${accessToken}`;
   } else {
-    localStorage.removeItem(storageKeys.accessToken);
+    localStorage.removeItem(accessTokenKey());
     delete axiosInstance.defaults.headers.common.Authorization;
   }
 };
 
-export { getTokenExpiration, isValidToken, setSession };
+export { getStoredAccessToken, getTokenExpiration, isValidToken, setSession };

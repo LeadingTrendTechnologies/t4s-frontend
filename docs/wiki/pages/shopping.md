@@ -24,7 +24,7 @@ No `shopper` on `ShoppingContext` renders `GetShoppersInfo` (reservation code, o
 
 - `getShopper` (`src/api/shopper.ts`) for the code lookup.
 - `getInventory` for a scanned location.
-- `checkout` (`POST /shopping/checkout` in `src/api/shopping.ts`). On success, `CartDisplay` stores `checkoutInfo` and replaces the route with `/checkout-success`.
+- `checkout` (`POST /shopping/checkout` in `src/api/shopping.ts`). On success, `CartDisplay` stores `checkoutInfo` and replaces the route with `/checkout-success`. In the installed PWA that receipt stays available after checkout.
 
 ## Constraints
 

@@ -24,6 +24,9 @@
     "disabledToast": "Notifications disabled",
     "enableError": "Could not enable notifications. Please try again.",
     "disableError": "Could not disable notifications. Please try again.",
+    "contact": "Contact messages",
+    "feedback": "Shopping feedback",
+    "preferenceError": "Could not update notification settings. Please try again.",
     "unsupported": "This browser does not support push notifications.",
     "iosInstall": "On iPhone or iPad, install the app first, then open it from the Home Screen to enable notifications.",
     "denied": "Notifications are blocked for this site. Allow them in the browser settings, then return here."

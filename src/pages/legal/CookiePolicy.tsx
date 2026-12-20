@@ -6,7 +6,16 @@ export default function CookiePolicy() {
   const items = [
     {
       name: 'accessToken',
-      purpose: 'Keeps a staff member signed in to the admin area.',
+      purpose: 'Keeps a staff member signed in to the admin area in a regular browser.',
+    },
+    {
+      name: 'pwaAccessToken',
+      purpose:
+        'Keeps a staff member signed in to the installed app until they tap Logout.',
+    },
+    {
+      name: 'signedInAt',
+      purpose: 'Records when a website sign-in started, so that browser session can end on its usual schedule.',
     },
     {
       name: 'shopper',
@@ -39,7 +48,7 @@ export default function CookiePolicy() {
     <LegalPage title="Cookie Policy">
       <Box sx={{ mb: 2 }}>
         <Typography variant="h3">Cookie Policy</Typography>
-        <Typography variant="body1">Last updated: December 8, 2026</Typography>
+        <Typography variant="body1">Last updated: December 20, 2026</Typography>
       </Box>
       <Typography variant="body1" sx={{ mb: 2 }}>
         This page describes information this website stores in your browser. We use the

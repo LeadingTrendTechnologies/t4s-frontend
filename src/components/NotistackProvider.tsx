@@ -21,6 +21,11 @@ function SnackbarStyles() {
   return (
     <GlobalStyles
       styles={{
+        '.notistack-SnackbarContainer': {
+          top: 'calc(14px + env(safe-area-inset-top, 0px)) !important',
+          paddingLeft: 'env(safe-area-inset-left, 0px)',
+          paddingRight: 'env(safe-area-inset-right, 0px)',
+        },
         '#root': {
           '& .SnackbarContent-root': {
             width: '100%',

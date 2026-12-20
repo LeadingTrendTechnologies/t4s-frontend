@@ -9,6 +9,8 @@ const pushApi = vi.hoisted(() => ({
   getCurrentPushSubscription: vi.fn(),
   enablePushNotifications: vi.fn(),
   disablePushNotifications: vi.fn(),
+  getPushPreferences: vi.fn(),
+  updatePushPreferences: vi.fn(),
   isPushSupported: vi.fn(),
 }));
 
@@ -26,7 +28,11 @@ describe('PushNotifications', () => {
     pushApi.getCurrentPushSubscription.mockReset();
     pushApi.enablePushNotifications.mockReset();
     pushApi.disablePushNotifications.mockReset();
+    pushApi.getPushPreferences.mockReset();
+    pushApi.updatePushPreferences.mockReset();
     pushApi.isPushSupported.mockReset();
+    pushApi.getPushPreferences.mockResolvedValue({ contact: true, feedback: true });
+    pushApi.updatePushPreferences.mockResolvedValue(undefined);
     display.isIosDevice.mockReset();
     display.isStandaloneDisplay.mockReset();
     pushApi.isPushSupported.mockReturnValue(true);
@@ -45,6 +51,7 @@ describe('PushNotifications', () => {
 
     expect(await screen.findByText('common:push.unsupported')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'common:push.enable' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('switch', { name: 'common:push.contact' })).not.toBeInTheDocument();
   });
 
   it('PushNotifications_iosBrowser_asksToInstall', async () => {
@@ -79,6 +86,8 @@ describe('PushNotifications', () => {
 
     expect(pushApi.enablePushNotifications).toHaveBeenCalled();
     expect(await screen.findByText('common:push.enabled')).toBeInTheDocument();
+    expect(screen.getByRole('switch', { name: 'common:push.contact' })).toBeChecked();
+    expect(screen.getByRole('switch', { name: 'common:push.feedback' })).toBeChecked();
   });
 
   it('PushNotifications_existingSubscription_disablesOnClick', async () => {
@@ -88,9 +97,47 @@ describe('PushNotifications', () => {
 
     render(<PushNotifications />);
 
+    expect(await screen.findByRole('switch', { name: 'common:push.contact' })).toBeChecked();
     await user.click(await screen.findByRole('button', { name: 'common:push.disable' }));
 
     expect(pushApi.disablePushNotifications).toHaveBeenCalled();
     expect(await screen.findByText('common:push.disabled')).toBeInTheDocument();
+    expect(screen.queryByRole('switch', { name: 'common:push.contact' })).not.toBeInTheDocument();
+  });
+
+  it('PushNotifications_enabled_loadsSavedFlags', async () => {
+    pushApi.getCurrentPushSubscription.mockResolvedValue({ endpoint: 'https://push.example/sub' });
+    pushApi.getPushPreferences.mockResolvedValue({ contact: false, feedback: true });
+
+    render(<PushNotifications />);
+
+    expect(await screen.findByRole('switch', { name: 'common:push.contact' })).not.toBeChecked();
+    expect(screen.getByRole('switch', { name: 'common:push.feedback' })).toBeChecked();
+  });
+
+  it('PushNotifications_toggleContact_savesPreference', async () => {
+    const user = userEvent.setup();
+    pushApi.getCurrentPushSubscription.mockResolvedValue({ endpoint: 'https://push.example/sub' });
+
+    render(<PushNotifications />);
+
+    await user.click(await screen.findByRole('switch', { name: 'common:push.contact' }));
+
+    expect(pushApi.updatePushPreferences).toHaveBeenCalledWith({ contact: false });
+    expect(screen.getByRole('switch', { name: 'common:push.contact' })).not.toBeChecked();
+    expect(screen.getByRole('switch', { name: 'common:push.feedback' })).toBeChecked();
+  });
+
+  it('PushNotifications_toggleFails_restoresSwitch', async () => {
+    const user = userEvent.setup();
+    pushApi.getCurrentPushSubscription.mockResolvedValue({ endpoint: 'https://push.example/sub' });
+    pushApi.updatePushPreferences.mockRejectedValue({ message: 'save failed' });
+
+    render(<PushNotifications />);
+
+    await user.click(await screen.findByRole('switch', { name: 'common:push.contact' }));
+
+    expect(await screen.findByRole('switch', { name: 'common:push.contact' })).toBeChecked();
+    expect(enqueueSnackbar).toHaveBeenCalled();
   });
 });

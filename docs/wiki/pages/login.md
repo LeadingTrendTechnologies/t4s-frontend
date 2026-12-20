@@ -6,7 +6,7 @@
 
 ## What it does
 
-Username and password form. The tooltip shows the auth `method` (`cognito`). Submit calls `login` from `useAuth`. The installed PWA also opens this screen. In standalone, the public menu, marketing footer, and teacher reservation link stay hidden.
+Username and password form. The tooltip shows the auth `method` (`cognito`). Submit calls `login` from `useAuth`. The installed PWA also opens this screen. After a successful PWA sign-in, that installed app stays signed in until Logout. A website sign-in still ends after 30 days. In standalone, the public menu, marketing footer, cookie consent bar, and teacher reservation link stay hidden.
 
 ## Files
 
