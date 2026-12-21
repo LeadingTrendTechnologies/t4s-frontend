@@ -48,7 +48,7 @@ export default function ContactDetail() {
   const { data: contact, isLoading, isSuccess, isError, refetch } = useGetData<Contact>(
     [QueryKey.contact, id],
     () => getContact(id),
-    { enabled: Boolean(id), refetchOnMount: true }
+    { enabled: Boolean(id), refetchOnMount: true, refetchInterval: 20000 }
   );
 
   useEffect(() => {

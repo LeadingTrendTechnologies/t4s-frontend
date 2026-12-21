@@ -87,4 +87,14 @@ describe('useNavConfig', () => {
 
     expect(contacts?.info).toBeTruthy();
   });
+
+  it('useNavConfig_unreadContacts_pollsInbox', () => {
+    renderHook(() => useNavConfig());
+
+    expect(useGetData).toHaveBeenCalledWith(
+      QueryKey.contactUnreadCount,
+      expect.any(Function),
+      expect.objectContaining({ enabled: true, refetchOnMount: true, refetchInterval: 20000 })
+    );
+  });
 });

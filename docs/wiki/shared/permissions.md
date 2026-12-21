@@ -15,7 +15,7 @@ Cognito `user.groups` drives both hooks.
 - `canAccessAdminPath` allows a director only on paths under `/admin/transaction`. Anything else redirects to `/admin/transaction/list`.
 - `homePath` is `/admin/transaction/list` for a director and `/admin` for everyone else. Sign-in and standalone redirects use that path.
 
-`useNavConfig` uses the same director check. Directors see only the Transactions item. Everyone else sees Dashboard, Reports, Settings, Contacts, Admin, Events, Inventory, Reservations, Schools, Teachers, and Transactions. Contacts shows an unread count when any stored message is unread. In the installed standalone PWA, that staff nav also includes Shop (`/shop`). Directors do not get Shop.
+`useNavConfig` uses the same director check. Directors see only the Transactions item. Everyone else sees Dashboard, Reports, Settings, Contacts, Admin, Events, Inventory, Reservations, Schools, Teachers, and Transactions. Contacts shows an unread count when any stored message is unread. That unread count reloads every 20 seconds, which also lets the server pick up new sender replies and send the contact push. In the installed standalone PWA, that staff nav also includes Shop (`/shop`). Directors do not get Shop.
 
 `useAccountPermissions` is for the admin-user screens, not for hiding nav:
 
