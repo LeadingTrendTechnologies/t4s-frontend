@@ -4,7 +4,7 @@ import { useContext, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { registerSW } from 'virtual:pwa-register';
 import { ShoppingContext } from 'src/contexts/ShoppingContext';
-import { isShopTimerActive } from 'src/utils/pwaDisplay';
+import { isShopTimerActive, isStandaloneDisplay } from 'src/utils/pwaDisplay';
 
 export default function PwaUpdatePrompt() {
   const { t } = useTranslation(['common']);
@@ -12,8 +12,11 @@ export default function PwaUpdatePrompt() {
   const { enqueueSnackbar, closeSnackbar } = useSnackbar();
   const updateServiceWorker = useRef<((reloadPage?: boolean) => Promise<void>) | null>(null);
   const snackbarKey = useRef<string | number | null>(null);
+  const registrationRef = useRef<ServiceWorkerRegistration | undefined>(undefined);
+  const applyingUpdate = useRef(false);
   const [needRefresh, setNeedRefresh] = useState(false);
   const shopActive = isShopTimerActive(timer);
+  const standalone = isStandaloneDisplay();
 
   useEffect(() => {
     updateServiceWorker.current = registerSW({
@@ -21,7 +24,25 @@ export default function PwaUpdatePrompt() {
       onNeedRefresh() {
         setNeedRefresh(true);
       },
+      onRegisteredSW(_swScriptUrl, registration) {
+        registrationRef.current = registration;
+      },
     });
+
+    if (!isStandaloneDisplay()) {
+      return undefined;
+    }
+
+    const checkForUpdate = () => {
+      if (document.visibilityState === 'visible') {
+        void registrationRef.current?.update();
+      }
+    };
+
+    document.addEventListener('visibilitychange', checkForUpdate);
+    return () => {
+      document.removeEventListener('visibilitychange', checkForUpdate);
+    };
   }, []);
 
   useEffect(() => {
@@ -31,6 +52,14 @@ export default function PwaUpdatePrompt() {
     }
 
     if (!needRefresh || shopActive) {
+      return undefined;
+    }
+
+    if (!standalone) {
+      if (!applyingUpdate.current) {
+        applyingUpdate.current = true;
+        void updateServiceWorker.current?.(true);
+      }
       return undefined;
     }
 
@@ -56,7 +85,7 @@ export default function PwaUpdatePrompt() {
         snackbarKey.current = null;
       }
     };
-  }, [closeSnackbar, enqueueSnackbar, needRefresh, shopActive, t]);
+  }, [closeSnackbar, enqueueSnackbar, needRefresh, shopActive, standalone, t]);
 
   return null;
 }

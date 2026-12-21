@@ -35,6 +35,11 @@ const navConfig = [
       { title: 'Dashboard', path: PATH_DASHBOARD.general.app, icon: ICONS.dashboard },
       { title: 'Reports', path: PATH_DASHBOARD.general.reports, icon: ICONS.invoice },
       { title: 'settings', path: PATH_DASHBOARD.general.settings, icon: ICONS.settings },
+      {
+        title: 'Contacts',
+        path: PATH_DASHBOARD.contact.list,
+        icon: ICONS.mail,
+      },
     ],
   },
 
@@ -77,11 +82,6 @@ const navConfig = [
         title: 'transactions',
         path: PATH_DASHBOARD.transaction.list,
         icon: ICONS.invoice,
-      },
-      {
-        title: 'Contacts',
-        path: PATH_DASHBOARD.contact.list,
-        icon: ICONS.mail,
       },
     ],
   },

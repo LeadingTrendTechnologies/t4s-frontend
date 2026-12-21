@@ -52,6 +52,12 @@ describe('useNavConfig', () => {
 
     expect(flattenPaths(result.current)).not.toContain(PATH_PAGE.shop);
     expect(flattenPaths(result.current)).toContain(PATH_DASHBOARD.contact.list);
+    expect(result.current.find((group) => group.subheader === 'general')?.items.map((item) => item.path)).toContain(
+      PATH_DASHBOARD.contact.list
+    );
+    expect(
+      result.current.find((group) => group.subheader === 'management')?.items.map((item) => item.path)
+    ).not.toContain(PATH_DASHBOARD.contact.list);
   });
 
   it('useNavConfig_standaloneAdmin_includesShop', () => {

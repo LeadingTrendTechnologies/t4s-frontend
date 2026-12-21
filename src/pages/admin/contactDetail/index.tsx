@@ -171,7 +171,8 @@ export default function ContactDetail() {
                   {contact.replies.map((item, index) => (
                     <Box key={`${item.createdAt}-${index}`}>
                       <Typography variant="subtitle2">
-                        {item.sentBy} · {fDateTime(item.createdAt)}
+                        {item.direction === 'contact' ? contact.name : item.sentBy} ·{' '}
+                        {fDateTime(item.createdAt)}
                       </Typography>
                       <Typography sx={{ whiteSpace: 'pre-wrap' }}>{item.body}</Typography>
                     </Box>
