@@ -6,7 +6,7 @@
 
 ## What it does
 
-Shows the sender, original message, and stored replies. Opening the page marks the contact read. Staff can send a reply, which emails the original sender, or delete the contact and return to the list.
+Shows the sender, original message, and stored replies. Staff replies show the staff username. Contact replies show the contact name. Opening the page marks the contact read. Staff can send a reply, which emails the original sender, or delete the contact and return to the list.
 
 ## Data
 
@@ -16,7 +16,7 @@ Shows the sender, original message, and stored replies. Opening the page marks t
 
 ## Constraints
 
-A blank reply is not sent. Delete uses the same confirm dialog as the list. Incoming replies from the sender still arrive in the organization mailbox; this page does not ingest inbound mail.
+A blank reply is not sent. Delete uses the same confirm dialog as the list. Incoming replies from the sender appear in this thread after the server reads the Gmail sender inbox. A copy still goes to the organization email.
 
 ## Touch also
 

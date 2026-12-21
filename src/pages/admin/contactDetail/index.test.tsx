@@ -65,7 +65,14 @@ describe('ContactDetail', () => {
     vi.mocked(getContact).mockResolvedValue(contact);
     vi.mocked(replyToContact).mockResolvedValue({
       ...contact,
-      replies: [{ body: 'We can help', sentBy: 'chair', createdAt: '2026-12-20T16:00:00.000Z' }],
+      replies: [
+        {
+          body: 'We can help',
+          sentBy: 'chair',
+          direction: 'staff',
+          createdAt: '2026-12-20T16:00:00.000Z',
+        },
+      ],
     });
     vi.mocked(deleteContact).mockResolvedValue({ message: 'Contact deleted' });
   });
@@ -75,6 +82,25 @@ describe('ContactDetail', () => {
 
     expect(await screen.findByText('Need pencils')).toBeInTheDocument();
     expect(screen.getByText('Email: pat@school.edu')).toBeInTheDocument();
+  });
+
+  it('ContactDetail_inboundReply_showsContactName', async () => {
+    vi.mocked(getContact).mockResolvedValue({
+      ...contact,
+      replyCount: 1,
+      replies: [
+        {
+          body: 'Thank you',
+          sentBy: 'Pat Lee',
+          direction: 'contact',
+          createdAt: '2026-12-20T16:00:00.000Z',
+        },
+      ],
+    });
+    renderDetail();
+
+    expect(await screen.findByText('Thank you')).toBeInTheDocument();
+    expect(screen.getByText(/Pat Lee ·/)).toBeInTheDocument();
   });
 
   it('ContactDetail_reply_sendsMessage', async () => {

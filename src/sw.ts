@@ -44,16 +44,26 @@ self.addEventListener('push', (event) => {
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const url = typeof event.notification.data?.url === 'string' ? event.notification.data.url : '/admin';
+  const rawUrl = typeof event.notification.data?.url === 'string' ? event.notification.data.url : '/admin';
+  const url = new URL(rawUrl, self.location.origin).href;
 
   event.waitUntil(
-    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async (clients) => {
       for (const client of clients) {
-        if ('focus' in client) {
-          void client.navigate(url);
+        if (!('focus' in client)) {
+          continue;
+        }
+
+        try {
+          if ('navigate' in client) {
+            await client.navigate(url);
+          }
           return client.focus();
+        } catch {
+          // A window that cannot navigate should not swallow the contact link.
         }
       }
+
       return self.clients.openWindow(url);
     })
   );
@@ -71,12 +81,26 @@ function readPushPayload(data: PushMessageData | null) {
   }
 
   try {
-    const payload = data.json() as { title?: unknown; body?: unknown; url?: unknown };
-    return {
-      title: typeof payload.title === 'string' && payload.title ? payload.title : fallback.title,
-      body: typeof payload.body === 'string' ? payload.body : fallback.body,
-      url: typeof payload.url === 'string' && payload.url ? payload.url : fallback.url,
+    const payload = data.json() as {
+      title?: unknown;
+      body?: unknown;
+      url?: unknown;
+      notification?: { title?: unknown; body?: unknown; navigate?: unknown };
     };
+    const nested = payload.notification;
+    const title =
+      (typeof payload.title === 'string' && payload.title) ||
+      (typeof nested?.title === 'string' && nested.title) ||
+      fallback.title;
+    const body =
+      (typeof payload.body === 'string' && payload.body) ||
+      (typeof nested?.body === 'string' ? nested.body : fallback.body);
+    const url =
+      (typeof payload.url === 'string' && payload.url) ||
+      (typeof nested?.navigate === 'string' && nested.navigate) ||
+      fallback.url;
+
+    return { title, body, url };
   } catch {
     return {
       ...fallback,

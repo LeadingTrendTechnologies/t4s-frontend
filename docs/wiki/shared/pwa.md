@@ -9,9 +9,9 @@ The production build registers a service worker. The install manifest launches a
 
 In the installed standalone app, public pages redirect to `/login`, or to the signed-in home path. Allowed standalone paths are `/login`, `/admin`, the legal pages linked from cookie consent, and staff `/shop` plus `/checkout-success`. Unsigned visits to those shop routes go to `/login`. Directors who open shop are sent to the transaction list. The public header menu, marketing footer, and cookie consent bar stay hidden in standalone. On standalone shop and checkout success, the header shows Admin (and the logo) back to `/admin`, plus the shop timer and Scan bin controls. After checkout, `/checkout-success` stays open in the installed app and the receipt offers Back to Admin and Shop again.
 
-`vite-plugin-pwa` uses `strategies: 'injectManifest'`, `registerType: 'prompt'`, and `injectRegister: false`. The source worker is `src/sw.ts`. `PwaUpdatePrompt` registers the worker and, when a new version is waiting, shows a persistent snackbar with Reload. If a shop timer is still active, the snackbar waits until that session ends.
+`vite-plugin-pwa` uses `strategies: 'injectManifest'`, `registerType: 'prompt'`, and `injectRegister: false`. The source worker is `src/sw.ts`. `PwaUpdatePrompt` registers the worker on every visit. When a new version is waiting in the installed standalone app, it shows a persistent snackbar with Reload. If a shop timer is still active, the snackbar waits until that session ends. The installed app also checks for a waiting worker when it becomes visible again. The regular website does not show that snackbar; it activates the waiting worker and reloads, and holds that reload while a shop timer is active.
 
-Workbox precaches CSS, HTML, and `.woff2`. Hashed `/assets/*.js` chunks are cached on first visit. API, Cognito, and AppSync stay network-only. The worker also shows a notification for a push payload and opens `/admin` when that notification is clicked.
+Workbox precaches CSS, HTML, and `.woff2`. Hashed `/assets/*.js` chunks are cached on first visit. API, Cognito, and AppSync stay network-only. The worker also shows a notification for a push payload and opens the payload URL when that notification is clicked. A contact push opens `/admin/contact/:id`. If no window can navigate to that URL, the worker opens a new window there.
 
 ## Files
 
@@ -25,7 +25,7 @@ Workbox precaches CSS, HTML, and `.woff2`. Hashed `/assets/*.js` chunks are cach
 - `src/layouts/dashboard/navbar/NavConfig.tsx` — adds Shop to the admin nav only in standalone.
 - `src/layouts/main/StandaloneShopControls.tsx` — Admin, timer, and Scan bin on standalone shop pages.
 - `src/sw.ts` — injectManifest worker: precache, JS chunk cache, `SKIP_WAITING`, push display, and notification click.
-- `src/components/PwaUpdatePrompt.tsx` — update snackbar. Mounted in `src/App.tsx` inside `ShoppingProvider`.
+- `src/components/PwaUpdatePrompt.tsx` — registers the worker. In standalone, shows the update snackbar. On the website, applies a waiting update without that snackbar. Mounted in `src/App.tsx` inside `ShoppingProvider`.
 - Layouts pad `env(safe-area-inset-*)` on public/admin headers, dashboard main, the cookie bar, the shop checkout bar, and snackbars so toasts sit below the status bar.
 
 ## Constraints

@@ -3,6 +3,8 @@ import axiosInstance from 'src/utils/axios';
 export type ContactReply = {
   body: string;
   sentBy: string;
+  direction?: 'staff' | 'contact';
+  messageId?: string;
   createdAt: string;
 };
 

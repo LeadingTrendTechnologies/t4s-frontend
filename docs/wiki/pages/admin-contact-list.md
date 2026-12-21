@@ -6,7 +6,7 @@
 
 ## What it does
 
-Stored contact-form messages, newest first. Columns are status, name, school, email, a short message preview, and received time. Unread rows show `Unread`. Search filters the loaded rows. Opening a row goes to `/admin/contact/:id`. Delete asks for confirmation, then calls `deleteContact`.
+Stored contact-form messages, newest first. Columns are status, name, school, email, a short message preview, and received time. Unread rows show `Unread`, including a contact that replied after staff last opened it. Search filters the loaded rows. Opening a row goes to `/admin/contact/:id`. Delete asks for confirmation, then calls `deleteContact`.
 
 ## Files
 
