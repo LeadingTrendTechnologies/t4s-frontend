@@ -1,9 +1,8 @@
-import { ReactNode, useEffect } from 'react';
-import { IconifyIcon } from '@iconify/react';
-import { SnackbarProvider, SnackbarKey, useSnackbar } from 'notistack';
+import { forwardRef, ReactNode, useEffect } from 'react';
+import { CustomContentProps, SnackbarProvider, SnackbarKey, useSnackbar } from 'notistack';
 // @mui
-import { alpha, useTheme } from '@mui/material/styles';
-import { Box, GlobalStyles } from '@mui/material';
+import { useTheme } from '@mui/material/styles';
+import { Box, GlobalStyles, Typography } from '@mui/material';
 // theme
 import { ColorSchema } from '../theme/palette';
 //
@@ -14,10 +13,14 @@ import { setErrorNotifier } from 'src/utils/notify';
 
 // ----------------------------------------------------------------------
 
-function SnackbarStyles() {
-  const theme = useTheme();
-  const isLight = theme.palette.mode === 'light';
+const VARIANT_COLOR: Partial<Record<string, ColorSchema>> = {
+  success: 'success',
+  error: 'error',
+  warning: 'warning',
+  info: 'info',
+};
 
+function SnackbarStyles() {
   return (
     <GlobalStyles
       styles={{
@@ -25,34 +28,6 @@ function SnackbarStyles() {
           top: 'calc(14px + env(safe-area-inset-top, 0px)) !important',
           paddingLeft: 'env(safe-area-inset-left, 0px)',
           paddingRight: 'env(safe-area-inset-right, 0px)',
-        },
-        '#root': {
-          '& .SnackbarContent-root': {
-            width: '100%',
-            padding: theme.spacing(1),
-            margin: theme.spacing(0.25, 0),
-            boxShadow: theme.customShadows.z8,
-            borderRadius: theme.shape.borderRadius,
-            color: theme.palette.grey[isLight ? 0 : 800],
-            backgroundColor: theme.palette.grey[isLight ? 900 : 0],
-            '&.SnackbarItem-variantSuccess, &.SnackbarItem-variantError, &.SnackbarItem-variantWarning, &.SnackbarItem-variantInfo':
-              {
-                color: theme.palette.text.primary,
-                backgroundColor: theme.palette.background.paper,
-              },
-            [theme.breakpoints.up('md')]: {
-              minWidth: 240,
-            },
-          },
-          '& .SnackbarItem-message': {
-            padding: '0 !important',
-            fontWeight: theme.typography.fontWeightMedium,
-          },
-          '& .SnackbarItem-action': {
-            marginRight: 0,
-            color: theme.palette.action.active,
-            '& svg': { width: 20, height: 20 },
-          },
         },
       }}
     />
@@ -83,11 +58,107 @@ function SnackbarCloseButton({ snackbarKey }: { snackbarKey: SnackbarKey }) {
   const { closeSnackbar } = useSnackbar();
 
   return (
-    <IconButtonAnimate size="small" onClick={() => closeSnackbar(snackbarKey)} sx={{ p: 0.5 }}>
-      <Iconify icon={appIcons.close} />
+    <IconButtonAnimate
+      size="small"
+      aria-label="Close"
+      onClick={() => closeSnackbar(snackbarKey)}
+      sx={{ p: 0.5, color: 'inherit' }}
+    >
+      <Iconify icon={appIcons.close} width={18} height={18} />
     </IconButtonAnimate>
   );
 }
+
+const SnackbarContent = forwardRef<HTMLDivElement, CustomContentProps>(function SnackbarContent(
+  props,
+  ref
+) {
+  const {
+    id,
+    message,
+    action,
+    iconVariant,
+    variant = 'success',
+    hideIconVariant,
+    style,
+    className,
+  } = props;
+  const theme = useTheme();
+  const isLight = theme.palette.mode === 'light';
+  const variantColor = VARIANT_COLOR[variant];
+  const textColor = variantColor
+    ? theme.palette[variantColor][isLight ? 'darker' : 'lighter']
+    : theme.palette.text.primary;
+  const backgroundColor = variantColor
+    ? theme.palette[variantColor][isLight ? 'lighter' : 'darker']
+    : theme.palette.background.paper;
+  const borderColor = variantColor
+    ? theme.palette[variantColor][isLight ? 'light' : 'dark']
+    : theme.palette.divider;
+  const resolvedAction = typeof action === 'function' ? action(id) : action;
+  const icon = !hideIconVariant ? iconVariant[variant] : null;
+
+  return (
+    <Box
+      ref={ref}
+      role="alert"
+      aria-describedby="notistack-snackbar"
+      className={className}
+      style={style}
+      sx={{
+        display: 'flex',
+        alignItems: 'flex-start',
+        gap: 1.25,
+        width: '100%',
+        minWidth: { sm: 288 },
+        maxWidth: 420,
+        py: 1.25,
+        px: 1.5,
+        borderRadius: `${Number(theme.shape.borderRadius) * 1.5}px`,
+        border: `1px solid ${borderColor}`,
+        color: textColor,
+        backgroundColor,
+        boxShadow: theme.customShadows.z8,
+        pointerEvents: 'auto',
+      }}
+    >
+      {icon ? (
+        <Box component="span" sx={{ display: 'flex', mt: '2px', flexShrink: 0 }}>
+          {icon}
+        </Box>
+      ) : null}
+
+      <Typography
+        id="notistack-snackbar"
+        variant="body2"
+        sx={{
+          flex: 1,
+          py: 0.25,
+          fontWeight: theme.typography.fontWeightMedium,
+          color: 'inherit',
+          overflowWrap: 'anywhere',
+        }}
+      >
+        {message}
+      </Typography>
+
+      {resolvedAction ? (
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            ml: 0.5,
+            color: 'inherit',
+            flexShrink: 0,
+            '& .MuiButton-root': { color: 'inherit' },
+          }}
+        >
+          {resolvedAction}
+        </Box>
+      ) : null}
+    </Box>
+  );
+});
 
 export default function NotistackProvider({ children }: Props) {
   return (
@@ -95,19 +166,25 @@ export default function NotistackProvider({ children }: Props) {
       <SnackbarStyles />
 
       <SnackbarProvider
-        dense
         maxSnack={5}
         preventDuplicate
         autoHideDuration={3000}
-        variant="success" // Set default variant
+        variant="success"
         anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+        Components={{
+          default: SnackbarContent,
+          success: SnackbarContent,
+          error: SnackbarContent,
+          warning: SnackbarContent,
+          info: SnackbarContent,
+        }}
         iconVariant={{
           info: <SnackbarIcon icon={appIcons.info} color="info" />,
           success: <SnackbarIcon icon={appIcons.checkCircle} color="success" />,
           warning: <SnackbarIcon icon={appIcons.triangleAlert} color="warning" />,
           error: <SnackbarIcon icon={appIcons.circleAlert} color="error" />,
         }}
-        action={(key) => <SnackbarCloseButton snackbarKey={key} />}
+        action={(snackbarKey) => <SnackbarCloseButton snackbarKey={snackbarKey} />}
       >
         <ConnectionErrorNotifier />
         {children}
@@ -119,27 +196,20 @@ export default function NotistackProvider({ children }: Props) {
 // ----------------------------------------------------------------------
 
 type SnackbarIconProps = {
-  icon: IconifyIcon | string;
+  icon: string;
   color: ColorSchema;
 };
 
 function SnackbarIcon({ icon, color }: SnackbarIconProps) {
+  const theme = useTheme();
+  const isLight = theme.palette.mode === 'light';
+
   return (
-    <Box
-      component="span"
-      sx={{
-        mr: 1.5,
-        width: 40,
-        height: 40,
-        display: 'flex',
-        borderRadius: 1.5,
-        alignItems: 'center',
-        justifyContent: 'center',
-        color: `${color}.main`,
-        bgcolor: (theme) => alpha(theme.palette[color].main, 0.16),
-      }}
-    >
-      <Iconify icon={icon} width={24} height={24} />
-    </Box>
+    <Iconify
+      icon={icon}
+      width={22}
+      height={22}
+      sx={{ color: theme.palette[color][isLight ? 'main' : 'light'] }}
+    />
   );
 }
