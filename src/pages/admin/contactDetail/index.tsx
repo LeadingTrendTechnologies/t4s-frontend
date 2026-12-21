@@ -21,6 +21,9 @@ import { QueryKey, useGetData, useInvalidateQueries, useMutateData } from 'src/h
 import { Contact, deleteContact, getContact, replyToContact } from 'src/api/contacts';
 import { getApiErrorMessage, isConnectionError } from 'src/utils/axios';
 import { fDateTime } from 'src/utils/formatTime';
+import { stripQuotedReply } from 'src/utils/quotedReply';
+import { ContactDetailSkeleton } from './components/ContactDetailSkeleton';
+import { ContactMessageBubble } from './components/ContactMessageBubble';
 
 export default function ContactDetail() {
   const { id = '' } = useParams();
@@ -144,7 +147,7 @@ export default function ContactDetail() {
           </Button>
         </Box>
 
-        {isLoading && <Typography>Loading contact...</Typography>}
+        {isLoading && !contact && <ContactDetailSkeleton />}
         {isError && <Alert severity="error">Could not load this contact.</Alert>}
         {isSuccess && !contact && <Typography>Contact not found.</Typography>}
         {contact && (
@@ -159,27 +162,30 @@ export default function ContactDetail() {
               <Typography color="text.secondary" sx={{ mt: 1 }}>
                 Received {fDateTime(contact.createdAt)}
               </Typography>
-              <Typography sx={{ mt: 2, whiteSpace: 'pre-wrap' }}>{contact.message}</Typography>
             </Card>
 
-            {contact.replies.length > 0 && (
-              <Card variant="outlined" sx={{ p: 3 }}>
-                <Typography variant="h6" gutterBottom>
-                  Replies
-                </Typography>
-                <Stack spacing={2}>
-                  {contact.replies.map((item, index) => (
-                    <Box key={`${item.createdAt}-${index}`}>
-                      <Typography variant="subtitle2">
-                        {item.direction === 'contact' ? contact.name : item.sentBy} ·{' '}
-                        {fDateTime(item.createdAt)}
-                      </Typography>
-                      <Typography sx={{ whiteSpace: 'pre-wrap' }}>{item.body}</Typography>
-                    </Box>
-                  ))}
-                </Stack>
-              </Card>
-            )}
+            <Card variant="outlined" sx={{ p: 3 }}>
+              <Typography variant="h6" gutterBottom>
+                Conversation
+              </Typography>
+              <Stack spacing={1.5}>
+                <ContactMessageBubble
+                  body={contact.message}
+                  sentBy={contact.name}
+                  createdAt={contact.createdAt}
+                  fromContact
+                />
+                {contact.replies.map((item, index) => (
+                  <ContactMessageBubble
+                    key={`${item.createdAt}-${index}`}
+                    body={item.direction === 'contact' ? stripQuotedReply(item.body) : item.body}
+                    sentBy={item.direction === 'contact' ? contact.name : item.sentBy}
+                    createdAt={item.createdAt}
+                    fromContact={item.direction === 'contact'}
+                  />
+                ))}
+              </Stack>
+            </Card>
 
             <Card variant="outlined" sx={{ p: 3 }}>
               <Typography variant="h6" gutterBottom>

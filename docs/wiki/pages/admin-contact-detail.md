@@ -6,7 +6,7 @@
 
 ## What it does
 
-Shows the sender, original message, and stored replies. Staff replies show the staff username. Contact replies show the contact name. Opening the page marks the contact read. Staff can send a reply, which emails the original sender, or delete the contact and return to the list.
+Shows the sender details, then the conversation as a text-message thread. The original request is the first contact bubble on the left. Each later message is its own bubble: contact messages on the left with the contact name, staff replies on the right with the staff username. Contact bubbles omit quoted email history such as Gmail `On … wrote:` blocks. While the contact is loading, the page shows a skeleton shaped like the details card, conversation bubbles, and reply composer. Opening the page marks the contact read. Staff can send a reply, which emails the original sender, or delete the contact and return to the list.
 
 ## Data
 
