@@ -144,21 +144,28 @@ function AuthProvider({ children }: AuthProviderProps) {
   const logout = () => {
     attemptRef.current += 1;
     clearRefreshTimer();
-    const finishLogout = () => {
-      const signOut = () => {
-        void getCognitoAuth()
-          .then((auth) => auth.signOut())
-          .catch(() => undefined);
-      };
+    const finishLogout = async () => {
       if (hasCachedCognitoUser()) {
-        signOut();
+        try {
+          const auth = await getCognitoAuth();
+          await auth.signOut();
+        } catch {
+          // Local session still has to clear if Cognito sign-out fails.
+        }
       }
       setSession(null);
       clearWebsiteSignedIn();
       dispatch({ type: Types.logout });
     };
 
-    return unsubscribeThisDevice().finally(finishLogout);
+    const pushCleanup = Promise.race([
+      unsubscribeThisDevice(),
+      new Promise((resolve) => {
+        window.setTimeout(resolve, 3000);
+      }),
+    ]);
+
+    return pushCleanup.then(finishLogout, finishLogout);
   };
   logoutRef.current = logout;
 

@@ -1,4 +1,4 @@
-import { Container } from '@mui/material';
+import { Alert, Container } from '@mui/material';
 import { PATH_DASHBOARD } from 'src/routes/paths';
 import Page from 'src/components/Page';
 import HeaderBreadcrumbs from 'src/components/HeaderBreadcrumbs';
@@ -6,6 +6,7 @@ import { ContactListItem, getContactList } from 'src/api/contacts';
 import { Status } from 'src/components/RenderComponent';
 import { QueryKey, useGetData } from 'src/hooks/useQueryHook';
 import { Column } from 'src/@types/table';
+import { getApiErrorMessage } from 'src/utils/axios';
 import { fDateTime } from 'src/utils/formatTime';
 import { ContactTable } from './components/ContactTable';
 
@@ -46,7 +47,7 @@ const columns: Column<ContactListItem>[] = [
 ];
 
 export default function ContactList() {
-  const { data = [], isLoading, status } = useGetData<ContactListItem[]>(
+  const { data = [], isLoading, isError, error, status } = useGetData<ContactListItem[]>(
     QueryKey.contactList,
     getContactList,
     { refetchOnMount: true }
@@ -60,12 +61,16 @@ export default function ContactList() {
           links={[{ name: 'Dashboard', href: PATH_DASHBOARD.root }, { name: 'Contacts' }]}
         />
 
-        <ContactTable
-          status={status as Status}
-          isLoading={isLoading}
-          columns={columns}
-          rows={data}
-        />
+        {isError && <Alert severity="error">{getApiErrorMessage(error)}</Alert>}
+
+        {!isError && (
+          <ContactTable
+            status={status as Status}
+            isLoading={isLoading}
+            columns={columns}
+            rows={data}
+          />
+        )}
       </Container>
     </Page>
   );

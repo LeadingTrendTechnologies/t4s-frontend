@@ -23,7 +23,7 @@ Account tabs, defaulting to "email text": reservation email copy, a local QR gen
 
 ## Constraints
 
-QR content never leaves the browser. Password change uses the account API, not the Cognito `login` flow. The show/hide control on each password field stays available after browser autofill, and revealing a field shows the filled value. While the reservation email is loading, the card keeps its heading and shows a skeleton shaped like the editor toolbar and text area. Push is for contact messages and shopping feedback. After this device is enabled, Settings shows a switch for each type. Those switches apply only to this device. Turning a type off keeps the device subscribed. Directors cannot open Settings. iPhone and iPad need the installed Home Screen app. The production service worker is required, same as the rest of the PWA. Logout unsubscribes this device.
+QR content never leaves the browser. Password change uses the account API, not the Cognito `login` flow. The show/hide control on each password field stays available after browser autofill, and revealing a field shows the filled value. While the reservation email is loading, the card keeps its heading and shows a skeleton shaped like the editor toolbar and text area. Push is for contact messages and shopping feedback. After this device is enabled, Settings shows a switch for each type. Those switches apply only to this device. Turning a type off keeps the device subscribed. Directors cannot open Settings. iPhone and iPad need the installed Home Screen app. The production service worker is required, same as the rest of the PWA. Logout unsubscribes this device when a service worker registration exists.
 
 ## Touch also
 
