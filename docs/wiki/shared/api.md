@@ -7,7 +7,7 @@
 
 ## What it does
 
-One axios client. Base URL is `VITE_AWS_API`. Every request sends `x-api-key` from `VITE_AWS_API_KEY`. After login, the Cognito access token is also sent as `Authorization: Bearer`. Timeout is 45 seconds.
+One axios client. Base URL is `VITE_AWS_API`. Every request sends `x-api-key` from `VITE_AWS_API_KEY`. A request interceptor attaches `Authorization: Bearer` only when the stored Cognito access token is a three-part JWT. If a stored value is present but is not a JWT, the interceptor asks the session refresher for a new access token and sends that JWT when refresh succeeds. A missing stored token is treated as signed out, so the request goes out with no `Authorization` header. Timeout is 45 seconds.
 
 No HTTP response (offline, DNS, timeout) becomes `{ message, isConnectionError: true }`, shows `notifyError`, and is not retried by React Query (`src/App.tsx`). Other failures reject with the response body. `getApiErrorMessage` reads `error`, then `message`, then a fallback.
 

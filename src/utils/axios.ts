@@ -1,6 +1,7 @@
 import axios, { AxiosError, AxiosHeaders, InternalAxiosRequestConfig } from 'axios';
 import i18n from 'src/i18n';
 import { AWS_API, AWS_API_KEY } from '../config';
+import { getStoredAccessToken, isJwtAccessToken, setSession } from './jwt';
 import { notifyError } from './notify';
 
 const REQUEST_TIMEOUT_MS = 45000;
@@ -53,6 +54,42 @@ const applyToken = (config: RetriableConfig, token: string) => {
   config.headers = headers;
 };
 
+const clearToken = (config: RetriableConfig) => {
+  const headers = AxiosHeaders.from(config.headers);
+  headers.delete('Authorization');
+  config.headers = headers;
+};
+
+const resolveAccessToken = async () => {
+  const stored = getStoredAccessToken();
+  if (isJwtAccessToken(stored)) {
+    return stored;
+  }
+
+  if (!stored || !refreshSession) {
+    return null;
+  }
+
+  const refreshed = await refreshSession();
+  if (!isJwtAccessToken(refreshed)) {
+    return null;
+  }
+
+  setSession(refreshed);
+  return refreshed;
+};
+
+const attachAccessToken = async (config: RetriableConfig) => {
+  const token = await resolveAccessToken();
+  if (token) {
+    applyToken(config, token);
+    return config;
+  }
+
+  clearToken(config);
+  return config;
+};
+
 const retryUnauthorized = async (error: AxiosError) => {
   const config = error.config as RetriableConfig | undefined;
   if (!config || config._retry || error.response?.status !== 401 || !refreshSession) {
@@ -61,10 +98,11 @@ const retryUnauthorized = async (error: AxiosError) => {
 
   config._retry = true;
   const token = await refreshSession();
-  if (!token) {
+  if (!isJwtAccessToken(token)) {
     return null;
   }
 
+  setSession(token);
   applyToken(config, token);
   return axiosInstance.request(config);
 };
@@ -94,6 +132,7 @@ const rejectApiError = async (error: unknown) => {
   return Promise.reject('Something went wrong');
 };
 
+axiosInstance.interceptors.request.use(attachAccessToken);
 axiosInstance.interceptors.response.use((response) => response, rejectApiError);
 
 export const getApiErrorMessage = (error: unknown, fallback = 'Something went wrong') => {

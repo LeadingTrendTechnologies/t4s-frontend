@@ -1,12 +1,16 @@
 import { jwtDecode } from 'jwt-decode';
-import axiosInstance from './axios';
 import storageKeys from 'src/constants/storageKeys';
 import { isStandaloneDisplay } from './pwaDisplay';
+
+const jwtAccessTokenPattern = /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/;
 
 const accessTokenKey = () =>
   isStandaloneDisplay() ? storageKeys.pwaAccessToken : storageKeys.accessToken;
 
 const getStoredAccessToken = () => localStorage.getItem(accessTokenKey());
+
+const isJwtAccessToken = (accessToken: string | null | undefined): accessToken is string =>
+  typeof accessToken === 'string' && jwtAccessTokenPattern.test(accessToken);
 
 const getTokenExpiration = (accessToken: string) => {
   if (!accessToken) {
@@ -31,13 +35,12 @@ const isValidToken = (accessToken: string) => {
 };
 
 const setSession = (accessToken: string | null) => {
-  if (accessToken) {
+  if (isJwtAccessToken(accessToken)) {
     localStorage.setItem(accessTokenKey(), accessToken);
-    axiosInstance.defaults.headers.common.Authorization = `Bearer ${accessToken}`;
-  } else {
-    localStorage.removeItem(accessTokenKey());
-    delete axiosInstance.defaults.headers.common.Authorization;
+    return;
   }
+
+  localStorage.removeItem(accessTokenKey());
 };
 
-export { getStoredAccessToken, getTokenExpiration, isValidToken, setSession };
+export { getStoredAccessToken, getTokenExpiration, isJwtAccessToken, isValidToken, setSession };

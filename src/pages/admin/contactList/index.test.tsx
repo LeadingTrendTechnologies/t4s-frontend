@@ -84,6 +84,14 @@ describe('ContactList', () => {
     expect(screen.getByText('Need pencils')).toBeInTheDocument();
   });
 
+  it('ContactList_loadFails_showsError', async () => {
+    vi.mocked(getContactList).mockRejectedValue({ error: 'Unauthorized' });
+    renderList();
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Unauthorized');
+    expect(screen.queryByText('Pat Lee')).not.toBeInTheDocument();
+  });
+
   it('ContactList_delete_confirmsAndRemoves', async () => {
     const user = userEvent.setup();
     renderList();

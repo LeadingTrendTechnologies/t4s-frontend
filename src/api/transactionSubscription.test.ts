@@ -129,12 +129,12 @@ describe('getCognitoIdToken', () => {
     const expiresAt = Math.floor(Date.now() / 1000) + 30;
     const refreshedAt = Math.floor(Date.now() / 1000) + 60 * 60;
     cognito.fetchAuthSession
-      .mockResolvedValueOnce(sessionWith('old-id', expiresAt, 'old-access'))
-      .mockResolvedValueOnce(sessionWith('new-id', refreshedAt, 'new-access'));
+      .mockResolvedValueOnce(sessionWith('old-id', expiresAt, 'header.old.signature'))
+      .mockResolvedValueOnce(sessionWith('new-id', refreshedAt, 'header.new.signature'));
 
     await expect(getCognitoIdToken()).resolves.toEqual({ token: 'new-id', expiresAt: refreshedAt });
     expect(cognito.fetchAuthSession).toHaveBeenLastCalledWith({ forceRefresh: true });
-    expect(localStorage.getItem(storageKeys.accessToken)).toBe('new-access');
+    expect(localStorage.getItem(storageKeys.accessToken)).toBe('header.new.signature');
   });
 
   it('getCognitoIdToken_signedOut_rejects', async () => {
