@@ -153,7 +153,7 @@ export function useNavConfig() {
   const { data } = useGetData<{ count: number }>(
     QueryKey.contactUnreadCount,
     getContactUnreadCount,
-    { enabled: !isDirector, refetchOnMount: true }
+    { enabled: !isDirector, refetchOnMount: true, refetchInterval: 20000 }
   );
   const config = withUnreadContacts(withStandaloneShop(navConfig), data?.count ?? 0);
 

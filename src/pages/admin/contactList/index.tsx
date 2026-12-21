@@ -50,7 +50,7 @@ export default function ContactList() {
   const { data = [], isLoading, isError, error, status } = useGetData<ContactListItem[]>(
     QueryKey.contactList,
     getContactList,
-    { refetchOnMount: true }
+    { refetchOnMount: true, refetchInterval: 20000 }
   );
 
   return (

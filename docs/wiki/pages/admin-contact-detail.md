@@ -10,13 +10,13 @@ Shows the sender details, then the conversation as a text-message thread. The or
 
 ## Data
 
-- `useGetData([QueryKey.contact, id], () => getContact(id))`
+- `useGetData([QueryKey.contact, id], () => getContact(id))`, refreshed every 20 seconds so a new sender reply can appear while the page stays open
 - `replyToContact` and `deleteContact` in `src/api/contacts.ts`
 - Successful reply or delete invalidates `QueryKey.contactList` and `QueryKey.contactUnreadCount`
 
 ## Constraints
 
-A blank reply is not sent. Delete uses the same confirm dialog as the list. Incoming replies from the sender appear in this thread after the server reads the Gmail sender inbox. A copy still goes to the organization email.
+A blank reply is not sent. Delete uses the same confirm dialog as the list. Incoming replies from the sender appear in this thread after the server reads the Gmail sender inbox. The open conversation reloads every 20 seconds. A copy still goes to the organization email.
 
 ## Touch also
 

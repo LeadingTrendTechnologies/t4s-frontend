@@ -15,11 +15,11 @@ Stored contact-form messages, newest first. Columns are status, name, school, em
 
 ## Data
 
-- `useGetData(QueryKey.contactList, getContactList)` in `src/api/contacts.ts`
+- `useGetData(QueryKey.contactList, getContactList)` in `src/api/contacts.ts`, refreshed every 20 seconds
 
 ## Constraints
 
-Directors do not see Contacts in the nav. Search is hidden when the list has no rows. Data-deletion requests use the public contact API, so they appear in this inbox.
+Directors do not see Contacts in the nav. Search is hidden when the list has no rows. Data-deletion requests use the public contact API, so they appear in this inbox. The list reloads every 20 seconds so a sender reply can show up without leaving the page.
 
 ## Touch also
 
