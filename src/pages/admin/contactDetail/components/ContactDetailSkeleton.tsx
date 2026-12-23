@@ -44,7 +44,7 @@ export function ContactDetailSkeleton() {
       <Card variant="outlined" sx={{ p: 3 }}>
         <Skeleton width={72} height={32} sx={{ mb: 2 }} />
         <Skeleton variant="rounded" height={128} />
-        <Skeleton variant="rounded" width={112} height={36} sx={{ mt: 2 }} />
+        <Skeleton variant="circular" width={40} height={40} sx={{ mt: 2 }} />
       </Card>
     </Stack>
   );

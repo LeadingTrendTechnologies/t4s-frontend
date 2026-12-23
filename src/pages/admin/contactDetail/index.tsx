@@ -5,11 +5,12 @@ import { useSnackbar } from 'notistack';
 import {
   Alert,
   Box,
-  Button,
   Card,
   Container,
+  IconButton,
   Stack,
   TextField,
+  Tooltip,
   Typography,
 } from '@mui/material';
 import { PATH_DASHBOARD } from 'src/routes/paths';
@@ -147,22 +148,24 @@ export default function ContactDetail() {
           ]}
           action={
             contact && (
-              <Button
-                variant="contained"
-                color="error"
-                onClick={() => setConfirmDelete(true)}
-                startIcon={<Iconify icon={appIcons.trash} />}
-              >
-                Delete Contact
-              </Button>
+              <Tooltip title="Delete Contact">
+                <IconButton
+                  color="error"
+                  aria-label="Delete Contact"
+                  onClick={() => setConfirmDelete(true)}
+                >
+                  <Iconify icon={appIcons.trash} width={24} height={24} />
+                </IconButton>
+              </Tooltip>
             )
           }
         />
         <Box sx={{ pb: 3 }}>
-          <Button variant="contained" onClick={() => navigate(PATH_DASHBOARD.contact.list)}>
-            <Iconify icon={appIcons.arrow.filled.left} width={20} height={20} />
-            Back
-          </Button>
+          <Tooltip title="Back">
+            <IconButton aria-label="Back" onClick={() => navigate(PATH_DASHBOARD.contact.list)}>
+              <Iconify icon={appIcons.arrow.filled.left} width={24} height={24} />
+            </IconButton>
+          </Tooltip>
         </Box>
 
         {isLoading && !contact && <ContactDetailSkeleton />}
@@ -217,15 +220,19 @@ export default function ContactDetail() {
                 value={reply}
                 onChange={(event) => setReply(event.target.value)}
               />
-              <Button
-                sx={{ mt: 2 }}
-                variant="contained"
-                onClick={onReply}
-                disabled={!reply.trim() || sendingReply || Boolean(pendingReply)}
-                loading={sendingReply}
-              >
-                Send reply
-              </Button>
+              <Tooltip title="Send reply">
+                <Box component="span" sx={{ display: 'inline-flex', mt: 2 }}>
+                  <IconButton
+                    color="primary"
+                    aria-label="Send reply"
+                    onClick={onReply}
+                    disabled={!reply.trim() || sendingReply || Boolean(pendingReply)}
+                    loading={sendingReply}
+                  >
+                    <Iconify icon={appIcons.send} width={24} height={24} />
+                  </IconButton>
+                </Box>
+              </Tooltip>
             </Card>
           </Stack>
         )}

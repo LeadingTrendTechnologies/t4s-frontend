@@ -1,4 +1,4 @@
-import { ReactElement } from 'react';
+import { ReactElement, ReactNode } from 'react';
 import { Status } from '../components/RenderComponent';
 
 export enum ModifyType {
@@ -13,7 +13,7 @@ export interface Row {
 export interface Column<T extends Row = Row> {
   name: string;
   key?: string;
-  value?: (row: T) => string;
+  value?: (row: T) => ReactNode;
   disableSort?: boolean;
 }
 

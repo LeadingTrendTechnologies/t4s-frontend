@@ -51,6 +51,8 @@ const appIcons = {
   },
   editPencil: 'eva:edit-fill',
   email: 'clarity:email-line',
+  emailFill: 'eva:email-fill',
+  emailOpen: 'eva:email-open-fill',
   eye: 'eva:eye-fill',
   eyeOff: 'eva:eye-off-fill',
   faq: 'wpf:faq',

@@ -9,6 +9,7 @@ import { Column } from 'src/@types/table';
 import { getApiErrorMessage } from 'src/utils/axios';
 import { fDateTime } from 'src/utils/formatTime';
 import { ContactTable } from './components/ContactTable';
+import { ContactStatusIcon } from './components/ContactStatusIcon';
 
 const preview = (value: string) => {
   const text = value.trim();
@@ -19,7 +20,7 @@ const columns: Column<ContactListItem>[] = [
   {
     name: 'Status',
     key: 'read',
-    value: (row) => (row.read ? 'Read' : 'Unread'),
+    value: (row) => <ContactStatusIcon read={row.read} />,
   },
   {
     name: 'Name',

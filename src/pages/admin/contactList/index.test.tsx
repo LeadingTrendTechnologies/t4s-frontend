@@ -80,7 +80,7 @@ describe('ContactList', () => {
     renderList();
 
     expect(await screen.findByText('Pat Lee')).toBeInTheDocument();
-    expect(screen.getByText('Unread')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Unread' })).toBeInTheDocument();
     expect(screen.getByText('Need pencils')).toBeInTheDocument();
   });
 
