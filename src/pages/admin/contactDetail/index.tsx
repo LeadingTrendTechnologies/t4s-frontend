@@ -110,8 +110,8 @@ export default function ContactDetail() {
     setReply('');
 
     sendReply({ id: contact._id, data: { message } })
-      .then((updated: Contact) => {
-        queryClient.setQueryData<Contact>([QueryKey.contact, id], updated);
+      .then((updated) => {
+        queryClient.setQueryData<Contact>([QueryKey.contact, id], updated as Contact);
         setPendingReply(null);
         enqueueSnackbar('Reply sent');
       })
