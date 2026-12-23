@@ -1,5 +1,5 @@
 import { MenuList } from '@mui/material';
-import { render, screen } from '@testing-library/react';
+import { act, cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import 'src/test/registerMocks';
 import 'src/utils/pwaInstall';
@@ -41,6 +41,18 @@ const renderItem = (onShowInstructions = vi.fn()) =>
     </MenuList>
   );
 
+const dispatchInstallPrompt = () => {
+  const event = new Event('beforeinstallprompt') as Event & {
+    prompt: () => Promise<void>;
+    userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
+  };
+  event.prompt = vi.fn();
+  event.userChoice = Promise.resolve({ outcome: 'dismissed', platform: 'web' });
+  act(() => {
+    window.dispatchEvent(event);
+  });
+};
+
 describe('PwaInstallMenuItem', () => {
   const originalUserAgent = navigator.userAgent;
 
@@ -55,19 +67,16 @@ describe('PwaInstallMenuItem', () => {
   });
 
   afterEach(() => {
-    window.dispatchEvent(new Event('appinstalled'));
+    cleanup();
+    act(() => {
+      window.dispatchEvent(new Event('appinstalled'));
+    });
     setUserAgent(originalUserAgent);
     setStandalone(false);
   });
 
   it('PwaInstallMenuItem_signedInChromiumPrompt_showsInstall', () => {
-    const event = new Event('beforeinstallprompt') as Event & {
-      prompt: () => Promise<void>;
-      userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
-    };
-    event.prompt = vi.fn();
-    event.userChoice = Promise.resolve({ outcome: 'dismissed', platform: 'web' });
-    window.dispatchEvent(event);
+    dispatchInstallPrompt();
 
     renderItem();
 
@@ -76,13 +85,7 @@ describe('PwaInstallMenuItem', () => {
 
   it('PwaInstallMenuItem_signedOut_hidesInstall', () => {
     authState.isAuthenticated = false;
-    const event = new Event('beforeinstallprompt') as Event & {
-      prompt: () => Promise<void>;
-      userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
-    };
-    event.prompt = vi.fn();
-    event.userChoice = Promise.resolve({ outcome: 'dismissed', platform: 'web' });
-    window.dispatchEvent(event);
+    dispatchInstallPrompt();
 
     const { container } = renderItem();
 
@@ -91,13 +94,7 @@ describe('PwaInstallMenuItem', () => {
 
   it('PwaInstallMenuItem_standalone_hidesInstall', () => {
     setStandalone(true);
-    const event = new Event('beforeinstallprompt') as Event & {
-      prompt: () => Promise<void>;
-      userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
-    };
-    event.prompt = vi.fn();
-    event.userChoice = Promise.resolve({ outcome: 'dismissed', platform: 'web' });
-    window.dispatchEvent(event);
+    dispatchInstallPrompt();
 
     const { container } = renderItem();
 

@@ -5,6 +5,7 @@ import { ContactListItem } from 'src/api/contacts';
 import appIcons from 'src/appIcons';
 import Iconify from 'src/components/Iconify';
 import { fDateTime } from 'src/utils/formatTime';
+import { ContactStatusIcon } from './ContactStatusIcon';
 
 interface ContactMobileRowProps {
   contact: ContactListItem;
@@ -32,8 +33,13 @@ export const ContactMobileRow: FC<ContactMobileRowProps> = ({ contact, onModify 
           {contact.name}
         </Typography>
         <Typography variant="subtitle2">{contact.email}</Typography>
-        <Typography variant="body2" color="text.secondary">
-          {contact.read ? 'Read' : 'Unread'} · {fDateTime(contact.createdAt)}
+        <Typography
+          variant="body2"
+          color="text.secondary"
+          sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}
+        >
+          <ContactStatusIcon read={contact.read} />
+          {fDateTime(contact.createdAt)}
         </Typography>
       </Grid>
       <Grid>

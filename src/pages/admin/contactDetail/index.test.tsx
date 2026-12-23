@@ -7,6 +7,7 @@ import { Contact, deleteContact, getContact, replyToContact } from 'src/api/cont
 import ThemeProvider from 'src/theme';
 import { vi } from 'vitest';
 import 'src/test/registerMocks';
+import { enqueueSnackbar } from 'src/test/registerMocks';
 import ContactDetail from './index';
 
 vi.mock('src/api/contacts', () => ({
@@ -20,6 +21,12 @@ vi.mock('src/hooks/usePermissions', () => ({
     hasGroup: true,
     isDirector: false,
     canAccessAdminPath: () => true,
+  }),
+}));
+
+vi.mock('src/hooks/useAuth', () => ({
+  default: () => ({
+    user: { preferred_username: 'chair' },
   }),
 }));
 
@@ -62,6 +69,7 @@ describe('ContactDetail', () => {
     vi.mocked(getContact).mockReset();
     vi.mocked(replyToContact).mockReset();
     vi.mocked(deleteContact).mockReset();
+    vi.mocked(enqueueSnackbar).mockReset();
     vi.mocked(getContact).mockResolvedValue(contact);
     vi.mocked(replyToContact).mockResolvedValue({
       ...contact,
@@ -186,6 +194,65 @@ describe('ContactDetail', () => {
     await waitFor(() =>
       expect(replyToContact).toHaveBeenCalledWith('contact-1', { message: 'We can help' })
     );
+    expect(await screen.findByText('We can help')).toBeInTheDocument();
+    expect(screen.getByTestId('staff-message-bubble')).toBeInTheDocument();
+    expect(screen.getByLabelText('Message')).toHaveValue('');
+    expect(getContact).toHaveBeenCalledTimes(1);
+  });
+
+  it('ContactDetail_reply_showsPendingBubbleBeforeSendFinishes', async () => {
+    const user = userEvent.setup();
+    let resolveReply: (value: Contact) => void = () => undefined;
+    vi.mocked(replyToContact).mockReturnValue(
+      new Promise((resolve) => {
+        resolveReply = resolve;
+      })
+    );
+    renderDetail();
+
+    expect(await screen.findByText('Need pencils')).toBeInTheDocument();
+    await user.type(screen.getByLabelText('Message'), 'We can help');
+    await user.click(screen.getByRole('button', { name: 'Send reply' }));
+
+    expect(await screen.findByText('We can help')).toBeInTheDocument();
+    expect(screen.getByText('chair')).toBeInTheDocument();
+    expect(screen.getByLabelText('Message')).toHaveValue('');
+    expect(getContact).toHaveBeenCalledTimes(1);
+
+    resolveReply({
+      ...contact,
+      replies: [
+        {
+          body: 'We can help',
+          sentBy: 'chair',
+          direction: 'staff',
+          createdAt: '2026-12-20T16:00:00.000Z',
+        },
+      ],
+    });
+
+    await waitFor(() => expect(enqueueSnackbar).toHaveBeenCalledWith('Reply sent'));
+    expect(screen.getByText('We can help')).toBeInTheDocument();
+    expect(screen.getAllByTestId('staff-message-bubble')).toHaveLength(1);
+  });
+
+  it('ContactDetail_replyFails_restoresDraft', async () => {
+    const user = userEvent.setup();
+    vi.mocked(replyToContact).mockRejectedValue('Could not send reply');
+    renderDetail();
+
+    expect(await screen.findByText('Need pencils')).toBeInTheDocument();
+    await user.type(screen.getByLabelText('Message'), 'We can help');
+    await user.click(screen.getByRole('button', { name: 'Send reply' }));
+
+    await waitFor(() =>
+      expect(enqueueSnackbar).toHaveBeenCalledWith(
+        'Could not send reply',
+        expect.objectContaining({ variant: 'error' })
+      )
+    );
+    expect(screen.getByLabelText('Message')).toHaveValue('We can help');
+    expect(screen.queryByTestId('staff-message-bubble')).not.toBeInTheDocument();
   });
 
   it('ContactDetail_delete_returnsToList', async () => {
