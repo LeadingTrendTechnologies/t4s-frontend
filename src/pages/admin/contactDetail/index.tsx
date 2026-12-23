@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
+import { useQueryClient } from '@tanstack/react-query';
 import { useSnackbar } from 'notistack';
 import {
   Alert,
@@ -17,23 +18,30 @@ import HeaderBreadcrumbs from 'src/components/HeaderBreadcrumbs';
 import appIcons from 'src/appIcons';
 import Iconify from 'src/components/Iconify';
 import { MemoizedConfirmDialog } from 'src/components/ConfirmDialog';
+import useAuth from 'src/hooks/useAuth';
 import { QueryKey, useGetData, useInvalidateQueries, useMutateData } from 'src/hooks/useQueryHook';
-import { Contact, deleteContact, getContact, replyToContact } from 'src/api/contacts';
+import { Contact, ContactReply, deleteContact, getContact, replyToContact } from 'src/api/contacts';
 import { getApiErrorMessage, isConnectionError } from 'src/utils/axios';
 import { fDateTime } from 'src/utils/formatTime';
 import { stripQuotedReply } from 'src/utils/quotedReply';
 import { ContactDetailSkeleton } from './components/ContactDetailSkeleton';
 import { ContactMessageBubble } from './components/ContactMessageBubble';
 
+const staffUsername = (user: { preferred_username?: unknown; username?: unknown } | null) =>
+  String(user?.preferred_username || user?.username || '').trim();
+
 export default function ContactDetail() {
   const { id = '' } = useParams();
   const navigate = useNavigate();
   const { enqueueSnackbar } = useSnackbar();
+  const { user } = useAuth();
+  const queryClient = useQueryClient();
   const invalidateInbox = useInvalidateQueries([
     QueryKey.contactList,
     QueryKey.contactUnreadCount,
   ]);
   const [reply, setReply] = useState('');
+  const [pendingReply, setPendingReply] = useState<ContactReply | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [confirmButtonLoading, setConfirmButtonLoading] = useState(false);
   const { mutateAsync: sendReply, isLoading: sendingReply } = useMutateData<{ message: string }>(
@@ -45,7 +53,7 @@ export default function ContactDetail() {
     QueryKey.contactUnreadCount,
   ]);
 
-  const { data: contact, isLoading, isSuccess, isError, refetch } = useGetData<Contact>(
+  const { data: contact, isLoading, isSuccess, isError } = useGetData<Contact>(
     [QueryKey.contact, id],
     () => getContact(id),
     { enabled: Boolean(id), refetchOnMount: true, refetchInterval: 20000 }
@@ -88,17 +96,27 @@ export default function ContactDetail() {
 
   const onReply = () => {
     const message = reply.trim();
-    if (!contact || !message) {
+    if (!contact || !message || sendingReply || pendingReply) {
       return;
     }
 
+    setPendingReply({
+      body: message,
+      sentBy: staffUsername(user),
+      direction: 'staff',
+      createdAt: new Date().toISOString(),
+    });
+    setReply('');
+
     sendReply({ id: contact._id, data: { message } })
-      .then(() => {
-        setReply('');
+      .then((updated: Contact) => {
+        queryClient.setQueryData<Contact>([QueryKey.contact, id], updated);
+        setPendingReply(null);
         enqueueSnackbar('Reply sent');
-        void refetch();
       })
       .catch((error: unknown) => {
+        setPendingReply(null);
+        setReply(message);
         if (!isConnectionError(error)) {
           enqueueSnackbar(
             getApiErrorMessage(error, 'Error when trying to send reply. Please try again.'),
@@ -175,7 +193,7 @@ export default function ContactDetail() {
                   createdAt={contact.createdAt}
                   fromContact
                 />
-                {contact.replies.map((item, index) => (
+                {[...contact.replies, ...(pendingReply ? [pendingReply] : [])].map((item, index) => (
                   <ContactMessageBubble
                     key={`${item.createdAt}-${index}`}
                     body={item.direction === 'contact' ? stripQuotedReply(item.body) : item.body}
@@ -203,7 +221,7 @@ export default function ContactDetail() {
                 sx={{ mt: 2 }}
                 variant="contained"
                 onClick={onReply}
-                disabled={!reply.trim()}
+                disabled={!reply.trim() || sendingReply || Boolean(pendingReply)}
                 loading={sendingReply}
               >
                 Send reply
