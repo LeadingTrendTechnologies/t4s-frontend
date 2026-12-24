@@ -18,6 +18,7 @@
 - `AuthGuard`: `/admin`. Waits for auth init, then lazy-loads `Login` and renders it in place when signed out. The fallback is `LoadingScreen`. After sign-in it returns to the requested path.
 - `AdminAccessGuard`: inside `AuthGuard`. No Cognito group renders `src/pages/Page403.tsx`. A director off the transaction path is sent to `/admin/transaction/list`.
 - `GuestGuard`: `/login` only. A signed-in staff user is sent to `/admin`. A signed-in director is sent to `/admin/transaction/list`.
+- `PwaStandaloneGuard`: wraps the router. In the installed PWA, `/login` waits on `LoadingScreen` until auth is initialized, then `GuestGuard` runs.
 
 ## Constraints
 
@@ -27,7 +28,7 @@
 
 Public pages show a cookie consent bar from `src/layouts/main/CookieConsent.tsx` until `cookieConsent` in localStorage is `accepted`. The bar is not mounted on admin routes or in the installed standalone app. While it is open, pages that show the footer add bottom padding so the bar does not cover it, and the shop checkout bar sits above it.
 
-Public and admin headers, dashboard main padding, the cookie bar, the shop checkout bar, and snackbars add `env(safe-area-inset-*)` so standalone notches and the home indicator do not cover controls. In the installed PWA, `PwaStandaloneGuard` sends public routes to `/login`, `/admin`, or the director transaction list. Signed-in staff can open `/shop` and `/checkout-success`. Directors cannot. See [pwa.md](pwa.md).
+Public and admin headers, dashboard main padding, the cookie bar, the shop checkout bar, and snackbars add `env(safe-area-inset-*)` so standalone notches and the home indicator do not cover controls. In the installed PWA, `PwaStandaloneGuard` sends public routes to `/login`, `/admin`, or the director transaction list. Standalone `/login` shows `LoadingScreen` until auth restore finishes. Signed-in staff can open `/shop` and `/checkout-success`. Directors cannot. See [pwa.md](pwa.md).
 
 ## Touch also
 

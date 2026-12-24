@@ -39,6 +39,11 @@ export default function PwaStandaloneGuard({ children }: Props) {
   }
 
   if (isStandaloneAllowedPath(pathname)) {
+    const path = pathname.replace(/\/$/, '') || '/';
+    if (path === '/login' && !isInitialized) {
+      return <LoadingScreen />;
+    }
+
     return <>{children}</>;
   }
 
