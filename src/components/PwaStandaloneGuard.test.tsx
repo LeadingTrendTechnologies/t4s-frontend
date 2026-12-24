@@ -33,6 +33,10 @@ vi.mock('src/utils/pwaDisplay', async () => {
   };
 });
 
+vi.mock('src/components/LoadingScreen', () => ({
+  default: () => <div>loading-screen</div>,
+}));
+
 const renderGuard = (path: string) =>
   render(
     <MemoryRouter initialEntries={[path]}>
@@ -120,5 +124,30 @@ describe('PwaStandaloneGuard', () => {
     renderGuard('/');
 
     expect(screen.getByText('home-screen')).toBeInTheDocument();
+  });
+
+  it('PwaStandaloneGuard_standaloneLogin_uninitialized_showsLoading', () => {
+    authState.isInitialized = false;
+
+    renderGuard('/login');
+
+    expect(screen.getByText('loading-screen')).toBeInTheDocument();
+    expect(screen.queryByText('login-screen')).not.toBeInTheDocument();
+  });
+
+  it('PwaStandaloneGuard_standaloneLogin_initializedSignedOut_showsLogin', () => {
+    renderGuard('/login');
+
+    expect(screen.getByText('login-screen')).toBeInTheDocument();
+  });
+
+  it('PwaStandaloneGuard_browserLogin_uninitialized_showsLogin', () => {
+    standaloneState.standalone = false;
+    authState.isInitialized = false;
+
+    renderGuard('/login');
+
+    expect(screen.getByText('login-screen')).toBeInTheDocument();
+    expect(screen.queryByText('loading-screen')).not.toBeInTheDocument();
   });
 });

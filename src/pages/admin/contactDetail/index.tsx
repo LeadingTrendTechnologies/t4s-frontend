@@ -5,6 +5,7 @@ import { useSnackbar } from 'notistack';
 import {
   Alert,
   Box,
+  Button,
   Card,
   Container,
   IconButton,
@@ -161,11 +162,13 @@ export default function ContactDetail() {
           }
         />
         <Box sx={{ pb: 3 }}>
-          <Tooltip title="Back">
-            <IconButton aria-label="Back" onClick={() => navigate(PATH_DASHBOARD.contact.list)}>
-              <Iconify icon={appIcons.arrow.filled.left} width={24} height={24} />
-            </IconButton>
-          </Tooltip>
+          <Button
+            variant="contained"
+            onClick={() => navigate(PATH_DASHBOARD.contact.list)}
+            startIcon={<Iconify icon={appIcons.arrow.filled.left} width={20} height={20} />}
+          >
+            Back
+          </Button>
         </Box>
 
         {isLoading && !contact && <ContactDetailSkeleton />}
@@ -220,19 +223,16 @@ export default function ContactDetail() {
                 value={reply}
                 onChange={(event) => setReply(event.target.value)}
               />
-              <Tooltip title="Send reply">
-                <Box component="span" sx={{ display: 'inline-flex', mt: 2 }}>
-                  <IconButton
-                    color="primary"
-                    aria-label="Send reply"
-                    onClick={onReply}
-                    disabled={!reply.trim() || sendingReply || Boolean(pendingReply)}
-                    loading={sendingReply}
-                  >
-                    <Iconify icon={appIcons.send} width={24} height={24} />
-                  </IconButton>
-                </Box>
-              </Tooltip>
+              <Button
+                sx={{ mt: 2 }}
+                variant="contained"
+                onClick={onReply}
+                disabled={!reply.trim() || sendingReply || Boolean(pendingReply)}
+                loading={sendingReply}
+                startIcon={<Iconify icon={appIcons.send} />}
+              >
+                Send reply
+              </Button>
             </Card>
           </Stack>
         )}
