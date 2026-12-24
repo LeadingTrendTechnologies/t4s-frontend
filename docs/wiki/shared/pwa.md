@@ -15,7 +15,7 @@ Workbox precaches CSS, HTML, and `.woff2`. Hashed `/assets/*.js` chunks are cach
 
 ## Files
 
-- `public/manifest.json` — name, `start_url` `/login`, brand `theme_color` `#E3642C`, any + maskable icons.
+- `public/manifest.json` — name, `start_url` `/login`, brand `theme_color` `#E3642C`, splash `background_color` `#193363`, any + maskable icons. Home-screen icons use the secondary blue `#193363` background.
 - `index.html` — manifest link, iOS standalone tags, `viewport-fit=cover`.
 - `src/utils/pwaInstall.ts` — captures `beforeinstallprompt` at startup (`src/index.tsx`).
 - `src/utils/cognitoAuth.ts` — namespaced Cognito storage for the installed app, website session timestamp, and a one-time copy of an existing standalone session.
