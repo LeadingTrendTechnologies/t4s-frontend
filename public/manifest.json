@@ -8,7 +8,7 @@
   "start_url": "/login",
   "scope": "/",
   "theme_color": "#E3642C",
-  "background_color": "#000000",
+  "background_color": "#193363",
   "icons": [
     {
       "src": "favicon/android-chrome-192x192.png",
